@@ -1216,7 +1216,7 @@ Seedance 2.0 supports 4K video output and uses 10\-bit encoding, preserving rich
 
 > **Note**
 
-> 4K videos are output in H.265/HEVC encoding format. Some players or browsers may not support direct playback. For details, see [Playback compatibility for videos with 10\-bit color depth and H.265/HEVC encoding](seedance-2-0.md#4k_player).
+> 4K videos are output in H.265/HEVC encoding format. Some players or browsers may not support direct playback. For details, see [Playback compatibility for videos with 10\-bit color depth and H.265/HEVC encoding](https://docs.byteplus.com/en/docs/178/121389#4k_player).
 
 |Preview 1 |Preview 2 |
 |---|---|
@@ -1635,7 +1635,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <Tabs>
-<Tab zoneid="P1uTcUtIru" title="Browser">
+<Tab zoneid="tEUjJJTEDi" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1649,7 +1649,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="Jh7RjTrlxV" title="Player">
+<Tab zoneid="b6bJ37KN9W" title="Player">
 <TabTitle>Player</TabTitle>
 
 
@@ -1676,7 +1676,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <Tabs>
-<Tab zoneid="v8zElOTIWr" title="Browser">
+<Tab zoneid="LnjmaqhG2g" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1691,7 +1691,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="VUDGbEauGu" title="Player">
+<Tab zoneid="fUHswgaEFs" title="Player">
 <TabTitle>Player</TabTitle>
 
 

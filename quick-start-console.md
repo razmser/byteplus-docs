@@ -76,7 +76,7 @@ A session is an independent agent task run. It includes the complete lifecycle f
 
 2. Debug the session on the **Session details** page:
 
-   * **Initiate**: Enter natural language instructions in the **session panel**, or upload attachments, such as spreadsheets, documents, code, and images, as task input.
+   * **Start**: Enter natural language instructions in the **Session panel**, or upload attachments (such as spreadsheets, documents, code, and images) as task input. You can also enter initial information when creating a session and start directly with the first task.
 
    * **Observe**: The **Event timeline (trace)**  shows the agent's thinking process, tool calls, code execution, error retries, and other end\-to\-end nodes in real time.
 

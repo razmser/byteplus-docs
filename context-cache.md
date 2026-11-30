@@ -17,7 +17,7 @@ Context cache lets supported models reuse repeated input prefixes. You do not ne
 
 The values in the table come from an actual run (`dola-seed-2-1-turbo-260628`, with the fixed prefix repeated 30 times). The actual number of tokens depends on the input, and the speed benefit depends on the model, prefix length, and service load.
 
-`cached_tokens` greater than 0 indicates a hit for this request. For complete hit determination, zero\-value troubleshooting, and billing criteria, see [Implicit cache > Observation and billing](context-cache.md#implicit-observation-billing).
+`cached_tokens` greater than 0 indicates a hit for this request. For complete hit determination, zero\-value troubleshooting, and billing criteria, see [Implicit cache > Observation and billing](https://docs.byteplus.com/en/docs/178/121406#implicit-observation-billing).
 
 ### Minimal example
 
@@ -204,7 +204,7 @@ The specific model scope for implicit cache is subject to the "Context caching" 
 |[Messages API](messages-api.md) |Automatically enabled for supported models |Supports passing a session identifier through `metadata.user_id.session_id` to achieve cache affinity similar to `prompt_cache_key`. There is no direct `prompt_cache_key` input parameter, and the hidden parameter in `metadata` is not a public configuration. |`usage.cache_read_input_tokens` |`usage.cache_creation_input_tokens` currently returns 0. This parameter indicates the amount read from implicit cache and does not indicate that a configurable explicit cache entry exists. |
 |[Batch API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/batch-chat-api) |Automatically used for supported models |The current public Batch Chat request does not require additional cache parameters. |`usage.prompt_tokens_details.cached_tokens` is currently fixed as 0. |A fixed value of 0 is the current observation boundary of the API, not a cache miss signal. |
 
-For specific model IDs and cache length thresholds, see [How to use > Cache length threshold](context-cache.md#implicit-usage).
+For specific model IDs and cache length thresholds, see [How to use > Cache length threshold](https://docs.byteplus.com/en/docs/178/121406#implicit-usage).
 
 ### How to use
 
@@ -240,7 +240,7 @@ We recommend the following order:
 
 2. **Send a request**: Use a model that supports implicit cache. Chat, Responses, and Messages all automatically enable implicit cache. Chat and Responses can optionally set `prompt_cache_key` to improve routing affinity for requests with the same prefix. Messages supports passing a session identifier through `metadata.user_id.session_id` to achieve cache affinity and does not have a direct `prompt_cache_key` input parameter. Batch API automatically uses implicit cache for supported models, but `cached_tokens` is fixed as 0, so you cannot use it to calculate the hit rate.
 
-3. **Verify hits**: Send a limited number of repeated requests with the same common prefix. For the complete determination procedure, see [Observation and billing](context-cache.md#implicit-observation-billing).
+3. **Verify hits**: Send a limited number of repeated requests with the same common prefix. For the complete determination procedure, see [Observation and billing](https://docs.byteplus.com/en/docs/178/121406#implicit-observation-billing).
 
 #### prompt_cache_key configuration
 
@@ -256,7 +256,7 @@ We recommend the following order:
 
 ### Observation and billing
 
-First prepare a stable prefix as described in [Optimize cache hits](context-cache.md#implicit-usage), then verify it in the following order:
+First prepare a stable prefix as described in [Optimize cache hits](https://docs.byteplus.com/en/docs/178/121406#implicit-usage), then verify it in the following order:
 
 1. **First request**: Complete the first request with the same prefix and make sure the input reaches the threshold for the corresponding model.
 
@@ -264,7 +264,7 @@ First prepare a stable prefix as described in [Optimize cache hits](context-cach
 
 3. **Determine whether a hit occurred**: A cached token count greater than 0 indicates a hit for this request. If it is 0, check the input threshold, prefix stability, and routing conditions, and then perform bounded validation.
 
-4. **Exclude indirect signals**: Do not treat HTTP 200, a response ID, or a one\-time latency change as evidence of a hit. For factors that affect hits, see [Cache length threshold](context-cache.md#cache-threshold).
+4. **Exclude indirect signals**: Do not treat HTTP 200, a response ID, or a one\-time latency change as evidence of a hit. For factors that affect hits, see [Cache length threshold](https://docs.byteplus.com/en/docs/178/121406#cache-threshold).
 
 The cost of a request consists of:
 
@@ -965,7 +965,7 @@ print(third_response)
 
 #### Set lifecycle
 
-`expire_at` is an optional UTC Unix timestamp in seconds that takes effect for both response storage and explicit cache. Using the cache does not reset the lifecycle; for the default value and value range, see the "Custom expiration" row in [Supported models and usage limits](context-cache.md#explicit-support-limits).
+`expire_at` is an optional UTC Unix timestamp in seconds that takes effect for both response storage and explicit cache. Using the cache does not reset the lifecycle; for the default value and value range, see the "Custom expiration" row in [Supported models and usage limits](https://docs.byteplus.com/en/docs/178/121406#explicit-support-limits).
 
 **cURL**
 
@@ -1321,7 +1321,7 @@ The client is responsible for organizing a stable prefix, saving the response ID
 
 ### Overall collaboration
 
-Implicit cache does not have a separate comparison diagram. For detailed diagrams of session and prefix in explicit cache, see [Use session cache integration](context-cache.md#session-cache) and [Use prefix cache](context-cache.md#prefix-cache). This section only describes the common collaboration sequence.
+Implicit cache does not have a separate comparison diagram. For detailed diagrams of session and prefix in explicit cache, see [Use session cache integration](https://docs.byteplus.com/en/docs/178/121406#session-cache) and [Use prefix cache](https://docs.byteplus.com/en/docs/178/121406#prefix-cache). This section only describes the common collaboration sequence.
 
 Stage descriptions:
 
@@ -1343,7 +1343,7 @@ Stage descriptions:
 
 * **Model version switching**: Hits may be temporarily unavailable during the switching window, but requests may still write to the cache and incur storage fees; verify historical turns again after the switch is complete.
 
-For hit parameters and mode\-specific conditions for different APIs, see [implicit cache](context-cache.md#implicit-cache) and [explicit cache](context-cache.md#explicit-cache).
+For hit parameters and mode\-specific conditions for different APIs, see [implicit cache](https://docs.byteplus.com/en/docs/178/121406#implicit-cache) and [explicit cache](https://docs.byteplus.com/en/docs/178/121406#explicit-cache).
 
 ## FAQs
 
@@ -1365,7 +1365,7 @@ Check whether the input reaches the threshold for the corresponding model, wheth
 
 ### Why does explicit cache still miss after previous_response_id is provided?
 
-Confirm that the first turn and every subsequent request set `caching.type=enabled`, `store` is actually `true`, and `previous_response_id` corresponds to the correct prefix creation ID or the previous session turn ID. Also check the cache lifecycle and model version switching window. For the criteria, see [Hits and invalidation](context-cache.md#hit-expiry).
+Confirm that the first turn and every subsequent request set `caching.type=enabled`, `store` is actually `true`, and `previous_response_id` corresponds to the correct prefix creation ID or the previous session turn ID. Also check the cache lifecycle and model version switching window. For the criteria, see [Hits and invalidation](https://docs.byteplus.com/en/docs/178/121406#hit-expiry).
 
 ### Why do costs increase after an intermediate turn cache is deleted?
 

@@ -393,7 +393,7 @@ Billing is calculated as the sum of three items: Tokens actually consumed during
 
 |Billing item |Meaning |Billing rules |Unit price |
 |---|---|---|---|
-|Model invocation |Fees incurred by the agent invoking the model. |Postpaid based on token usage. The unit price is subject to the actually invoked model. Only Standard inference is supported. Bills are generated hourly. |See the **Standard** tab under [Large language models](model-pricing.md#large-language-models) |
+|Model invocation |Fees incurred by the agent invoking the model. |Postpaid based on token usage. The unit price is subject to the actually invoked model. Only Standard inference is supported. Bills are generated hourly. |See the **Standard** tab under [Large language models](https://docs.byteplus.com/en/docs/178/121377#large-language-models) |
 |Agent runtime |The cloud\-isolated sandbox of the agent. It is used to execute code, read and write files, and run command line tools within a session, and is automatically reclaimed after the session ends. |Billing only applies when the session status is `running`. No billing applies when the status is `idle` (waiting for the user's next message or tool confirmation), `rescheduling`, or `terminated`. Runtime is accurate to the second, and bills are generated hourly. |$0.08/hour |
 |Tool calling |Fees incurred by the agent invoking tools. Currently supported tools include `web_search` (real\-time internet search, returns web page titles, abstracts, and links) and `web_fetch` (web content crawling, returns body Markdown or refined text). |Billed based on the actual number of invocations by the agent, with bills generated hourly. |* `web_search`: $0.006/request<br><br>* `web_fetch`: Free for a limited time |
 
@@ -409,7 +409,7 @@ For a video generation task that uses copyrighted IPs, calculate the copyright f
 
 `Copyright fee for one video = Sum of (unit price for each input IP × video duration in seconds)`
 
-* [Video generation model pricing](model-pricing.md#video-generation-models)
+* [Video generation model pricing](https://docs.byteplus.com/en/docs/178/121377#video-generation-models)
 
 * [Copyrighted IP video generation tutorial](generate-copyright-video.md)
 

@@ -391,7 +391,7 @@ When the function completes normally, it outputs the agent's final response and 
 
 This example shows how to access an existing enterprise image generation service through custom tools. The complete process includes declaring the `generate_image` tool, creating an agent and a session, sending a user message, receiving a tool call event, executing image generation logic, and returning image results.
 
-The following multimedia example focuses on the tool schema and result format, and shows only the event payload. During actual execution, reuse the SSE loop in [Run the minimal executable loop](managed-agent-custom-tool-tutorial.md#run-minimal-loop) and replace the business processing logic. Do not run the cURL command for sending a message separately before receiving `: ready`.
+The following multimedia example focuses on the tool schema and result format, and shows only the event payload. During actual execution, reuse the SSE loop in [Run the minimal executable loop](https://docs.byteplus.com/en/docs/178/121631#run-minimal-loop) and replace the business processing logic. Do not run the cURL command for sending a message separately before receiving `: ready`.
 
 When creating an agent, declare the image generation tool in `tools`:
 

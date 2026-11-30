@@ -140,18 +140,18 @@ Note the following:
 
 ## Related documents
 
-[Agent](define-agent.md)
+**Agent**
 
 An agent is a configuration template that contains basic information, system prompt, and extended capabilities.
 
-[MCP](mcp.md)
+**MCP**
 
 MCP (Model Context Protocol) is used to connect tools and data sources from third\-party systems to an agent.
 
-[Tools](tools.md)
+**Tools**
 
 Tools determine which execution capabilities an agent can call in a session.
 
-[Tool permission policies](tool-permission-policy.md)
+**Tool permission policies**
 
 Tool permission policies are used to control whether tool calls initiated by an agent are executed automatically or paused for confirmation from business applications.

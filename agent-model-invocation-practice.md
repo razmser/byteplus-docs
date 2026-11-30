@@ -2,7 +2,7 @@
 
 > **Important**
 
-> In agent scenarios, if the model performance is not as expected, the task pass rate drops, the output is truncated, or the cache hit rate is abnormally low, we recommend first checking the model calling method. The [recommended practices](agent-model-invocation-practice.md#recommended-practice) are as follows:
+> In agent scenarios, if the model performance is not as expected, the task pass rate drops, the output is truncated, or the cache hit rate is abnormally low, we recommend first checking the model calling method. The [recommended practices](https://docs.byteplus.com/en/docs/178/121379#recommended-practice) are as follows:
 
 * > **Pass chain\-of\-thought back**: Select a passback method supported by your model. For models that require encrypted chain\-of\-thought to be passed back, **you must pass back the encrypted chain\-of\-thought exactly as is**.
 
@@ -12,7 +12,7 @@
 
 This topic summarizes possible causes based on common issues in agent scenarios and provides recommended practices to help troubleshoot.
 
-|FAQs |Possible causes |[Recommended practices](agent-model-invocation-practice.md#recommended-practice) |
+|FAQs |Possible causes |[Recommended practices](https://docs.byteplus.com/en/docs/178/121379#recommended-practice) |
 |---|---|---|
 |The performance of multi\-turn tool calling decreases as the number of turns increases |The chain\-of\-thought is not passed back, causing the chain\-of\-thought to be lost after each tool response. |Pass back chain\-of\-thought |
 |The task pass rate differs significantly across different implementations with the same model and the same prompt. |Parameter configuration does not follow the recommended values; context passback is incomplete. |Configure key parameters<br><br>Pass back chain\-of\-thought |
@@ -43,7 +43,7 @@ Supported models:
 
 > **Note**
 
-* > When using supported models, you need to **pass back the encrypted chain\-of\-thought**. For key rules and usage examples for passback, see [key rules](agent-model-invocation-practice.md#key-rules) and [example of using encrypted chain\-of\-thought](agent-model-invocation-practice.md#encrypted-thinking-block-examples). The content returned by the model call is the encrypted chain\-of\-thought parameter and the summary parameter, not the original chain\-of\-thought. The complete chain\-of\-thought that the model actually uses for reasoning is in the **encrypted parameter**. Passing back only summary parameters such as `reasoning_content` is not the same as passing back the complete chain\-of\-thought, and will directly degrade the model's reasoning performance.
+* > When using supported models, you need to **pass back the encrypted chain\-of\-thought**. For key rules and usage examples for passback, see [key rules](https://docs.byteplus.com/en/docs/178/121379#key-rules) and [example of using encrypted chain\-of\-thought](https://docs.byteplus.com/en/docs/178/121379#encrypted-thinking-block-examples). The content returned by the model call is the encrypted chain\-of\-thought parameter and the summary parameter, not the original chain\-of\-thought. The complete chain\-of\-thought that the model actually uses for reasoning is in the **encrypted parameter**. Passing back only summary parameters such as `reasoning_content` is not the same as passing back the complete chain\-of\-thought, and will directly degrade the model's reasoning performance.
 
 * > Different versions of the same model may belong to different categories: versions before `seed-2-0-lite-260428` pass back the original chain\-of\-thought (plaintext), while `seed-2-0-lite-260428` and later versions pass back encrypted chain\-of\-thought. When upgrading the model version, make sure to update your calling code at the same time. Otherwise, model quality will decrease significantly, and no API error will be triggered.
 
@@ -90,7 +90,7 @@ ModelArk supports two types of chain\-of\-thought passback methods:
 
 * **Pass back encrypted chain\-of\-thought**: Append the encrypted content from the response unchanged to the next request.
 
-The models supported by the two passback methods are different. For details, see [recommended practices](agent-model-invocation-practice.md#recommended-practice).
+The models supported by the two passback methods are different. For details, see [recommended practices](https://docs.byteplus.com/en/docs/178/121379#recommended-practice).
 
 ## Key rules
 

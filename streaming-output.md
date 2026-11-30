@@ -23,9 +23,9 @@ Enabling streaming output does not require migrating APIs. Based on the API curr
 
 |Current API |Request change |Response handling |
 |---|---|---|
-|Chat API |Set `stream=true` in the request body. |Aggregate `delta` by `choices[].index` and determine the result based on `finish_reason`. For implementation details, see [Handle streaming responses](streaming-output.md#response-processing). |
-|Responses API |Set `stream=true` in the request body; the Go SDK uses `CreateResponsesStream`. |Dispatch by event `type` and aggregate using composite indexes. For implementation details, see [Handle streaming responses](streaming-output.md#response-processing). |
-|Messages API |Set `stream=true` in the request body. |Aggregate by message and content block lifecycle, and determine the result using both `stop_reason` and `message_stop`. For implementation details, see [Handle streaming responses](streaming-output.md#response-processing). |
+|Chat API |Set `stream=true` in the request body. |Aggregate `delta` by `choices[].index` and determine the result based on `finish_reason`. For implementation details, see [Handle streaming responses](https://docs.byteplus.com/en/docs/178/121404#response-processing). |
+|Responses API |Set `stream=true` in the request body; the Go SDK uses `CreateResponsesStream`. |Dispatch by event `type` and aggregate using composite indexes. For implementation details, see [Handle streaming responses](https://docs.byteplus.com/en/docs/178/121404#response-processing). |
+|Messages API |Set `stream=true` in the request body. |Aggregate by message and content block lifecycle, and determine the result using both `stop_reason` and `message_stop`. For implementation details, see [Handle streaming responses](https://docs.byteplus.com/en/docs/178/121404#response-processing). |
 
 Choose the API example that matches your existing application. The three types of APIs have different event structures and must not share event parsing branches. For a first try, you can directly run the Chat API cURL or Python example.
 
@@ -791,7 +791,7 @@ The examples in quick start already include the `stream=true` required to enable
 }
 ```
 
-The request structures for the three API types cannot be mixed. For how reasoning content and the main text are separated, see [Response examples and parsing](streaming-output.md#response-fields).
+The request structures for the three API types cannot be mixed. For how reasoning content and the main text are separated, see [Response examples and parsing](https://docs.byteplus.com/en/docs/178/121404#response-fields).
 
 ### Combined with tool calls
 
@@ -857,7 +857,7 @@ The request structures for the three API types cannot be mixed. For how reasonin
 }
 ```
 
-Tool arguments may be returned across multiple events. Do not parse JSON or execute the tool before the complete arguments arrive; for the specific aggregation keys and completion boundaries, see [Response examples and parsing](streaming-output.md#response-fields) and [Determine response results](streaming-output.md#terminal-and-errors).
+Tool arguments may be returned across multiple events. Do not parse JSON or execute the tool before the complete arguments arrive; for the specific aggregation keys and completion boundaries, see [Response examples and parsing](https://docs.byteplus.com/en/docs/178/121404#response-fields) and [Determine response results](https://docs.byteplus.com/en/docs/178/121404#terminal-and-errors).
 
 ## Process streaming responses
 
@@ -885,7 +885,7 @@ Parsing notes:
 
 * When `delta.encrypted_content` returns a complete value, save or overwrite it as a whole instead of concatenating it incrementally as a string.
 
-* During tool calls, continue to create independent argument buffers under the candidate result by `delta.tool_calls[].index`. For the result classification of `finish_reason` and `[DONE]`, see [Determine response results](streaming-output.md#terminal-and-errors).
+* During tool calls, continue to create independent argument buffers under the candidate result by `delta.tool_calls[].index`. For the result classification of `finish_reason` and `[DONE]`, see [Determine response results](https://docs.byteplus.com/en/docs/178/121404#terminal-and-errors).
 
 **Responses API**
 
@@ -938,7 +938,7 @@ Parsing notes:
 
 * `content_block_stop` only completes the content block matching `index`. A tool content block should parse the aggregated `partial_json` at this point, but the entire message is still not complete.
 
-* Read the result reason from `message_delta.delta.stop_reason`, and end consumption after `message_stop` arrives. For the overwrite rules of usage snapshots, see [Record usage](streaming-output.md#usage-statistics).
+* Read the result reason from `message_delta.delta.stop_reason`, and end consumption after `message_stop` arrives. For the overwrite rules of usage snapshots, see [Record usage](https://docs.byteplus.com/en/docs/178/121404#usage-statistics).
 
 A non\-empty delta parameter only indicates that the current event carries a new fragment; it does not mean the response is complete. If `usage` is missing or `null`, mark the statistics as not collected, not as `0`.
 

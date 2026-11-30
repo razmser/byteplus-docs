@@ -30,7 +30,7 @@ The following table compares the capabilities and parameters of each Seedream mo
 |[Text-to-multiple images](image-generation-tutorial.md#ec79cfda) | |— |— |— |● |● |● |
 |[Single/multiple images to image](image-generation-tutorial.md#8bc49063) | |●, up to 10 reference images |●, up to 10 reference images |●, up to 10 reference images |●, up to 14 reference images |●, up to 14 reference images |●, up to 14 reference images |
 |[Single/multiple images to multiple images](image-generation-tutorial.md#fc9f85e4) | |— |— |— |● |● |● |
-|[Interactive editing](image-generation-tutorial.md#interactive_edit) | |● |● |● |— |— |— |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/123529#interactive_edit) | |● |● |● |— |— |— |
 |[Layer decomposition](seedream-5-0-pro.md#layer-decomposition) | |● |● |● |— |— |— |
 |[Native RGBA images](seedream-5-5.md#native-rgba) | |●, text\-to\-image and image\-to\-image |●, single transparent PNG image\-to\-image only |●, single transparent PNG image\-to\-image only |— |— |— |
 |[Rich-text OCR](seedream-5-5.md#rich-text-ocr) | |● |— |— |— |— |— |
@@ -41,7 +41,6 @@ The following table compares the capabilities and parameters of each Seedream mo
 ||Prompt optimization mode |standard mode |standard mode, fast mode |standard mode |standard mode |standard mode |standard mode, fast mode |
 ||Number of generated images |Single image; layer decomposition supports up to one base image and 99 layers |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Number of input reference images + number of generated images ≤ 15. | | |
 ||Maximum output image count<br><br>> Layer decomposition<br><br><br> |2\-100 images, including the base image |— |— |— |— |— |
-|Max Images per Minute | |[Image generation](model-list.md#image-generation) |500 |500 |500 |500 |500 |
 
 # Prerequisites
 
@@ -1752,11 +1751,11 @@ The following parameters control image output specifications. Available values a
 
 |Parameter |Purpose |Configuration |
 |---|---|---|
-|`size` |Controls the dimensions of the output image. |Image generation and layer decomposition use different configuration methods. See [Image output dimensions](image-generation-tutorial.md#034e4a46). |
-|`response_format` |Controls how generated images are returned. |Supported by all models. See [Image output methods](image-generation-tutorial.md#b4306703). |
-|`output_format` |Controls the output image file format. |Supported by only some models. For layer decomposition, it controls only the base\-image format. See [Image output format](image-generation-tutorial.md#cbef7bec). |
-|`background` |Controls whether the generated image has a transparent background. |Supported for image generation only by Dola Seedream 5.5 and Seedream 5.0 pro / flash. See [Image background type](image-generation-tutorial.md#image-background). |
-|`watermark` |Controls whether generated images include a watermark. |Supported by all models. See [Add a watermark to the image](image-generation-tutorial.md#6be7edc7). |
+|`size` |Controls the dimensions of the output image. |Image generation and layer decomposition use different configuration methods. See [Image output dimensions](https://docs.byteplus.com/en/docs/178/123529#034e4a46). |
+|`response_format` |Controls how generated images are returned. |Supported by all models. See [Image output methods](https://docs.byteplus.com/en/docs/178/123529#b4306703). |
+|`output_format` |Controls the output image file format. |Supported by only some models. For layer decomposition, it controls only the base\-image format. See [Image output format](https://docs.byteplus.com/en/docs/178/123529#cbef7bec). |
+|`background` |Controls whether the generated image has a transparent background. |Supported for image generation only by Dola Seedream 5.5 and Seedream 5.0 pro / flash. See [Image background type](https://docs.byteplus.com/en/docs/178/123529#image-background). |
+|`watermark` |Controls whether generated images include a watermark. |Supported by all models. See [Add a watermark to the image](https://docs.byteplus.com/en/docs/178/123529#6be7edc7). |
 
 ### Image output dimensions
 

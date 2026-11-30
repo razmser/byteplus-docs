@@ -103,7 +103,7 @@ def get_current_weather(location, unit="Celsius"):
 }
 ```
 
-For more specifications and notes on function construction, see[Appendix 1: Tool function parameter construction specification](function-calling.md#4d571c97).
+For more specifications and notes on function construction, see[Appendix 1: Tool function parameter construction specification](https://docs.byteplus.com/en/docs/178/121401#4d571c97).
 
 ### Step 2: Send a request to the model
 

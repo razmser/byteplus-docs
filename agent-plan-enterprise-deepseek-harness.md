@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-This topic describes how to configure and use ModelArk Agent Plan Team in DeepSeek harness.
+This topic describes how to configure and use ModelArk Agent Plan Team in DeepSeek Harness.
 
 > **warning**
 
@@ -8,7 +8,7 @@ This topic describes how to configure and use ModelArk Agent Plan Team in DeepSe
 
 # Prerequisites
 
-* An administrator must complete the following actions before subaccounts can configure and use DeepSeek harness:
+* An administrator must complete the following actions before subaccounts can configure and use DeepSeek Harness:
 
    1. Purchase a ModelArk Agent Plan Team plan: [1. Purchase Agent Plan Team](agent-plan-enterprise-get-started.md#purchase-plan).
 
@@ -18,11 +18,11 @@ This topic describes how to configure and use ModelArk Agent Plan Team in DeepSe
 
 # Install DeepSeek harness
 
-Choose one of the following methods to use DeepSeek harness:
+Choose one of the following methods to use DeepSeek Harness:
 
 * **Desktop app**: Visit the [DeepSeek Harness website](https://www.deepseek.com/harness/) to download and install the version for your operating system.
 
-* **Web UI**: Run the following command in a terminal to start the DeepSeek harness Web UI, then open the access URL in the command output in a browser. The default address is `http://127.0.0.1:3080/`.
+* **Web UI**: Run the following command in a terminal to start the DeepSeek Harness Web UI, then open the access URL in the command output in a browser. The default address is `http://127.0.0.1:3080/`.
 
    ```Bash
    npx @deepseek-ai/dsh web
@@ -30,11 +30,11 @@ Choose one of the following methods to use DeepSeek harness:
 
 # Configure DeepSeek harness
 
-You can connect ModelArk Agent Plan Team to DeepSeek harness using any of the following methods:
+You can connect ModelArk Agent Plan Team to DeepSeek Harness using any of the following methods:
 
 * **Automated helper**: Use ArkCLI Helper to guide tool configuration.
 
-* **Manual configuration**: Configure each setting in the DeepSeek harness desktop app or Web UI.
+* **Manual configuration**: Configure each setting in the DeepSeek Harness desktop app or Web UI.
 
 * **Configuration through the Ark plugin**: Use the official Ark plugin to automatically add a provider; you only need to enter an API key.
 
@@ -59,7 +59,7 @@ Ark CLI is the official command\-line tool for the ModelArk platform. It support
    arkcli auth login
    ```
 
-3. Configure DeepSeek harness with one click
+3. Configure DeepSeek Harness with one click
 
    ```Bash
    arkcli helper
@@ -75,11 +75,11 @@ Run ArkCLI Helper and complete configuration as prompted.
 
    Harness capabilities can be configured. Select `Configure` or `Skip` as prompted.
 
-After configuration, DeepSeek harness automatically recognizes the configured model. Start DeepSeek harness to use it.
+After configuration, DeepSeek Harness automatically recognizes the configured model. Start DeepSeek Harness to use it.
 
 ## Method 2: Manual configuration
 
-1. In the DeepSeek harness desktop app or Web UI, click **Settings** in the lower\-left corner.
+1. In the DeepSeek Harness desktop app or Web UI, click **Settings** in the lower\-left corner.
 
    ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/deepseek-settings.png)
 
@@ -146,6 +146,6 @@ After configuration, DeepSeek harness automatically recognizes the configured mo
 
 2. Select the configured model from the model dropdown menu in the lower\-right corner of the input box to start using it. For the list of available models, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
-3. Enter your request in the input box to start using DeepSeek harness.
+3. Enter your request in the input box to start using DeepSeek Harness.
 
    An agent can read and edit workspace files, run commands, delegate work, and maintain a plan. When an action requires approval under the current permission policy, the Web UI asks you first.

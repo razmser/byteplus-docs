@@ -108,7 +108,7 @@ Before creating an agent, first determine which tools the task must use, which t
 
 > **Note**
 
-> Do not disable the main agent's basic tools by omitting `tools`, passing an empty array `[]`, or configuring only other tools such as MCP or custom tools. When the main agent does not find a basic toolset configuration, it falls back to enabling all basic tools and uses `always_allow`. To restrict the tool scope, explicitly configure `agent_toolset_20260916`, set `default_config.enabled` to `false`, and then enable the required tools one by one. For details, see [Check the default tool scope](tools.md#tool-defaults-and-boundaries).
+> Do not disable the main agent's basic tools by omitting `tools`, passing an empty array `[]`, or configuring only other tools such as MCP or custom tools. When the main agent does not find a basic toolset configuration, it falls back to enabling all basic tools and uses `always_allow`. To restrict the tool scope, explicitly configure `agent_toolset_20260916`, set `default_config.enabled` to `false`, and then enable the required tools one by one. For details, see [Check the default tool scope](https://docs.byteplus.com/en/docs/178/121440#tool-defaults-and-boundaries).
 
 ### Enable all basic tools
 

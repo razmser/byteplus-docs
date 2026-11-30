@@ -48,7 +48,7 @@ ModelArk supports two multi\-agent configurations: `multiagent_20261001` and `co
 
    ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/coordinator-delegation-result-routing.svg)
 
-The rest of this topic uses `multiagent_20261001` as an example to describe subagent sources, configuration, and session management. If an existing agent uses `coordinator`, see [Migrate from ](multi-agent.md#migrate-from-coordinator)[coordinator](multi-agent.md#migrate-from-coordinator) for migration restrictions.
+The rest of this topic uses `multiagent_20261001` as an example to describe subagent sources, configuration, and session management. If an existing agent uses `coordinator`, see [Migrate from ](https://docs.byteplus.com/en/docs/178/121480#migrate-from-coordinator)[coordinator](https://docs.byteplus.com/en/docs/178/121480#migrate-from-coordinator) for migration restrictions.
 
 ## Use cases
 
@@ -345,7 +345,7 @@ Follow these rules when switching configurations:
 
 * After using `multiagent_20261001`, you cannot switch back to `coordinator`. To switch to a single agent, pass `multiagent: null` to clear the configuration.
 
-* Updating an agent only creates a new version and does not change existing sessions. To have existing sessions use the new configuration, see [Upgrade the session configuration](multi-agent.md#upgrade-session-config).
+* Updating an agent only creates a new version and does not change existing sessions. To have existing sessions use the new configuration, see [Upgrade the session configuration](https://docs.byteplus.com/en/docs/178/121480#upgrade-session-config).
 
 After creation or update is complete, call [Get agent](get-agent-api.md) to check the following:
 
@@ -659,7 +659,7 @@ The task for this turn succeeds only if all of the following conditions are met:
 
 After a session ends with `end_turn`, you can continue sending new `user.message` messages to the same session. Messages are still sent to the main agent. In the task, specify the role to continue processing, existing results, and new requirements. The main agent can reuse the original thread or create a new thread.
 
-When you use `multiagent_20261001`, you can reuse an existing child agent thread. For task acceptance, result return, and parent thread wake\-up rules, see [Choose a collaboration mode](multi-agent.md#choose-collaboration-mode).
+When you use `multiagent_20261001`, you can reuse an existing child agent thread. For task acceptance, result return, and parent thread wake\-up rules, see [Choose a collaboration mode](https://docs.byteplus.com/en/docs/178/121480#choose-collaboration-mode).
 
 For the same task, we recommend that you always use the same session to preserve context. Create a new session only when you need to isolate a new task, change the environment, or make all threads use a new configuration uniformly.
 

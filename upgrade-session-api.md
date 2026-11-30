@@ -72,11 +72,11 @@ Fixed as `agent_with_upgrades`.
 
 Agent display name used after the upgrade. If omitted, the current value is retained.
 
-**mcp_servers** `object[]`  |  MCP server list used after the upgrade
+**mcp_servers** `object[]`  |  MCP service list
 
 `agent.mcp_servers`
 
-If omitted, the current configuration is retained; passing `[]` clears it; passing a non\-empty array replaces it as a whole.
+MCP server list used after the upgrade. If omitted, the current configuration is retained; passing `[]` clears it; passing a non\-empty array replaces it as a whole.
 
 **name** `string` `Required`  |  MCP service name.
 
@@ -96,11 +96,11 @@ MCP service access method. Fixed to `url`.
 
 The access address of the MCP service. Duplicate addresses cannot be configured within the same agent.
 
-**model** `object`  |  Model configuration used after the session upgrade
+**model** `object`  |  Model configuration
 
 `agent.model`
 
-Supports switching the model or inference endpoint, and adjusting runtime parameters and custom model service configuration. If a subparameter is omitted, the current value is retained.
+Model configuration used after the session upgrade. Supports switching the model or inference endpoint, and adjusting runtime parameters and custom model service configuration. If a subparameter is omitted, the current value is retained.
 
 **id** `string`  |  Model or endpoint ID
 
@@ -144,9 +144,11 @@ Model inference speed tier. If omitted, the current value is retained. Options: 
 
 Thinking mode configuration used by the model after the upgrade.
 
-**multiagent** `object`  |  Multi\-agent configuration used after the upgrade:
+**multiagent** `object`  |  Multi\-agent configuration
 
 `agent.multiagent`
+
+Multi\-agent configuration used after the upgrade:
 
 * Omitted: retains the current configuration.
 
@@ -242,11 +244,11 @@ Member agent ID. This parameter is required when `type` is `agent`; omit it when
 
 The member agent version number. It takes effect only when `type` is `agent`. If omitted, the latest version is used.
 
-**skills** `object[]`  |  Skill list used after the upgrade
+**skills** `object[]`  |  Skill list
 
 `agent.skills`
 
-If omitted, the current configuration is retained; passing `[]` clears it; passing a non\-empty array replaces it as a whole.
+Skill list used after the upgrade. If omitted, the current configuration is retained; passing `[]` clears it; passing a non\-empty array replaces it as a whole.
 
 **type** `string` `Required`  |  Skill source
 
@@ -270,17 +272,17 @@ The skill ID to bind.
 
 The skill version number to bind. If omitted, the latest version of the skill is used.
 
-**system** `string`  |  System prompt used after the upgrade
+**system** `string`  |  System prompt
 
 `agent.system`
 
-If omitted, the current value is retained.
+System prompt used after the upgrade. If omitted, the current value is retained.
 
-**tools** `object[]`  |  Tool list used after the upgrade
+**tools** `object[]`  |  Tool list
 
 `agent.tools`
 
-If omitted, the current configuration is retained; passing `[]` clears it; passing a non\-empty array replaces it as a whole.
+Tool list used after the upgrade. If omitted, the current configuration is retained; passing `[]` clears it; passing a non\-empty array replaces it as a whole.
 
 **type** `string` `Required`  |  Tool type
 
@@ -422,23 +424,23 @@ Environment ID, in the form `env-...`. It must match the environment ID of the c
 
 Fixed as `environment_with_upgrades`.
 
-**config** `object`  |  Configuration changes for the session runtime environment
+**config** `object`  |  Environment configuration changes
 
 `environment.config`
 
-Cloud environments support replacing egress policies, appending dependency packages, merging environment variables, and replacing initialization scripts; self\-hosted environments do not accept these runtime parameters.
+Configuration changes for the session runtime environment. Cloud environments support replacing egress policies, appending dependency packages, merging environment variables, and replacing initialization scripts; self\-hosted environments do not accept these runtime parameters.
 
-**env** `object`  |  Environment variables to add or update
+**env** `object`  |  Environment variable
 
 `environment.config.env`
 
-passed as string key\-value pairs. The server merges them with the current configuration, and variables with the same name use the value in this request.
+Environment variables to add or update, passed as string key\-value pairs. The server merges them with the current configuration, and variables with the same name use the value in this request.
 
-**networking** `object`  |  Container egress policy to use after this upgrade
+**networking** `object`  |  Outbound network policy
 
 `environment.config.networking`
 
-If omitted, the current policy is retained; if provided, it replaces the entire policy. When an upgrade request changes only the outbound network policy, some existing sessions may return 403 OperationDenied.SandboxNetworkingUpgradeNotSupported, indicating that the session's sandbox does not support updating network rules in place. In this case, create a new session to use the new outbound network policy.
+Container egress policy to use after this upgrade. If omitted, the current policy is retained; if provided, it replaces the entire policy. When an upgrade request changes only the outbound network policy, some existing sessions may return 403 OperationDenied.SandboxNetworkingUpgradeNotSupported, indicating that the session's sandbox does not support updating network rules in place. In this case, create a new session to use the new outbound network policy.
 
 **type** `string` `Required`  |  Outbound network policy type
 
@@ -480,11 +482,11 @@ The list of external domain names that the sandbox is allowed to directly access
 
 * > Up to 64 domains are allowed. When omitted or passed as an empty array, no additional external domain names are allowed.
 
-**packages** `object`  |  Dependency packages to add or update
+**packages** `object`  |  Dependency packages
 
 `environment.config.packages`
 
-The server merges them with the current configuration by package name: packages with the same name use the version in this request, and new packages are appended to the existing list.
+Dependency packages to add or update. The server merges them with the current configuration by package name: packages with the same name use the version in this request, and new packages are appended to the existing list.
 
 **apt** `string[]`  |  APT packages
 
@@ -528,11 +530,11 @@ pip dependencies.
 
 Fixed as `packages`.
 
-**setup_script** `string`  |  Initialization script used after the upgrade
+**setup_script** `string`  |  Startup script
 
 `environment.config.setup_script`
 
-If omitted, the current value is retained; if an empty string is passed, it is cleared.
+Initialization script used after the upgrade. If omitted, the current value is retained; if an empty string is passed, it is cleared.
 
 **type** `string`  |  Runtime environment type
 

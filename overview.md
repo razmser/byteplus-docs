@@ -4,7 +4,7 @@ ModelArk Managed Agents is a **prebuilt, configurable agent framework** provided
 
 To build a usable agent based on the model API, you need to implement common components yourself, such as AgentLoop, tool calls, context management, sandbox scheduling, checkpoint resume, and permission isolation. The development cycle typically takes 4 to 8 weeks and requires continuous adaptation as the model evolves. ModelArk Managed Agents provides complete infrastructure at the agent layer. You only need to define agent behavior, send user events, and subscribe to result streams.
 
-> ModelArk currently provides two ways to build agents based on Dola models: use the **model API** when you need fine\-grained control over the agent loop; use **Managed Agents** when you want ModelArk to host the agent and you want to focus on business logic. For detailed differences, see [Comparison with the model API](overview.md#vs_model_api).
+> ModelArk currently provides two ways to build agents based on Dola models: use the **model API** when you need fine\-grained control over the agent loop; use **Managed Agents** when you want ModelArk to host the agent and you want to focus on business logic. For detailed differences, see [Comparison with the model API](https://docs.byteplus.com/en/docs/178/121433#vs_model_api).
 
 **Quick start**
 

@@ -8,8 +8,8 @@ Seedream 5.0 pro and Seedream 5.0 flash support the following featured capabilit
 
 |Featured capability |Description |Preview |
 |---|---|---|
-|[Interactive editing](seedream-5-0-pro.md#interactive-edit) |Specify edit positions by using coordinates, bounding boxes, arrows, and other markers for precise operations such as replacing local elements, positioning objects, and generating content in selected regions. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br> |
-|[Layer decomposition](seedream-5-0-pro.md#layer-decomposition) |Automatically decompose subjects, backgrounds, text, decorative elements, and other content in one image into one base image and up to 16 independent layers with alpha channels for further editing, such as moving, scaling, replacing, or recoloring elements. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) |Specify edit positions by using coordinates, bounding boxes, arrows, and other markers for precise operations such as replacing local elements, positioning objects, and generating content in selected regions. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br> |
+|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) |Automatically decompose subjects, backgrounds, text, decorative elements, and other content in one image into one base image and up to 16 independent layers with alpha channels for further editing, such as moving, scaling, replacing, or recoloring elements. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
 |Native multilingual generation |Natively generate text in 14 additional languages: Russian, Arabic, Filipino, Thai, Turkish, Korean, Malay, Spanish, Portuguese, Indonesian, French, German, Vietnamese, and Japanese. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
 
 # Capability overview
@@ -25,8 +25,8 @@ Seedream 5.0 pro and Seedream 5.0 flash both support precise image editing by sp
 |Model ID ||dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
 |[Text-to-image](image-generation-tutorial.md#9695d195) ||● |● |
 |[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||● |● |
-|[Interactive editing](seedream-5-0-pro.md#interactive-edit) ||● |● |
-|[Layer decomposition](seedream-5-0-pro.md#layer-decomposition) ||● |● |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||● |● |
+|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||● |● |
 |Native multilingual generation ||● |● |
 |Model parameters |Resolution |1K, 1.5K, 2K |1K, 1.5K, 2K |
 ||Output format |png, jpeg |png, jpeg |
@@ -743,7 +743,7 @@ Layers returned by layer decomposition are PNG images with alpha channels. You c
 
 > **Note**
 
-> To preserve the transparent background in the edited layer, set `background` to `transparent` and `output_format` to `png`. For restrictions, see [Transparent background](seedream-5-0-pro.md#transparent-background).
+> To preserve the transparent background in the edited layer, set `background` to `transparent` and `output_format` to `png`. For restrictions, see [Transparent background](https://docs.byteplus.com/en/docs/178/121396#transparent-background).
 
 |Prompt |Input layer |Output |
 |---|---|---|
@@ -1002,7 +1002,7 @@ Default and valid values:
 
 * > If the input image is larger than 2K, the base image and layers are output at 2K. Each output keeps its aspect ratio in the original image.
 
-For common width and height mappings, see the [resolution mapping table for image generation](seedream-5-0-pro.md#pro-output-spec).
+For common width and height mappings, see the [resolution mapping table for image generation](https://docs.byteplus.com/en/docs/178/121396#pro-output-spec).
 
 ## Image output method
 

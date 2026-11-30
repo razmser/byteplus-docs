@@ -50,7 +50,7 @@ The model requires two key inputs: **the image to edit** and a **prompt** that c
 
 > **Tip**
 
-> For information about how to explicitly specify the target object in multi\-subject scenarios, see [Usage instructions](seedream-5-0-pro-editing-guide.md#usage).
+> For information about how to explicitly specify the target object in multi\-subject scenarios, see [Usage instructions](https://docs.byteplus.com/en/docs/178/121397#usage).
 
 |Scenario |Interaction mode |Prompt |
 |---|---|---|
@@ -76,7 +76,7 @@ The following flowchart shows the complete process for implementing interactive 
 
 > **Note**
 
-> This document provides code snippets that demonstrate the key logic. The following snippets alone are not sufficient to implement the complete workflow. For the complete implementation, see [Demo project](seedream-5-0-pro-editing-guide.md#demo-project).
+> This document provides code snippets that demonstrate the key logic. The following snippets alone are not sufficient to implement the complete workflow. For the complete implementation, see [Demo project](https://docs.byteplus.com/en/docs/178/121397#demo-project).
 
 ## 0. Upload and place the image on the canvas
 
@@ -140,7 +140,7 @@ Replace the area <bbox>120 180 640 760</bbox> in Image 1 with a garden.
 
    1. Convert the mouse client coordinates into world coordinates to eliminate the impact caused by canvas position, panning, and zooming.
 
-   2. Convert the world coordinates into normalized coordinates in the range 0 to 999 within the image. For more information, see [Key operation: Convert the target area into normalized coordinates](seedream-5-0-pro-editing-guide.md#key-steps).
+   2. Convert the world coordinates into normalized coordinates in the range 0 to 999 within the image. For more information, see [Key operation: Convert the target area into normalized coordinates](https://docs.byteplus.com/en/docs/178/121397#key-steps).
 
       * Point selection mode: Generate `<point> x y</point>`.
 

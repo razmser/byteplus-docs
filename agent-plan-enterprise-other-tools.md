@@ -21,7 +21,7 @@ An administrator must complete the following actions before subaccounts can conf
 |API protocol |Base URL |Applicable tools |
 |---|---|---|
 |Anthropic\-compatible API protocol |`https://ark.ap-southeast.bytepluses.com/api/plan` |Claude Code and more |
-|OpenAI\-compatible API protocol |`https://ark.ap-southeast.bytepluses.com/api/plan/v3` |Codex CLI, OpenCode, OpenClaw, TraeCode, Hermes Agent, WorkBuddy, ZCode, DeepSeek harness, Pi, Cline, Cursor, Roo Code, Kilo Code, and more |
+|OpenAI\-compatible API protocol |`https://ark.ap-southeast.bytepluses.com/api/plan/v3` |Codex CLI, OpenCode, OpenClaw, TraeCode, Hermes Agent, WorkBuddy, ZCode, DeepSeek Harness, Pi, Cline, Cursor, Roo Code, Kilo Code, and more |
 
 # Cline
 

@@ -239,7 +239,7 @@ Each line contains one JSON\-formatted sample:
 
       * **text**  *(object)* : Text content. The `text` field cannot be empty.
 
-      * **image_url**  *(object)* : Image input. The `image_url.url` field supports a TOS URL, Base64 data, or a relative path. For details, see [Image format requirements](fine-tuning-dataset-format.md#65245bbb).
+      * **image_url**  *(object)* : Image input. The `image_url.url` field supports a TOS URL, Base64 data, or a relative path. For details, see [Image format requirements](https://docs.byteplus.com/en/docs/178/121420#65245bbb).
 
       * **audio_url**  *(object)* : Audio input. The `audio_url.url` field must contain a TOS object address.
 
@@ -251,7 +251,7 @@ Each line contains one JSON\-formatted sample:
 
 * **thinking**  *(object, optional)* : Controls deep reasoning for models that support this field. Supported values vary by model.
 
-For audio and video input requirements, see [Audio and video file requirements](fine-tuning-dataset-format.md#c2d8a641).
+For audio and video input requirements, see [Audio and video file requirements](https://docs.byteplus.com/en/docs/178/121420#c2d8a641).
 
 ### Image format requirements
 

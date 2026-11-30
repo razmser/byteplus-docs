@@ -30,7 +30,7 @@ Controls the number of environments returned by a single request.
 
 **page** `string`  |  Next page identifier
 
-Used to continue querying the next page. Omit it for the first request; for subsequent requests, pass in the `next_page` from the previous response as is.
+Pagination cursor. Omit this parameter for the first query. For subsequent queries, pass `next_page` from the previous page's response as is; do not parse or modify it. When the response does not contain `next_page`, there are no more results.
 
 > **Tip**
 

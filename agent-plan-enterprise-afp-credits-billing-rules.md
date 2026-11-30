@@ -80,7 +80,7 @@ Each account receives 2,000 free calls per month. After the free quota is exhaus
 
 * **Text generation model example**: The model is set to seed\-2.0\-mini. A request has 40K cache\-miss input tokens, 10K cache\-hit input tokens, and 500 output tokens.
 
-   ```Plain
+   ```plaintext
    AFP consumption for this request
    = (cache-miss input tokens * cache-miss input deduction coefficient + cache-hit input tokens * cache-hit input deduction coefficient + output tokens * output deduction coefficient) / 10,000
    = (40000 * 2 + 10000 * 0.4 + 500 * 8) / 10000
@@ -89,7 +89,7 @@ Each account receives 2,000 free calls per month. After the free quota is exhaus
 
 * **Video generation model example**: The model is set to dreamina\-seedance\-2.5\-flash. A video task has video in the input and successfully generates a 720p video, consuming 150K tokens.
 
-   ```Plain
+   ```plaintext
    AFP consumption for this request
    = consumed tokens / 10000 * deduction coefficient
    = 150000 / 10000 * 43

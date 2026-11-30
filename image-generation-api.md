@@ -4,6 +4,14 @@
 
 This document describes the API for invoking image generation models, including input and output parameters, value ranges, and notes, for reference when using the API.
 
+> **Rate limit adjustment**
+
+> All times below are in UTC+8.
+
+* > **Accounts with Seedream 5.5 enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM.
+
+* > **Accounts with Seedream 5.5 enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM.
+
 **Image generation capabilities by model**
 
 * **Seedream 5.5new**
@@ -24,7 +32,7 @@ This document describes the API for invoking image generation models, including 
 
    * Sequential image generation, web search, and streaming output are not currently supported.
 
-* **Seedream 5.0 pronew**, **Seedream 5.0 flashnew**
+* **Seedream 5.0 pro**, **Seedream 5.0 flash**
 
    * Layer decomposition: Supports decomposing a single image into one base image and multiple output layers, with up to 16 layers.
 

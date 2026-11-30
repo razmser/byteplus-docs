@@ -36,6 +36,8 @@ If you need to display usage or perform billing, read the `session.usage` cumula
 
 > **Do not send a message before establishing SSE.** SSE only pushes events generated after the connection is established. If you send a message before establishing SSE, you will miss real\-time events generated before the connection is established, and the client will also need to query historical events to fill the gap.
 
+> When you call the [Create session](create-session-api.md) API and submit the first task through `initial_events`, events start being delivered before the create response is returned. You must also receive them through the event stream and backfill events generated before the connection was established.
+
 When a task turn is completed normally, events flow in the following order:
 
 ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/session-turn-event-sequence.svg)
@@ -48,7 +50,7 @@ When a task turn is completed normally, events flow in the following order:
 
 * Receiving `agent.message` or `session.usage` does not mean the current turn has ended. The client continues reading events. Only `session.status_idle` with `stop_reason.type=end_turn` indicates normal completion.
 
-To directly reuse the complete implementation, see [Run the complete example](session-event-stream.md#complete-example).
+To directly reuse the complete implementation, see [Run the complete example](https://docs.byteplus.com/en/docs/178/121475#complete-example).
 
 ## Understand event communication
 
@@ -117,7 +119,7 @@ The client sends a `user.message` event to the session through `POST /sessions/{
 
 * The same request's `content` array can mix multiple image, document, or video blocks.
 
-* To dynamically append a system prompt for the current turn, you can place a `system.message` immediately after `user.message` in the `events` array. For details, see [Dynamic system prompt](session-event-stream.md#dynamic-system-prompt).
+* To dynamically append a system prompt for the current turn, you can place a `system.message` immediately after `user.message` in the `events` array. For details, see [Dynamic system prompt](https://docs.byteplus.com/en/docs/178/121475#dynamic-system-prompt).
 
 ### Common content combination examples
 
@@ -413,7 +415,7 @@ The SSE API does not support automatic resume from a breakpoint. To backfill eve
 
 When `session.deleted` is received, it indicates that the session has been deleted and is not a recoverable connection interruption. At this point, end the event stream. Do not reconnect or backfill history.
 
-You must establish the new stream before querying history. If you query history before reconnecting, a new listening gap will still remain between the end of the history query and the establishment of the new stream. The [complete example](session-event-stream.md#complete-example) in this topic implements this order and event deduplication.
+You must establish the new stream before querying history. If you query history before reconnecting, a new listening gap will still remain between the end of the history query and the establishment of the new stream. The [complete example](https://docs.byteplus.com/en/docs/178/121475#complete-example) in this topic implements this order and event deduplication.
 
 ## Run the complete example
 
@@ -786,7 +788,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions/sesn-20260701120100
 
 ### Continue using an idle session
 
-When the session is still `idle` and has not been terminated, follow the [send message](session-event-stream.md#send-message) workflow to send a `user.message` that contains real task content. The session changes from `idle` to `running`.
+When the session is still `idle` and has not been terminated, follow the [send message](https://docs.byteplus.com/en/docs/178/121475#send-message) workflow to send a `user.message` that contains real task content. The session changes from `idle` to `running`.
 
 If you need to continue preserving the sandbox state, send a `user.message` with non\-empty `content` before the current period expires. After the session completes the current task and enters `idle` again, the platform recalculates the 21\-day retention period. Omitting `content` or passing an empty array does not refresh the retention period.
 
