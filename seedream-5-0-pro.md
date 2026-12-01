@@ -79,7 +79,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "output_format": "png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -291,7 +291,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "layer_decomposition": true,
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -467,7 +467,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "output_format": "jpeg",
     "response_format": "url",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -762,7 +762,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "background": "transparent",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**

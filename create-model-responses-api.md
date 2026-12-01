@@ -1334,6 +1334,22 @@ Controls the online inference mode used.
 
 * `flex`: This request uses the [online inference (flex)](online-inference-flex.md) mode.
 
+**stop** `string / string[]` `Default null`  |  Stop words
+
+When the model encounters the string specified by the `stop` parameter, it will stop generating further content, and the string itself will not be output.
+
+* By default, up to `4` stop words are supported.
+
+* DeepSeek V4 series models support up to `16` stop words.
+
+* Kimi series (not available for BytePlus users) models support up to `5` stop words.
+
+* DeepSeek V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
+
+* Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop` parameter only when deep reasoning is disabled.
+
+Example: `["hello", "weather"]`.
+
 **store** `boolean` `Default true`  |  Store response
 
 Whether to store the generated model response so it can be retrieved later through the API.

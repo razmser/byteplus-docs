@@ -99,7 +99,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   "thinking": {
     "type": "disabled"
   }
-}'
+  }'
 ```
 
 You can control whether the model enables deep reasoning through the **thinking** parameter.
@@ -447,7 +447,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   "response_format":{
     "type": "json_object"
   }
-}'
+  }'
 ```
 
 You can control whether the model enables deep reasoning through the **thinking** parameter.

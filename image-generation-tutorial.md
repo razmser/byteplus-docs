@@ -76,7 +76,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -246,7 +246,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -420,7 +420,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -609,7 +609,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "output_format":"png",
     "response_format": "url",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -828,7 +828,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "output_format":"png",
     "response_format": "url",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -1050,7 +1050,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -1294,7 +1294,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "stream": true,
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -1561,7 +1561,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     },
     "response_format": "url",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**

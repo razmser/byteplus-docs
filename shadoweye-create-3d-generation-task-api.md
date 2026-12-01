@@ -36,7 +36,7 @@ This interface only supports API Key authentication. Obtain a long\-term API Key
 
 ## Request parameters
 
-> See [Response parameters](shadoweye-create-3d-generation-task-api.md#EAVvaaIM)
+> See [Response parameters](https://docs.byteplus.com/en/docs/178/121602#EAVvaaIM)
 
 ---
 
@@ -327,7 +327,7 @@ Whether to enable HD texture.
 
 ## Response parameters
 
-> See [Request parameters](shadoweye-create-3d-generation-task-api.md#IzMcuGUn)
+> See [Request parameters](https://docs.byteplus.com/en/docs/178/121602#IzMcuGUn)
 
 **id** `string`
 

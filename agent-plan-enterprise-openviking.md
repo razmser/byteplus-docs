@@ -253,7 +253,7 @@ After starting the service, you can also connect to OpenViking by running curl c
 
 ```Bash
 # Add a resource
-curl -X POST http://localhost:1933/api/v1/resources \
+curl http://localhost:1933/api/v1/resources \
   -H "Content-Type: application/json" \
   -d '{"path": "https://raw.githubusercontent.com/volcengine/OpenViking/refs/heads/main/README.md"}'
 
@@ -261,7 +261,7 @@ curl -X POST http://localhost:1933/api/v1/resources \
 curl "http://localhost:1933/api/v1/fs/ls?uri=viking://resources/"
 
 # Semantic search
-curl -X POST http://localhost:1933/api/v1/search/find \
+curl http://localhost:1933/api/v1/search/find \
   -H "Content-Type: application/json" \
   -d '{"query": "what is openviking"}'
 ```

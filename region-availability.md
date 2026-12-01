@@ -45,7 +45,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
 **EU region demo**
 
 ```Bash
-curl https://ark.eu-west.bytepluses.com/api/v3/chat/completions \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{

@@ -53,7 +53,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/embeddings/multimodal \
             "text": "What is shown in the videos and images?"
         }
     ]
-}'
+  }'
 ```
 
 **Enable sparse vector**
@@ -78,7 +78,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/embeddings/multimodal \
     "sparse_embedding": {
         "type": "enabled"
     }
-}'
+  }'
 ```
 
 Sample model response:

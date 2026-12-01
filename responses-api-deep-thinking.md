@@ -572,7 +572,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
     ],
     "thinking":{"type":"enabled"},
     "reasoning":{"effort": "low"}
-}'
+  }'
 ```
 
 **Python**

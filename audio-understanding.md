@@ -20,17 +20,13 @@ See [Capabilities](model-list.md#audio-understanding).
 
 The supported audio input methods are as follows:
 
-* Upload local files:
+* [Upload via Files API (recommended)](audio-understanding.md#dba3306f): Directly pass local files. The audio file size cannot exceed 512 MB. It is applicable to scenarios where files are reused in multiple requests.
 
-   * [Upload via Files API (recommended)](audio-understanding.md#dba3306f): Directly pass local files. The audio file size cannot exceed 512 MB. It is applicable to scenarios where files are reused in multiple requests.
-
-   * [Pass Base64 string](audio-understanding.md#607f74ca): Suitable for audios smaller than 25 MB and shorter than 120 minutes.
+* [Pass Base64 string](audio-understanding.md#607f74ca): Suitable for audios smaller than 25 MB and shorter than 120 minutes.
 
 * [Pass audio URL](audio-understanding.md#268050a0): Suitable for audios publicly accessible through URLs which are smaller than 25 MB and shorter than 120 minutes.
 
-## Upload local files
-
-### **Upload via Files API (recommended)**
+## Upload via Files API (recommended)
 
 It is recommended that you prioritize using the Files API to upload local files. It not only supports processing files up to 512 MB, but also avoids re\-uploading content when making requests, reducing latency caused by preprocessing. Besides, public network download latency can be reduced because files can be reused across multiple requests. After the upload succeeds and the file status changes to `active`, both the Responses API and Chat API support passing audios through `file_id`.
 
@@ -38,7 +34,7 @@ It is recommended that you prioritize using the Files API to upload local files.
 
 > * If you need to obtain analysis in real time or avoid client timeout failures caused by complex tasks, you can use the streaming output. For examples, see [Streaming output](audio-understanding.md#3fe052be).
 
-* Responses API code samples:
+### Responses API code samples
 
 **Curl**
 
@@ -46,18 +42,18 @@ It is recommended that you prioritize using the Files API to upload local files.
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.mp3'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp3'
    ```
 
 2. Reference the File ID in the Responses API.
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -H 'Content-Type: application/json' \
-   -d '{
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -H 'Content-Type: application/json' \
+     -d '{
        "model": "seed-2-0-lite-260428",
        "input": [
            {
@@ -74,7 +70,7 @@ It is recommended that you prioritize using the Files API to upload local files.
                ]
            }
        ]
-   }'
+     }'
    ```
 
 * Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
@@ -288,7 +284,7 @@ response = client.responses.create(
 print(response)
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Curl**
 
@@ -296,9 +292,9 @@ print(response)
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.mp3'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp3'
    ```
 
 2. Reference the file ID in the Chat API.
@@ -499,7 +495,7 @@ public class Main {
 }
 ```
 
-### Pass Base64 string
+## Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for audios smaller than 25 MB and shorter than 120 minutes. (Supported by both Responses API and Chat API.)
 
@@ -511,15 +507,15 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 
 * > Chat API: Directly fill the Base64 encoded audio data `{base64_data}` into `input_audio.data`, and specify the audio format (such as mp3/wav) separately through the `input_audio.format` parameter.
 
-* Responses API code samples:
+### Responses API code samples
 
 **Curl**
 
 ```Bash
-BASE64_FILE=$(base64 < /Users/doc/demo.mp3) && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Content-Type: application/json"  \
-   -H "Authorization: Bearer $ARK_API_KEY"  \
-   -d @- <<EOF
+BASE64_FILE=$(base64 < /Users/doc/demo.mp3 | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
    {
     "model": "seed-2-0-lite-260428",
     "input": [
@@ -739,15 +735,15 @@ response = client.responses.create(
 print(response)
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Curl**
 
 ```Bash
-BASE64_FILE=$(base64 < /Users/doc/demo.mp3) && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-   -H "Content-Type: application/json"  \
-   -H "Authorization: Bearer $ARK_API_KEY"  \
-   -d @- <<EOF
+BASE64_FILE=$(base64 < /Users/doc/demo.mp3 | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
    {
     "model": "seed-2-0-lite-260428",
     "messages": [
@@ -915,15 +911,15 @@ public class Sample {
 
 If the audio already has a publicly accessible URL, you can directly fill in the public URL of the audio in the request. The audio must be smaller than 25 MB and shorter than 120 minutes. (Supported by both Responses API and Chat API.)
 
-* Responses API code samples:
+### Responses API code samples
 
 **Curl**
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
     "model": "seed-2-0-lite-260428",
     "input": [
         {
@@ -940,7 +936,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             ]
         }
     ]
-}'
+  }'
 ```
 
 * Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
@@ -1096,15 +1092,15 @@ response = client.responses.create(
 print(response)
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Curl**
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
--H "Content-Type: application/json"  \
--H "Authorization: Bearer $ARK_API_KEY"  \
--d '{
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d '{
     "model": "seed-2-0-lite-260428",
     "messages": [
         {
@@ -1124,7 +1120,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
             ]
         }
     ]
-}'
+  }'
 ```
 
 * Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
@@ -1250,19 +1246,19 @@ The following example uses the Files API to upload a video, and then references 
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.mp4' \
-   -F 'preprocess_configs[video][model]=seed-2-0-lite-260428'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp4' \
+     -F 'preprocess_configs[video][model]=seed-2-0-lite-260428'
    ```
 
 2. Reference the File ID in the Responses API.
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Content-Type: application/json"  \
-   -H "Authorization: Bearer $ARK_API_KEY"  \
-   -d '{
+     -H "Content-Type: application/json"  \
+     -H "Authorization: Bearer $ARK_API_KEY"  \
+     -d '{
        "model": "seed-2-0-lite-260428",
        "input": [
            {
@@ -1279,7 +1275,7 @@ The following example uses the Files API to upload a video, and then references 
                ]
            }
        ]
-   }'
+     }'
    ```
 
 **Python**
@@ -2003,9 +1999,9 @@ Code samples:
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
     "model": "seed-2-0-lite-260428",
     "stream": true,
     "input": [
@@ -2023,7 +2019,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             ]
         }
     ]
-}'
+  }'
 ```
 
 Replace the Model ID as needed. To query the Model ID, see [Model list](model-list.md).

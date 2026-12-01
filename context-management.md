@@ -804,7 +804,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
      ],
      "thinking":{"type":"enabled"},
      "reasoning_effort": "low"
-}'
+  }'
 ```
 
 **Python**
@@ -1157,9 +1157,9 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
         "model": "seed-2-1-turbo-260915",
         "input": [
             {
@@ -1234,9 +1234,9 @@ Pass in information from the previous turn such as the response_id and tool call
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
         "model": "seed-2-1-turbo-260915",
         "input": [
             {

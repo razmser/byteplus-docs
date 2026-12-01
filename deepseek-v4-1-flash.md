@@ -146,9 +146,9 @@ Chat API code samples:
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-   -H "Content-Type: application/json" \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
     "model": "deepseek-v4-1-flash-261017",
     "messages": [
         {

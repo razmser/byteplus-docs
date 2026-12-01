@@ -283,7 +283,7 @@ The upper limit for Seedance 2.5 series video generation duration has been exten
 **cURL**
 
 ```Bash
-curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -354,7 +354,7 @@ curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations
     "ratio": "16:9",
     "duration": 30,
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -692,7 +692,7 @@ Seedance 2.5 series models substantially increase the maximum number of assets a
 **cURL**
 
 ```Bash
-curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -758,7 +758,7 @@ curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations
     "omni_reference_task_type": "reference",
     "output_format": "mov",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -1251,7 +1251,7 @@ In video editing tasks, Seedance 2.5 series models select the video to edit base
 **cURL**
 
 ```Bash
-curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -1274,7 +1274,7 @@ curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations
     "duration": -1,
     "output_format": "mov",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -1610,7 +1610,7 @@ In video extension tasks, Seedance 2.5 series models select the video to extend 
 **cURL**
 
 ```Bash
-curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -1647,7 +1647,7 @@ curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations
     "duration": 11,
     "output_format": "mov",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -2033,7 +2033,7 @@ In first\-frame/first\-last\-frame video generation tasks, Seedance 2.5 series m
 **cURL**
 
 ```Bash
-curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -2062,7 +2062,7 @@ curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations
     "ratio": "adaptive",
     "duration": 5,
     "watermark": true
-}'
+  }'
 ```
 
 **Python**
@@ -2384,7 +2384,7 @@ Seedance 2.5 series natively supports prompt input and videos with audio generat
 **cURL**
 
 ```Bash
-curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -2406,7 +2406,7 @@ curl -X POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations
     "ratio": "16:9",
     "duration": 20,
     "watermark": true
-}'
+  }'
 ```
 
 **Python**

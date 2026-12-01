@@ -16,17 +16,13 @@ See [Capabilities](model-list.md#visual-understanding).
 
 The supported document input methods are as follows:
 
-* Upload local files:
+* [Upload via Files API (recommended)](document-understanding.md#d6d033c5): Pass the local filepath directly. The file size cannot exceed 512 MB.
 
-   * [Upload via Files API (recommended)](document-understanding.md#d6d033c5): Pass the local filepath directly. The file size cannot exceed 512 MB.
-
-   * [Pass Base64 string](document-understanding.md#8160343d): Suitable for files smaller than 50 MB, and the request body cannot exceed 64 MB.
+* [Pass Base64 string](document-understanding.md#8160343d): Suitable for files smaller than 50 MB, and the request body cannot exceed 64 MB.
 
 * [Pass document URL](document-understanding.md#69145d66): Applicable to scenarios where the file already has a publicly accessible URL. The file size cannot exceed 50 MB.
 
-## Upload local files
-
-### Upload via Files API (recommended)
+## Upload via Files API (recommended)
 
 It is recommended that you prioritize using the Files API to upload local files. It not only supports processing files up to 512 MB, but also avoids re\-uploading content when making requests, reducing latency caused by preprocessing. Besides, public network download latency can be reduced because files can be reused across multiple requests. After the upload succeeds and the file status changes to `active`, both the Responses API and Chat API support passing PDF documents through `file_id`. For how file preprocessing works, see [Appendix: file preprocessing](document-understanding.md#dbf9c161).
 
@@ -34,7 +30,7 @@ It is recommended that you prioritize using the Files API to upload local files.
 
 > * If you need to obtain analysis in real time or avoid client timeout failures caused by complex tasks, you can use the streaming output. For examples, see [Streaming output](document-understanding.md#8e18e610).
 
-* Responses API code samples:
+### Responses API code samples
 
 **Curl**
 
@@ -42,18 +38,18 @@ It is recommended that you prioritize using the Files API to upload local files.
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.pdf'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.pdf'
    ```
 
 2. Reference the File ID in the Responses API.
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -H 'Content-Type: application/json' \
-   -d '{
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -H 'Content-Type: application/json' \
+     -d '{
        "model": "dola-seed-2-1-turbo-260628",
        "input": [
            {
@@ -70,7 +66,7 @@ It is recommended that you prioritize using the Files API to upload local files.
                ]
            }
        ]
-   }'
+     }'
    ```
 
 **Python**
@@ -299,7 +295,7 @@ Output example:
 }
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Curl**
 
@@ -307,9 +303,9 @@ Output example:
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.pdf'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.pdf'
    ```
 
 2. Reference the file ID in the Chat API.
@@ -508,7 +504,7 @@ public class Main {
 }
 ```
 
-### Pass Base64 string
+## Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for documents smaller than 50 MB, and the request body cannot exceed 64 MB.
 
@@ -520,13 +516,15 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 
 * > `{base64_data}`: The Base64 encoded string of the file.
 
+### Responses API code samples
+
 **Curl**
 
 ```Bash
-BASE64_FILE=$(base64 < demo.pdf) && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Content-Type: application/json"  \
-   -H "Authorization: Bearer $ARK_API_KEY"  \
-   -d @- <<EOF
+BASE64_FILE=$(base64 < demo.pdf | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
    {
     "model": "dola-seed-2-1-turbo-260628",
     "input": [
@@ -735,17 +733,215 @@ response = client.responses.create(
 print(response)
 ```
 
+### Chat API code samples
+
+**Curl**
+
+```Bash
+BASE64_FILE=$(base64 < demo.pdf | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
+   {
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "file",
+            "file": {
+              "file_data": "data:application/pdf;base64,$BASE64_FILE",
+              "filename": "demo.pdf"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content)."
+          }
+        ]
+      }
+    ]
+  }
+EOF
+```
+
+**Python**
+
+```Python
+import base64
+import os
+from arkruntime import Ark
+
+client = Ark(
+    base_url='https://ark.ap-southeast.bytepluses.com/api/v3',
+    api_key=os.getenv('ARK_API_KEY'),
+)
+
+# Convert local files to Base64-encoded strings.
+def encode_file(file_path):
+  with open(file_path, "rb") as read_file:
+    return base64.b64encode(read_file.read()).decode('utf-8')
+base64_file = encode_file("/Users/doc/demo.pdf")
+
+completion = client.chat.completions.create(
+    model="dola-seed-2-1-turbo-260628",
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "file",
+                    "file": {
+                        "file_data": f"data:application/pdf;base64,{base64_file}",
+                        "filename": "demo.pdf"
+                    }
+                },
+                {
+                    "type": "text",
+                    "text": "Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content)."
+                }
+            ]
+        }
+    ]
+)
+
+print(completion.choices[0].message.content)
+```
+
+**Go**
+
+```Go
+package main
+
+import (
+    "context"
+    "encoding/base64"
+    "fmt"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
+)
+
+func main() {
+    // Convert local files to Base64-encoded strings.
+    fileBytes, err := os.ReadFile("/Users/doc/demo.pdf")
+    if err != nil {
+        fmt.Printf("read file error: %v\n", err)
+        return
+    }
+    base64File := base64.StdEncoding.EncodeToString(fileBytes)
+
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+
+    req := &chat.ChatCompletionRequest{
+        Model: "dola-seed-2-1-turbo-260628",
+        Messages: []chat.ChatCompletionRequestMessage{
+            chat.ChatCompletionRequestMessage{OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(chat.ChatCompletionRequestUserMessage{
+                Role: chat.ChatCompletionRequestUserMessageRoleUser,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewChatCompletionContentPartArrayChatCompletionMessageContent(
+                    []chat.ChatCompletionContentPart{
+                        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartFileChatCompletionContentPartSum(chat.ChatCompletionContentPartFile{
+                            Type: chat.ChatCompletionContentPartFileTypeFile,
+                            File: chat.ChatCompletionContentPartFileFile{
+                                FileData: chat.NewOptString(fmt.Sprintf("data:application/pdf;base64,%s", base64File)),
+                                Filename: chat.NewOptString("demo.pdf"),
+                            },
+                        })},
+                        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{
+                            Type: chat.ChatCompletionContentPartTextTypeText,
+                            Text: "Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content).",
+                        })},
+                    },
+                ))})},
+        },
+    }
+
+    resp, err := client.CreateChatCompletion(ctx, req)
+    if err != nil {
+        fmt.Printf("response error: %v\n", err)
+        return
+    }
+    fmt.Println(resp.Choices[0].Message.Content)
+}
+```
+
+**Java**
+
+```Java
+package com.ark.sample;
+import com.volcengine.ark.runtime.models.chat.*;
+import com.volcengine.ark.runtime.models.chat.ChatCompletionContentPart.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.List;
+
+public class demo {
+    private static String encodeFile(String filePath) throws Exception {
+        byte[] fileBytes = Files.readAllBytes(Paths.get(filePath));
+        return Base64.getEncoder().encodeToString(fileBytes);
+    }
+
+    public static void main(String[] args) throws Exception {
+        ArkService arkService = ArkService.builder()
+                .apiKey(System.getenv("ARK_API_KEY"))
+                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                .build();
+
+        // Convert local files to Base64-encoded strings.
+        String base64Data = "data:application/pdf;base64," + encodeFile("/Users/doc/demo.pdf");
+
+        List<ChatCompletionContentPart> contentParts = new ArrayList<>();
+        contentParts.add(ChatCompletionContentPartFile.builder()
+                .type(ChatCompletionContentPartType.FILE)
+                ._file(ChatCompletionContentPartFileFile.builder()
+                        .fileData(base64Data)
+                        .filename("demo.pdf")
+                        .build())
+                .build());
+        contentParts.add(ChatCompletionContentPartText.builder()
+                .type(ChatCompletionContentPartType.TEXT)
+                .text("Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content).")
+                .build());
+
+        ChatCompletionRequest request = ChatCompletionRequest.builder()
+                .model("dola-seed-2-1-turbo-260628")
+                .messages(java.util.Collections.singletonList(
+                        ChatCompletionRequestUserMessage.builder()
+                                .role(ChatCompletionRequestMessageType.USER)
+                                .content(ChatCompletionMessageContent.ofList(contentParts))
+                                .build()))
+                .build();
+
+        arkService.createChatCompletion(request)
+                .getChoices()
+                .forEach(choice -> System.out.println(choice.getMessage().getContent()));
+        arkService.shutdownExecutor();
+    }
+}
+```
+
 ## Pass document URL
 
-If the document already has a publicly accessible URL, you can directly enter the document's public URL in the Responses API request. The file cannot exceed 50 MB.
+If the document already has a publicly accessible URL, you can directly enter the document's public URL in the Responses API or Chat API request. The file cannot exceed 50 MB.
+
+### Responses API code samples
 
 **Curl**
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "input": [
         {
@@ -762,7 +958,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             ]
         }
     ]
-}'
+  }'
 ```
 
 **Python**
@@ -911,6 +1107,169 @@ response = client.responses.create(
 )
 
 print(response)
+```
+
+### Chat API code samples
+
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "file",
+                    "file": {
+                        "file_url": "<file URL>"
+                    }
+                },
+                {
+                    "type": "text",
+                    "text": "Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content)."
+                }
+            ]
+        }
+    ]
+}'
+```
+
+**Python**
+
+```Python
+import os
+from arkruntime import Ark
+
+client = Ark(
+    base_url='https://ark.ap-southeast.bytepluses.com/api/v3',
+    api_key=os.getenv('ARK_API_KEY'),
+)
+
+completion = client.chat.completions.create(
+    model="dola-seed-2-1-turbo-260628",
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "file",
+                    "file": {
+                        "file_url": "<file URL>"
+                    }
+                },
+                {
+                    "type": "text",
+                    "text": "Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content)."
+                }
+            ]
+        }
+    ]
+)
+
+print(completion.choices[0].message.content)
+```
+
+**Go**
+
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+
+    req := &chat.ChatCompletionRequest{
+        Model: "dola-seed-2-1-turbo-260628",
+        Messages: []chat.ChatCompletionRequestMessage{
+            chat.ChatCompletionRequestMessage{OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(chat.ChatCompletionRequestUserMessage{
+                Role: chat.ChatCompletionRequestUserMessageRoleUser,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewChatCompletionContentPartArrayChatCompletionMessageContent(
+                    []chat.ChatCompletionContentPart{
+                        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartFileChatCompletionContentPartSum(chat.ChatCompletionContentPartFile{
+                            Type: chat.ChatCompletionContentPartFileTypeFile,
+                            File: chat.ChatCompletionContentPartFileFile{
+                                FileURL: chat.NewOptString("<file URL>"),
+                            },
+                        })},
+                        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{
+                            Type: chat.ChatCompletionContentPartTextTypeText,
+                            Text: "Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content).",
+                        })},
+                    },
+                ))})},
+        },
+    }
+
+    resp, err := client.CreateChatCompletion(ctx, req)
+    if err != nil {
+        fmt.Printf("response error: %v\n", err)
+        return
+    }
+    fmt.Println(resp.Choices[0].Message.Content)
+}
+```
+
+**Java**
+
+```Java
+package com.ark.sample;
+import com.volcengine.ark.runtime.models.chat.*;
+import com.volcengine.ark.runtime.models.chat.ChatCompletionContentPart.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.util.ArrayList;
+import java.util.List;
+
+public class demo {
+    public static void main(String[] args) throws Exception {
+        ArkService arkService = ArkService.builder()
+                .apiKey(System.getenv("ARK_API_KEY"))
+                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                .build();
+
+        List<ChatCompletionContentPart> contentParts = new ArrayList<>();
+        contentParts.add(ChatCompletionContentPartFile.builder()
+                .type(ChatCompletionContentPartType.FILE)
+                ._file(ChatCompletionContentPartFileFile.builder()
+                        .fileUrl("<file URL>")
+                        .build())
+                .build());
+        contentParts.add(ChatCompletionContentPartText.builder()
+                .type(ChatCompletionContentPartType.TEXT)
+                .text("Provide the document’s text content by paragraph and output it in JSON format, including the paragraph type (type) and text content (content).")
+                .build());
+
+        ChatCompletionRequest request = ChatCompletionRequest.builder()
+                .model("dola-seed-2-1-turbo-260628")
+                .messages(java.util.Collections.singletonList(
+                        ChatCompletionRequestUserMessage.builder()
+                                .role(ChatCompletionRequestMessageType.USER)
+                                .content(ChatCompletionMessageContent.ofList(contentParts))
+                                .build()))
+                .build();
+
+        arkService.createChatCompletion(request)
+                .getChoices()
+                .forEach(choice -> System.out.println(choice.getMessage().getContent()));
+        arkService.shutdownExecutor();
+    }
+}
 ```
 
 # Streaming output

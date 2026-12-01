@@ -315,7 +315,7 @@ environment=$(
 
 # Update environment name, description, and prebuild config
 environment=$(
-  curl -sS --fail-with-body -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/environments/$ENVIRONMENT_ID" \
+  curl -sS --fail-with-body "https://ark.ap-southeast.bytepluses.com/api/v3/environments/$ENVIRONMENT_ID" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<'EOF'

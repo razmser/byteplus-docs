@@ -69,10 +69,10 @@ See [Access Key](https://docs.byteplus.com/en/docs/byteplus-platform/docs-managi
 CasePlatformV1AuthCheckAccess confirms that your entry and API Key work end to end without creating any data. Result.Success: true means the path is healthy, and ResponseMetadata.Region echoes the region the request was resolved to.
 
 ```Bash
-curl --location 'https://prompt-pilot.ap-southeast.bytepluses.com/case-platform?Action=CasePlatformV1AuthCheckAccess' \
---header 'content-type: application/json' \
---header 'Authorization: Bearer ModelArk_API_KEY' \
---data-raw '{}'
+curl 'https://prompt-pilot.ap-southeast.bytepluses.com/case-platform?Action=CasePlatformV1AuthCheckAccess' \
+  -H 'content-type: application/json' \
+  -H 'Authorization: Bearer ModelArk_API_KEY' \
+  -d '{}'
 # => {"ResponseMetadata":{...,"Region":"ap-southeast-1","Error":null},"Result":{"Success":true}}
 ```
 

@@ -25,11 +25,11 @@ You can visit the MCP marketplace to obtain the URL of cloud\-deployed MCP or re
 **cURL**
 
 ```Bash
-curl --location 'https://ark.ap-southeast.bytepluses.com/api/v3/responses' \
---header "Authorization: Bearer <ARK_API_KEY>" \
---header 'Content-Type: application/json' \
---header 'ark-beta-mcp: true' \
---data '{
+curl 'https://ark.ap-southeast.bytepluses.com/api/v3/responses' \
+  -H "Authorization: Bearer <ARK_API_KEY>" \
+  -H 'Content-Type: application/json' \
+  -H 'ark-beta-mcp: true' \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "stream": true,
     "tools": [

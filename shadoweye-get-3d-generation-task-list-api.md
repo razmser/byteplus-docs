@@ -24,7 +24,7 @@ This interface only supports API Key authentication. Obtain a long\-term API Key
 
 ## Request parameters
 
-> See [Response parameters](shadoweye-get-3d-generation-task-list-api.md#Jw9VfKE0)
+> See [Response parameters](https://docs.byteplus.com/en/docs/178/121606#Jw9VfKE0)
 
 > **Tip**
 
@@ -81,9 +81,9 @@ Search for specific 3D generation tasks using the task ID. Multiple IDs can be p
 Example: Query multiple tasks in one request using IDs.
 
 ```Bash
-curl -X GET https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks?filter.task_ids=id1&filter.task_ids=id2 \
--H "Content-Type: application/json" \
--H "Authorization: Bearer $ARK_API_KEY"
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks?filter.task_ids=id1&filter.task_ids=id2 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
 ---
@@ -96,7 +96,7 @@ The ID of the used inference endpoint for the exact search, which differs from t
 
 ## Response parameters
 
-> See [Request parameters](shadoweye-get-3d-generation-task-list-api.md#Ucm2UtfS)
+> See [Request parameters](https://docs.byteplus.com/en/docs/178/121606#Ucm2UtfS)
 
 ---
 

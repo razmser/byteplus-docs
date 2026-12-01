@@ -141,7 +141,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/ta
     ],
     "generate_audio": true,
     "ratio": "adaptive"
-}'
+  }'
 ```
 
 **Python**
@@ -327,7 +327,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/plan/v3/images/generations \
     "size": "2K",
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 **Python**

@@ -149,7 +149,7 @@ MEMORY_SHA=$(jq -r '.content_sha256' <<<"$memory")
 The update interface can modify the content, the path, or both. Changing the path can be used for renaming or archiving.
 
 ```Bash
-curl -sS --fail-with-body -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/memory_stores/$STORE_ID/memories/$MEMORY_ID" \
+curl -sS --fail-with-body "https://ark.ap-southeast.bytepluses.com/api/v3/memory_stores/$STORE_ID/memories/$MEMORY_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{

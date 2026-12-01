@@ -311,7 +311,6 @@ Key values and `display_name` can be updated. Structural parameters (`mcp_server
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/vaults/vlt-20260701120000-pqrst/credentials/vcrd-20260701120500-uvwxy \
-  -X POST \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{

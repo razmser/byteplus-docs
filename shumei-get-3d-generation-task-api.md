@@ -18,7 +18,7 @@ This interface only supports API Key authentication. Obtain a long\-term API Key
 
 ## Request parameters
 
-> See [Response parameters](shumei-get-3d-generation-task-api.md#oGfhLxE4)
+> See [Response parameters](https://docs.byteplus.com/en/docs/178/121451#oGfhLxE4)
 
 ---
 
@@ -36,7 +36,7 @@ The ID of the 3D generation task to query.
 
 ## Response parameters
 
-> See [Request parameters](shumei-get-3d-generation-task-api.md#5hHtDMXl)
+> See [Request parameters](https://docs.byteplus.com/en/docs/178/121451#5hHtDMXl)
 
 ---
 

@@ -304,7 +304,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             ]
         }
     ]
-}'
+  }'
 ```
 
 **Go**
@@ -483,7 +483,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "size": "2K",
     "output_format":"png",
     "watermark": true
-}'
+  }'
 ```
 
 * Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).

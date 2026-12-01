@@ -250,11 +250,11 @@ Combine the four steps above into a directly runnable script. Add `set -euo pipe
 set -euo pipefail
 
 export ARK_API_KEY="${ARK_API_KEY:? Please export ARK_API_KEY first}"
-ARK_BASE_URL="https://ark.ap-southeast.bytepluses.com"
+ARK_BASE_URL="https://ark.ap-southeast.bytepluses.com/api/v3"
 
 # Step 1: Create Agent
 agent=$(
-  curl -sS --fail-with-body "$ARK_BASE_URL/api/v3/agents" \
+  curl -sS --fail-with-body "$ARK_BASE_URL/agents" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<'EOF'
@@ -273,7 +273,7 @@ echo "Agent ID: $AGENT_ID"
 
 # Step 2: Create Environment
 environment=$(
-  curl -sS --fail-with-body "$ARK_BASE_URL/api/v3/environments" \
+  curl -sS --fail-with-body "$ARK_BASE_URL/environments" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<'EOF'
@@ -291,7 +291,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 # Step 3: Create Session
 session=$(
-  curl -sS --fail-with-body "$ARK_BASE_URL/api/v3/sessions" \
+  curl -sS --fail-with-body "$ARK_BASE_URL/sessions" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<EOF
@@ -321,7 +321,7 @@ cleanup_stream() {
 }
 
 curl -sS -N --fail-with-body \
-  "$ARK_BASE_URL/api/v3/sessions/$SESSION_ID/events/stream" \
+  "$ARK_BASE_URL/sessions/$SESSION_ID/events/stream" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Accept: text/event-stream" >"$STREAM_PIPE" &
 STREAM_PID=$!
@@ -342,7 +342,7 @@ fi
 
 # Send the user message after the stream is ready
 curl -sS --fail-with-body \
-  "$ARK_BASE_URL/api/v3/sessions/$SESSION_ID/events" \
+  "$ARK_BASE_URL/sessions/$SESSION_ID/events" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d @- >/dev/null <<'EOF'

@@ -54,7 +54,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
     "ratio": "adaptive",
     "duration": 5,
     "watermark": true
-}'
+  }'
 ```
 
 **Python**

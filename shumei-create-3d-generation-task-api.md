@@ -34,7 +34,7 @@ This interface only supports API Key authentication. Obtain a long\-term API Key
 
 ## Request parameters
 
-> See [Response parameters](shumei-create-3d-generation-task-api.md#QOPbUq1b)
+> See [Response parameters](https://docs.byteplus.com/en/docs/178/121450#QOPbUq1b)
 
 ---
 
@@ -227,7 +227,7 @@ Example:
 
 ## Response parameters
 
-> See [Request parameters](shumei-create-3d-generation-task-api.md#5ip6BrEa)
+> See [Request parameters](https://docs.byteplus.com/en/docs/178/121450#5ip6BrEa)
 
 **id** `string`
 

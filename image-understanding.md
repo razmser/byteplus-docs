@@ -33,7 +33,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             ]
         }
     ]
-}'
+  }'
 ```
 
 **Python**
@@ -210,11 +210,9 @@ for item in response.output:
 
 The supported image input methods are as follows:
 
-* Upload local files:
+* [Upload via Files API (recommended)](image-understanding.md#2c38c01b): Upload image files through the Files API. The file size cannot exceed 512 MB.
 
-   * [Upload via Files API (recommended)](image-understanding.md#2c38c01b): Upload image files through the Files API. The file size cannot exceed 512 MB.
-
-   * [Pass Base64 string](image-understanding.md#477e51ce): Suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB.
+* [Pass Base64 string](image-understanding.md#477e51ce): Suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB.
 
 * [Passing image URL](image-understanding.md#d86010f4): Suitable for scenarios where the image file already has a publicly accessible URL. A single image must be smaller than 10 MB.
 
@@ -222,9 +220,7 @@ The supported image input methods are as follows:
 
 > Chat API is stateless. If you want the model to perform multi\-turn understanding on an image, you must pass that image in each request.
 
-## Upload local files
-
-### Upload via Files API (recommended)
+## Upload via Files API (recommended)
 
 Uploading local files via the filepath is recommended, because it supports files up to 512 MB. After you upload an image through the Files API and the file status changes to `active`, both the Responses API and Chat API support passing the image by using `file_id`.
 
@@ -234,7 +230,7 @@ The following examples first call the Files API to upload a local file and wait 
 
 > * You can also upload local files directly using the Files API. For details, see [Files API tutorial](file-api.md).
 
-* Responses API code samples:
+### Responses API code samples
 
 **Python**
 
@@ -390,7 +386,7 @@ public class Main {
 }
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Python**
 
@@ -560,7 +556,7 @@ public class Main {
 }
 ```
 
-### Pass Base64 string
+## Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
 
@@ -576,15 +572,15 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 |---|---|
 |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```messages=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "image_url",```<br>```                "image_url": {```<br>```                    "url": f"data:image/png;base64,{base64_image}"```<br>```                }```<br>```            },```<br>```            {```<br>```                "type": "text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```input=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "input_image",```<br>```                "image_url": f"data:image/png;base64,{base64_image}"```<br>```            },```<br>```            {```<br>```                "type": "input_text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |
 
-* Responses API code sample:
+### Responses API code samples
 
 **Curl**
 
 ```Bash
-BASE64_IMAGE=$(base64 < planet_comparison.png) && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-       -H "Content-Type: application/json"  \
-       -H "Authorization: Bearer $ARK_API_KEY"  \
-       -d @- <<EOF
+BASE64_IMAGE=$(base64 < planet_comparison.png | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
        {
         "model": "dola-seed-2-1-turbo-260628",
         "input": [
@@ -786,15 +782,15 @@ response = client.responses.create(
 print(response)
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Curl**
 
 ```Bash
-BASE64_IMAGE=$(base64 < planet_comparison.png) && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-       -H "Content-Type: application/json"  \
-       -H "Authorization: Bearer $ARK_API_KEY"  \
-       -d @- <<EOF
+BASE64_IMAGE=$(base64 < planet_comparison.png | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
        {
         "model": "dola-seed-2-1-turbo-260628",
         "messages": [
@@ -1019,17 +1015,19 @@ If the image already has a publicly accessible URL, you can directly fill in the
 |---|---|
 |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```messages=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "image_url",```<br>```                "image_url": {```<br>```                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"```<br>```                }```<br>```            },```<br>```            {```<br>```                "type": "text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```input=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "input_image",```<br>```                "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"```<br>```            },```<br>```            {```<br>```                "type": "input_text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |
 
-* Responses API code sample: [Quick start](image-understanding.md#18cf565a)
+### Responses API code samples
 
-* Chat API code samples:
+For the sample code, see [Quick start](image-understanding.md#18cf565a).
+
+### Chat API code samples
 
 **Curl**
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-       -H "Content-Type: application/json" \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "messages": [
             {
@@ -1201,9 +1199,9 @@ The API supports accepting and processing multiple image inputs. These images ca
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-      -H "Authorization: Bearer $ARK_API_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "input": [
             {
@@ -1352,9 +1350,9 @@ public class demo {
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-       -H "Content-Type: application/json"  \
-       -H "Authorization: Bearer $ARK_API_KEY"  \
-       -d '{
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "messages": [
             {
@@ -1589,9 +1587,9 @@ DeepSeek V4.1 Flash series has the following **limits** for image understanding:
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "input": [
             {
@@ -1733,9 +1731,9 @@ public class demo {
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-       -H "Content-Type: application/json" \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "messages": [
             {
@@ -1917,9 +1915,9 @@ Code samples:
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "input": [
             {
@@ -1986,9 +1984,9 @@ print(response.output)
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-       -H "Content-Type: application/json" \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "messages": [
             {
@@ -2057,9 +2055,9 @@ Supports passing prompts and images flexibly. You can pass images and text in `s
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "input": [
             {
@@ -2269,9 +2267,9 @@ public class demo {
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-       -H "Content-Type: application/json" \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
         "model": "dola-seed-2-1-turbo-260628",
         "messages": [
             {

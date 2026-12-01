@@ -52,10 +52,10 @@ The Files API supports uploading files in two ways: binary files and file URLs.
 
 ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -F 'purpose=user_data' \
-       -F 'file=@/Users/doc/demo.mp4' \
-       -F 'preprocess_configs[video][fps]=0.3'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp4' \
+     -F 'preprocess_configs[video][fps]=0.3'
    ```
 
    The response parameters are as follows:
@@ -209,12 +209,12 @@ The Files API supports uploading files in two ways: binary files and file URLs.
 
 ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -F 'purpose=user_data' \
-       -F 'file=@/Users/doc/demo.mp4' \
-       -F 'preprocess_configs[video][fps]=0.3' \
-       -F "tos[bucket]=my-bucket" \
-       -F "tos[prefix]=ark-files/"
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp4' \
+     -F 'preprocess_configs[video][fps]=0.3' \
+     -F "tos[bucket]=my-bucket" \
+     -F "tos[prefix]=ark-files/"
    ```
 
    **Python SDK**
@@ -334,10 +334,10 @@ The Files API supports uploading files in two ways: binary files and file URLs.
    **Curl**
 
 ```Bash
-   curl -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
-         -H "Authorization: Bearer $ARK_API_KEY" \
-         -F "purpose=user_data" \
-         -F "url=https://example.com/docs/demo_img.png"
+   curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F "purpose=user_data" \
+     -F "url=https://example.com/docs/demo_img.png"
    ```
 
    **Python SDK**
@@ -431,12 +431,12 @@ The Files API supports uploading files in two ways: binary files and file URLs.
    **Curl**
 
 ```Bash
-   curl -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -F "purpose=user_data" \
-       -F "url=https://example.com/docs/demo_img.png" \
-       -F "tos[bucket]=my-bucket" \
-       -F "tos[prefix]=ark-files/"
+   curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F "purpose=user_data" \
+     -F "url=https://example.com/docs/demo_img.png" \
+     -F "tos[bucket]=my-bucket" \
+     -F "tos[prefix]=ark-files/"
    ```
 
    **Python SDK**
@@ -550,7 +550,7 @@ When you pass a TOS URI, the file must be stored in a BytePlus TOS bucket. Note 
 **Curl**
 
 ```Bash
-curl -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -F "purpose=user_data" \
   -F "url=tos://my-bucket/source/raw_video.mp4" \
@@ -661,7 +661,7 @@ In video understanding scenarios involving large videos, when you upload through
 **Curl**
 
 ```Bash
-curl -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -F "purpose=user_data" \
   -F "url=tos://my-bucket/videos/long-video.mp4" \
@@ -859,7 +859,7 @@ You can retrieve file information by file ID, such as file size, expiration time
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/files/file-20251119**** \
--H "Authorization: Bearer $ARK_API_KEY"
+  -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
 **Python SDK**
@@ -966,7 +966,7 @@ Use the Files API to query the list of uploaded files. For details, see [List fi
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
--H "Authorization: Bearer $ARK_API_KEY"
+  -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
 **Python SDK**
@@ -1073,8 +1073,8 @@ If you have frequent storage needs, you can manage storage space as follows. For
 
 ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files/file-20251014**** \
-   -X DELETE \
-   -H "Authorization: Bearer $ARK_API_KEY"
+     -X DELETE \
+     -H "Authorization: Bearer $ARK_API_KEY"
    ```
 
    **Python SDK**
@@ -1188,10 +1188,10 @@ After uploading a file, you must wait until file processing is complete (that is
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-       -H "Authorization: Bearer $ARK_API_KEY" \
-       -F 'purpose=user_data' \
-       -F 'file=@/Users/doc/demo.mp4' \
-       -F 'preprocess_configs[video][fps]=0.3'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp4' \
+     -F 'preprocess_configs[video][fps]=0.3'
    ```
 
 2. Reference the File ID in the Responses API.

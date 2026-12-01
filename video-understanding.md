@@ -16,17 +16,13 @@ See [Capabilities](model-list.md#visual-understanding).
 
 The supported video input methods are as follows:
 
-* Upload local files:
+* [Upload via Files API (recommended)](video-understanding.md#35d3ebc5): Upload local files directly. When files are stored in the default managed storage space of ModelArk, files up to 512 MB can be uploaded. When files are stored in TOS buckets, video files up to 2 GB can be uploaded to meet the needs for large files.
 
-   * [Upload via Files API (recommended)](video-understanding.md#35d3ebc5): Upload local files directly. When files are stored in the default managed storage space of ModelArk, files up to 512 MB can be uploaded. When files are stored in TOS buckets, video files up to 2 GB can be uploaded to meet the needs for large files.
-
-   * [Pass Base64 string](video-understanding.md#22314028): Suitable for documents smaller than 10 MB, and the request body cannot exceed 64 MB.
+* [Pass Base64 string](video-understanding.md#22314028): Suitable for documents smaller than 10 MB, and the request body cannot exceed 64 MB.
 
 * [Pass video URL](video-understanding.md#8e3a48ed): Applicable to scenarios where the file already has a publicly accessible URL. The video file size cannot exceed 50 MB.
 
-## Upload local files
-
-### Upload via Files API (recommended)
+## Upload via Files API (recommended)
 
 We recommend using the Files API first to upload local files. In this method, when files are stored in the default storage space managed by ModelArk, file uploads of up to 512 MB are supported. When files are stored in a BytePlus TOS Bucket, video file uploads of up to 2 GB are supported, fully meeting large\-file processing needs. This also avoids repeatedly uploading content during requests, reduces preprocessing latency, and lets files be reused across multiple requests, saving public network download time.
 
@@ -40,7 +36,7 @@ After the upload succeeds and the file status changes to `active`, both the Resp
 
 If the TOS parameter is not passed, the file is stored in the default managed storage space of ModelArk by default. Code samples:
 
-* Responses API code samples:
+### Responses API code samples (default storage)
 
 **Curl**
 
@@ -48,20 +44,20 @@ If the TOS parameter is not passed, the file is stored in the default managed st
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.mp4' \
-   -F 'preprocess_configs[video][model]=dola-seed-2-1-turbo-260628' \
-   -F 'preprocess_configs[video][fps]=0.3'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp4' \
+     -F 'preprocess_configs[video][model]=dola-seed-2-1-turbo-260628' \
+     -F 'preprocess_configs[video][fps]=0.3'
    ```
 
 2. Reference the File ID in the Responses API.
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -H 'Content-Type: application/json' \
-   -d '{
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -H 'Content-Type: application/json' \
+     -d '{
        "model": "dola-seed-2-1-turbo-260628",
        "input": [
            {
@@ -78,7 +74,7 @@ If the TOS parameter is not passed, the file is stored in the default managed st
                ]
            }
        ]
-   }'
+     }'
    ```
 
 **Python**
@@ -299,7 +295,7 @@ response = client.responses.create(
 print(response)
 ```
 
-* Chat API code samples:
+### Chat API code samples (default storage)
 
 **Curl**
 
@@ -307,11 +303,11 @@ print(response)
 
    ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F 'purpose=user_data' \
-   -F 'file=@/Users/doc/demo.mp4' \
-   -F 'preprocess_configs[video][model]=dola-seed-2-1-turbo-260628' \
-   -F 'preprocess_configs[video][fps]=0.3'
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F 'purpose=user_data' \
+     -F 'file=@/Users/doc/demo.mp4' \
+     -F 'preprocess_configs[video][model]=dola-seed-2-1-turbo-260628' \
+     -F 'preprocess_configs[video][fps]=0.3'
    ```
 
 2. Reference the file ID in the Chat API.
@@ -519,12 +515,12 @@ public class Main {
 
 If the TOS parameter is passed, the file is stored in the BytePlus TOS Bucket specified by the user. Video files up to 2 GB can be uploaded. Code samples:
 
-* Responses API code samples:
+### Responses API code samples (TOS storage)
 
 **Curl**
 
 ```Bash
-curl -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -F "purpose=user_data" \
   -F "url=tos://my-bucket/videos/long-video.mp4" \
@@ -677,22 +673,22 @@ public class demo {
 }
 ```
 
-* Chat API code samples:
+### Chat API code samples (TOS storage)
 
 **Curl**
 
 1. Upload the video file to get the File ID.
 
    ```Bash
-   curl -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -F "purpose=user_data" \
-   -F "url=tos://<your_bucket>/videos/long-video.mp4" \
-   -F "tos[bucket]=<your_bucket>" \
-   -F "tos[prefix]=ark-files/" \
-   -F "preprocess_configs[video][model]=dola-seed-2-1-turbo-260628" \
-   -F "preprocess_configs[video][max_video_tokens]=200000" \
-   -F "preprocess_configs[video][min_frames]=16"
+   curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -F "purpose=user_data" \
+     -F "url=tos://<your_bucket>/videos/long-video.mp4" \
+     -F "tos[bucket]=<your_bucket>" \
+     -F "tos[prefix]=ark-files/" \
+     -F "preprocess_configs[video][model]=dola-seed-2-1-turbo-260628" \
+     -F "preprocess_configs[video][max_video_tokens]=200000" \
+     -F "preprocess_configs[video][min_frames]=16"
    ```
 
 2. Reference the file ID in the Chat API.
@@ -777,7 +773,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-### Pass Base64 string
+## Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for videos smaller than 50 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
 
@@ -789,15 +785,15 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 
 * > `{base64_data}`: The Base64 encoded string of the file.
 
-* Responses API code samples:
+### Responses API code samples
 
 **Curl**
 
 ```Bash
-BASE64_FILE=$(base64 < demo.mp4) && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
-   -H "Content-Type: application/json"  \
-   -H "Authorization: Bearer $ARK_API_KEY"  \
-   -d @- <<EOF
+BASE64_FILE=$(base64 < demo.mp4 | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
    {
     "model": "dola-seed-2-1-turbo-260628",
     "input": [
@@ -988,15 +984,15 @@ response = client.responses.create(
 print(response)
 ```
 
-* Chat API code samples:
+### Chat API code samples
 
 **Curl**
 
 ```Bash
-BASE64_VIDEO=$(base64 < demo.mp4) && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-   -H "Content-Type: application/json"  \
-   -H "Authorization: Bearer $ARK_API_KEY"  \
-   -d @- <<EOF
+BASE64_VIDEO=$(base64 < demo.mp4 | tr -d '\n') && curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json"  \
+  -H "Authorization: Bearer $ARK_API_KEY"  \
+  -d @- <<EOF
    {
     "model": "dola-seed-2-1-turbo-260628",
     "messages": [
@@ -1211,15 +1207,15 @@ public class Sample {
 
 If the video already has a publicly accessible URL, you can directly fill in the public URL of the video in the request. A single video cannot exceed 50 MB. (Supported by both Responses API and Chat API.)
 
-* Responses API code samples:
+### Responses API code samples
 
 **Curl**
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "input": [
         {
@@ -1233,7 +1229,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             ]
         }
     ]
-}'
+  }'
 ```
 
 **Python**
@@ -1378,7 +1374,9 @@ response = client.responses.create(
 print(response)
 ```
 
-* The Chat API code samples are as follows: (see [Precision control of video understanding](https://ai.byteplus.com/ark/region:ap\-southeast\-1/docs/video\-understanding#bf4d9224){target="_self"})
+### Chat API code samples
+
+For the sample code, see [Precision control of video understanding](video-understanding.md#bf4d9224).
 
 **Python SDK**
 
@@ -1433,9 +1431,9 @@ Code samples:
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-   -H "Content-Type: application/json" \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "messages": [
         {
@@ -1616,9 +1614,9 @@ Here are some simple code samples:
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-   -H "Content-Type: application/json" \
-   -H "Authorization: Bearer $ARK_API_KEY" \
-   -d '{
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "messages": [
         {

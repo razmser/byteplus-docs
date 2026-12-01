@@ -333,16 +333,16 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
     "thinking": {
         "type": "disabled"
     }
-}'
+  }'
 ```
 
 Step 2: Continue using the previous turn's response ID.
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H "Content-Type: application/json" \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "input": "Write a diary entry from the point of view of Della describing her emotions before selling her hair.",
     "caching":{
@@ -352,16 +352,16 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
         "type": "disabled"
     },
     "previous_response_id": "<THE_ID_FROM_FIRST_CALL>"
-}'
+  }'
 ```
 
 Step 3: Continue again using the previous turn's response ID.
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H "Content-Type: application/json" \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "input": "Based on the original excerpt and the diary Della just wrote, imagine how Jame would feel when he read the diary entry.",
     "caching":{
@@ -371,7 +371,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
         "type": "disabled"
     },
     "previous_response_id": "<THE_ID_FROM_SECOND_CALL>"
-}'
+  }'
 ```
 
 **Python**
@@ -660,9 +660,9 @@ for _ in {1..20}; do
 done
 
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H "Content-Type: application/json;charset=utf-8" \
--d @- <<EOF
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json;charset=utf-8" \
+  -d @- <<EOF
 {
     "model": "dola-seed-2-1-turbo-260628",
     "input":[
@@ -686,9 +686,9 @@ Step 2: Reuse the prefix cache for the first time.
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H "Content-Type: application/json" \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "input": "Write a diary entry from the point of view of Della describing her emotions before selling her hair.",
     "caching":{
@@ -698,16 +698,16 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
         "type": "disabled"
     },
     "previous_response_id":"<THE_ID_FROM_FIRST_CALL>"
-}'
+  }'
 ```
 
 Step 3: Reuse the same prefix cache again.
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
--H "Authorization: Bearer $ARK_API_KEY" \
--H "Content-Type: application/json" \
--d '{
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
     "model": "dola-seed-2-1-turbo-260628",
     "input": "Analyze how O. Henry uses irony in this part of the story. Provide a concise explanation.",
     "caching":{
@@ -717,7 +717,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
         "type": "disabled"
     },
     "previous_response_id":"<THE_ID_FROM_FIRST_CALL>"
-}'
+  }'
 ```
 
 **Python**

@@ -251,9 +251,9 @@ The **thinking** parameter controls whether to turn off deep reasoning, enabling
 
 ```Bash
    curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
-         -H "Content-Type: application/json" \
-         -H "Authorization: Bearer $ARK_API_KEY" \
-         -d '{
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer $ARK_API_KEY" \
+     -d '{
            "model": "dola-seed-2-1-turbo-260628",
             "messages": [
                 {

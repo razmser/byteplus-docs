@@ -18,7 +18,7 @@ This interface only supports API Key authentication. Obtain a long\-term API Key
 
 ## Request parameters
 
-> See [Response parameters](shadoweye-get-3d-generation-task-api.md#kgxRlOEW)
+> See [Response parameters](https://docs.byteplus.com/en/docs/178/121604#kgxRlOEW)
 
 ---
 
@@ -36,7 +36,7 @@ The ID of the 3D generation task to query.
 
 ## Response parameters
 
-> See [Request parameters](shadoweye-get-3d-generation-task-api.md#3u5DOVUD)
+> See [Request parameters](https://docs.byteplus.com/en/docs/178/121604#3u5DOVUD)
 
 ---
 
