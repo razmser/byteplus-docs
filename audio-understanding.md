@@ -22,6 +22,8 @@ The supported audio input methods are as follows:
 
 * [Upload via Files API (recommended)](audio-understanding.md#dba3306f): Directly pass local files. The audio file size cannot exceed 512 MB. It is applicable to scenarios where files are reused in multiple requests.
 
+> There is no duration limit when you upload audio files through the Files API. When you call the Chat API or Responses API by using the file ID returned after upload, the total audio duration in a single request cannot exceed 120 minutes.
+
 * [Pass Base64 string](audio-understanding.md#607f74ca): Suitable for audios smaller than 25 MB and shorter than 120 minutes.
 
 * [Pass audio URL](audio-understanding.md#268050a0): Suitable for audios publicly accessible through URLs which are smaller than 25 MB and shorter than 120 minutes.
@@ -2317,7 +2319,7 @@ Each second of audio consumes approximately 6.25 tokens. The actual token usage 
 
 The file size and duration limits for different audio input methods are as follows:
 
-* Upload via Files API (recommended): A single file must be smaller than 512 MB.
+* Upload via Files API (recommended): A single file must be smaller than 512 MB. When you call the Chat API or Responses API by using the file ID returned after upload, the total audio duration in a single request cannot exceed 120 minutes.
 
 * Pass Base64 string: A single file must be smaller than 25 MB and shorter than 120 minutes.
 

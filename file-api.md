@@ -22,7 +22,7 @@ In multimodal understanding scenarios, the Files API is used together with the R
 
 ## Upload a file
 
-You can use the Files API to upload files such as images, videos, audio, and documents. After the upload succeeds, a file ID is returned. The file ID can be reused across multiple requests without uploading the content again, reducing public network download latency. If the file is larger than 50 MB, or if you want to reuse the file across multiple requests, you can upload the file using the Files API and then use the file ID to initiate requests.
+You can use the Files API to upload files for model input, agentic use, and voice registration. After the upload succeeds, a file ID is returned. The file ID can be reused across multiple requests without uploading the content again, reducing public network download latency. If the file is larger than 50 MB, or if you want to reuse the file across multiple requests, you can upload the file using the Files API and then use the file ID to initiate requests.
 
 The file storage location is determined by the `tos` parameter in the request. For details, see the parameter descriptions in [Upload file](upload-files-api.md):
 
@@ -30,9 +30,320 @@ The file storage location is determined by the `tos` parameter in the request. F
 
 * If the `tos` parameter is passed: The file is stored in the BytePlus TOS bucket specified by the user.
 
+### TOS authorization
+
 > The target BytePlus TOS bucket can be used only after authorization is completed in the console. For details, see [User TOS authorization](project-configuration.md#4eb1b277).
 
-### File upload methods
+> **Note**
+
+> Voice registration files do not support specifying TOS storage through the `tos` parameter. They can only be stored in the default storage space managed by ModelArk.
+
+### Select a file purpose
+
+When uploading a file, specify the file purpose with `purpose`. Choose a value based on how the file will be used later.
+
+#### Upload general files
+
+To use general files such as images, videos, audio, and documents as model input for the Responses API or Chat API, set `purpose` to `user_data`.
+
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -F 'purpose=user_data' \
+  -F 'file=@/Users/doc/demo.mp4' \
+  -F 'preprocess_configs[video][fps]=0.3'
+```
+
+**Python SDK**
+
+```Python
+import os
+from arkruntime import Ark
+
+client = Ark(
+    base_url='https://ark.ap-southeast.bytepluses.com/api/v3',
+    api_key=os.getenv('ARK_API_KEY')
+)
+
+file = client.files.create(
+    # replace with your local video path
+    file=open("/root/projects/ark/ark_video.mp4", "rb"),
+    purpose="user_data",
+    preprocess_configs={
+        "video": {
+            "fps": 0.3,  # define the sampling fps of the video, default is 1.0
+        }
+    }
+)
+print(file)
+```
+
+**Go SDK**
+
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/file"
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+
+    data, err := os.Open("/root/projects/ark/ark_video.mp4")
+    if err != nil {
+        fmt.Printf("read file error: %v\n", err)
+        return
+    }
+    fileInfo, err := client.UploadFile(ctx, &file.FileCreateRequest{
+Purpose: file.PurposeUserData,
+        PreprocessConfigs: file.NewOptPreprocessConfigs(file.PreprocessConfigs{
+            Video: file.NewOptVideo(file.Video{
+                Fps: file.NewOptFloat64(0.3),
+            }),
+        }),
+    }, data)
+
+    if err != nil {
+        fmt.Printf("upload file error: %v", err)
+        return
+    }
+    fmt.Printf("file info: %v\n", fileInfo)
+
+}
+```
+
+**Java SDK**
+
+```Java
+package com.ark.example;
+
+import com.volcengine.ark.runtime.models.file.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.io.File;
+
+public class demo {
+
+    public static void main(String[] args) {
+        String apiKey = System.getenv("ARK_API_KEY");
+        ArkService service = ArkService.builder().apiKey(apiKey)
+                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                .build();
+
+        System.out.println("===== Upload File Example=====");
+        FileObject fileMeta;
+        fileMeta = service.uploadFile(FileCreateRequest.builder() // replace with your image file path
+                        .purpose(Purpose.USER_DATA)
+                        .preprocessConfigs(PreprocessConfigs.builder().video(Video.builder().fps(0.3).build()).build())
+                        .build(), new File("/Users/doc/demo.mp4"));
+        System.out.println("Uploaded file Meta: " + fileMeta);
+
+        service.shutdownExecutor();
+    }
+}
+```
+
+#### Upload files for agentic use
+
+To use files in Managed Agents sessions or agent\-related workflows, set `purpose` to `agent`. After the upload succeeds, you can mount the file to session resources by using the file ID so that the agent can read it. For more ways to use files, see [Upload and mount files](upload-and-mount-files.md).
+
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
+    -H "Authorization: Bearer $ARK_API_KEY" \
+    -F 'purpose=agent' \
+    -F 'file=@/Users/doc/agent_context.pdf'
+```
+
+**Python SDK**
+
+```Python
+import os
+
+from arkruntime import Ark
+
+client = Ark(
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+    api_key=os.getenv("ARK_API_KEY"),
+)
+
+# Replace with your local document path.
+with open("/Users/doc/agent_context.pdf", "rb") as data:
+    file = client.files.create(
+        file=data,
+        purpose="agent",
+    )
+
+print(file)
+```
+
+**Go SDK**
+
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/file"
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+
+    // Replace with your local document path.
+    data, err := os.Open("/Users/doc/agent_context.pdf")
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer data.Close()
+
+    fileInfo, err := client.UploadFile(context.Background(), &file.FileCreateRequest{
+        Purpose: file.PurposeAgent,
+    }, data)
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Printf("file info: %v\n", fileInfo)
+}
+```
+
+**Java SDK**
+
+```Java
+package com.ark.example;
+
+import com.volcengine.ark.runtime.models.file.FileCreateRequest;
+import com.volcengine.ark.runtime.models.file.FileObject;
+import com.volcengine.ark.runtime.models.file.Purpose;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.io.File;
+
+public class demo {
+    public static void main(String[] args) {
+        ArkService service = ArkService.builder()
+                .apiKey(System.getenv("ARK_API_KEY"))
+                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                .build();
+        try {
+            // Replace with your local document path.
+            FileObject fileMeta = service.uploadFile(
+                    FileCreateRequest.builder().purpose(Purpose.AGENT).build(),
+                    new File("/Users/doc/agent_context.pdf"));
+            System.out.println(fileMeta);
+        } finally {
+            service.shutdownExecutor();
+        }
+    }
+}
+```
+
+#### Upload voice registration files
+
+When registering a custom voice, set `purpose` to `voice`, and set `model` to the model ID or corresponding endpoint ID of the voice registration model. You can add a file description with `description` (up to 500 characters). To keep the file permanently, set `expire_at` to `-1`.
+
+Voice registration files can be uploaded from a local file by using `file`, or from a public HTTP/HTTPS URL by using `url`. Passing a `tos://` URI through `url` is not supported. The following examples upload reference audios from a public HTTPS URL.
+
+**Curl**
+
+```Bash
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -F "purpose=voice" \
+  -F "model=dola-seed-audio-1-5-261128" \
+  -F "description=Young female voice, sweet" \
+  -F "expire_at=-1" \
+  -F "url=https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"
+```
+
+**Python SDK**
+
+```Python
+import os
+
+from arkruntime import Ark
+
+client = Ark(
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+    api_key=os.getenv("ARK_API_KEY"),
+)
+
+file = client.files.create(
+    url="https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav",
+    purpose="voice",
+    model="dola-seed-audio-1-5-261128",
+    description="Young female voice, sweet",
+    expire_at=-1,
+)
+
+print(file)
+```
+
+**Go SDK**
+
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/file"
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+
+    fileInfo, err := client.UploadFile(ctx, &file.FileCreateRequest{
+        URL:         file.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"),
+        Purpose:     file.PurposeVoice,
+        Model:       file.NewOptString("dola-seed-audio-1-5-261128"),
+        Description: file.NewOptDescription(file.Description("Young female voice, sweet")),
+        ExpireAt:    file.NewOptInt64(-1),
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("file info: %v\n", fileInfo)
+}
+```
+
+After uploading, use the returned file ID to call [Retrieve file](search-files-api.md), and check whether the voice is available based on `status`:
+
+* `processing`: The file is being processed, and this voice cannot be referenced yet.
+
+* `active`: You can reference this voice in generation requests for Seed Audio series models by using `file://<FILE_ID>`. For details, see [Referencing a fixed voice](seed-audio-1-5.md#speaker-preset).
+
+* `failed`: Registration failed. Check the error details in the `error` parameter.
+
+### Select an upload method
 
 The Files API supports uploading files in two ways: binary files and file URLs.
 
@@ -43,6 +354,10 @@ The Files API supports uploading files in two ways: binary files and file URLs.
    * HTTP/HTTPS URL: A file URL that can be directly accessed over the public internet. Make sure the file URL is accessible.Files can be stored in the default managed storage space of ModelArk or a BytePlus TOS bucket specified by the user.
 
    * TOS URI: A resource location identifier specific to TOS, in the format `tos://<bucket>/<prefix>/<file_name>`.When this method is used, files can only be stored in a BytePlus TOS bucket.
+
+> **Note**
+
+> When uploading voice registration files, the `url` parameter does not support TOS URIs. Files can only be stored in the default storage space managed by ModelArk.
 
 #### Upload files
 
@@ -426,7 +741,7 @@ The Files API supports uploading files in two ways: binary files and file URLs.
    }
    ```
 
-* Store files in a BytePlus TOS bucket
+* Store files in a BytePlus TOS Bucket
 
    **Curl**
 
@@ -794,17 +1109,42 @@ public class demo {
 
 ### File storage limits
 
+File storage limits are determined by both file purpose and storage location.
+
+The default storage space managed by the ModelArk platform provides each account with 20 GB of free storage quota, shared across projects. General files, agentic usage files, and voice registration files stored in this space all count toward the total capacity, including permanent voice files with `expire_at` set to `-1`. After the quota is exceeded, you cannot continue uploading. You can continue uploading after deleting files to free up storage space.
+
+The storage limits for general files and agentic usage files are as follows:
+
 |Comparison item |Default storage space managed by ModelArk |BytePlus TOS bucket |
 |---|---|---|
-|Authorization requirements |No additional authorization is required. |The target storage bucket can be used only after authorization is completed in the console. See [User TOS authorization](project-configuration.md#4eb1b277). |
+|Authorization requirements |No additional authorization is required |The target storage bucket must be authorized in advance. For details, see [User TOS authorization](project-configuration.md#4eb1b277). |
+|File format |For the supported scope of `user_data`, see [File types](file-api.md#81920512); `agent` has no file format restrictions. |For the supported scope of `user_data`, see [File types](file-api.md#81920512); `agent` has no file format restrictions. |
 |Single file size |512 MB |2 GB for video files, and 512 MB for other file types. |
-|Total storage capacity |20 GB |No limit |
-|Storage duration |Stored for 7 days by default. You can customize the storage validity period by using the **expire_at** parameter. The value range is 1 to 30 days.<br><br>> If you have frequent storage needs, we recommend that you actively manage storage space by shortening the file storage duration and proactively calling the deletion API to clean up inactive files. |Stored for 7 days by default. You can customize the storage validity period by using the **expire_at** parameter. The value range is 1 to 30 days. |
-|Object operation limits |Call the Files API to delete the file. See [Delete file](delete-files-api.md). |After an object is managed, it can only be read. You cannot delete, overwrite, or modify the object through the TOS console or TOS API. Asynchronous write, delete, and modify operations that affect the object, such as lifecycle deletion and overwrite copy, are also subject to managed protection restrictions. Call the Files API to delete the file. See [Delete file](delete-files-api.md). |
+|Total storage capacity |Shares the account\-level 20 GB free storage quota with voice registration files |No limit |
+|The storage validity period |Retained for 7 days by default; can be set to 1–30 days through `expire_at` |Retained for 7 days by default; can be set to 1–30 days through `expire_at` |
+|Object operation limits |Delete files through the Files API |After an object is managed, only read operations are supported. Deleting, overwriting, or modifying it through the TOS console or TOS API is not supported. Operations such as lifecycle deletion and overwrite copy are also restricted by managed protection. |
+
+Voice registration files can only be stored in the default storage space managed by the ModelArk platform. The limits are as follows:
+
+* **File size and duration**: A single file must not exceed 15 MB, and the audio duration must be 2–30 seconds.
+
+* **Number of voices**: Each account can register up to 1,000 voice files, shared across projects. Files being processed and files that failed processing also count toward the limit.
+
+* **Storage validity period**: Files are retained for 7 days by default. You can set a storage validity period of 1–30 days. When `expire_at` is set to `-1`, the file does not expire and can be deleted by calling the Files API.
+
+For high\-frequency storage scenarios, manage storage space by shortening file retention periods and proactively deleting infrequently used files. For how to delete files, see [Delete file](delete-files-api.md).
 
 ### File preprocessing
 
-When you upload files by using the Files API, the API preprocesses the files based on the uploaded file type.
+File processing after upload is determined by `purpose`.
+
+* **General files**: When `purpose` is `user_data`, the API preprocesses the file based on the file type. The file can be referenced in model requests only after its status changes to `active`.
+
+* **Agentic usage files**: When `purpose` is `agent`, the file is not preprocessed, and its status becomes `active` immediately after upload succeeds.
+
+* **Voice registration files**: When `purpose` is `voice`, the file enters an asynchronous processing flow. After the upload API returns the file ID, query the file status. You can reference the custom voice only after `status` changes to `active`. If processing fails, view the error details in the `error` parameter.
+
+The preprocessing rules for general files are as follows:
 
 * Video files: By default, frames are extracted at a rate of 1 frame per second. You can set a custom frame rate with the **preprocess_configs.video.fps** parameter. For long videos with little visual change, you can set a lower FPS value. If you need to capture visual changes in detail, you can set a higher FPS value. You can also use `min_frame_tokens`, `max_frame_tokens`, and `max_video_tokens` to control the compression strategy for individual frames and the overall video information retention strategy. After file preprocessing, using the File ID in the Responses API can reduce inference latency.
 
@@ -816,7 +1156,7 @@ When you upload files by using the Files API, the API preprocesses the files bas
 
 ### Preprocessing timeout limit
 
-The timeout limit for file preprocessing by using the Files API is 5 minutes. Timeouts are usually affected by factors such as video duration, number of PDF pages, pixels per page, pixels per frame, and audio duration.
+The preprocessing timeout limit for video and PDF files is 5 minutes. Factors such as video duration, or the page count or page size of PDF files may cause preprocessing timeouts.
 
 **Timeout solutions**:
 
@@ -838,14 +1178,17 @@ ffmpeg -i input.mp4 \
 
 ### File types
 
-The Files API supports multiple file types, as described below.
+The following table lists the file types supported for general files (`purpose` is `user_data`) and voice registration files (`purpose` is `voice`).
 
 |File types |File format |MIME type |
 |---|---|---|
-|Image |.jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.ico,.icns,.sgi,.jp2,.heic,.heif |`image/jpeg`, `image/png`, `image/gif`, `image/webp`, `image/bmp`, `image/tiff`, `image/x-icon`, `image/x-icns`, `image/sgi`, `image/jp2`, `image/heic`, `image/heic` |
-|Video |.mp4,.avi,.mov |`video/mp4`, `video/x-msvideo`, `video/quicktime` |
-|Document |.pdf |`application/pdf` |
-|Audio |.mp3,.wav,.aac,.m4a |`audio/mpeg`, `audio/wav`, `audio/aac`, `audio/x-m4a` |
+|Image |`.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.bmp`, `.tiff`, `.ico`, `.icns`, `.sgi`, `.jp2`, `.heic`, `.heif` |`image/jpeg`, `image/png`, `image/gif`, `image/webp`, `image/bmp`, `image/tiff`, `image/x-icon`, `image/x-icns`, `image/sgi`, `image/jp2`, `image/heic`, `image/heif` |
+|Video |`.mp4`, `.avi`, `.mov` |`video/mp4`, `video/x-msvideo`, `video/quicktime` |
+|Document |`.pdf` |`application/pdf` |
+|Audio (general) |`.mp3`, `.wav`, `.aac`, `.m4a` |`audio/mpeg`, `audio/wav`, `audio/aac`, `audio/x-m4a` |
+|Audio (voice registration) |`.mp3`, `.wav` |`audio/mpeg`, `audio/wav` |
+
+When `purpose` is `agent`, there are no restrictions on file formats.
 
 ## Manage files
 
@@ -853,12 +1196,14 @@ The Files API supports multiple file types, as described below.
 
 You can retrieve file information by file ID, such as file size, expiration time, MIME type, and file processing status. For details, see [Retrieve file](search-files-api.md).
 
-> After a file is uploaded successfully, the preprocessing is automatically triggered. After the API returns `file_id`, you can call the retrieve file API to query the file processing status. Only when `status` changes to `active` can you use `file_id` in the Responses API and Chat API for multimodal understanding.
+After the upload API returns a file ID, you can call the retrieve file API to query the file processing status. A file can be used only when `status` is `active`. When `status` is `failed`, check the error details in the `error` parameter.Voice registration files need to wait until asynchronous processing is complete. Agent files become `active` immediately after they are uploaded successfully.
 
 **Curl**
 
 ```Bash
-curl https://ark.ap-southeast.bytepluses.com/api/v3/files/file-20251119**** \
+# Replace <FILE_ID> with the ID returned by the file upload API.
+
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/files/<FILE_ID>" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
@@ -878,7 +1223,7 @@ client = Ark(
 
 # Retrieve file
 response = client.files.retrieve(
-    file_id="file-20251119****"
+    file_id="<FILE_ID>"
 )
 
 print(response)
@@ -904,7 +1249,7 @@ func main() {
     )
     ctx := context.Background()
 
-    fileInfo, err := client.RetrieveFile(ctx, "file-20251119****")
+    fileInfo, err := client.RetrieveFile(ctx, "<FILE_ID>")
     if err != nil {
         fmt.Printf("get file status error: %v", err)
         return
@@ -930,7 +1275,7 @@ public class demo {
                 .build();
 
         // Retrieve the file metadata.
-        FileObject fileMeta = service.retrieveFile("file-20251119****");
+        FileObject fileMeta = service.retrieveFile("<FILE_ID>");
         System.out.println("Retrieve File:" + fileMeta);
 
         service.shutdownExecutor();
@@ -952,7 +1297,7 @@ client = OpenAI(
 )
 
 response = client.files.retrieve(
-    file_id="file-20251119****"
+    file_id="<FILE_ID>"
 )
 
 print(response)
@@ -1065,14 +1410,16 @@ The Delete file API deletes a file by file ID and removes it from the storage sp
 
 If you have frequent storage needs, you can manage storage space as follows. For details of storage limits, see [File storage limits](file-api.md#d75377d6).
 
-* Shorten file storage duration: Successfully uploaded files are stored for 7 days by default. You can customize the storage validity period by using the **expire_at** parameter. The value range is 1 to 30 days. Files are automatically deleted after the storage validity period expires. For parameter settings, see [Upload file](upload-files-api.md).
+* Shorten file storage duration: Successfully uploaded files are stored for 7 days by default. You can customize the storage validity period by using the `expire_at` parameter. The value range is 1 to 30 days. Files are automatically deleted after expiration.Voice registration files are permanently valid when `expire_at` is set to `-1`, and can be manually deleted by calling the delete file API.For parameter settings, see [Upload file](upload-files-api.md).
 
 * Manually call the delete API to clean up inactive files: Delete uploaded files through the Files API. The following is an example.
 
    **Curl**
 
 ```Bash
-   curl https://ark.ap-southeast.bytepluses.com/api/v3/files/file-20251014**** \
+   # Replace <FILE_ID> with the ID returned by the file upload API.
+   
+   curl "https://ark.ap-southeast.bytepluses.com/api/v3/files/<FILE_ID>" \
      -X DELETE \
      -H "Authorization: Bearer $ARK_API_KEY"
    ```
@@ -1093,7 +1440,7 @@ If you have frequent storage needs, you can manage storage space as follows. For
    if __name__ == "__main__":
        try:
            response = client.files.delete(
-               file_id="file-20251014****"
+               file_id="<FILE_ID>"
            )
            print(response)
        except Exception as e:
@@ -1120,7 +1467,7 @@ If you have frequent storage needs, you can manage storage space as follows. For
        )
        ctx := context.Background()
    
-       fileInfo, err := client.DeleteFile(ctx, "file-20251014****")
+       fileInfo, err := client.DeleteFile(ctx, "<FILE_ID>")
        if err != nil {
            fmt.Printf("delete file error: %v", err)
            return
@@ -1145,7 +1492,7 @@ If you have frequent storage needs, you can manage storage space as follows. For
                    .build();
    
            // Delete the file.
-           FileDeleted deleteFile = service.deleteFile("file-20251014****");
+           FileDeleted deleteFile = service.deleteFile("<FILE_ID>");
            System.out.println("Delete File:" + deleteFile);
    
            service.shutdownExecutor();
@@ -1169,7 +1516,7 @@ If you have frequent storage needs, you can manage storage space as follows. For
    if __name__ == "__main__":
        try:
            response = client.files.delete(
-               file_id="file-20251014****"
+               file_id="<FILE_ID>"
            )
            print(response)
        except Exception as e:
@@ -1557,7 +1904,7 @@ File upload, file management, and other capabilities provided by the Files API d
 
 Billing information for uploaded files varies by storage location as follows:
 
-* Files stored in the default storage space managed by ModelArk: Each account has 20 GB of free storage. If this limit is exceeded, you cannot upload files. Delete files to free up storage space before uploading more files.
+* Files stored in the default storage space managed by the ModelArk platform: Each account is provided with 20 GB of free storage, shared across projects. Permanently valid voice registration files also count toward this quota and continue to occupy storage space until they are deleted. After the quota is exceeded, you cannot upload files. You can continue uploading after you delete files to free up storage space.
 
 * Files stored in a user\-specified BytePlus TOS bucket: Fees are incurred for storage, traffic, requests, data retrieval, and other items. For detailed billing rules, see [Object hosting](https://docs.byteplus.com/en/docs/tos/Object_hosting#Mv2UN2Bn).
 

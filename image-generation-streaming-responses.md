@@ -90,7 +90,7 @@ image_generation.completed response example
 ```Plain Text
 {
   "type": "image_generation.completed",
-  "model": "seedream-5-0-260128",
+  "model": "dola-seedream-5-0-pro-260628",
   "created": 1589478378,
   "usage": {
     "generated_images": 2,
@@ -153,7 +153,7 @@ image_generation.partial_failed response example
 ```Plain Text
 {
   "type": "image_generation.partial_failed",
-  "model": "seedream-5-0-260128",
+  "model": "dola-seedream-5-0-pro-260628",
   "created": 1589478378,
   "image_index": 2,
   "error": {
@@ -216,7 +216,7 @@ image_generation.partial_succeeded response example
 ```Plain Text
 {
   "type": "image_generation.partial_succeeded",
-  "model": "seedream-5-0-260128",
+  "model": "dola-seedream-5-0-pro-260628",
   "created": 1589478378,
   "image_index": 0,
   "url": "https://...",

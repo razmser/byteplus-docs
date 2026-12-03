@@ -978,7 +978,7 @@ If the value is positive, new tokens are penalized based on their frequency of o
 
 > **Note**
 
-* > Seed 2.0 and later series, and Deepseek V4.1 Flash do not support this parameter.
+* > Seed 2.0 and later series, Deepseek V4.1 Flash, and GLM 5.4 do not support this parameter.
 
 * > Deepseek V4 Pro and Deepseek V4 Flash also do not support this parameter in reasoning mode.
 
@@ -1054,7 +1054,7 @@ If the value is positive, new tokens are penalized based on whether they have ap
 
 > **Note**
 
-* > Seed 2.0 and later series, and Deepseek V4.1 Flash do not support this parameter.
+* > Seed 2.0 and later series, Deepseek V4.1 Flash, and GLM 5.4 do not support this parameter.
 
 * > Deepseek V4 Pro and Deepseek V4 Flash also do not support this parameter in reasoning mode.
 
@@ -1370,7 +1370,7 @@ It is generally recommended to adjust either `temperature` or `top_p`, while mod
 
 * > For the `seed-2-0-pro-260328` model, the top_p parameter is fixed as `0.95`, and manually specified parameter values are ignored.
 
-* > For the `glm-5-3-flash-260828` model, the default value is `0.95`.
+* > For the `glm-5-4-261123` and `glm-5-3-flash-260828` models, the default value is `0.95`.
 
 * > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, and `deepseek-v4-1-flash-economy-261017` models, the rules for `top_p` parameter values are as follows:
 
@@ -1930,7 +1930,7 @@ Token usage of this request.
 
 Default behavior:
 
-* Some models return the token usage information for this request by default before the output ends. Applicable models: `glm-5-3-flash-260828`, `glm-5-2-260617`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-pro-ga-260813`, and `deepseek-v4-flash-ga-260731`. Among them, `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-economy-261017` return the token usage information for this request by default in the chunk that contains `finish_reason`.
+* Some models return the token usage information for this request by default before the output ends. Applicable models: `glm-5-4-261123`, `glm-5-3-flash-260828`, `glm-5-2-260617`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-pro-ga-260813`, and `deepseek-v4-flash-ga-260731`. Among them, `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-economy-261017` return the token usage information for this request by default in the chunk that contains `finish_reason`.
 
 * Other models: By default, token usage information is not calculated, and the return value is `null`. If you need to count token usage, set `stream_options.include_usage` to `true`.
 

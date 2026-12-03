@@ -1,6 +1,6 @@
 # Model list
 
-ModelArk provides models for text and code, video, image, 3D, and embedding workloads. Compare the capabilities and limits in each section to select a model.
+ModelArk provides models for text and code, video, image, audio, 3D, and embedding workloads. Compare the capabilities and limits in each section to select a model.
 
 ## Featured models
 
@@ -70,7 +70,8 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 ||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |No |No |Yes |
 ||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |No |No |No |
 ||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |No |No |No |
-|Z.ai |[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |No |No |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |No |Yes |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |No |No |
 ||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |No |No |Yes |
 
 ### Limits
@@ -91,7 +92,8 @@ The default output is 4K for all models unless otherwise specified. Max output i
 ||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |1024K |1024K |384K |128K |0.5K |1000K |
 ||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |1024K |1024K |384K |128K |15K |1500K |
 ||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |1024K |1024K |384K |128K |15K |1500K |
-|Z.ai |[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |1024K |1024K |128K |128K |0.5K |1000K |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |1024K |1024K |128K |128K |3K |3000K |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |1024K |1024K |128K |128K |0.5K |1000K |
 ||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |1024K |1024K |128K |128K |0.5K |1000K |
 
 ### Tool use
@@ -112,7 +114,8 @@ Tutorials: [Function call](function-calling.md) | [Cloud-deployed MCP / remote M
 ||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |Yes |
 ||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |Yes |
 ||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |Yes |
-|Z.ai |[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |
 ||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |Yes |
 
 ### Context caching
@@ -140,7 +143,8 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 ||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |Yes |No |No |Yes |
 ||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |No |No |No |Yes |
 ||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |No |No |No |Yes |
-|Z.ai |[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |Yes |No |Yes |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |Yes |No |Yes |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |Yes |No |Yes |
 ||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |Yes |No |No |Yes |
 
 ## Video generation
@@ -213,6 +217,37 @@ API documentation: [Generate images](image-generation-api.md)
 |[seedream-5-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0)<br><br>Also supports `seedream-5-0-lite-260128` |500 |
 |[seedream-4-5-251128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |500 |
 |[seedream-4-0-250828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |500 |
+
+## Audio generation
+
+Tutorials: [Seed Audio 1.5 tutorial](seed-audio-1-5.md) | [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
+
+API documentation: [Audio generation API](generate-audio-api.md)
+
+### Capabilities
+
+|Model ID |Input |Tasks |Output |
+|---|---|---|---|
+|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |* Video<br><br>* Image<br><br>* Audio<br><br>* Text |* Text\-to\-audio<br><br>* Multimodal reference\-to\-audio<br><br>* Audio track separation<br><br>* Video translation and dubbing |* Audio<br><br>* Video |
+
+Input and output combinations depend on the task. See the audio generation API for supported combinations.
+
+### Output
+
+|Model ID |Audio format |Sample rates (kHz) |Default sample rate (kHz) |Subtitle formats |
+|---|---|---|---|---|
+|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |.mp3 |8, 16, 24, 32, 44.1, 48 |44.1 |* .srt<br><br>* .jsonl |
+||.wav |8, 16, 24, 32, 44.1, 48 |44.1 ||
+||.pcm |8, 16, 24, 32, 44.1, 48 |44.1 ||
+||.ogg (Opus) |48 (fixed) |48 ||
+
+Subtitle output is optional for text\-to\-audio, multimodal reference\-to\-audio, and video translation and dubbing. Audio track separation does not support subtitle output.
+
+### Limits
+
+|Model ID |Max RPM |Max Concurrency |Maximum output duration |
+|---|---|---|---|
+|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |120 |5 |* Audio: 6 min<br><br>* Video (optional): 6 min |
 
 ## 3D generation
 

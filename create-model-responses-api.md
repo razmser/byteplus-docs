@@ -1636,7 +1636,7 @@ Nucleus sampling probability threshold. The model only considers tokens whose cu
 
 * > For the `seed-2-0-pro-260328` model, the top_p parameter is fixed as `0.95`, and manually specified parameter values are ignored.
 
-* > For the `glm-5-3-flash-260828` model, the default value is 0.95.
+* > For the `glm-5-4-261123` and `glm-5-3-flash-260828` models, the default value is 0.95.
 
 * > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, and `deepseek-v4-1-flash-economy-261017` models, the rules for `top_p` parameter values are as follows:
 

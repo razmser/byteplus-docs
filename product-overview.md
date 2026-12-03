@@ -198,11 +198,11 @@ Accepts videos and replies based on video information
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/web-search.svg)
+![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/audio-generation.svg)
 
-Web search
+Audio generation
 
-Obtains real\-time knowledge via internet
+Generates complete audio from multimodal references
 
 **Card**
 
@@ -211,6 +211,14 @@ Obtains real\-time knowledge via internet
 Document understanding
 
 Accepts PDFs and replies based on document information
+
+**Card**
+
+![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/web-search.svg)
+
+Web search
+
+Obtains real\-time knowledge via internet
 
 **Card**
 

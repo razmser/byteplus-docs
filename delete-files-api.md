@@ -22,7 +22,9 @@ The ID of the file to delete. You can obtain it from the `id` parameter returned
 
 > **Note**
 
-> Files cannot be restored after deletion. Make sure the file is no longer referenced by inference tasks before deleting it.
+* > Files cannot be restored after deletion. Make sure the file is no longer referenced by inference tasks before deleting it.
+
+* > After a voice registration file is deleted, the corresponding file ID becomes invalid, and subsequent generation requests that reference the voice by using `file://<FILE_ID>` will return an error. Permanent voice files with `expire_at` set to `-1` can be deleted through this API to free up storage space.
 
 ## Response parameters
 

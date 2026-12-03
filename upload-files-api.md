@@ -2,7 +2,7 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/files`
 
-Upload files to ModelArk as input for subsequent model calls, such as images, videos, and documents. Files expire and are deleted after a certain period of time.
+Upload files to ModelArk as input for subsequent model calls, such as images, videos, and documents.
 
 ## Authentication
 
@@ -18,7 +18,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 **file** `file`  |  Uploaded file
 
-The file to upload. It must be a binary file. For specific limits, see the Files API tutorial.
+The file to upload. It must be a binary file. For specific limits, see [File storage limits](file-api.md#d75377d6).
 
 > **Note**
 
@@ -28,9 +28,23 @@ The file to upload. It must be a binary file. For specific limits, see the Files
 
 The file purpose.
 
-* `user_data`: A file that can be used for any purpose flexibly.
+* `user_data`: General\-purpose file, used for model inference input, file reuse, and similar scenarios.
 
-* `agent`: Files used by agents.
+* `agent`: Agent scenario file, used for Managed Agents sessions or agent\-related workflows.
+
+* `voice`: Voice registration file, used to register a custom voice and reference the voice in generation requests for Seed Audio series models.
+
+**model** `string`  |  Model ID
+
+When `purpose` is `voice`, this parameter is required. You can pass the model ID of the voice registration model or the corresponding endpoint ID. Currently supported voice registration model: `dola-seed-audio-1-5-261128`.
+
+When `purpose` is set to any other value, do not pass this parameter. Otherwise, the request returns HTTP 400.
+
+**description** `string`  |  Description of the file
+
+Description of the file.
+
+**Value range**: Up to 500 characters.
 
 **url** `string`  |  File URL
 
@@ -46,15 +60,19 @@ File URL. The following two URL types are supported:
 
 * > When passing a TOS URI, you must store the file in a BytePlus TOS bucket. In this case, `tos.bucket` and `tos.prefix` are required parameters.
 
+* > When `purpose` is `voice`, do not pass a `tos://` URI through `url`. Otherwise, the request returns HTTP 400.
+
 **tos** `object`  |  TOS storage configuration
 
 The TOS information where the file is stored. TOS is BytePlus Object Storage. After this parameter is configured, uploaded files are stored in the user\-specified BytePlus TOS bucket, instead of the default storage space of ModelArk.
 
+* If the `tos` parameter is not passed: The file is stored in the default managed storage space of ModelArk. Except for voice registration files, a single file can be up to 512 MB. Historical files already stored in the managed storage space of ModelArk are not automatically migrated to other storage locations.
+
+* If the `tos` parameter is passed: The file is stored in the user\-specified BytePlus TOS bucket. Video files can be up to 2 GB, and other file types can be up to 512 MB. For supported formats, see [File types](file-api.md#81920512). Files that are authorized to be stored in user\-specified TOS buckets cannot be deleted or modified on the TOS console. To delete files, call the Files API. See [Delete files](delete-files-api.md) for more information.
+
 > **Note**
 
-> If the `tos` parameter is not passed: The file is stored in the default storage space managed by ModelArk, with a maximum size of 512 MB per file. Historical files already stored in the managed storage space of ModelArk are not automatically migrated to other storage locations.
-
-* > If the `tos` parameter is passed: The file is stored in the user\-specified BytePlus TOS bucket. Video files can be up to 2 GB, and other file types can be up to 512 MB. For supported formats, see [File types](file-api.md#81920512). Files that are authorized to be stored in user\-specified TOS buckets cannot be deleted or modified on the TOS console. To delete files, call the Files API. See [Delete files](delete-files-api.md) for more information.
+> When `purpose` is `voice`, the file can only be stored in the default storage space managed by ModelArk, and the `tos` parameter is not supported. A single file can be up to 15 MB. For other limits, see [File storage limits](file-api.md#d75377d6).
 
 **bucket** `string`  |  Bucket name
 
@@ -71,6 +89,10 @@ The prefix path where the file is stored in the target TOS bucket. Enter a relat
 **preprocess_configs** `object`  |  Preprocessing configuration
 
 Used to set preprocessing rules for different file types.
+
+> **Note**
+
+> When `purpose` is `voice`, this parameter and its child parameters are not supported.
 
 **video** `object`  |  Video preprocessing configuration
 
@@ -148,11 +170,13 @@ The minimum number of frames to sample, used to ensure that short videos have en
 
 **expire_at** `integer`  |  File expiration time
 
-Set the storage validity period. You must pass a UTC Unix timestamp (unit: seconds). Retained for at least 1 day and at most 30 days. If this parameter is not passed, files are retained for 7 days by default (current time + 604800).
+Set the storage validity period. You must pass a UTC Unix timestamp (unit: seconds).
+
+**Value range**: `[current time + 86400, current time + 2592000]`, meaning the file is retained for at least 1 day and at most 30 days. If this parameter is not passed, files are retained for 7 days by default (current time + 604800).
 
 > **Note**
 
-> Value range: `[current time + 86400, current time + 2592000]`, meaning the file is retained for at least 1 day and at most 30 days. If this parameter is not passed, files are retained for 7 days by default (current time + 604800).
+> When `purpose` is `voice`, you can set this parameter to `-1` to make the file permanently valid. You can call [Delete file](delete-files-api.md) to delete files at any time.
 
 ## Response parameters
 
@@ -168,9 +192,19 @@ The unique identifier of the file.
 
 The file purpose.
 
-* `user_data`: A file that can be used for any purpose flexibly.
+* `user_data`: General\-purpose file, used for model inference input, file reuse, and similar scenarios.
 
-* `agent`: Files used by agents.
+* `agent`: Agent scenario file, used for Managed Agents sessions or agent\-related workflows.
+
+* `voice`: Voice registration file, used to register a custom voice and reference the voice in generation requests for Seed Audio series models.
+
+**model** `string`  |  Model ID
+
+The ID of the model used for voice registration. This parameter is returned only when `purpose` is `voice`.
+
+**description** `string`  |  File description
+
+Description of the file. This parameter is returned if a non\-empty `description` is passed during upload; it is not returned if `description` is omitted or an empty string is passed.
 
 **scope** `object`  |  Information about the scope to which the file belongs
 
@@ -190,7 +224,7 @@ The scope ID, which returns the corresponding session ID.
 
 **filename** `string`  |  Filename
 
-Filename.
+Original name of the uploaded file.
 
 **tos** `object`  |  The TOS information where the file is stored
 
@@ -212,6 +246,10 @@ The path information of the file in TOS.
 
 The file size in bytes.
 
+**mime_type** `string`  |  MIME type
+
+The MIME type of the file, such as `application/pdf`.
+
 **created_at** `integer`  |  Creation time
 
 The Unix timestamp (in seconds) when the file was uploaded in this request.
@@ -220,9 +258,7 @@ The Unix timestamp (in seconds) when the file was uploaded in this request.
 
 The Unix timestamp (in seconds) of the file expiration time.
 
-**mime_type** `string`  |  MIME type
-
-The MIME type of the file, such as `application/pdf`.
+For voice registration files whose `expire_at` is set to `-1` during upload, this parameter returns `-1`, indicating that the file is permanently valid.
 
 **status** `string`  |  The file processing status
 
@@ -233,20 +269,6 @@ The file processing status.
 * `active`: The file has been processed and can be used.
 
 * `failed`: The file upload failed. See the `error` parameter for error details.
-
-**download_url** `string`  |  Download URL
-
-A temporary presigned URL generated by the server for downloading the original uploaded file.
-
-* When `purpose` is `agent`, `download_url` is returned by default.
-
-* `download_url` is valid for 24 hours and can be used for up to 100 downloads.
-
-* The validity period of `download_url` is independent of the file storage validity period `expire_at`. Even if the file is still within its storage validity period, `download_url` may become unavailable because the link has expired or the download limit has been reached.
-
-> **Note**
-
-> This URL contains temporary access credentials. Provide it only to authorized users, and avoid writing it to logs, caching it long term, or sharing it publicly.
 
 **error** `object`  |  Error information
 
@@ -263,6 +285,32 @@ Error code.
 `error.message`
 
 Error description.
+
+**param** `string`  |  Error parameter
+
+`error.param`
+
+Name of the request parameter that triggered the error (if any).
+
+**type** `string`  |  Error type
+
+`error.type`
+
+Error type identifier.
+
+**download_url** `string`  |  Download URL
+
+A temporary presigned URL generated by the server for downloading the original uploaded file.
+
+* When `purpose` is `agent`, `download_url` is returned by default.
+
+* `download_url` is valid for 24 hours and can be used for up to 100 downloads.
+
+* The validity period of `download_url` is independent of the file storage validity period `expire_at`. Even if the file is still within its storage validity period, `download_url` may become unavailable because the link has expired or the download limit has been reached.
+
+> **Note**
+
+> This URL contains temporary access credentials. Provide it only to authorized users, and avoid writing it to logs, caching it long term, or sharing it publicly.
 
 **preprocess_configs** `object`  |  Preprocessing configuration
 

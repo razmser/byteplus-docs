@@ -430,187 +430,6 @@ for item in response.output:
 
 * [Files API tutorial](file-api.md): APIs for passing images, videos, and documents.
 
-## Image generation
-
-Pass images and text to the model for the following use cases and tasks:
-
-* Image generation for ads, posters, image sets, and more;
-
-* Image editing, such as adding or modifying elements and changing colors;
-
-* Style switching, such as oil painting and ink wash.
-
-|Prompt |Output preview |
-|---|---|
-|A vibrant close\-up editorial portrait, with a model with a piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on the eyes, shallow depth of field, in the aesthetic style of a Vogue magazine cover, shot on medium format, with dramatic studio lighting. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/00fb66006eb84b16965b620b6e1f2d78~tplv-goo7wpa0wc-image.image) |
-
-**Python**
-
-```Python
-import os
-# Install SDK:  python -m pip install --upgrade arkruntime
-from arkruntime import Ark
-
-client = Ark(
-    # The base URL for model invocation
-    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
-    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
-    api_key=os.getenv('ARK_API_KEY'),
-)
-
-imagesResponse = client.images.generate(
-    # Replace with Model ID
-    model="dola-seedream-5-5-261028",
-    prompt="Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.",
-    size="2K",
-    output_format="png",
-    response_format="url",
-    watermark=True
-)
-
-print(imagesResponse.data[0].url)
-```
-
-**Curl**
-
-```Bash
-curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $ARK_API_KEY" \
-  -d '{
-    "model": "dola-seedream-5-5-261028",
-    "prompt": "Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.",
-    "size": "2K",
-    "output_format":"png",
-    "watermark": true
-  }'
-```
-
-* Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
-
-**Java**
-
-```Java
-package com.ark.sample;
-
-
-import com.volcengine.ark.runtime.models.images.*;
-import com.volcengine.ark.runtime.service.ArkService;
-import okhttp3.ConnectionPool;
-import okhttp3.Dispatcher;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-
-public class ImageGenerationsExample {
-    public static void main(String[] args) {
-        // Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
-        String apiKey = System.getenv("ARK_API_KEY");
-        ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
-        Dispatcher dispatcher = new Dispatcher();
-        ArkService service = ArkService.builder()
-                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
-                // The base URL for model invocation
-                .dispatcher(dispatcher)
-                .connectionPool(connectionPool)
-                .apiKey(apiKey)
-                .build();
-
-        CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
-                .model("dola-seedream-5-5-261028") // Replace with Model ID
-                .prompt("Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.")
-
-                .size("2K")
-                .outputFormat(OutputFormat.PNG)
-                .responseFormat(ResponseFormat.URL)
-                .watermark(true)
-                .build();
-        ImageGenerationResponse imagesResponse = service.generateImages(generateRequest);
-        System.out.println(imagesResponse.getData().get(0).getUrl());
-
-        service.shutdownExecutor();
-    }
-}
-```
-
-**Go**
-
-```Go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-
-    "github.com/volcengine/ark-runtime-go/arkruntime"
-    model "github.com/volcengine/ark-runtime-go/arkruntime/model/images"
-)
-
-func main() {
-    client := arkruntime.NewClientWithApiKey(
-        // Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
-        os.Getenv("ARK_API_KEY"),
-        // The base URL for model invocation
-        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
-    )
-    ctx := context.Background()
-    outputFormat := model.OutputFormatPNG
-
-
-    generateReq := &model.CreateImageGenerationRequest{
-       Model:          "dola-seedream-5-5-261028", // Replace with Model ID
-       Prompt:         model.NewOptString("Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting."),
-
-       Size:           model.NewOptString("2K"),
-       OutputFormat: model.NewOptOutputFormat(outputFormat),
-       ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
-       Watermark:      model.NewOptBool(true),
-    }
-
-    imagesResponse, err := client.GenerateImages(ctx, generateReq)
-    if err != nil {
-       fmt.Printf("generate images error: %v\n", err)
-       return
-    }
-
-    fmt.Printf("%s\n", imagesResponse.Data[0].URL.Or(""))
-}
-```
-
-**OpenAI**
-
-```Python
-import os
-from openai import OpenAI
-
-client = OpenAI(
-    # The base URL for model invocation
-    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
-    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
-    api_key=os.getenv('ARK_API_KEY'),
-)
-
-imagesResponse = client.images.generate(
-    # Replace with Model ID
-    model="dola-seedream-5-5-261028",
-    prompt="Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.",
-    size="2K",
-    output_format="png",
-    response_format="url",
-    extra_body={
-        "watermark": True,
-    },
-)
-
-print(imagesResponse.data[0].url)
-```
-
-* [Image generation tutorial](image-generation-tutorial.md): Learn about image generation model capabilities and how to call them through the API.
-
-* [Seedream 4.0-4.5 prompt guide](seedream-4-0-5-0-prompt-guide.md): Learn how to write prompts when using image generation models.
-
 ## Video generation
 
 Quickly generate high\-quality video content in diverse styles from text descriptions, image assets, and video assets.
@@ -825,6 +644,228 @@ func main() {
 * [Video generation tutorial](video-generation-tutorial.md): Learn how to use the model's video generation capabilities, including text\-to\-video, first\-and\-last\-frame\-to\-video, and first\-frame\-to\-video.
 
 * [Dreamina Seedance 2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts when using video generation models.
+
+## Image generation
+
+Pass images and text to the model for the following use cases and tasks:
+
+* Image generation for ads, posters, image sets, and more;
+
+* Image editing, such as adding or modifying elements and changing colors;
+
+* Style switching, such as oil painting and ink wash.
+
+|Prompt |Output preview |
+|---|---|
+|A vibrant close\-up editorial portrait, with a model with a piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on the eyes, shallow depth of field, in the aesthetic style of a Vogue magazine cover, shot on medium format, with dramatic studio lighting. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/00fb66006eb84b16965b620b6e1f2d78~tplv-goo7wpa0wc-image.image) |
+
+**Python**
+
+```Python
+import os
+# Install SDK:  python -m pip install --upgrade arkruntime
+from arkruntime import Ark
+
+client = Ark(
+    # The base URL for model invocation
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
+    api_key=os.getenv('ARK_API_KEY'),
+)
+
+imagesResponse = client.images.generate(
+    # Replace with Model ID
+    model="dola-seedream-5-5-261028",
+    prompt="Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.",
+    size="2K",
+    output_format="png",
+    response_format="url",
+    watermark=True
+)
+
+print(imagesResponse.data[0].url)
+```
+
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
+    "model": "dola-seedream-5-5-261028",
+    "prompt": "Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.",
+    "size": "2K",
+    "output_format":"png",
+    "watermark": true
+  }'
+```
+
+* Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+
+**Java**
+
+```Java
+package com.ark.sample;
+
+
+import com.volcengine.ark.runtime.models.images.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import okhttp3.ConnectionPool;
+import okhttp3.Dispatcher;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+public class ImageGenerationsExample {
+    public static void main(String[] args) {
+        // Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
+        String apiKey = System.getenv("ARK_API_KEY");
+        ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
+        Dispatcher dispatcher = new Dispatcher();
+        ArkService service = ArkService.builder()
+                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                // The base URL for model invocation
+                .dispatcher(dispatcher)
+                .connectionPool(connectionPool)
+                .apiKey(apiKey)
+                .build();
+
+        CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
+                .model("dola-seedream-5-5-261028") // Replace with Model ID
+                .prompt("Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.")
+
+                .size("2K")
+                .outputFormat(OutputFormat.PNG)
+                .responseFormat(ResponseFormat.URL)
+                .watermark(true)
+                .build();
+        ImageGenerationResponse imagesResponse = service.generateImages(generateRequest);
+        System.out.println(imagesResponse.getData().get(0).getUrl());
+
+        service.shutdownExecutor();
+    }
+}
+```
+
+**Go**
+
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    model "github.com/volcengine/ark-runtime-go/arkruntime/model/images"
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        // Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
+        os.Getenv("ARK_API_KEY"),
+        // The base URL for model invocation
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+    outputFormat := model.OutputFormatPNG
+
+
+    generateReq := &model.CreateImageGenerationRequest{
+       Model:          "dola-seedream-5-5-261028", // Replace with Model ID
+       Prompt:         model.NewOptString("Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting."),
+
+       Size:           model.NewOptString("2K"),
+       OutputFormat: model.NewOptOutputFormat(outputFormat),
+       ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
+       Watermark:      model.NewOptBool(true),
+    }
+
+    imagesResponse, err := client.GenerateImages(ctx, generateReq)
+    if err != nil {
+       fmt.Printf("generate images error: %v\n", err)
+       return
+    }
+
+    fmt.Printf("%s\n", imagesResponse.Data[0].URL.Or(""))
+}
+```
+
+**OpenAI**
+
+```Python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    # The base URL for model invocation
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
+    api_key=os.getenv('ARK_API_KEY'),
+)
+
+imagesResponse = client.images.generate(
+    # Replace with Model ID
+    model="dola-seedream-5-5-261028",
+    prompt="Vibrant close-up editorial portrait, model with piercing gaze, wearing a sculptural hat, rich color blocking, sharp focus on eyes, shallow depth of field, Vogue magazine cover aesthetic, shot on medium format, dramatic studio lighting.",
+    size="2K",
+    output_format="png",
+    response_format="url",
+    extra_body={
+        "watermark": True,
+    },
+)
+
+print(imagesResponse.data[0].url)
+```
+
+* [Image generation tutorial](image-generation-tutorial.md): Learn about image generation model capabilities and how to call them through the API.
+
+* [Seedream 4.0-4.5 prompt guide](seedream-4-0-5-0-prompt-guide.md): Learn how to write prompts when using image generation models.
+
+## Audio generation
+
+Audio generation models support text\-to\-audio and multimodal reference\-to\-audio. They can generate complete audio with voices, ambience, sound effects, and music from text, image, audio, or video inputs. They also support audio track separation and video translation and dubbing.
+
+|Input: Text |Output: Audio |
+|---|---|
+|A male stand\-up comedian speaks in American English... (See the code below for the full prompt.) |[English text-to-audio example](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-t2a-bp.wav)<br> |
+
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
+    "model": "dola-seed-audio-1-5-261128",
+    "content": [
+      {
+        "type": "text",
+        "text": "A male stand-up comedian in his late twenties or early thirties, a native speaker of American English, has a solid mid-range voice with a faintly husky texture. He sounds self-assured and relaxed. He begins with a small inhale, an even pace, and a cool upward lilt at the ends of phrases, thoughtful but unhurried: [1.4s:7.4s] \"It is such a weird stereotype to have associated with your ethnicity, right? That stereotype of, like, Asian parents wanting their kids to be doctors.\" He lowers his voice, speeds up slightly, and lets the words blur a little: [8.1s:8.4s] \"Right?\" He relaxes into a wry, resigned smile: [8.7s:11.4s] \"It is like such a weird thing to have on your race.\" He raises both pitch and volume, delivering the next line with clear beats and emphatic stress: [12.3s:14.8s] \"Like, what is it? Is that good? Is that bad?\" He returns to a natural volume and easy pace: [15.3s:19.0s] \"I thought it was like a good thing. Apparently, it is like worthy of mockery, right?\" Audience laughter follows. After a short pause, he continues with an emphatic, knowing tone: [20.2s:25.9s] \"Asian parents wanting their kids to be doctors. It is weird because it is true, right? I know because my parents were the same way.\" His pace quickens and his delivery becomes crisp and decisive: [26.6s:31.2s] \"They just wanted us to be doctors. It was like this obsession. They just wanted us to be doctors.\" He lowers his voice and slows down, turning sharp and conspiratorial: [31.8s:35.6s] \"And it is insidious as well, because when Asian parents want their kids to be doctors...\" He lands the punchline with dry irony: [36.3s:39.4s] \"helping people is like on the bottom of the list of reasons.\" Warm audience laughter and applause rise in the background."
+      }
+    ],
+    "output_format": "wav",
+    "audio_config": {
+      "sample_rate": 44100,
+      "speech_rate": 0,
+      "loudness_rate": 0,
+      "pitch_rate": 0
+    },
+    "include": [
+      "subtitles.srt",
+      "subtitles.jsonl"
+    ],
+    "watermark": true
+  }'
+```
+
+* [Seed Audio 1.5 tutorial](seed-audio-1-5.md): Learn about the audio generation model's capabilities and how to invoke it through the API.
+
+* [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md): Learn how to write audio generation prompts.
 
 ## Tool use
 

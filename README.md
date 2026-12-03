@@ -2,7 +2,7 @@
 
 Markdown mirror of [BytePlus ModelArk's documentation](https://docs.byteplus.com/en/docs/ModelArk/).
 
-Contains **431 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
+Contains **435 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -200,6 +200,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Inference free trial](free-inference-quota.md)
 - [Free Tokens Only mode](free-tokens-only-mode.md)
 - [Function call](function-calling.md)
+- [Audio generation API](generate-audio-api.md)
 - [Generate IP videos using copyrighted video generation templates](generate-copyright-video.md)
 - [Get package AFP quota](get-afp-usage-api.md)
 - [Get agent](get-agent-api.md)
@@ -302,6 +303,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Create message](messages-api.md)
 - [Count tokens for Messages requests](messages-count-tokens-api.md)
 - [Migrate to the official Ark SDK](migrate-ark-runtime-sdk.md)
+- [Migrate from Seed Audio 1.0 to 1.5](migrate-from-seed-audio-1-0.md)
 - [Model deprecations - 2025](model-deprecation-announcement-2025.md)
 - [Retiring model migration guide](model-deprecation-migration-guide.md)
 - [Model deprecations](model-deprecation-notice.md)
@@ -366,6 +368,8 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Schedule agent runs](schedule-agent-runs.md)
 - [Common SDK usage examples](sdk-common-examples.md)
 - [Retrieve file](search-files-api.md)
+- [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
+- [Seed Audio 1.5 tutorial](seed-audio-1-5.md)
 - [Seedance-1.0-pro&pro-fast prompt guide](seedance-1-0-pro-pro-fast.md)
 - [Seedance-1.5-pro prompt guide](seedance-1-5-pro.md)
 - [Limited-time discount campaign rules for Seedance models](seedance-2-0-mini-fast-limited-time-discount.md)

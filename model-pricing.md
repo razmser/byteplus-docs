@@ -32,7 +32,7 @@ Features and unit prices vary with model services. This topic introduces the bil
 
 |Provider |Model ID |Prompt length (K tokens) |Input |Cached input |Cache storage |Output |
 |---|---|---|---|---|---|---|
-|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |$0.5 |$0.1 |$0.0083 |$2.5 |
+|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |$0.50 |$0.10 |$0.0083 |$2.50 |
 ||`seed-2-0-lite-260428` |[0, 128] |$0.25 |$0.05 |$0.0083 |$2.00 |
 |||(128, 256] |$0.50 |$0.10 |$0.0083 |$4.00 |
 ||`seed-2-0-mini-260428` |[0, 128] |$0.10 |$0.02 |$0.0083 |$0.40 |
@@ -51,8 +51,9 @@ Features and unit prices vary with model services. This topic introduces the bil
 ||`deepseek-v4-flash-ga-260731` |Not applicable |$0.44 |$0.014 |$0.0083 |$1.32 |
 ||`deepseek-v4-pro-260425` |Not applicable |$1.32 |$0.044 |$0.0083 |$3.96 |
 ||`deepseek-v4-flash-260425` |Not applicable |$0.44 |$0.014 |$0.0083 |$1.32 |
-|Z.ai |`glm-5-3-flash-260828` |Not applicable |$0.15 |$0.03 |$0.0083 |$0.5 |
-||`glm-5-2-260617` |Not applicable |$1.4 |$0.26 |$0.0083 |$4.4 |
+|Z.ai |`glm-5-4-261123` |Not applicable |$1.40 |$0.26 |$0.0083 |$4.40 |
+||`glm-5-3-flash-260828` |Not applicable |$0.15 |$0.03 |$0.0083 |$0.50 |
+||`glm-5-2-260617` |Not applicable |$1.40 |$0.26 |$0.0083 |$4.40 |
 
 **Fast**
 
@@ -153,24 +154,24 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 |Model |Online inference |||Offline inference |
 |---|---|---|---|---|
 | |480p and 720p |1080p |4K | |
-|dreamina\-seedance\-2\-5\-flash\-261115 |$7.0 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-5\-260628 |$10.70 |$11.7 |$4.7 |Not supported |
-|dreamina\-seedance\-2\-0\-260128 |$7.0 |$7.7 |$4.0 |Not supported |
-|dreamina\-seedance\-2\-0\-fast\-260128 |$5.6 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-0\-mini\-260615 |$3.5 |Not supported |Not supported |Not supported |
-|seedance\-1\-0\-pro\-250528 |$2.5 |||$1.25 |
-|seedance\-1\-0\-pro\-fast\-251015 |$1 |||$0.5 |
+|dreamina\-seedance\-2\-5\-flash\-261115 |$7.00 |Not supported |Not supported |Not supported |
+|dreamina\-seedance\-2\-5\-260628 |$10.70 |$11.70 |$4.70 |Not supported |
+|dreamina\-seedance\-2\-0\-260128 |$7.00 |$7.70 |$4.00 |Not supported |
+|dreamina\-seedance\-2\-0\-fast\-260128 |$5.60 |Not supported |Not supported |Not supported |
+|dreamina\-seedance\-2\-0\-mini\-260615 |$3.50 |Not supported |Not supported |Not supported |
+|seedance\-1\-0\-pro\-250528 |$2.50 |||$1.25 |
+|seedance\-1\-0\-pro\-fast\-251015 |$1 |||$0.50 |
 
 **Input with video**
 
 |Model |Online inference |||Offline inference |
 |---|---|---|---|---|
 | |480p and 720p |1080p |4K | |
-|dreamina\-seedance\-2\-5\-flash\-261115 |$4.3 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-5\-260628 |$6.40 |$7.0 |$2.9 |Not supported |
-|dreamina\-seedance\-2\-0\-260128 |$4.3 |$4.7 |$2.4 |Not supported |
-|dreamina\-seedance\-2\-0\-fast\-260128 |$3.3 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-0\-mini\-260615 |$2.1 |Not supported |Not supported |Not supported |
+|dreamina\-seedance\-2\-5\-flash\-261115 |$4.30 |Not supported |Not supported |Not supported |
+|dreamina\-seedance\-2\-5\-260628 |$6.40 |$7.00 |$2.90 |Not supported |
+|dreamina\-seedance\-2\-0\-260128 |$4.30 |$4.70 |$2.40 |Not supported |
+|dreamina\-seedance\-2\-0\-fast\-260128 |$3.30 |Not supported |Not supported |Not supported |
+|dreamina\-seedance\-2\-0\-mini\-260615 |$2.10 |Not supported |Not supported |Not supported |
 
 ### Billing rules
 
@@ -329,6 +330,26 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 * In Seedream 5.5 and Seedream 5.0 pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.
 
 * For Seedream 5.0 lite, Seedream 4.5, and Seedream 4.0, sequential image generation is billed based on the actual number of generated images.
+
+## Audio generation models
+
+### Pricing
+
+|Model name |Task type |Output unit price (per minute) |
+|---|---|---|
+|dola\-seed\-audio\-1\-5 |Text\-to\-audio |$0.15 |
+||Multimodal reference\-to\-audio (input without video) |$0.15 |
+||Multimodal reference\-to\-audio (input with video) |$0.90 |
+||Video translation and dubbing |$0.60 |
+||Audio track separation |$0.05 |
+
+### Billing rules
+
+* Billable audio usage is based on `usage.duration_ms` in the response. This field represents the duration of the model's original audio output before speech\-rate adjustment. Adjusting `audio_config.speech_rate` in the API request does not affect the billable duration. For example, if the model originally generates one minute of audio and the request sets `audio_config.speech_rate` to `100` (approximately 2× speed), the returned audio is approximately 30 seconds long, but billing is still based on one minute.
+
+* Audio track separation is billed separately for each output track. A composite track counts as one output track, regardless of how many audio categories it contains.
+
+* Audio that is not successfully generated due to content moderation or similar reasons is not billed.
 
 ## 3D generation models
 
