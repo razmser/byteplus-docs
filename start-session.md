@@ -8,25 +8,37 @@ There are two ways to start a session:
 
 2. **Send initial events during creation**: Pass `initial_events` in the create request. After creation is complete, the server delivers the events in order and starts the agent, so you do not need to call the send event API again.
 
+When creating a session, both the agent and environment can reference existing resources, reference and override them, or be created inline (zero\-resource creation). The input methods for the agent and environment are independent of each other.
+
 ## Prerequisites
 
-Before you begin, make sure you have:
+Before you start, you need:
 
-* An API key configured as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey).
+* A preset policy with `ArkAgentDevAccess` or higher permissions. When permissions are isolated by project, you need `ArkGlobalInitAccess` and project\-level `ArkAgentDevAccess`. For details, see [Use IAM to manage permissions](use-iam-to-manage-permissions.md).
 
-* A created Agent. For details, see [Define an Agent](define-agent.md).
+* An API key. Configure it as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey). Sub\-accounts with only the `ArkAgentDevAccess` permission cannot create API keys or view API keys in plaintext. If you use this type of account, contact the account administrator to obtain an available API key.
 
-* A created Environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+* An agent. For details, see [Define an agent](define-agent.md).
 
-For the base URL and authentication used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
+* An environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+
+For details about the base URL and authentication method used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
 
 ## Create a session
 
-Creating a session requires two upstream resource IDs:
+When creating a session, you can choose from the following input methods for the agent and environment separately. The input methods for the agent and environment are independent of each other:
 
-* **Agent ID**: obtained after you create an agent with [Define an agent](define-agent.md), in a format such as `agent-20260701120000-xxxxx`.
+|Input method |Common scenarios |Description |
+|---|---|---|
+|Reference an existing agent and environment |Existing reusable agents and environments are available for standard session creation. |Direct use of existing resources without modifying the original resources |
+|Reference and override an agent and environment |A single task requires different models, system prompts, tools, or environment dependencies. |Existing resources as the base, with only this session's configuration modified and the original resources unchanged. |
+|Create an agent and environment inline |First\-time integration, dynamic agent creation, or no available resources. |Create a new agent and environment with this session. Deleting the session does not delete the newly created agent and environment. |
 
-* **Environment ID**: obtained after you create an environment with [Configure cloud environments](configure-cloud-environment.md), in a format such as `env-20260701120000-xxxxx`.
+An agent can reference the agent ID created by [Define an agent](define-agent.md), such as `agent-20260701120000-xxxxx`. You can specify the runtime environment in either of the following ways:
+
+* **Environment ID**: Pass the environment ID created after [configuring a cloud environment](configure-cloud-environment.md), such as `env-20260701120000-xxxxx`; or pass a platform built\-in environment ID, such as `env_preset_code-runner`, which you can view in the console. Both are passed through `environment_id` in the request body. When a user environment ID is passed, the corresponding environment is used. When a platform built\-in environment ID is passed, it is resolved as a built\-in environment, and the actual version and configuration are frozen.
+
+* **Standalone sandbox instance ID**: If you need to bind an existing standalone sandbox instance, pass it through `sandbox.sandbox_id` in the request body. In this case, you cannot also pass `environment_id` or `environment`. `resources` cannot contain the TOS type. TOS mounts are configured through `config_overrides.mounts` when you create an instance; `file` and `memory_store` resources can still be used. For details, see [Bind to a session](sandbox-instance-overview.md#bind-to-session) and [Configure instance-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
 
 ### Use the latest agent version (recommended for getting started)
 
@@ -83,6 +95,79 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions \
 ```
 
 After the version is locked, even if the agent releases a new version later, this session still runs with the behavior of `version: 1`. This lets you roll out a new version in canary stages without affecting the behavior consistency of existing sessions.
+
+## Create a session with zero resources (Optional)
+
+If your account does not yet have a reusable agent or environment, or if this call needs to create an agent and environment that can be reused long term, you can use zero\-resource creation: Submit the agent and environment creation configuration directly in the [Create session request](create-session-api.md).
+
+During inline creation, this request first creates the agent and environment, then creates the session, and returns the IDs of the newly created resources in `created_resources` in the response.
+
+The following example creates both an agent and an environment inline:
+
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent": {
+      "name": "repo-reviewer",
+      "model": {
+        "id": "<MODEL_ID>"
+      },
+      "system": "Review the repository and report correctness risks."
+    },
+    "environment": {
+      "name": "repo-review-runtime",
+      "config": {
+        "type": "cloud",
+        "networking": {
+          "type": "unrestricted"
+        }
+      }
+    }
+  }'
+```
+
+The key parameters in the response are as follows:
+
+```json
+{
+  "id": "sesn-20260715083012-xxxxx",
+  "type": "session",
+  "status": "idle",
+  "agent": {
+    "id": "agent-20260715083012-xxxxx",
+    "type": "agent",
+    "version": 1
+  },
+  "environment_id": "env-20260715083012-xxxxx",
+  "created_resources": {
+    "agent": {
+      "id": "agent-20260715083012-xxxxx",
+      "version": 1
+    },
+    "environment": {
+      "id": "env-20260715083012-xxxxx"
+    }
+  }
+}
+```
+
+Inline creation follows these rules:
+
+* **Do not pass reference parameters**: The inline\-created `agent` object contains only the creation configuration. Do not pass `id`, `version`, `agent_id`, `agent_version`, or any `type` parameter. The inline\-created `environment` object contains only `name` and `config`; you cannot also pass `environment_id`. If they are mixed, the request fails. The specific error code is subject to the server response.
+
+* **You can create only one type of resource**: Agents and environments can each be inline\-created, referenced, or overridden. When only one of them is created inline, `created_resources` returns only the child items that were actually created.
+
+* **Common optional parameters**: `name` and `model` are required; `system`, `tools`, `mcp_servers`, and `skills` are optional. If `tools` is omitted, the new agent enables the toolset `agent_toolset_20260701` by default. If `[]` is passed, no tools are enabled.
+
+* **Newly created agents and environments can be reused long term**: You can query them in the console, agent list, and environment list, and you can also use them to create other sessions. Deleting this session does not delete them.
+
+* **Failure handling**: If validation of parameters, permissions, quotas, or `initial_events` fails, no resources are created. If a failure occurs during creation, the server cleans up the resources created for this request. After a non\-empty `initial_events` is accepted and the agent loop starts, any subsequent runtime failure does not delete the created agent and environment.
+
+Inline creation can be combined with `initial_events` to create resources and submit a task in a single request.
 
 ## Send initial events during creation (Optional)
 

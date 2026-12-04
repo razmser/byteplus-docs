@@ -56,7 +56,7 @@ Used to identify the resource type of the response object, fixed as `skill`.
 
 **protection_enabled** `boolean`  |  Content protection switch
 
-Indicates whether content protection is enabled for the skill.`true` indicates that it is enabled, and `false` indicates that it is not enabled.
+Indicates whether content protection is enabled for the skill.`true` indicates that the protection is enabled: When a skill runs, the ModelArk platform injects protection instructions to reduce the risk of the skill content being output directly.`false` indicates that the protection is not enabled.
 
 **source** `string`  |  Source of the skill
 

@@ -402,6 +402,10 @@ The cloud environment template currently used by the environment.`base` means th
 
 Persistent storage location for agent artifacts.
 
+> **Tip**
+
+> If `tos` is omitted, agent artifacts are stored in ModelArk default storage. Files in the default storage are retained only temporarily; download them before the platform TTL expires. For long\-term retention, configure your own TOS bucket and manage the object lifecycle yourself.
+
 **bucket** `string`  |  TOS bucket
 
 `config.tos.bucket`
@@ -427,3 +431,11 @@ The custom business attributes of the environment, returned as string key\-value
 **scene** `string`  |  Scene tag
 
 The business scene that the environment belongs to. Options: `default`, `dreams`.
+
+**tag** `string`  |  Resource source
+
+The source type of the environment.`template` means a platform preset template, and `environment` means an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+The template version number when the environment source is a template; this parameter is not returned for regular environments.

@@ -30,19 +30,19 @@ The thread ID is in the form `sthr-xxxxx`.
 
 **created_at[gt]**  `string`  |  Start time (exclusive)
 
-The start boundary (exclusive) of the event processing time, in RFC 3339 format. At most two of the four `created_at` boundaries can be used to form a range.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events greater than this value are returned, excluding the boundary. RFC 3339 format used
 
 **created_at[gte]**  `string`  |  Start time (inclusive)
 
-The start boundary (inclusive) of the event processing time, in RFC 3339 format. At most two of the four `created_at` boundaries can be used to form a range.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events greater than or equal to this value are returned, including the boundary. RFC 3339 format used
 
 **created_at[lt]**  `string`  |  End time (exclusive)
 
-The end boundary (exclusive) of the event processing time, in RFC 3339 format. At most two of the four `created_at` boundaries can be used to form a range.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events less than this value are returned, excluding the boundary. RFC 3339 format used
 
 **created_at[lte]**  `string`  |  End time (inclusive)
 
-The end boundary (inclusive) of the event processing time, in RFC 3339 format. At most two of the four `created_at` boundaries can be used to form a range.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events less than or equal to this value are returned, including the boundary. RFC 3339 format used
 
 **limit** `integer` `Default 50`  |  Events per page
 

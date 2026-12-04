@@ -6,6 +6,14 @@ Create a session and bind it to the specified agent and environment. When creati
 
 You can reference an existing agent and environment, or create a new agent and environment inline in the request. To mount files, memory stores, or credentials, you still need to create the corresponding resources first and obtain their IDs. To submit the first batch of tasks while creating a session, pass `initial_events`; the server delivers the events in order after the session is created and starts the agent loop.
 
+When choosing how to provide resources:
+
+* **Reference existing agents and environments**: If you have reusable agents or environments, pass their IDs directly. This is suitable for standard creation.
+
+* **Reference and override existing agents and environments**: For scenarios where you have one\-off tasks that require a different model, system prompt, tools, or environment configuration but you do not want to modify the original resources, pass the `agent_with_overrides` or `environment` override object.
+
+* **Create agents and environments inline**: If your account does not yet have reusable agents and environments, or if you need to create agents and environments that can be reused long term together with the session, pass the creation configuration for `agent` and `environment` when creating the session.
+
 Choose an API based on your goal:
 
 * Use this API when you need a new session or need to change the bound agent or environment.
@@ -28,6 +36,14 @@ By default, a single agent can have up to 10,000 active sessions at the same tim
 
 * > If you pass a non\-empty `initial_events`, events are delivered immediately after the session is created and the agent loop starts. The create response may be `running`; if you omit `initial_events` or pass an empty array, the session is created as `idle`.
 
+> **Inline creation and failure handling**
+
+* > Inline creation first validates parameters, permissions, quotas, and `initial_events`, and then creates the agent, environment, and session. If validation fails, no resources are created.
+
+* > If a failure occurs during creation, the server cleans up the resources created for this request and does not return them as successfully created resources.
+
+* > After a non\-empty `initial_events` is accepted and the agent loop starts, any subsequent runtime failure does not delete the created agent, environment, and session.
+
 ## Authentication
 
 This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
@@ -40,13 +56,31 @@ This API supports the following authentication method(s). For details, see [Base
 
 ### Body parameters
 
+**sandbox** `object`  |  Standalone sandbox binding
+
+Bind this session to an existing standalone sandbox instance. Subsequent requests validate only the same `sandbox_id`. When you specify `sandbox`, you cannot also pass `environment` or `environment_id`. If you pass them together, the server returns 400 `InvalidParameter`.,.
+
+After the instance is bound, `resources` can still include resources of the `file` and `memory_store` types. You cannot pass TOS\-type resources; TOS mounts are configured through `config_overrides.mounts` when creating the sandbox instance.
+
+The session does not own the sandbox instance's private mounts or lifecycle. The bound standalone sandbox instance will not be paused or deleted when the session is archived.
+
+**sandbox_id** `string` `Required`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
+
 **agent** `string / object` `Required`  |  Agent identifier
 
-Specify the agent used by the session. You can directly pass in the agent ID. To specify an agent version, pass in an agent reference object and set `id` and `version`.
+Specify the agent used by the session. Choose a parameter passing method based on the resource source:
 
-To temporarily adjust the agent configuration for this session, pass an `agent_with_overrides` object. The override is written only to the session's agent snapshot and does not modify the base agent.
+* **Reference an existing agent**: Pass the agent ID directly. If you need to pin a version, pass an agent reference object and set `id` and `version`. This is suitable for standard creation when you already have a reusable agent.
 
-To create an agent when creating a session, pass an inline creation object that contains `name` and `model`.
+* **Reference and override an existing agent**: Pass the `agent_with_overrides` object to temporarily adjust the model, system prompt, tools, MCP services, or skills for this session. This is suitable for scenarios where a one\-off task requires a different configuration but you do not want to modify the base agent. The override is written only to the session's agent snapshot and does not modify the base agent.
+
+* **Create an agent inline**: Pass a creation object that contains `name` and `model`. This applies when the account does not yet have a reusable agent, or when you need to create a standard agent with the session for long\-term reuse.
+
+The inline creation object must not contain `id`, `version`, `agent_id`, `agent_version`, or any `type` parameter. If they are mixed, the request fails, and the specific error code depends on the server response. An agent created inline has the same capabilities as an agent created independently. You can find it in the agent list and use it to create other sessions; deleting this session does not delete the agent.
 
 Agent ID `string`
 
@@ -76,7 +110,7 @@ Agent version number. If omitted, the latest version is used.
 
 Create agent inline `object`
 
-A new agent is created when the session is created. The currently exposed parameters are `name`, `model`, and optional `system`.
+A new agent is created when the session is created. Inline creation uses the parameter structure for creating an agent. The currently exposed parameters are `name`, `model`, `system`, `description`, `display_name`, `metadata`, `tags`, `tools`, `mcp_servers`, `skills`, `base_agent`, `context_management`, `multiagent`, and `scene`; `name` and `model` are required. For more parameters, see the Create agent API.
 
 **model** `object` `Required`  |  Model configuration
 
@@ -96,11 +130,393 @@ The model ID or inference endpoint ID used by the new agent.
 
 The name of the new agent, used to identify and manage the resource.
 
+**base_agent** `string` `Default ark_agent_preview`  |  Base agent type
+
+`agent.base_agent`
+
+The base type of the new agent.
+
+* `ark_agent_preview`: Create a general agent.
+
+This parameter cannot be modified after creation.
+
+**context_management** `object[]`  |  Context management
+
+`agent.context_management`
+
+Configures the new agent's custom context management policy. You can pass at most one item.
+
+If omitted, set to `null`, or set to `[]`, no custom policy is saved. The runtime uses the default behavior, and this does not mean automatic compression is disabled.
+
+**type** `string` `Required`  |  Policy type
+
+`agent.context_management.type`
+
+Policy type, fixed as `compaction`.
+
+**compact_threshold** `integer`  |  Compaction threshold
+
+`agent.context_management.compact_threshold`
+
+The user\-configured trigger threshold for automatic compaction, measured in tokens. If omitted or set to `null`, no custom threshold is saved and the runtime uses the default behavior.
+
+**Min**: `50000`
+
+**instructions** `string`  |  Summary instructions
+
+`agent.context_management.instructions`
+
+Custom instructions used when generating compaction summaries. If omitted, set to `null`, or set to an empty string, no custom instructions are saved; a non\-empty value cannot contain only whitespace characters.
+
+**description** `string`  |  Agent description
+
+`agent.description`
+
+The description of the new agent, used to describe its purpose and capabilities.
+
+**display_name** `string`  |  Display name
+
+`agent.display_name`
+
+The display name of the new agent. The maximum length is 256 characters.
+
+**mcp_servers** `object[]`  |  MCP service configuration
+
+`agent.mcp_servers`
+
+The list of MCP services used by the new agent. Up to 20 items are supported.
+
+**type** `string` `Required`  |  Access method
+
+`agent.mcp_servers.type`
+
+The access method for the MCP service.
+
+Value is fixed to `url`.
+
+**url** `string` `Required`  |  Service address
+
+`agent.mcp_servers.url`
+
+The access address of the MCP service. Duplicate MCP service addresses cannot be configured within the same agent.
+
+**name** `string`  |  MCP service name.
+
+`agent.mcp_servers.name`
+
+MCP service name, up to 255 characters long. It is used to identify the service in the current agent. When configuring an MCP toolset, `tools[].mcp_server_name` must be set to this name.
+
+* If the name is omitted or does not comply with the naming rules, the server generates a name based on `url`.
+
+* The server converts names that comply with the naming rules to lowercase.
+
+* If multiple names conflict, the server adds numeric suffixes to subsequent names.
+
+**metadata** `object`  |  Custom metadata
+
+`agent.metadata`
+
+Custom metadata for the new agent in key\-value pairs. Up to 16 keys are supported. The key length cannot exceed 64 characters, and the value length cannot exceed 512 characters.
+
+**multiagent** `object`  |  Multi Agent configuration
+
+`agent.multiagent`
+
+Multi\-agent collaboration configuration for the new agent. Up to 20 sub\-agents are supported.
+
+**type** `string` `Required`  |  Collaboration mode
+
+`agent.multiagent.type`
+
+Multi\-agent collaboration mode:
+
+* `multiagent_20261001`: Uses `subagents` to configure predefined agents, self (`type` is `self`), and inline agents.
+
+* `coordinator`: Uses `agents` to configure predefined agents or self (`type` is `self`). Predefined agents are treated as leaf agents.
+
+**agents** `object[]`  |  Sub\-agent list
+
+`agent.multiagent.agents`
+
+`coordinator` uses this parameter to configure the sub\-agent list. It supports predefined agents and self, with up to 20 items.`multiagent_20261001` does not use this parameter. In this case, omit it or pass an empty array.
+
+**type** `string` `Required`  |  Sub\-agent source
+
+`agent.multiagent.agents.type`
+
+The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+
+**id** `string`  |  Agent ID
+
+`agent.multiagent.agents.id`
+
+The ID of the referenced agent.
+
+**version** `integer`  |  Agent version
+
+`agent.multiagent.agents.version`
+
+The version number of the referenced agent.
+
+**subagents** `object`  |  Subagent configuration
+
+`agent.multiagent.subagents`
+
+When `type` is `multiagent_20261001`, use this parameter to configure subagents. Omit this parameter when `type` is `coordinator`.
+
+**type** `string` `Required`  |  Subagent toggle
+
+`agent.multiagent.subagents.type`
+
+Whether the current agent is allowed to create subagents.`enabled` indicates allow, and `disabled` indicates disallow.
+
+**inline_agents** `object`  |  Inline agent configuration
+
+`agent.multiagent.subagents.inline_agents`
+
+Runtime inline agent configuration. If omitted, the server uses the current default policy.
+
+**type** `string` `Required`  |  Inline agent toggle
+
+`agent.multiagent.subagents.inline_agents.type`
+
+Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+
+**predefined_agents** `object[]`  |  Predefined members
+
+`agent.multiagent.subagents.predefined_agents`
+
+List of predefined agent and self members, up to 20 items. Omitting this parameter or passing an empty array means no predefined members are configured.
+
+**type** `string` `Required`  |  Sub\-agent source
+
+`agent.multiagent.subagents.predefined_agents.type`
+
+The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+
+**id** `string`  |  Agent ID
+
+`agent.multiagent.subagents.predefined_agents.id`
+
+The ID of the referenced agent.
+
+**version** `integer`  |  Agent version
+
+`agent.multiagent.subagents.predefined_agents.version`
+
+The version number of the referenced agent.
+
+**scene** `string` `Default default`  |  Scene tag
+
+`agent.scene`
+
+The business scene of the new agent.
+
+* `default`: Default scene.
+
+* `dreams`: A scene for memory organization tasks.
+
+If omitted, it is treated as `default`; other values are rejected.
+
+**skills** `object[]`  |  Skill configuration
+
+`agent.skills`
+
+List of skills attached to the new agent. Up to 50 skills are supported. If no skill version is specified, the latest version of the skill is used.
+
+**skill_id** `string` `Required`  |  Skill ID
+
+`agent.skills.skill_id`
+
+The ID of the skill to attach to the agent.
+
+**type** `string` `Required`  |  Source of the skill
+
+`agent.skills.type`
+
+Source of the skill.
+
+* `ark`: ModelArk preset skill.
+
+* `custom`: a custom skill created by the current account through the Skills API.
+
+**version** `string`  |  Skill version
+
+`agent.skills.version`
+
+The version number of the skill to be attached. If omitted, the latest version of the skill is used.
+
 **system** `string`  |  System prompt
 
 `agent.system`
 
 The system prompt used by the new agent.
+
+**tags** `object[]`  |  Tag list
+
+`agent.tags`
+
+The tag list for the new agent. Up to 50 items are supported. Tag keys in the same request must be unique.
+
+**key** `string` `Required`  |  Tag key
+
+`agent.tags.key`
+
+Tag key, used for classification and retrieval. Required, up to 128 characters. It supports letters, digits, spaces, and `_.: / = + - @`.
+
+**value** `string`  |  Tag value
+
+`agent.tags.value`
+
+Used to record the specific content for this tag category.
+
+**tools** `object[]`  |  Tool configuration
+
+`agent.tools`
+
+The list of tools used by the new agent. Up to 128 tools are supported.
+
+> **Tip**
+
+> If `tools` is omitted, the server enables the default tool set `agent_toolset_20260701` for the new agent. If `[]` is passed, no tools are enabled.
+
+**type** `string` `Required`  |  Tool type
+
+`agent.tools.type`
+
+Tool type.
+
+* `agent_toolset_20260916`: Use ModelArk's built\-in tools, including `bash`, `edit`, `read`, `write`, `glob`, `grep`, `web_fetch`, and `web_search`.
+
+* `mcp_toolset`: Use tools provided by the specified MCP service.
+
+* `custom`: Use a custom tool executed by the client.
+
+   Options: `agent_toolset_20260401`, `agent_toolset_20260701`, `agent_toolset_20260916`, `mcp_toolset`, `custom`.
+
+**configs** `object[]`  |  Tool configuration list
+
+`agent.tools.configs`
+
+Set the enabled status and permission policy for tools by tool name.
+
+**name** `string` `Required`  |  Tool name
+
+`agent.tools.configs.name`
+
+The tool name corresponding to the tool configuration.
+
+**enabled** `boolean`  |  Whether enabled
+
+`agent.tools.configs.enabled`
+
+Whether to enable this tool.
+
+**permission_policy** `object`  |  Permission policy
+
+`agent.tools.configs.permission_policy`
+
+The permission policy used by this tool.
+
+**type** `string` `Required`  |  Policy type
+
+`agent.tools.configs.permission_policy.type`
+
+Tool call permission policy.
+
+* `always_allow`: always allows calls.
+
+* `always_ask`: Confirmation is required before each use.
+
+**default_config** `object`  |  Default tool configuration
+
+`agent.tools.default_config`
+
+The default enabled status and permission policy used for tools that are not individually configured in `configs`.
+
+**enabled** `boolean`  |  Whether enabled
+
+`agent.tools.default_config.enabled`
+
+Whether to enable by default tools that are not separately configured in `configs`.
+
+* `true`: enabled by default.
+
+* `false`: disabled by default.
+
+**permission_policy** `object`  |  Permission policy
+
+`agent.tools.default_config.permission_policy`
+
+The default permission policy used by tools that are not separately configured in `configs`.
+
+**type** `string` `Required`  |  Policy type
+
+`agent.tools.default_config.permission_policy.type`
+
+Tool call permission policy.
+
+* `always_allow`: always allows calls.
+
+* `always_ask`: Confirmation is required before each use.
+
+**description** `string`  |  Custom tool description
+
+`agent.tools.description`
+
+Describes the function and use cases of the custom tool, so the model can determine when to call the tool.
+
+> **Tip**
+
+> This parameter is required when `type` is `custom` and must be 1–10000 characters in length.
+
+**input_schema** `object`  |  Input parameter definition
+
+`agent.tools.input_schema`
+
+Defines the input parameters and constraints for the custom tool.
+
+> **Note**
+
+* > When creating an agent, the server verifies that `input_schema.type` is `object` and that `input_schema.properties` is a JSON object, but does not check each property definition.
+
+* > When running a session, the server checks whether the complete `input_schema` is a valid JSON Schema. Successfully creating an agent does not necessarily mean that the schema can run normally.
+
+* > The tool call parameters generated by the model are only validated to check whether they are valid JSON. Before running a custom tool, your application should validate the parameters again according to `input_schema`.
+
+**properties** `object`  |  Parameter property definition
+
+`agent.tools.input_schema.properties`
+
+The JSON Schema `properties` object for custom tool input parameters. The key is the parameter name, and the value is the JSON Schema subobject for the corresponding parameter.
+
+**required** `string[]`  |  List of required parameter names
+
+`agent.tools.input_schema.required`
+
+List of required parameter names in custom tool input. Each name in the list must match a parameter name defined in `properties`.
+
+**type** `string` `Default object`  |  Schema type
+
+`agent.tools.input_schema.type`
+
+Specifies the top\-level type of the JSON Schema. It is fixed as `object`.
+
+**mcp_server_name** `string`  |  MCP service name.
+
+`agent.tools.mcp_server_name`
+
+The MCP service name to which the MCP tool belongs.
+
+**name** `string`  |  Custom tool name
+
+`agent.tools.name`
+
+The name of the custom tool.
+
+> **Tip**
+
+> This parameter is required when `type` is `custom`. It must be 1–128 characters in length and can contain only letters, digits, underscores, and hyphens, and custom tool names within the same agent must be unique.
 
 Agent configuration override `object`
 
@@ -512,15 +928,23 @@ Base agent version number. If omitted, the latest version is used; if a version 
 
 **environment_id** `string`  |  Environment ID
 
-When running a session directly with an existing environment, enter the ID of that environment. To temporarily adjust the available runtime configuration for this session, use `environment` instead.
+When you run a session by directly using a created environment or a preset scenario template, enter the ID from the unified catalog: you can pass an environment ID (for example, starting with `env-`) or a preset scenario template ID (for example, starting with `env_preset_`). When you pass an environment ID, the corresponding environment is used. When you pass a preset scenario template ID, it is resolved as a shared preset template, and the actual version and configuration are frozen. To temporarily adjust the available runtime configuration for this session, use `environment` instead.
 
 **environment** `object`  |  Environment overrides
 
-Environment configuration used for this session. You can override the configuration of an existing environment for this session, or create an environment when creating the session.
+Environment used for this session. Choose a parameter passing method based on the resource source:
+
+* **Reference an existing environment**: Pass an existing environment ID or preset scenario template ID through `environment_id`. This applies to regular creation with an existing reusable environment.
+
+* **Reference and override an existing environment**: Pass an `environment_with_overrides` object to temporarily adjust the runtime configuration for this session. This applies when a one\-off task requires different dependency packages, environment variables, initialization scripts, or artifact storage, but you do not want to modify the original environment. Overrides apply only to this session.
+
+* **Create an environment inline**: Pass a creation object that contains `name` and `config`. This applies when the account does not yet have a reusable environment, or when you need to create a standard environment with the session for long\-term reuse.
 
 > **Tip**
 
-> Specify the base environment with `id`. The configuration takes effect only for this session and does not modify the original environment. If `environment_id` is also provided, the environment IDs must be the same.
+> When you specify the base environment by `id`, the configuration applies only to this session and does not modify the original environment. If `environment_id` is also provided, the environment IDs must be the same.
+
+> When creating an environment inline, pass only `name` and `config`. Do not pass the `type` parameter, and do not pass `environment_id` at the same time; otherwise, the request fails, and the specific error code depends on the server response. An environment created inline has the same capabilities as an environment created independently. You can find it in the environment list and use it to create other sessions; deleting this session does not delete the environment.
 
 Environment configuration override `object`
 
@@ -722,7 +1146,7 @@ The name of the new environment, used to identify and manage the resource in the
 
 **resources** `object[]`  |  Initial resources
 
-Files, memory stores, or TOS directories mounted to the runtime environment when the session starts.
+Files, memory stores, or TOS directories mounted to the runtime environment when the session starts. When `sandbox` is specified, only the `file` and `memory_store` types are supported. The TOS type is not supported; TOS mounts are configured through `config_overrides.mounts` when you create a sandbox instance.
 
 > **Tip**
 
@@ -1944,10 +2368,6 @@ Custom tool name snapshot created when the session is created.
 
 The session creation time in RFC 3339 format.
 
-**environment_id** `string`  |  Environment ID
-
-The environment ID actually used by the session.
-
 **id** `string`  |  Session ID
 
 Unique identifier of the session, in the format of a string that starts with `sesn_`.
@@ -1995,6 +2415,10 @@ The time when the session was first archived, as a UTC timestamp in RFC 3339 for
 **created_resources** `object`  |  Created resources
 
 Resources created inline when the session is created. Not returned when the request references only existing resources.
+
+> **Tip**
+
+> You can view the returned agent and environment in the agent list, environment list, and console, and use them to create other sessions. Deleting this session does not delete these resources. If the request creates only one of these resources inline, only the child item that was actually created is returned.
 
 **agent** `object`  |  New agent
 
@@ -2224,6 +2648,22 @@ The business scene associated with the environment snapshot.
 
 * `dreams`: A scene for memory organization tasks.
 
+**tag** `string`  |  Resource source
+
+`environment.tag`
+
+The source type of the session environment snapshot.`template` indicates that the session uses a platform preset template, and `environment` indicates that it uses an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+`environment.template_version`
+
+The template version number corresponding to the session environment snapshot; returned when a preset template is used, and not returned when a regular environment is used.
+
+**environment_id** `string`  |  Environment ID
+
+The environment ID actually used by the session. This parameter is not returned in standalone sandbox mode.
+
 **resources** `object[]`  |  Resource list
 
 The list of resources actually mounted to the runtime environment after the session is created.
@@ -2381,6 +2821,16 @@ The object prefix of the mounted directory in TOS.
 `resources.tos_region`
 
 The ID of the region where the TOS mount source is located.
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+Information about the standalone sandbox instance bound at creation. Returned only when `sandbox` is specified in the request.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
 
 **scene** `string`  |  Session scene
 

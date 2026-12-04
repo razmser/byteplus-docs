@@ -34,7 +34,7 @@ Filter by exact webhook event ID. Enter an event ID that starts with `whe-`; if 
 
 **event_type** `string`  |  Event type filter
 
-Filter by exact event type. Supports the business events listed in the webhook event structure reference and the `webhook.test` test event; if omitted, all types are returned. Options: `session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed` / `webhook.test`.
+Filter by exact event type. Supports the business events listed in the webhook event structure reference and the `webhook.test` test event; if omitted, all types are returned. Options: `session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed` / `output_file.created` / `output_file.updated` / `output_file.deleted` / `webhook.test`.
 
 **limit** `integer` `Default 20`  |  Events per page
 
@@ -75,6 +75,24 @@ The resource ID that triggered the event. Thread events return the owning sessio
 `data.data.type`
 
 Webhook event type. For supported values and trigger conditions, see [Webhook event structure reference](webhook-events-reference.md).
+
+**file_path** `string`  |  File path
+
+`data.data.file_path`
+
+The full file path under the outputs directory in the sandbox, starting with `/mnt/session/outputs/`. This parameter is returned only for output file events.
+
+**sandbox_instance_id** `string`  |  Sandbox instance ID
+
+`data.data.sandbox_instance_id`
+
+The instance ID of the shared sandbox instance file, mutually exclusive with `session_id`. This parameter is returned only for output file events.
+
+**session_id** `string`  |  Session ID
+
+`data.data.session_id`
+
+The session ID of the regular session file, mutually exclusive with `sandbox_instance_id`. This parameter is returned only for output file events.
 
 **session_thread_id** `string`  |  Thread ID.
 

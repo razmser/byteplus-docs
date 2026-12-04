@@ -4,15 +4,17 @@ Communication with Managed Agents is based on events. During integration, first 
 
 ## Prerequisites
 
-Before you begin, make sure you have:
+Before you start, you need:
 
-* An API key configured as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey).
+* A preset policy with `ArkAgentDevAccess` or higher permissions. When permissions are isolated by project, you need `ArkGlobalInitAccess` and project\-level `ArkAgentDevAccess`. For details, see [Use IAM to manage permissions](use-iam-to-manage-permissions.md).
 
-* A created Agent. For details, see [Define an Agent](define-agent.md).
+* An API key. Configure it as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey). Sub\-accounts with only the `ArkAgentDevAccess` permission cannot create API keys or view API keys in plaintext. If you use this type of account, contact the account administrator to obtain an available API key.
 
-* A created Environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+* An agent. For details, see [Define an agent](define-agent.md).
 
-For the base URL and authentication used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
+* An environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+
+For details about the base URL and authentication method used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
 
 Install `curl` and `jq` locally.
 

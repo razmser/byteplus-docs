@@ -34,7 +34,7 @@ The agent version number to query. If omitted, the latest configuration is retur
 
 **created_at** `string`  |  Creation time
 
-When `version` is omitted, this is the agent creation time; when `version` is specified, this is the creation time of that version. It is in ISO 8601 format.
+When `version` is omitted, this is the agent creation time; when `version` is specified, this is the creation time of that version. It is UTC time in RFC 3339 format.
 
 **id** `string`  |  Agent ID
 
@@ -52,7 +52,7 @@ Value is fixed to `agent`.
 
 **updated_at** `string`  |  Update time
 
-When `version` is omitted, this is the agent's last update time; when `version` is specified, this is the same as `created_at`, indicating the creation time of that historical version. It is in ISO 8601 format.
+When `version` is omitted, this is the agent's last update time; when `version` is specified, this is the same as `created_at`, indicating the creation time of that historical version. It is UTC time in RFC 3339 format.
 
 **version** `integer`  |  Version number
 

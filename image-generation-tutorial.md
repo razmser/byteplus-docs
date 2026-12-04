@@ -598,7 +598,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "seedream-5-0-lite-260128",
+    "model": "seedream-5-0-260128",
     "prompt": "Generate a set of four cinematic sci-fi realistic film storyboard scenes:Scene 1: An astronaut repairs a spacecraft at a space station, featuring intricate external mechanical structures, a deep starry sky + Milky Way background. The astronaut wears a highly detailed white spacesuit, holds professional repair tools, and focuses on inspecting the spacecraft'\''s exterior. Medium full shot, rim-lit by side-backlighting, cool-toned sci-fi lighting with space station lights accenting the scene, a zero-gravity environment, exquisite metallic textures, and a serene yet precise atmosphere. Scene 2: Suddenly hit by a meteorite belt. Wide-angle epic shot, with numerous meteorites of varying sizes rushing in at high speed. The meteorite surfaces are sharply textured, with burning tails, motion blur emphasizing speed, and an overwhelming sense of pressure. The spacecraft and space station are positioned on one side of the frame, with the dark, deep space background creating strong light-shadow contrast. Intense disaster atmosphere with powerful visual impact. Scene 3: The astronaut dodges urgently. Close-up dynamic capture, showing the astronaut in zero gravity swiftly twisting to avoid impact, with full dynamic tension in their posture. They reach out to grab a fixed handrail, with meteorites streaking past in the background. Slight camera shake enhances the sense of immediacy. Details like spacesuit creases and tubing are clearly visible. Tense and urgent, with cold, sharp lighting and a focused subject without clutter. Scene 4: The astronaut, injured, escapes back to the spacecraft in a thrilling sequence. Medium-close narrative shot. The astronaut'\''s spacesuit shows minor abrasions and scratches, looking slightly disheveled yet determined, stumbling toward the open spacecraft hatch. The warm interior light contrasts with the cold light of space, with meteorites fading into the background. A tense escape atmosphere, with realistic details and full emotional intensity.",
     "size": "2K",
     "sequential_image_generation": "auto",
@@ -629,7 +629,7 @@ client = Ark(
 
 imagesResponse = client.images.generate(
     # Replace with Model ID
-    model="seedream-5-0-lite-260128",
+    model="seedream-5-0-260128",
     prompt="Generate a set of four cinematic sci-fi realistic film storyboard scenes:Scene 1: An astronaut repairs a spacecraft at a space station, featuring intricate external mechanical structures, a deep starry sky + Milky Way background. The astronaut wears a highly detailed white spacesuit, holds professional repair tools, and focuses on inspecting the spacecraft's exterior. Medium full shot, rim-lit by side-backlighting, cool-toned sci-fi lighting with space station lights accenting the scene, a zero-gravity environment, exquisite metallic textures, and a serene yet precise atmosphere. Scene 2: Suddenly hit by a meteorite belt. Wide-angle epic shot, with numerous meteorites of varying sizes rushing in at high speed. The meteorite surfaces are sharply textured, with burning tails, motion blur emphasizing speed, and an overwhelming sense of pressure. The spacecraft and space station are positioned on one side of the frame, with the dark, deep space background creating strong light-shadow contrast. Intense disaster atmosphere with powerful visual impact. Scene 3: The astronaut dodges urgently. Close-up dynamic capture, showing the astronaut in zero gravity swiftly twisting to avoid impact, with full dynamic tension in their posture. They reach out to grab a fixed handrail, with meteorites streaking past in the background. Slight camera shake enhances the sense of immediacy. Details like spacesuit creases and tubing are clearly visible. Tense and urgent, with cold, sharp lighting and a focused subject without clutter. Scene 4: The astronaut, injured, escapes back to the spacecraft in a thrilling sequence. Medium-close narrative shot. The astronaut's spacesuit shows minor abrasions and scratches, looking slightly disheveled yet determined, stumbling toward the open spacecraft hatch. The warm interior light contrasts with the cold light of space, with meteorites fading into the background. A tense escape atmosphere, with realistic details and full emotional intensity.",
     size="2K",
     sequential_image_generation="auto",
@@ -676,7 +676,7 @@ public class ImageGenerationsExample {
         SequentialImageGenerationOptions sequentialImageGenerationOptions = new SequentialImageGenerationOptions();
         sequentialImageGenerationOptions.setMaxImages(4);
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
-                 .model("seedream-5-0-lite-260128")  // Replace with Model ID
+                 .model("seedream-5-0-260128")  // Replace with Model ID
                  .prompt("Generate a set of four cinematic sci-fi realistic film storyboard scenes:Scene 1: An astronaut repairs a spacecraft at a space station, featuring intricate external mechanical structures, a deep starry sky + Milky Way background. The astronaut wears a highly detailed white spacesuit, holds professional repair tools, and focuses on inspecting the spacecraft's exterior. Medium full shot, rim-lit by side-backlighting, cool-toned sci-fi lighting with space station lights accenting the scene, a zero-gravity environment, exquisite metallic textures, and a serene yet precise atmosphere. Scene 2: Suddenly hit by a meteorite belt. Wide-angle epic shot, with numerous meteorites of varying sizes rushing in at high speed. The meteorite surfaces are sharply textured, with burning tails, motion blur emphasizing speed, and an overwhelming sense of pressure. The spacecraft and space station are positioned on one side of the frame, with the dark, deep space background creating strong light-shadow contrast. Intense disaster atmosphere with powerful visual impact. Scene 3: The astronaut dodges urgently. Close-up dynamic capture, showing the astronaut in zero gravity swiftly twisting to avoid impact, with full dynamic tension in their posture. They reach out to grab a fixed handrail, with meteorites streaking past in the background. Slight camera shake enhances the sense of immediacy. Details like spacesuit creases and tubing are clearly visible. Tense and urgent, with cold, sharp lighting and a focused subject without clutter. Scene 4: The astronaut, injured, escapes back to the spacecraft in a thrilling sequence. Medium-close narrative shot. The astronaut's spacesuit shows minor abrasions and scratches, looking slightly disheveled yet determined, stumbling toward the open spacecraft hatch. The warm interior light contrasts with the cold light of space, with meteorites fading into the background. A tense escape atmosphere, with realistic details and full emotional intensity.")
                  .size("2K")
                  .sequentialImageGeneration(SequentialImageGenerationMode.AUTO)
@@ -732,7 +732,7 @@ func main() {
     maxImages := 4
 
     generateReq := &model.CreateImageGenerationRequest{
-       Model:          "seedream-5-0-lite-260128",
+       Model:          "seedream-5-0-260128",
        Prompt:         model.NewOptString("Generate a set of four cinematic sci-fi realistic film storyboard scenes:Scene 1: An astronaut repairs a spacecraft at a space station, featuring intricate external mechanical structures, a deep starry sky + Milky Way background. The astronaut wears a highly detailed white spacesuit, holds professional repair tools, and focuses on inspecting the spacecraft's exterior. Medium full shot, rim-lit by side-backlighting, cool-toned sci-fi lighting with space station lights accenting the scene, a zero-gravity environment, exquisite metallic textures, and a serene yet precise atmosphere. Scene 2: Suddenly hit by a meteorite belt. Wide-angle epic shot, with numerous meteorites of varying sizes rushing in at high speed. The meteorite surfaces are sharply textured, with burning tails, motion blur emphasizing speed, and an overwhelming sense of pressure. The spacecraft and space station are positioned on one side of the frame, with the dark, deep space background creating strong light-shadow contrast. Intense disaster atmosphere with powerful visual impact. Scene 3: The astronaut dodges urgently. Close-up dynamic capture, showing the astronaut in zero gravity swiftly twisting to avoid impact, with full dynamic tension in their posture. They reach out to grab a fixed handrail, with meteorites streaking past in the background. Slight camera shake enhances the sense of immediacy. Details like spacesuit creases and tubing are clearly visible. Tense and urgent, with cold, sharp lighting and a focused subject without clutter. Scene 4: The astronaut, injured, escapes back to the spacecraft in a thrilling sequence. Medium-close narrative shot. The astronaut's spacesuit shows minor abrasions and scratches, looking slightly disheveled yet determined, stumbling toward the open spacecraft hatch. The warm interior light contrasts with the cold light of space, with meteorites fading into the background. A tense escape atmosphere, with realistic details and full emotional intensity."),
        Size:           model.NewOptString("2K"),
        OutputFormat: model.NewOptOutputFormat(outputFormat),
@@ -783,7 +783,7 @@ client = OpenAI(
 )
 
 imagesResponse = client.images.generate(
-    model="seedream-5-0-lite-260128",
+    model="seedream-5-0-260128",
     prompt="Generate a set of four cinematic sci-fi realistic film storyboard scenes:Scene 1: An astronaut repairs a spacecraft at a space station, featuring intricate external mechanical structures, a deep starry sky + Milky Way background. The astronaut wears a highly detailed white spacesuit, holds professional repair tools, and focuses on inspecting the spacecraft's exterior. Medium full shot, rim-lit by side-backlighting, cool-toned sci-fi lighting with space station lights accenting the scene, a zero-gravity environment, exquisite metallic textures, and a serene yet precise atmosphere. Scene 2: Suddenly hit by a meteorite belt. Wide-angle epic shot, with numerous meteorites of varying sizes rushing in at high speed. The meteorite surfaces are sharply textured, with burning tails, motion blur emphasizing speed, and an overwhelming sense of pressure. The spacecraft and space station are positioned on one side of the frame, with the dark, deep space background creating strong light-shadow contrast. Intense disaster atmosphere with powerful visual impact. Scene 3: The astronaut dodges urgently. Close-up dynamic capture, showing the astronaut in zero gravity swiftly twisting to avoid impact, with full dynamic tension in their posture. They reach out to grab a fixed handrail, with meteorites streaking past in the background. Slight camera shake enhances the sense of immediacy. Details like spacesuit creases and tubing are clearly visible. Tense and urgent, with cold, sharp lighting and a focused subject without clutter. Scene 4: The astronaut, injured, escapes back to the spacecraft in a thrilling sequence. Medium-close narrative shot. The astronaut's spacesuit shows minor abrasions and scratches, looking slightly disheveled yet determined, stumbling toward the open spacecraft hatch. The warm interior light contrasts with the cold light of space, with meteorites fading into the background. A tense escape atmosphere, with realistic details and full emotional intensity.",
     size="2K",
     output_format="png",
@@ -816,7 +816,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "seedream-5-0-lite-260128",
+    "model": "seedream-5-0-260128",
     "prompt": "Using this LOGO as a reference, create a visual design system for an outdoor sports brand named GREEN, including packaging bags, hats, cards, lanyards, etc. Main visual tone is green, with a fun, simple, and modern style.",
     "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages.png",
     "size": "2K",
@@ -848,7 +848,7 @@ client = Ark(
 
 imagesResponse = client.images.generate(
     # Replace with Model ID .
-    model="seedream-5-0-lite-260128",
+    model="seedream-5-0-260128",
     prompt="Using this LOGO as a reference, create a visual design system for an outdoor sports brand named GREEN, including packaging bags, hats, cards, lanyards, etc. Main visual tone is green, with a fun, simple, and modern style.",
     image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages.png",
     size="2K",
@@ -897,7 +897,7 @@ public class ImageGenerationsExample {
         sequentialImageGenerationOptions.setMaxImages(4);
         // CreateImageGenerationRequestImage requires ark-runtime 0.6.0 or later.
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
-                 .model("seedream-5-0-lite-260128") // Replace with Model ID
+                 .model("seedream-5-0-260128") // Replace with Model ID
                  .prompt("Using this LOGO as a reference, create a visual design system for an outdoor sports brand named GREEN, including packaging bags, hats, cards, lanyards, etc. Main visual tone is green, with a fun, simple, and modern style.")
                  .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages.png"))
                  .size("2K")
@@ -954,7 +954,7 @@ func main() {
     maxImages := 4
 
     generateReq := &model.CreateImageGenerationRequest{
-       Model:          "seedream-5-0-lite-260128",
+       Model:          "seedream-5-0-260128",
        Prompt:         model.NewOptString("Using this LOGO as a reference, create a visual design system for an outdoor sports brand named GREEN, including packaging bags, hats, cards, lanyards, etc. Main visual tone is green, with a fun, simple, and modern style."),
        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages.png"})),
        Size:           model.NewOptString("2K"),
@@ -1006,7 +1006,7 @@ client = OpenAI(
 )
 
 imagesResponse = client.images.generate(
-    model="seedream-5-0-lite-260128",
+    model="seedream-5-0-260128",
     prompt="Using this LOGO as a reference, create a visual design system for an outdoor sports brand named GREEN, including packaging bags, hats, cards, lanyards, etc. Main visual tone is green, with a fun, simple, and modern style.",
     size="2K",
     output_format="png",
@@ -1040,7 +1040,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-  "model": "seedream-5-0-lite-260128",
+  "model": "seedream-5-0-260128",
     "prompt": "Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
     "image": ["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
     "sequential_image_generation": "auto",
@@ -1070,7 +1070,7 @@ client = Ark(
 
 imagesResponse = client.images.generate(
     # Replace with Model ID
-    model="seedream-5-0-lite-260128",
+    model="seedream-5-0-260128",
     prompt="Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
     image=["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
     size="2K",
@@ -1119,7 +1119,7 @@ public class ImageGenerationsExample {
         sequentialImageGenerationOptions.setMaxImages(3);
         // CreateImageGenerationRequestImage requires ark-runtime 0.6.0 or later.
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
-                 .model("seedream-5-0-lite-260128") // Replace with Model ID
+                 .model("seedream-5-0-260128") // Replace with Model ID
                  .prompt("Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.")
                  .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
                      "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png",
@@ -1181,7 +1181,7 @@ func main() {
     maxImages := 3
 
     generateReq := &model.CreateImageGenerationRequest{
-       Model:          "seedream-5-0-lite-260128",
+       Model:          "seedream-5-0-260128",
        Prompt:         model.NewOptString("Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night."),
        Image:         model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
            "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png",
@@ -1237,7 +1237,7 @@ client = OpenAI(
 )
 
 imagesResponse = client.images.generate(
-    model="seedream-5-0-lite-260128",
+    model="seedream-5-0-260128",
     prompt="Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
     size="2K",
     output_format="png",
@@ -1283,7 +1283,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "seedream-5-0-lite-260128",
+    "model": "seedream-5-0-260128",
     "prompt": "Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops",
     "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png",
     "sequential_image_generation": "auto",
@@ -1315,7 +1315,7 @@ client = Ark(
 if __name__ == "__main__":
     stream = client.images.generate(
         # Replace with Model ID
-        model="seedream-5-0-lite-260128",
+        model="seedream-5-0-260128",
         prompt="Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops",
         image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png",
         size="2K",
@@ -1376,7 +1376,7 @@ public class ImageGenerationsExample {
         sequentialImageGenerationOptions.setMaxImages(4);
         // CreateImageGenerationRequestImage requires ark-runtime 0.6.0 or later.
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
-                 .model("seedream-5-0-lite-260128") //Replace with Model ID .
+                 .model("seedream-5-0-260128") // Replace with Model ID.
                  .prompt("Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops")
                  .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png"))
                  .size("2K")
@@ -1446,7 +1446,7 @@ func main() {
     maxImages := 4
 
     generateReq := &model.CreateImageGenerationRequest{
-       Model:          "seedream-5-0-lite-260128",
+       Model:          "seedream-5-0-260128",
        Prompt:         model.NewOptString("Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops"),
        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png"})),
        Size:           model.NewOptString("2K"),
@@ -1509,7 +1509,7 @@ client = OpenAI(
 
 if __name__ == "__main__":
     stream = client.images.generate(
-        model="seedream-5-0-lite-260128",
+        model="seedream-5-0-260128",
         prompt="Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops",
         size="2K",
         output_format="png",
@@ -1966,7 +1966,7 @@ Image input methods are the same for both scenarios:
 
    Example: `https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png`
 
-* Base64 encoding: Use the format `data:image/<image_format>;base64,<Base64_encoding>`. Note that `<image_format>` must use lowercase letters, such as `data:image/png;base64,<base64_image>`.
+* Base64 encoding: Use the format `data:image/<IMAGE_FORMAT>;base64,<BASE64_ENCODING>`. Replace `<IMAGE_FORMAT>` with a lowercase image format, for example `data:image/png;base64,<BASE64_IMAGE>`.
 
    To obtain the Base64 encoding of an image, you can use a third\-party tool, such as https://base64.guru/converter/encode/image.
 

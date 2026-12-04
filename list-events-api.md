@@ -46,19 +46,19 @@ Enter the ID of the session whose events you want to query, in the format `sesn-
 
 **created_at[gt]**  `string`  |  Start time (exclusive)
 
-The start boundary (exclusive) of the event processing time, in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events greater than this value are returned, excluding the boundary. It is in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
 
 **created_at[gte]**  `string`  |  Start time (inclusive)
 
-The start boundary (inclusive) of the event processing time, in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events greater than or equal to this value are returned, including the boundary. It is in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
 
 **created_at[lt]**  `string`  |  End time (exclusive)
 
-The end boundary (exclusive) of the event processing time, in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events less than this value are returned, excluding the boundary. It is in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
 
 **created_at[lte]**  `string`  |  End time (inclusive)
 
-The end boundary (inclusive) of the event processing time, in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
+Filter by the time when events arrive at the ModelArk server (`created_at`). Events less than or equal to this value are returned, including the boundary. It is in RFC 3339 format. When multiple time boundaries are provided, only events that meet all boundary conditions are returned.
 
 **limit** `integer` `Default 50`  |  Events per page
 

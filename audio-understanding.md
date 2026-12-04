@@ -63,7 +63,7 @@ It is recommended that you prioritize using the Files API to upload local files.
                "content": [
                    {
                        "type": "input_audio",
-                       "file_id": "file-20260415****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",
@@ -314,7 +314,7 @@ print(response)
              {
                "type": "input_audio",
                "input_audio": {
-                 "file_id": "file-20260415****"
+                 "file_id": "<FILE_ID>"
                }
              },
              {
@@ -1268,7 +1268,7 @@ The following example uses the Files API to upload a video, and then references 
                "content": [
                    {
                        "type": "input_video",
-                       "file_id": "file-20251018****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",

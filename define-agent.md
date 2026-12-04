@@ -71,7 +71,7 @@ AGENT_RESPONSE=$(curl -sS --fail-with-body https://ark.ap-southeast.bytepluses.c
     "skills": [
       {
         "type": "custom",
-        "skill_id": "skill-20260812080348-****"
+        "skill_id": "<SKILL_ID>"
       }
     ],
     "tools": [
@@ -157,11 +157,11 @@ UPDATE_RESPONSE=$(curl -sS --fail-with-body -X PUT \
     "skills": [
       {
         "type": "custom",
-        "skill_id": "skill-20260812075208-****"
+        "skill_id": "<SKILL_ID_1>"
       },
       {
         "type": "custom",
-        "skill_id": "skill-20260729084811-****"
+        "skill_id": "<SKILL_ID_2>"
       }
     ]
 }

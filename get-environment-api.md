@@ -90,6 +90,8 @@ The outbound network mode of the environment. Options: `unrestricted`, `limited`
 
 * > `limited` means access is allowed only to destinations covered by the DNS/IP rules required by the platform, domain names in `allowed_hosts`, and additional package repository domains added when `allow_package_managers` is enabled.
 
+* > `limited` is a fail\-closed policy: if no allowed domains are configured, the sandbox can still start normally, but all external network access is blocked.
+
 **allow_package_managers** `boolean`  |  Allow package managers
 
 `config.networking.allow_package_managers`
@@ -184,6 +186,10 @@ The cloud environment template currently used by the environment.`base` means th
 
 Persistent storage location for agent artifacts.
 
+> **Tip**
+
+> If `tos` is omitted, agent artifacts are stored in ModelArk default storage. Files in the default storage are retained only temporarily; download them before the platform TTL expires. For long\-term retention, configure your own TOS bucket and manage the object lifecycle yourself.
+
 **bucket** `string`  |  TOS bucket
 
 `config.tos.bucket`
@@ -209,3 +215,11 @@ The custom business attributes of the environment, returned as string key\-value
 **scene** `string`  |  Scene tag
 
 The business scene that the environment belongs to. Options: `default`, `dreams`.
+
+**tag** `string`  |  Resource source
+
+The source type of the environment.`template` means a platform preset template, and `environment` means an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+The template version number when the environment source is a template; this parameter is not returned for regular environments.

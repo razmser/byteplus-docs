@@ -201,7 +201,9 @@ The following table summarizes the determination rules and input/output for the 
 
 > **warning**
 
-> To generate speech, include the exact dialogue in the prompt. Otherwise, the request returns an error. The model does not add dialogue automatically. It generates speech strictly from the dialogue specified in the prompt. Content that is not specified in the prompt will not appear in the generated audio.
+* > Standalone instrumental music generation is not currently supported. Include the exact dialogue in the prompt; otherwise, the request returns an error.
+
+* > The model generates speech only from the dialogue specified in the prompt. It does not automatically add or complete dialogue.
 
 Describe the target content through a prompt to generate a complete audio clip containing voice, background music, sound effects, and ambient sound. Suitable for from\-scratch creation scenarios such as narration, advertisements, and radio dramas.
 
@@ -246,7 +248,9 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
 
 > **warning**
 
-> To generate speech, include the exact dialogue in the prompt. Otherwise, the request returns an error. The model does not add dialogue automatically. It generates speech strictly from the dialogue specified in the prompt. Content that is not specified in the prompt will not appear in the generated audio.
+* > Standalone instrumental music generation is not currently supported. Include the exact dialogue in the prompt; otherwise, the request returns an error.
+
+* > The model generates speech only from the dialogue specified in the prompt. It does not automatically add or complete dialogue.
 
 Add images, videos, or audio as reference assets so the generated audio follows their voice, visual content, or rhythm. The supported asset combinations define the following 4 subtasks:
 
@@ -773,7 +777,9 @@ Chinese `zh`, English `en`, Japanese `ja`, Korean `ko`, German `de`, French `fr`
 
 > **warning**
 
-> To generate speech, include the exact dialogue in the prompt. Otherwise, the request returns an error. The model does not add dialogue automatically. It generates speech strictly from the dialogue specified in the prompt. Content that is not specified in the prompt will not appear in the generated audio.
+* > Standalone instrumental music generation is not currently supported. Include the exact dialogue in the prompt; otherwise, the request returns an error.
+
+* > The model generates speech only from the dialogue specified in the prompt. It does not automatically add or complete dialogue.
 
 **Audio requirements**
 

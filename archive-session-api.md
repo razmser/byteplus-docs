@@ -26,6 +26,20 @@ This API supports the following authentication method(s). For details, see [Base
 
 The ID of the session to archive, starting with `sesn-`. You can get it from the create session response or the session list.
 
+### Body parameters
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+For a session bound to a standalone sandbox, pass the currently bound `sandbox_id` when archiving to verify the binding. The bound standalone sandbox instance will not be paused or deleted when the session is archived.
+
+For sessions that are not bound to a standalone sandbox, you can omit the request body.
+
+**sandbox_id** `string` `Required`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
+
 ## Response parameters
 
 **agent** `object`  |  Agent information
@@ -984,10 +998,6 @@ Custom tool name snapshot created when the session is created.
 
 The session creation time in RFC 3339 format.
 
-**environment_id** `string`  |  Environment ID
-
-The environment ID bound when the session was created.
-
 **id** `string`  |  Session ID
 
 The unique identifier of the session, in the format `sesn-xxxxx`.
@@ -1226,6 +1236,10 @@ The business scene associated with the environment snapshot.
 
 * `dreams`: A scene for memory organization tasks.
 
+**environment_id** `string`  |  Environment ID
+
+The environment ID bound when the session was created. This parameter is not returned in standalone sandbox mode.
+
 **resources** `object[]`  |  Resource list
 
 The array of currently mounted resources. The resource `type` can be `file`, `memory_store`, or `tos`.
@@ -1383,6 +1397,16 @@ The object prefix of the mounted directory in TOS.
 `resources.tos_region`
 
 The ID of the region where the TOS mount source is located.
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+Information about the standalone sandbox instance bound at creation. Returned only when the session is bound to a standalone sandbox.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
 
 **scene** `string`  |  Session scene
 

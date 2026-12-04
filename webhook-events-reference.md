@@ -1,6 +1,6 @@
 # Webhook event structure reference
 
-When subscribed events such as agent runtime status changes, resource changes, or credential refreshes occur, Managed Agents webhook pushes a unified event envelope to the endpoint. This topic lists the business events that are currently available for subscription and describes the `webhook.test` test event used to verify the receiving pipeline. Webhook events are independent notifications and are not equivalent to the raw events returned by Session Events queries or SSE.
+When subscribed events such as agent runtime status changes, resource changes, output file changes, or credential refreshes occur, Managed Agents webhook pushes a unified event envelope to the endpoint. This topic lists the business events that are currently available for subscription and describes the `webhook.test` test event used to verify the receiving pipeline. Webhook events are independent notifications and are not equivalent to the raw events returned by Session Events queries or SSE.
 
 Each event uses the following unified envelope. The outer `type` is fixed as `event`, and `id` is the webhook event ID that starts with `whe-`; `data.type` is the business event type, and `data.id` is the ID of the resource that triggered the event.
 
@@ -29,6 +29,8 @@ After the event body is generated, it remains unchanged. When the same event is 
 * > For thread events, `data.id` is the ID of the session the thread belongs to, and `data.session_thread_id` is the ID of the thread whose status changed.
 
 * > For credential events, `data.id` is the credential ID, and `data.vault_id` is the ID of the vault it belongs to. Delete events retain the pre\-deletion ownership relationship.
+
+* > For file events, `data.file_path` is the full file path under outputs and starts with `/mnt/session/outputs/`. Regular session files return only `data.session_id`, and shared sandbox instance files return only `data.sandbox_instance_id`; the two are mutually exclusive.`data.id` is the file API ID for this registered version; the ID changes after an update.
 
 * > **Query event envelopes**: Use [List webhook events](list-webhook-events-api.md) or [Get webhook event details](get-webhook-event-api.md) to read immutable event envelopes associated with the endpoint within the last 7 days.
 
@@ -1035,6 +1037,186 @@ The credential ID that triggered the event.
 `vault_credential.refresh_failed.data.vault_id`
 
 The vault ID that the credential belongs to. Delete events retain the ownership relationship from before deletion.
+
+---
+
+### output_file.created
+
+> Triggered when a non\-empty artifact under outputs is successfully registered for the first time. Registration checks go directly to the primary database to ensure the latest state; 0\-byte files, files in the uploads directory, internal runtime files, and duplicate ETags do not generate events. Artifacts successfully registered after checkpoint recovery are also reported through this event.
+
+**type** `string`  |  Object type
+
+`output_file.created.type`
+
+Object type, fixed as `event`.
+
+**id** `string`  |  Event ID
+
+`output_file.created.id`
+
+Webhook event ID, starting with `whe-`. This value is the same as the `webhook-id` request header and is used for idempotent deduplication.
+
+**created_at** `string`  |  Occurrence time
+
+`output_file.created.created_at`
+
+Event occurrence time in RFC 3339 format. For test events, this value is the generation time.
+
+**data** `object`  |  Event data
+
+`output_file.created.data`
+
+The event type, resource ID, and associated context required by the event.
+
+**type** `string`  |  Event type
+
+`output_file.created.data.type`
+
+Event type, fixed as `output_file.created`.
+
+**id** `string`  |  Resource ID
+
+`output_file.created.data.id`
+
+The File API ID of the version registered this time.
+
+**file_path** `string`  |  File path
+
+`output_file.created.data.file_path`
+
+The full file path under the outputs directory in the sandbox, starting with `/mnt/session/outputs/` and preserving Chinese characters and subdirectories.
+
+**session_id** `string`  |  Session ID
+
+`output_file.created.data.session_id`
+
+The session ID of the regular session file, mutually exclusive with `sandbox_instance_id`. File events must include exactly one non\-empty ownership association.
+
+**sandbox_instance_id** `string`  |  Sandbox instance ID
+
+`output_file.created.data.sandbox_instance_id`
+
+The instance ID of the shared sandbox instance file, mutually exclusive with `session_id`. Use this parameter even if only one session is bound; the number of notifications for shared files is not affected by the number of session bindings.
+
+---
+
+### output_file.updated
+
+> Triggered when the ETag of a registered artifact under outputs changes and registration of the new content and replacement of the mapping succeed. An overwrite changes the File API ID; if a file is deleted and then recreated, it is reported as a creation event.
+
+**type** `string`  |  Object type
+
+`output_file.updated.type`
+
+Object type, fixed as `event`.
+
+**id** `string`  |  Event ID
+
+`output_file.updated.id`
+
+Webhook event ID, starting with `whe-`. This value is the same as the `webhook-id` request header and is used for idempotent deduplication.
+
+**created_at** `string`  |  Occurrence time
+
+`output_file.updated.created_at`
+
+Event occurrence time in RFC 3339 format. For test events, this value is the generation time.
+
+**data** `object`  |  Event data
+
+`output_file.updated.data`
+
+The event type, resource ID, and associated context required by the event.
+
+**type** `string`  |  Event type
+
+`output_file.updated.data.type`
+
+Event type, fixed as `output_file.updated`.
+
+**id** `string`  |  Resource ID
+
+`output_file.updated.data.id`
+
+The File API ID of the version registered this time. The ID changes after the update, so a file that is deleted and then recreated is not incorrectly deduplicated.
+
+**file_path** `string`  |  File path
+
+`output_file.updated.data.file_path`
+
+The full file path under the outputs directory in the sandbox, starting with `/mnt/session/outputs/` and preserving Chinese characters and subdirectories.
+
+**session_id** `string`  |  Session ID
+
+`output_file.updated.data.session_id`
+
+The session ID of the regular session file, mutually exclusive with `sandbox_instance_id`. File events must include exactly one non\-empty ownership association.
+
+**sandbox_instance_id** `string`  |  Sandbox instance ID
+
+`output_file.updated.data.sandbox_instance_id`
+
+The instance ID of the shared sandbox instance file, mutually exclusive with `session_id`. Use this parameter even if only one session is bound; the number of notifications for shared files is not affected by the number of session bindings.
+
+---
+
+### output_file.deleted
+
+> Triggered when a soft delete of the mapping for a registered non\-empty artifact succeeds. When an entire session is deleted or a TOS lifecycle expiration is propagated back, a deletion notification is sent if a registered mapping still exists; if the mapping no longer exists, it is skipped. This does not proactively delete files from the File API.
+
+**type** `string`  |  Object type
+
+`output_file.deleted.type`
+
+Object type, fixed as `event`.
+
+**id** `string`  |  Event ID
+
+`output_file.deleted.id`
+
+Webhook event ID, starting with `whe-`. This value is the same as the `webhook-id` request header and is used for idempotent deduplication.
+
+**created_at** `string`  |  Occurrence time
+
+`output_file.deleted.created_at`
+
+Event occurrence time in RFC 3339 format. For test events, this value is the generation time.
+
+**data** `object`  |  Event data
+
+`output_file.deleted.data`
+
+The event type, resource ID, and associated context required by the event.
+
+**type** `string`  |  Event type
+
+`output_file.deleted.data.type`
+
+Event type. Fixed to `output_file.deleted`.
+
+**id** `string`  |  Resource ID
+
+`output_file.deleted.data.id`
+
+The File API ID of the version registered before deletion.
+
+**file_path** `string`  |  File path
+
+`output_file.deleted.data.file_path`
+
+The full file path under the outputs directory in the sandbox, starting with `/mnt/session/outputs/` and preserving Chinese characters and subdirectories.
+
+**session_id** `string`  |  Session ID
+
+`output_file.deleted.data.session_id`
+
+The session ID of the regular session file, mutually exclusive with `sandbox_instance_id`. File events must include exactly one non\-empty ownership association.
+
+**sandbox_instance_id** `string`  |  Sandbox instance ID
+
+`output_file.deleted.data.sandbox_instance_id`
+
+The instance ID of the shared sandbox instance file, mutually exclusive with `session_id`. Use this parameter even if only one session is bound; the number of notifications for shared files is not affected by the number of session bindings.
 
 ---
 

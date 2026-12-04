@@ -57,7 +57,7 @@ It is recommended that you prioritize using the Files API to upload local files.
                "content": [
                    {
                        "type": "input_file",
-                       "file_id": "file-20251018****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",
@@ -323,7 +323,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
           {
             "type": "file",
             "file": {
-              "file_id": "file-20251018****"
+              "file_id": "<FILE_ID>"
             }
           },
           {

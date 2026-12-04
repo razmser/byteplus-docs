@@ -30,67 +30,67 @@ Features and unit prices vary with model services. This topic introduces the bil
 
 **Standard**
 
-|Provider |Model ID |Prompt length (K tokens) |Input |Cached input |Cache storage |Output |
+|Provider |Model ID |Prompt length (K tokens) |<br>Input<br> |<br>Cached input<br> |<br>Cache storage<br> |<br>Output<br> |
 |---|---|---|---|---|---|---|
-|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |$0.50 |$0.10 |$0.0083 |$2.50 |
-||`seed-2-0-lite-260428` |[0, 128] |$0.25 |$0.05 |$0.0083 |$2.00 |
-|||(128, 256] |$0.50 |$0.10 |$0.0083 |$4.00 |
-||`seed-2-0-mini-260428` |[0, 128] |$0.10 |$0.02 |$0.0083 |$0.40 |
-|||(128, 256] |$0.20 |$0.04 |$0.0083 |$0.80 |
-||`seed-2-0-pro-260328` |[0, 128] |$0.50 |$0.10 |$0.0083 |$3.00 |
-|||(128, 256] |$1.00 |$0.20 |$0.0083 |$6.00 |
-||`seed-2-0-code-preview-260328` |[0, 128] |$0.50 |$0.10 |$0.0083 |$3.00 |
-|||(128, 256] |$1.00 |$0.20 |$0.0083 |$6.00 |
-|DeepSeek |`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |$0.12 |$0.002 |$0.0083 |$0.48 |
-|||Peak hours |$0.24 |$0.005 |$0.0083 |$0.96 |
-||`deepseek-v4-1-flash-261017` |Off\-peak hours |$0.15 |$0.003 |$0.0083 |$0.60 |
-|||Peak hours |$0.30 |$0.006 |$0.0083 |$1.20 |
-||`deepseek-v4-1-flash-260910` |Off\-peak hours |$0.15 |$0.003 |$0.0083 |$0.60 |
-|||Peak hours |$0.30 |$0.006 |$0.0083 |$1.20 |
-||`deepseek-v4-pro-ga-260813` |Not applicable |$1.32 |$0.044 |$0.0083 |$3.96 |
-||`deepseek-v4-flash-ga-260731` |Not applicable |$0.44 |$0.014 |$0.0083 |$1.32 |
-||`deepseek-v4-pro-260425` |Not applicable |$1.32 |$0.044 |$0.0083 |$3.96 |
-||`deepseek-v4-flash-260425` |Not applicable |$0.44 |$0.014 |$0.0083 |$1.32 |
-|Z.ai |`glm-5-4-261123` |Not applicable |$1.40 |$0.26 |$0.0083 |$4.40 |
-||`glm-5-3-flash-260828` |Not applicable |$0.15 |$0.03 |$0.0083 |$0.50 |
-||`glm-5-2-260617` |Not applicable |$1.40 |$0.26 |$0.0083 |$4.40 |
+|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$2.50<br> |
+||`seed-2-0-lite-260428` |[0, 128] |<br>$0.25<br> |<br>$0.05<br> |<br>$0.0083<br> |<br>$2.00<br> |
+|||(128, 256] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$4.00<br> |
+||`seed-2-0-mini-260428` |[0, 128] |<br>$0.10<br> |<br>$0.02<br> |<br>$0.0083<br> |<br>$0.40<br> |
+|||(128, 256] |<br>$0.20<br> |<br>$0.04<br> |<br>$0.0083<br> |<br>$0.80<br> |
+||`seed-2-0-pro-260328` |[0, 128] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$3.00<br> |
+|||(128, 256] |<br>$1.00<br> |<br>$0.20<br> |<br>$0.0083<br> |<br>$6.00<br> |
+||`seed-2-0-code-preview-260328` |[0, 128] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$3.00<br> |
+|||(128, 256] |<br>$1.00<br> |<br>$0.20<br> |<br>$0.0083<br> |<br>$6.00<br> |
+|DeepSeek |`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
+|||Peak hours |<br>$0.24<br> |<br>$0.005<br> |<br>$0.0083<br> |<br>$0.96<br> |
+||`deepseek-v4-1-flash-261017` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.0083<br> |<br>$0.60<br> |
+|||Peak hours |<br>$0.30<br> |<br>$0.006<br> |<br>$0.0083<br> |<br>$1.20<br> |
+||`deepseek-v4-1-flash-260910` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.0083<br> |<br>$0.60<br> |
+|||Peak hours |<br>$0.30<br> |<br>$0.006<br> |<br>$0.0083<br> |<br>$1.20<br> |
+||`deepseek-v4-pro-ga-260813` |Not applicable |<br>$1.32<br> |<br>$0.044<br> |<br>$0.0083<br> |<br>$3.96<br> |
+||`deepseek-v4-flash-ga-260731` |Not applicable |<br>$0.44<br> |<br>$0.014<br> |<br>$0.0083<br> |<br>$1.32<br> |
+||`deepseek-v4-pro-260425` |Not applicable |<br>$1.32<br> |<br>$0.044<br> |<br>$0.0083<br> |<br>$3.96<br> |
+||`deepseek-v4-flash-260425` |Not applicable |<br>$0.44<br> |<br>$0.014<br> |<br>$0.0083<br> |<br>$1.32<br> |
+|Z.ai |`glm-5-4-261123` |Not applicable |<br>$1.40<br> |<br>$0.26<br> |<br>$0.0083<br> |<br>$4.40<br> |
+||`glm-5-3-flash-260828` |Not applicable |<br>$0.15<br> |<br>$0.03<br> |<br>$0.0083<br> |<br>$0.50<br> |
+||`glm-5-2-260617` |Not applicable |<br>$1.40<br> |<br>$0.26<br> |<br>$0.0083<br> |<br>$4.40<br> |
 
 **Fast**
 
-|Model ID |Prompt length (K tokens) |Input |Cached input |Output |
+|Model ID |<br>Prompt length (K tokens)<br> |<br>Input<br> |<br>Cached input<br> |<br>Output<br> |
 |---|---|---|---|---|
-|`seed-2-0-lite-260428` |[0, 128] |$0.50 |$0.10 |$4.00 |
-||(128, 256] |$1.00 |$0.20 |$8.00 |
+|`seed-2-0-lite-260428` |<br>[0, 128]<br> |<br>$0.50<br> |<br>$0.10<br> |<br>$4.00<br> |
+||<br>(128, 256]<br> |<br>$1.00<br> |<br>$0.20<br> |<br>$8.00<br> |
 
 **Flex**
 
-|Provider |Model ID |Prompt length (K tokens) |Input |Cached input |Output |
+|Provider |Model ID |Prompt length (K tokens) |<br>Input<br> |<br>Cached input<br> |<br>Output<br> |
 |---|---|---|---|---|---|
-|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |$0.25 |$0.10 |$1.25 |
-||`seed-2-0-pro-260328` |[0, 128] |$0.25 |$0.10 |$1.50 |
-|||(128, 256] |$0.50 |$0.20 |$3.00 |
-||`seed-2-0-lite-260428` |[0, 128] |$0.125 |$0.05 |$1.00 |
-|||(128, 256] |$0.25 |$0.10 |$2.00 |
-||`seed-2-0-mini-260428` |[0, 128] |$0.05 |$0.02 |$0.20 |
-|||(128, 256] |$0.10 |$0.04 |$0.40 |
-|DeepSeek |`deepseek-v4-pro-ga-260813` |Not applicable |$0.66 |$0.044 |$1.98 |
-||`deepseek-v4-1-flash-260910` |Off\-peak hours |$0.15 |$0.003 |$0.60 |
-||`deepseek-v4-flash-ga-260731` |Not applicable |$0.22 |$0.014 |$0.66 |
+|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |<br>$0.25<br> |<br>$0.10<br> |<br>$1.25<br> |
+||`seed-2-0-pro-260328` |[0, 128] |<br>$0.25<br> |<br>$0.10<br> |<br>$1.50<br> |
+|||(128, 256] |<br>$0.50<br> |<br>$0.20<br> |<br>$3.00<br> |
+||`seed-2-0-lite-260428` |[0, 128] |<br>$0.125<br> |<br>$0.05<br> |<br>$1.00<br> |
+|||(128, 256] |<br>$0.25<br> |<br>$0.10<br> |<br>$2.00<br> |
+||`seed-2-0-mini-260428` |[0, 128] |<br>$0.05<br> |<br>$0.02<br> |<br>$0.20<br> |
+|||(128, 256] |<br>$0.10<br> |<br>$0.04<br> |<br>$0.40<br> |
+|DeepSeek |`deepseek-v4-pro-ga-260813` |Not applicable |<br>$0.66<br> |<br>$0.044<br> |<br>$1.98<br> |
+||`deepseek-v4-1-flash-260910` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.60<br> |
+||`deepseek-v4-flash-ga-260731` |Not applicable |<br>$0.22<br> |<br>$0.014<br> |<br>$0.66<br> |
 
 **Batch**
 
-|Provider |Model ID |Prompt length (K tokens) |Input |Cached input |Output |
+|Provider |Model ID |Prompt length (K tokens) |<br>Input<br> |<br>Cached input<br> |<br>Output<br> |
 |---|---|---|---|---|---|
-|ByteDance |`seed-2-0-lite-260428` |[0, 128] |$0.125 |$0.05 |$1.00 |
-|||(128, 256] |$0.25 |$0.10 |$2.00 |
-||`seed-2-0-mini-260428` |[0, 128] |$0.05 |$0.02 |$0.20 |
-|||(128, 256] |$0.10 |$0.04 |$0.40 |
-|DeepSeek |`deepseek-v4-pro-ga-260813` |Not applicable |$0.66 |$0.044 |$1.98 |
-||`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |$0.12 |$0.002 |$0.48 |
-||`deepseek-v4-1-flash-260910` |Off\-peak hours |$0.15 |$0.003 |$0.60 |
-||`deepseek-v4-flash-260425` |Not applicable |$0.22 |$0.014 |$0.66 |
-||`deepseek-v4-flash-ga-260731` |Not applicable |$0.22 |$0.014 |$0.66 |
-||`deepseek-v4-pro-260425` |Not applicable |$0.66 |$0.044 |$1.98 |
+|ByteDance |`seed-2-0-lite-260428` |[0, 128] |<br>$0.125<br> |<br>$0.05<br> |<br>$1.00<br> |
+|||(128, 256] |<br>$0.25<br> |<br>$0.10<br> |<br>$2.00<br> |
+||`seed-2-0-mini-260428` |[0, 128] |<br>$0.05<br> |<br>$0.02<br> |<br>$0.20<br> |
+|||(128, 256] |<br>$0.10<br> |<br>$0.04<br> |<br>$0.40<br> |
+|DeepSeek |`deepseek-v4-pro-ga-260813` |Not applicable |<br>$0.66<br> |<br>$0.044<br> |<br>$1.98<br> |
+||`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.48<br> |
+||`deepseek-v4-1-flash-260910` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.60<br> |
+||`deepseek-v4-flash-260425` |Not applicable |<br>$0.22<br> |<br>$0.014<br> |<br>$0.66<br> |
+||`deepseek-v4-flash-ga-260731` |Not applicable |<br>$0.22<br> |<br>$0.014<br> |<br>$0.66<br> |
+||`deepseek-v4-pro-260425` |Not applicable |<br>$0.66<br> |<br>$0.044<br> |<br>$1.98<br> |
 
 #### Audio input
 
@@ -98,28 +98,28 @@ Audio input prices are listed by inference tier below. Output token prices are l
 
 **Standard**
 
-|Model ID |Prompt length (K tokens) |Input |Cached input |
+|Model ID |<br>Prompt length (K tokens)<br> |<br>Input<br> |<br>Cached input<br> |
 |---|---|---|---|
-|`seed-2-0-lite-260428` |[0, 128] |$3.75 |$0.75 |
-||(128, 256] |$7.50 |$1.50 |
-|`seed-2-0-mini-260428` |[0, 128] |$1.50 |$0.30 |
-||(128, 256] |$3.00 |$0.60 |
+|`seed-2-0-lite-260428` |<br>[0, 128]<br> |<br>$3.75<br> |<br>$0.75<br> |
+||<br>(128, 256]<br> |<br>$7.50<br> |<br>$1.50<br> |
+|`seed-2-0-mini-260428` |<br>[0, 128]<br> |<br>$1.50<br> |<br>$0.30<br> |
+||<br>(128, 256]<br> |<br>$3.00<br> |<br>$0.60<br> |
 
 **Fast**
 
-|Model ID |Prompt length (K tokens) |Input |Cached input |
+|Model ID |<br>Prompt length (K tokens)<br> |<br>Input<br> |<br>Cached input<br> |
 |---|---|---|---|
-|`seed-2-0-lite-260428` |[0, 128] |$7.50 |$1.50 |
-||(128, 256] |$15.00 |$3.00 |
+|`seed-2-0-lite-260428` |<br>[0, 128]<br> |<br>$7.50<br> |<br>$1.50<br> |
+||<br>(128, 256]<br> |<br>$15.00<br> |<br>$3.00<br> |
 
 **Flex**
 
-|Model ID |Prompt length (K tokens) |Input |Cached input |
+|Model ID |<br>Prompt length (K tokens)<br> |<br>Input<br> |<br>Cached input<br> |
 |---|---|---|---|
-|`seed-2-0-lite-260428` |[0, 128] |$1.875 |$0.75 |
-||(128, 256] |$3.75 |$1.50 |
-|`seed-2-0-mini-260428` |[0, 128] |$0.75 |$0.30 |
-||(128, 256] |$1.50 |$0.60 |
+|`seed-2-0-lite-260428` |<br>[0, 128]<br> |<br>$1.875<br> |<br>$0.75<br> |
+||<br>(128, 256]<br> |<br>$3.75<br> |<br>$1.50<br> |
+|`seed-2-0-mini-260428` |<br>[0, 128]<br> |<br>$0.75<br> |<br>$0.30<br> |
+||<br>(128, 256]<br> |<br>$1.50<br> |<br>$0.60<br> |
 
 ### Billing rules
 
@@ -151,27 +151,27 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 **Input without video**
 
-|Model |Online inference |||Offline inference |
+|Model |<br>Online inference<br> |||<br>Offline inference<br> |
 |---|---|---|---|---|
-| |480p and 720p |1080p |4K | |
-|dreamina\-seedance\-2\-5\-flash\-261115 |$7.00 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-5\-260628 |$10.70 |$11.70 |$4.70 |Not supported |
-|dreamina\-seedance\-2\-0\-260128 |$7.00 |$7.70 |$4.00 |Not supported |
-|dreamina\-seedance\-2\-0\-fast\-260128 |$5.60 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-0\-mini\-260615 |$3.50 |Not supported |Not supported |Not supported |
-|seedance\-1\-0\-pro\-250528 |$2.50 |||$1.25 |
-|seedance\-1\-0\-pro\-fast\-251015 |$1 |||$0.50 |
+| |<br>480p and 720p<br> |<br>1080p<br> |<br>4K<br> | |
+|dreamina\-seedance\-2\-5\-flash\-261115 |<br>$7.00<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-5\-260628 |<br>$10.70<br> |<br>$11.70<br> |<br>$4.70<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-260128 |<br>$7.00<br> |<br>$7.70<br> |<br>$4.00<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-fast\-260128 |<br>$5.60<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-mini\-260615 |<br>$3.50<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|seedance\-1\-0\-pro\-250528 |<br>$2.50<br> |||<br>$1.25<br> |
+|seedance\-1\-0\-pro\-fast\-251015 |<br>$1<br> |||<br>$0.50<br> |
 
 **Input with video**
 
-|Model |Online inference |||Offline inference |
+|Model |<br>Online inference<br> |||<br>Offline inference<br> |
 |---|---|---|---|---|
-| |480p and 720p |1080p |4K | |
-|dreamina\-seedance\-2\-5\-flash\-261115 |$4.30 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-5\-260628 |$6.40 |$7.00 |$2.90 |Not supported |
-|dreamina\-seedance\-2\-0\-260128 |$4.30 |$4.70 |$2.40 |Not supported |
-|dreamina\-seedance\-2\-0\-fast\-260128 |$3.30 |Not supported |Not supported |Not supported |
-|dreamina\-seedance\-2\-0\-mini\-260615 |$2.10 |Not supported |Not supported |Not supported |
+| |<br>480p and 720p<br> |<br>1080p<br> |<br>4K<br> | |
+|dreamina\-seedance\-2\-5\-flash\-261115 |<br>$4.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-5\-260628 |<br>$6.40<br> |<br>$7.00<br> |<br>$2.90<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-260128 |<br>$4.30<br> |<br>$4.70<br> |<br>$2.40<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-fast\-260128 |<br>$3.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-mini\-260615 |<br>$2.10<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
 
 ### Billing rules
 
@@ -249,63 +249,63 @@ The following estimated prices illustrate typical input and output specification
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
-|Resolution |Ratio |Long side × short side (px) |Frame rate (frame/s) |Duration (seconds) |Usage (tokens) |Price |
+|Resolution |Ratio |Long side × short side (px) |<br>Frame rate (frame/s)<br> |<br>Duration (seconds)<br> |<br>Usage (tokens)<br> |<br>Price<br> |
 |---|---|---|---|---|---|---|
-|480p |16:9 |864×480 |24 |5 |48600 |$0.12 |
-||16:9 |864×480 |24 |10 |97000 |$0.24 |
-||4:3 |736×544 |24 |5 |46920 |$0.12 |
-||4:3 |736×544 |24 |10 |93840 |$0.23 |
-||1:1 |640×640 |24 |5 |48000 |$0.12 |
-||1:1 |640×640 |24 |10 |96000 |$0.24 |
-||21:9 |960×416 |24 |5 |46800 |$0.12 |
-||21:9 |960×416 |24 |10 |93600 |$0.23 |
-|720p |16:9 |1248×704 |24 |5 |102960 |$0.26 |
-||16:9 |1248×704 |24 |10 |205920 |$0.51 |
-||4:3 |1120×832 |24 |5 |109200 |$0.27 |
-||4:3 |1120×832 |24 |10 |218400 |$0.55 |
-||1:1 |960×960 |24 |5 |108000 |$0.27 |
-||1:1 |960×960 |24 |10 |216000 |$0.54 |
-||21:9 |1504×640 |24 |5 |112800 |$0.28 |
-||21:9 |1504×640 |24 |10 |225600 |$0.56 |
-|1080p |16:9 |1920×1088 |24 |5 |244800 |$0.61 |
-||16:9 |1920×1088 |24 |10 |489600 |$1.22 |
-||4:3 |1664×1248 |24 |5 |243360 |$0.61 |
-||4:3 |1664×1248 |24 |10 |486720 |$1.22 |
-||1:1 |1440×1440 |24 |5 |243000 |$0.61 |
-||1:1 |1440×1440 |24 |10 |486000 |$1.22 |
-||21:9 |2176×928 |24 |5 |236640 |$0.59 |
-||21:9 |2176×928 |24 |10 |473280 |$1.18 |
+|480p |16:9 |864×480 |<br>24<br> |<br>5<br> |<br>48600<br> |<br>$0.12<br> |
+||16:9 |864×480 |<br>24<br> |<br>10<br> |<br>97000<br> |<br>$0.24<br> |
+||4:3 |736×544 |<br>24<br> |<br>5<br> |<br>46920<br> |<br>$0.12<br> |
+||4:3 |736×544 |<br>24<br> |<br>10<br> |<br>93840<br> |<br>$0.23<br> |
+||1:1 |640×640 |<br>24<br> |<br>5<br> |<br>48000<br> |<br>$0.12<br> |
+||1:1 |640×640 |<br>24<br> |<br>10<br> |<br>96000<br> |<br>$0.24<br> |
+||21:9 |960×416 |<br>24<br> |<br>5<br> |<br>46800<br> |<br>$0.12<br> |
+||21:9 |960×416 |<br>24<br> |<br>10<br> |<br>93600<br> |<br>$0.23<br> |
+|720p |16:9 |1248×704 |<br>24<br> |<br>5<br> |<br>102960<br> |<br>$0.26<br> |
+||16:9 |1248×704 |<br>24<br> |<br>10<br> |<br>205920<br> |<br>$0.51<br> |
+||4:3 |1120×832 |<br>24<br> |<br>5<br> |<br>109200<br> |<br>$0.27<br> |
+||4:3 |1120×832 |<br>24<br> |<br>10<br> |<br>218400<br> |<br>$0.55<br> |
+||1:1 |960×960 |<br>24<br> |<br>5<br> |<br>108000<br> |<br>$0.27<br> |
+||1:1 |960×960 |<br>24<br> |<br>10<br> |<br>216000<br> |<br>$0.54<br> |
+||21:9 |1504×640 |<br>24<br> |<br>5<br> |<br>112800<br> |<br>$0.28<br> |
+||21:9 |1504×640 |<br>24<br> |<br>10<br> |<br>225600<br> |<br>$0.56<br> |
+|1080p |16:9 |1920×1088 |<br>24<br> |<br>5<br> |<br>244800<br> |<br>$0.61<br> |
+||16:9 |1920×1088 |<br>24<br> |<br>10<br> |<br>489600<br> |<br>$1.22<br> |
+||4:3 |1664×1248 |<br>24<br> |<br>5<br> |<br>243360<br> |<br>$0.61<br> |
+||4:3 |1664×1248 |<br>24<br> |<br>10<br> |<br>486720<br> |<br>$1.22<br> |
+||1:1 |1440×1440 |<br>24<br> |<br>5<br> |<br>243000<br> |<br>$0.61<br> |
+||1:1 |1440×1440 |<br>24<br> |<br>10<br> |<br>486000<br> |<br>$1.22<br> |
+||21:9 |2176×928 |<br>24<br> |<br>5<br> |<br>236640<br> |<br>$0.59<br> |
+||21:9 |2176×928 |<br>24<br> |<br>10<br> |<br>473280<br> |<br>$1.18<br> |
 
 #### Seedance 1.0 Pro Fast
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
-|Resolution |Ratio |Long side × short side (px) |Frame rate (frame/s) |Duration (seconds) |Usage (tokens) |Price |
+|Resolution |Ratio |Long side × short side (px) |<br>Frame rate (frame/s)<br> |<br>Duration (seconds)<br> |<br>Usage (tokens)<br> |<br>Price<br> |
 |---|---|---|---|---|---|---|
-|480p |16:9 |864×480 |24 |5 |48600 |$0.05 |
-||16:9 |864×480 |24 |10 |97000 |$0.10 |
-||4:3 |736×544 |24 |5 |46920 |$0.05 |
-||4:3 |736×544 |24 |10 |93840 |$0.09 |
-||1:1 |640×640 |24 |5 |48000 |$0.05 |
-||1:1 |640×640 |24 |10 |96000 |$0.10 |
-||21:9 |960×416 |24 |5 |46800 |$0.05 |
-||21:9 |960×416 |24 |10 |93600 |$0.09 |
-|720p |16:9 |1248×704 |24 |5 |102960 |$0.10 |
-||16:9 |1248×704 |24 |10 |205920 |$0.21 |
-||4:3 |1120×832 |24 |5 |109200 |$0.11 |
-||4:3 |1120×832 |24 |10 |218400 |$0.22 |
-||1:1 |960×960 |24 |5 |108000 |$0.11 |
-||1:1 |960×960 |24 |10 |216000 |$0.22 |
-||21:9 |1504×640 |24 |5 |112800 |$0.11 |
-||21:9 |1504×640 |24 |10 |225600 |$0.23 |
-|1080p |16:9 |1920×1088 |24 |5 |244800 |$0.24 |
-||16:9 |1920×1088 |24 |10 |489600 |$0.49 |
-||4:3 |1664×1248 |24 |5 |243360 |$0.24 |
-||4:3 |1664×1248 |24 |10 |486720 |$0.49 |
-||1:1 |1440×1440 |24 |5 |243000 |$0.24 |
-||1:1 |1440×1440 |24 |10 |486000 |$0.49 |
-||21:9 |2176×928 |24 |5 |236640 |$0.24 |
-||21:9 |2176×928 |24 |10 |473280 |$0.47 |
+|480p |16:9 |864×480 |<br>24<br> |<br>5<br> |<br>48600<br> |<br>$0.05<br> |
+||16:9 |864×480 |<br>24<br> |<br>10<br> |<br>97000<br> |<br>$0.10<br> |
+||4:3 |736×544 |<br>24<br> |<br>5<br> |<br>46920<br> |<br>$0.05<br> |
+||4:3 |736×544 |<br>24<br> |<br>10<br> |<br>93840<br> |<br>$0.09<br> |
+||1:1 |640×640 |<br>24<br> |<br>5<br> |<br>48000<br> |<br>$0.05<br> |
+||1:1 |640×640 |<br>24<br> |<br>10<br> |<br>96000<br> |<br>$0.10<br> |
+||21:9 |960×416 |<br>24<br> |<br>5<br> |<br>46800<br> |<br>$0.05<br> |
+||21:9 |960×416 |<br>24<br> |<br>10<br> |<br>93600<br> |<br>$0.09<br> |
+|720p |16:9 |1248×704 |<br>24<br> |<br>5<br> |<br>102960<br> |<br>$0.10<br> |
+||16:9 |1248×704 |<br>24<br> |<br>10<br> |<br>205920<br> |<br>$0.21<br> |
+||4:3 |1120×832 |<br>24<br> |<br>5<br> |<br>109200<br> |<br>$0.11<br> |
+||4:3 |1120×832 |<br>24<br> |<br>10<br> |<br>218400<br> |<br>$0.22<br> |
+||1:1 |960×960 |<br>24<br> |<br>5<br> |<br>108000<br> |<br>$0.11<br> |
+||1:1 |960×960 |<br>24<br> |<br>10<br> |<br>216000<br> |<br>$0.22<br> |
+||21:9 |1504×640 |<br>24<br> |<br>5<br> |<br>112800<br> |<br>$0.11<br> |
+||21:9 |1504×640 |<br>24<br> |<br>10<br> |<br>225600<br> |<br>$0.23<br> |
+|1080p |16:9 |1920×1088 |<br>24<br> |<br>5<br> |<br>244800<br> |<br>$0.24<br> |
+||16:9 |1920×1088 |<br>24<br> |<br>10<br> |<br>489600<br> |<br>$0.49<br> |
+||4:3 |1664×1248 |<br>24<br> |<br>5<br> |<br>243360<br> |<br>$0.24<br> |
+||4:3 |1664×1248 |<br>24<br> |<br>10<br> |<br>486720<br> |<br>$0.49<br> |
+||1:1 |1440×1440 |<br>24<br> |<br>5<br> |<br>243000<br> |<br>$0.24<br> |
+||1:1 |1440×1440 |<br>24<br> |<br>10<br> |<br>486000<br> |<br>$0.49<br> |
+||21:9 |2176×928 |<br>24<br> |<br>5<br> |<br>236640<br> |<br>$0.24<br> |
+||21:9 |2176×928 |<br>24<br> |<br>10<br> |<br>473280<br> |<br>$0.47<br> |
 
 ## Image generation models
 
@@ -335,13 +335,13 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 
 ### Pricing
 
-|Model name |Task type |Output unit price (per minute) |
+|Model name |Task type |<br>Output unit price (per minute)<br> |
 |---|---|---|
-|dola\-seed\-audio\-1\-5 |Text\-to\-audio |$0.15 |
-||Multimodal reference\-to\-audio (input without video) |$0.15 |
-||Multimodal reference\-to\-audio (input with video) |$0.90 |
-||Video translation and dubbing |$0.60 |
-||Audio track separation |$0.05 |
+|dola\-seed\-audio\-1\-5 |Text\-to\-audio |<br>$0.15<br> |
+||Multimodal reference\-to\-audio (input without video) |<br>$0.15<br> |
+||Multimodal reference\-to\-audio (input with video) |<br>$0.90<br> |
+||Video translation and dubbing |<br>$0.60<br> |
+||Audio track separation |<br>$0.05<br> |
 
 ### Billing rules
 
@@ -355,13 +355,13 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 
 ### Pricing
 
-|Provider |Model ID |Generation mode |Price |Calculation formula |
+|Provider |Model ID |Generation mode |<br>Price<br> |Calculation formula |
 |---|---|---|---|---|
-|Deemos |`hyper3d-gen2-260112` |* White model<br><br>* Textured model<br><br>* PBR material model<br><br>* Textured PBR material model |$0.399 |30K tokens per call × $0.0133 per K tokens |
-|Hitem3D |`hitem3d-2-0-251223` |Standard white model |$0.8 |40K tokens per call × $0.020 per K tokens |
-|||Standard textured model |$1.4 |70K tokens per call × $0.020 per K tokens |
-|||High\-precision white model |$1.2 |60K tokens per call × $0.020 per K tokens |
-|||High\-precision textured model |$1.8 |90K tokens per call × $0.020 per K tokens |
+|Deemos |`hyper3d-gen2-260112` |* White model<br><br>* Textured model<br><br>* PBR material model<br><br>* Textured PBR material model |<br>$0.399<br> |30K tokens per call × $0.0133 per K tokens |
+|Hitem3D |`hitem3d-2-0-251223` |Standard white model |<br>$0.8<br> |40K tokens per call × $0.020 per K tokens |
+|||Standard textured model |<br>$1.4<br> |70K tokens per call × $0.020 per K tokens |
+|||High\-precision white model |<br>$1.2<br> |60K tokens per call × $0.020 per K tokens |
+|||High\-precision textured model |<br>$1.8<br> |90K tokens per call × $0.020 per K tokens |
 
 ### Billing rules
 
@@ -373,8 +373,8 @@ Billing is based on the number of successfully output 3D files.
 
 Input, including images, is converted into tokens for billing.
 
-|Model |Service type |Unit price |Free quota |
-|`skylark-embedding-vision`<br><br>^^ |Image input<br><br>Text input |$0.325<br><br>$0.125 |500K tokens |
+|Model |Service type |<br>Unit price<br> |<br>Free quota<br> |
+|`skylark-embedding-vision`<br><br>^^ |Image input<br><br>Text input |<br>$0.325<br><br><br><br>$0.125<br> |<br>500K tokens<br> |
 |---|---|---|---|
 
 ### Billing rules
@@ -397,10 +397,10 @@ For more information about how to choose a plan, see [What are the differences b
 
 > This is a Beta capability only open to invited users. To use it, submit [a test application ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00001514).
 
-|Machine type |Billing method |Price per unit |
+|Machine type |Billing method |<br>Price per unit<br> |
 |---|---|---|
-|Flavor\-A |Postpaid (hourly)<br><br>Prepaid (monthly) |$4.20<br><br>$2,800.00 |
-|Flavor\-C |Postpaid (hourly)<br><br>Prepaid (monthly) |$1.80<br><br>$1,300.00 |
+|Flavor\-A |Postpaid (hourly)<br><br>Prepaid (monthly) |<br>$4.20<br><br><br><br>$2,800.00<br> |
+|Flavor\-C |Postpaid (hourly)<br><br>Prepaid (monthly) |<br>$1.80<br><br><br><br>$1,300.00<br> |
 
 ### Billing rules
 
@@ -438,10 +438,10 @@ For a video generation task that uses copyrighted IPs, calculate the copyright f
 
 ### Pricing
 
-|Plan |Subscription duration |Price |
+|Plan |<br>Subscription duration<br> |<br>Price<br> |
 |---|---|---|
-|Lite |1 month<br><br>3 months |$10<br><br>$30 |
-|Pro |1 month<br><br>3 months |$50<br><br>$150 |
+|Lite |<br>1 month<br><br><br><br>3 months<br> |<br>$10<br><br><br><br>$30<br> |
+|Pro |<br>1 month<br><br><br><br>3 months<br> |<br>$50<br><br><br><br>$150<br> |
 
 For plan information and special offers, see [Subscription overview](coding-plan-personal-plan-overview.md).
 

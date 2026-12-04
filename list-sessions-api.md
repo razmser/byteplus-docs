@@ -24,19 +24,19 @@ Filter by agent ID. Only sessions of the specified agent are returned.
 
 **created_at_gt** `string`  |  Creation time lower limit (exclusive)
 
-Creation time is greater than this value (ISO 8601), exclusive of the boundary.
+The creation time is greater than this value (UTC time in RFC 3339 format), exclusive.
 
 **created_at_gte** `string`  |  Creation time lower limit (inclusive)
 
-Creation time is greater than or equal to this value (ISO 8601), inclusive of the boundary.
+The creation time is greater than or equal to this value (UTC time in RFC 3339 format), inclusive.
 
 **created_at_lt** `string`  |  Creation time upper limit (exclusive)
 
-Creation time is less than this value (ISO 8601), exclusive of the boundary.
+The creation time is less than this value (UTC time in RFC 3339 format), exclusive.
 
 **created_at_lte** `string`  |  Creation time upper limit (inclusive)
 
-Creation time is less than or equal to this value (ISO 8601), inclusive of the boundary.
+The creation time is less than or equal to this value (UTC time in RFC 3339 format), inclusive.
 
 **deployment_id** `string`  |  Deployment ID
 
@@ -71,6 +71,18 @@ Sort order.`asc` indicates ascending order by creation time, and `desc` indicate
 **page** `string`  |  Next page identifier
 
 Next page identifier. Omit this parameter for the first request; for subsequent requests, pass the `next_page` value from the previous response as is, and keep `order` and the filter conditions unchanged.
+
+**sandbox** `object`  |  Independent sandbox binding
+
+Query parameters that identify the independent sandbox instance bound to a session.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+Filter by the standalone sandbox instance ID bound when the session was created. Only sessions bound to that instance are returned.
+
+Use this parameter to list sessions in the context of a sandbox instance. If it is not passed, sessions are not filtered by sandbox instance.
 
 **scene** `string`  |  Session scene
 
@@ -1064,12 +1076,6 @@ Custom tool name snapshot created when the session is created.
 
 The session creation time in RFC 3339 format.
 
-**environment_id** `string`  |  Environment ID
-
-`data.environment_id`
-
-The environment ID actually used by the session.
-
 **id** `string`  |  Session ID
 
 `data.id`
@@ -1326,6 +1332,24 @@ The business scene associated with the environment snapshot.
 
 * `dreams`: A scene for memory organization tasks.
 
+**tag** `string`  |  Resource source
+
+`data.environment.tag`
+
+The source type of the session environment snapshot.`template` indicates that the session uses a platform preset template, and `environment` indicates that it uses an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+`data.environment.template_version`
+
+The template version number corresponding to the session environment snapshot; returned when a preset template is used, and not returned when a regular environment is used.
+
+**environment_id** `string`  |  Environment ID
+
+`data.environment_id`
+
+The environment ID actually used by the session. This parameter is not returned in standalone sandbox mode.
+
 **resources** `object[]`  |  Resource list
 
 `data.resources`
@@ -1485,6 +1509,18 @@ The object prefix of the mounted directory in TOS.
 `data.resources.tos_region`
 
 The ID of the region where the TOS mount source is located.
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+`data.sandbox`
+
+Information about the standalone sandbox instance bound at creation. Returned only when the session is bound to a standalone sandbox.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`data.sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
 
 **scene** `string`  |  Session scene
 

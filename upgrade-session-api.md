@@ -542,6 +542,18 @@ Initialization script used after the upgrade. If omitted, the current value is r
 
 Runtime environment type. If omitted, the current session's environment type is used. If you need to specify it explicitly, you can only specify the current environment type: use `cloud` for a cloud environment and `self_hosted` for a self\-hosted environment. Upgrades do not support switching environment types. If you specify a value that does not match the current environment, 403 `OperationDenied.EnvironmentTypeMismatch` is returned.
 
+**sandbox** `object`  |  Standalone sandbox binding
+
+For a session bound to a standalone sandbox, you must pass the currently bound `sandbox_id` when upgrading it to verify the binding. When you specify `sandbox`, you cannot also pass `environment`, `environment_id`, or `resources`. If you pass them together, the server returns 400 `InvalidParameter`.
+
+For a session that is not bound to a standalone sandbox, you do not need to pass this parameter.
+
+**sandbox_id** `string` `Required`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
+
 **vault_ids** `string[]`  |  Vault ID list
 
 The list of vault IDs bound to the current session, used to reload the credential configurations in these vaults without changing the bindings between the session and the vaults.
@@ -1508,10 +1520,6 @@ Custom tool name snapshot created when the session is created.
 
 The session creation time in RFC 3339 format.
 
-**environment_id** `string`  |  Environment ID
-
-The environment ID actually used by the upgraded session.
-
 **id** `string`  |  Session ID
 
 The session ID, in the format `sesn-...`, which is the same as `session_id` in the request.
@@ -1752,6 +1760,22 @@ The business scene associated with the environment snapshot.
 
 * `dreams`: A scene for memory organization tasks.
 
+**tag** `string`  |  Resource source
+
+`environment.tag`
+
+The source type of the session environment snapshot.`template` indicates that the session uses a platform preset template, and `environment` indicates that it uses an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+`environment.template_version`
+
+The template version number corresponding to the session environment snapshot; returned when a preset template is used, and not returned when a regular environment is used.
+
+**environment_id** `string`  |  Environment ID
+
+The environment ID actually used by the upgraded session. This parameter is not returned in standalone sandbox mode.
+
 **resources** `object[]`  |  Resource list
 
 The list of resources currently mounted to the upgraded session's runtime environment.
@@ -1909,6 +1933,16 @@ The object prefix of the mounted directory in TOS.
 `resources.tos_region`
 
 The ID of the region where the TOS mount source is located.
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+Information about the standalone sandbox instance bound to the session. Returned only when the session is bound to a standalone sandbox.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
 
 **scene** `string`  |  Session scene
 

@@ -8,7 +8,7 @@ The cloud sandbox runs in an isolated Linux container provided by ModelArk. Runt
 
 ## Environment template
 
-When you create a cloud environment, you can use `config.template_id` to select an environment template. If this parameter is not configured, `base` is used by default.
+When you create a cloud environment, you can use `config.template_id` to select an image category (`base` or `browser`). If it is not configured, `base` is used by default. The value here is an image category, not a preset scenario template ID. For how to select a preset scenario template, see [Configure a cloud environment](configure-cloud-environment.md#create-environment).
 
 |Use case |Recommended template |Template description |
 |---|---|---|
@@ -131,6 +131,10 @@ When creating a cloud environment, you can select CPU and memory specifications 
 
 The file system of the cloud sandbox is divided by purpose into three categories: **workspace**, **mount directory**, and **temporary directory**. Under the mount directory `/mnt`, read\-only knowledge and resources (memory, skills, uploaded files) are further separated from read/write outputs and storage (outputs, storage). The agent accesses these directories through standard file tools, and permissions are enforced by the platform.
 
+> **Tip**
+
+> When no dedicated sandbox instance is bound, a session can use `/mnt/session/uploads` and `/mnt/session/storage` through `resources`. After a dedicated instance is bound, `/mnt/session/storage` is no longer provided by session `resources`; the TOS mount path is determined by the instance's `mount_path`. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
+
 ### Directory layout
 
 ```text
@@ -158,7 +162,7 @@ The file system of the cloud sandbox is divided by purpose into three categories
 |`/mnt/skills` |Agent skills directory, see [Skills](skills.md). |● |— |
 |`/mnt/session/uploads` |Files API uploaded file mount directory, see [Upload and mount files](upload-and-mount-files.md). |● |— |
 |`/mnt/session/outputs` |Agent output directory. Files written here are registered with the Files API; when you need to write artifacts to your own TOS bucket, configure `config.tos`. |● |● |
-|`/mnt/session/storage` |The session's TOS resource mount directory. For details, see [Upload and mount files](upload-and-mount-files.md). |● |● |
+|`/mnt/session/storage` |TOS resource mount directory for the session. Not applicable when an independent instance is bound; TOS is instead mounted at the instance level. For details, see [Configure instance-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts). |● |● |
 |`/tmp` |Temporary directory |● |● |
 |Any other path |\- |— |— |
 
@@ -169,7 +173,7 @@ Both `/mnt/session/outputs` and `/mnt/session/storage` may be associated with TO
 |Capability |Sandbox path |Purpose |
 |---|---|---|
 |Environment output storage |`/mnt/session/outputs` |The agent writes final deliverables. If `config.tos` is not configured, ModelArk public TOS is used; configure this parameter when you need to write to your own TOS bucket. The sandbox path used by the agent remains unchanged. |
-|Session TOS resource |`/mnt/session/storage` |Mount existing TOS objects to the sandbox as session inputs or shared data, configured through `resources`. |
+|Session TOS resource |`/mnt/session/storage` |Mount existing TOS objects to the sandbox as session inputs or shared data, configured through `resources`. Applies only to sessions that are not bound to an independent instance; after an instance is bound, use instance\-level mounts instead. |
 
 For details about configuring environment output storage, see [Configure cloud environment](configure-cloud-environment.md#configure-output-storage).
 
@@ -183,10 +187,16 @@ When reading and writing files in the sandbox, the agent should follow these rul
 
 * **Write final artifacts**: Write final deliverables that need to be returned to the user to `/mnt/session/outputs`; files written to this directory are registered with the Files API and stored in the location specified by the environment or session override.
 
-* **Reuse data across sessions**: When multiple sessions need to read and write the same set of business files, mount a TOS directory to `/mnt/session/storage` through session `resources`.
+* **Reuse data across sessions**: When no independent instance is bound, mount a TOS directory to `/mnt/session/storage` through session `resources`. When an independent instance is bound, mount the TOS directory through `config_overrides.mounts` when you create the instance. All sessions bound to the instance share the same mount.
 
 * **Temporary files**: Use `/tmp` to store temporary caches and intermediate command results; its lifecycle follows the session.
 
 * **Read\-only mounts**: Do not modify `/mnt/memory`, `/mnt/skills`, or `/mnt/session/uploads`; these directories hold the agent's memory, capabilities, and user input resources.
 
 * **Report artifact paths**: If final deliverable files are generated, tell the user the corresponding file paths in the final response.
+
+## Next step
+
+* **Preset templates**: For preset templates that can be used directly to create sandbox instances, see the preset template list in [Configure cloud environment](configure-cloud-environment.md).
+
+* **Sandbox instance usage**: To create and manage sandbox instances, see [Configure sandbox instances](sandbox-instance-overview.md).

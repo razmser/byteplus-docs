@@ -65,7 +65,7 @@ If the TOS parameter is not passed, the file is stored in the default managed st
                "content": [
                    {
                        "type": "input_video",
-                       "file_id": "file-20251018****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",
@@ -325,7 +325,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
           {
             "type": "video_url",
             "video_url": {
-              "file_id": "file-20251018****"
+              "file_id": "<FILE_ID>"
             }
           },
           {
@@ -706,7 +706,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
           {
             "type": "video_url",
             "video_url": {
-              "file_id": "file-20251018****"
+              "file_id": "<FILE_ID>"
             }
           },
           {

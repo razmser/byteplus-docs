@@ -20,6 +20,28 @@ This API supports the following authentication method(s). For details, see [Base
 
 The session ID to query. It comes from the `id` in the create session response, or the `id` of an item in the session list.
 
+### Query parameters
+
+> Passed as URL query string.
+
+**sandbox** `object`  |  Independent sandbox binding
+
+Query parameters that identify the independent sandbox instance bound to a session.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+For a session bound to a standalone sandbox, pass the currently bound `sandbox_id` when querying to verify the binding.
+
+Validation rules:
+
+* If the passed value matches the standalone sandbox instance ID bound when the session was created, the request returns normally.
+
+* If it does not match, 400 `InvalidParameter` is returned.
+
+* If it is not passed, validation is skipped; this parameter should not be passed for sessions that are not bound to a standalone sandbox.
+
 ## Response parameters
 
 **agent** `object`  |  Agent information
@@ -978,10 +1000,6 @@ Custom tool name snapshot created when the session is created.
 
 The session creation time in RFC 3339 format.
 
-**environment_id** `string`  |  Environment ID
-
-The environment ID bound when the session was created.
-
 **id** `string`  |  Session ID
 
 The unique identifier of the session, in the format `sesn-xxxxx`.
@@ -1220,6 +1238,22 @@ The business scene associated with the environment snapshot.
 
 * `dreams`: A scene for memory organization tasks.
 
+**tag** `string`  |  Resource source
+
+`environment.tag`
+
+The source type of the session environment snapshot.`template` indicates that the session uses a platform preset template, and `environment` indicates that it uses an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+`environment.template_version`
+
+The template version number corresponding to the session environment snapshot; returned when a preset template is used, and not returned when a regular environment is used.
+
+**environment_id** `string`  |  Environment ID
+
+The environment ID bound when the session was created. This parameter is not returned in standalone sandbox mode.
+
 **resources** `object[]`  |  Resource list
 
 The array of currently mounted resources. The resource `type` can be `file`, `memory_store`, or `tos`.
@@ -1377,6 +1411,16 @@ The object prefix of the mounted directory in TOS.
 `resources.tos_region`
 
 The ID of the region where the TOS mount source is located.
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+Information about the standalone sandbox instance bound at creation. Returned only when the session is bound to a standalone sandbox.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`.
 
 **scene** `string`  |  Session scene
 

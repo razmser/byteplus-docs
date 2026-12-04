@@ -472,7 +472,7 @@ The name of the custom tool.
 
 **created_at** `string`  |  Creation time
 
-Creation time of the agent in ISO 8601 format.
+Time when the agent was created, in UTC in RFC 3339 format.
 
 **id** `string`  |  Agent ID
 
@@ -490,7 +490,7 @@ Value is fixed to `agent`.
 
 **updated_at** `string`  |  Update time
 
-Latest update time of the agent in ISO 8601 format.
+Time when the agent was last updated, in UTC in RFC 3339 format.
 
 **version** `integer`  |  Version number
 

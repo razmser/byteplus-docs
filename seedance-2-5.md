@@ -2770,7 +2770,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
 > After the task status changes to `succeeded`, download the generated Draft video from `content.video_url`. After confirming that the Draft video meets expectations, proceed to generate the final video.
 
 ```Bash
-curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/cgt-2026****-draft \
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/<DRAFT_TASK_ID>" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
@@ -3132,7 +3132,7 @@ When generating a final video from a Draft video, some parameters must retain fi
 > After the task status changes to `succeeded`, download the generated video from `content.video_url`.
 
 ```Bash
-curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/cgt-2026****-final \
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/<TASK_ID>" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```

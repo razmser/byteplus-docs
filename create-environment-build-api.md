@@ -1,0 +1,79 @@
+# Build environment
+
+`POST https://ark.ap-southeast.bytepluses.com/api/v3/environments/{environmentId}/builds`
+
+Asynchronously build a snapshot based on the current environment or published base template configuration.`environmentId` can be an environment ID, such as one starting with `env-`, or a base template ID, such as one starting with `env_preset_`. When a base template ID is passed, the build uses the template's latest published configuration; the build source does not affect subsequent instance creation or environment updates.
+
+> **Tip**
+
+* > When `environmentId` is a template ID, the build uses the latest published configuration of the template.
+
+* > `Idempotency-Key` ensures idempotency: The same idempotency key returns the original record, and a new key accepts an independent build.
+
+* > A failure does not roll back the previous successful snapshot.
+
+* > If prebuilding is not supported in a restricted network environment, 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported` is returned.
+
+* > After the request is accepted, track the progress through [query build history](list-environment-builds-api.md) until the status changes to `succeeded` or `failed`.
+
+## Authentication
+
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
+
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
+
+---
+
+## Request parameters
+
+### Path parameters
+
+**environmentId** `string` `Required`  |  Environment or template ID
+
+An environment ID starting with `env-` or a base template ID starting with `env_preset_`. When a base template ID is passed, the build is created based on the template configuration.
+
+### Header parameters
+
+> Passed in HTTP request headers.
+
+**Idempotency\-Key** `string` `Required`  |  Idempotency key
+
+Idempotency key, which ensures repeated requests do not create multiple builds. The key must be 1 to 128 characters long and contain only non\-empty characters.
+
+## Response parameters
+
+**config_hash** `string`  |  Configuration hash
+
+Hash value of the build configuration.
+
+**created_at** `string`  |  Creation time
+
+Build creation time, in RFC 3339 UTC format.
+
+**environment_id** `string`  |  Source ID
+
+Build source ID, which can be an environment ID or a base template ID.
+
+**id** `string`  |  Build ID
+
+Build ID.
+
+**status** `string`  |  Build status
+
+Build status.`succeeded` indicates that the build succeeded, and `failed` indicates that the build failed.
+
+**completed_at** `string`  |  Completion time
+
+Build completion time, in RFC 3339 UTC format. Not returned if the build is not complete.
+
+**error_code** `string`  |  Error code
+
+Error code when the build fails.
+
+**error_message** `string`  |  Error information
+
+Description of the reason for the build failure.
+
+**expires_at** `string`  |  Estimated expiration time
+
+Estimated expiration time of the build snapshot, in RFC 3339 UTC format. Calculated by the server based on the snapshot retention policy; not returned if the start time cannot be determined.

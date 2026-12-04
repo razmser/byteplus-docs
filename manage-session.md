@@ -8,15 +8,17 @@ After you create a session, you can query its status, filter the list, update th
 
 ## Prerequisites
 
-Before you begin, make sure you have:
+Before you start, you need:
 
-* An API key configured as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey).
+* A preset policy with `ArkAgentDevAccess` or higher permissions. When permissions are isolated by project, you need `ArkGlobalInitAccess` and project\-level `ArkAgentDevAccess`. For details, see [Use IAM to manage permissions](use-iam-to-manage-permissions.md).
 
-* A created Agent. For details, see [Define an Agent](define-agent.md).
+* An API key. Configure it as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey). Sub\-accounts with only the `ArkAgentDevAccess` permission cannot create API keys or view API keys in plaintext. If you use this type of account, contact the account administrator to obtain an available API key.
 
-* A created Environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+* An agent. For details, see [Define an agent](define-agent.md).
 
-For the base URL and authentication used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
+* An environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+
+For details about the base URL and authentication method used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
 
 ## Session state machine
 
@@ -174,6 +176,8 @@ When a task has ended and you need to release runtime resources but still keep t
 
 Before archiving, make sure the session is `idle`. If the session is running, send an interrupt event first and wait for the current task to end. Even if the session is already idle, the server rejects archiving if it detects tool tasks in `queued` or `running`; wait for the tool tasks to finish or cancel them, and then try again.
 
+If the session is bound to a standalone sandbox instance, you must pass the currently bound instance ID in `sandbox.sandbox_id` in the request body when archiving. Archiving only terminates the session's runtime. It does not delete the instance, the instance file system, or instance\-level TOS mounts. The following example applies to sessions that are not bound to a standalone sandbox instance. For resource ownership, see [Resource boundaries when multiple sessions share an instance](sandbox-instance-overview.md#shared-sandbox-resource-boundaries).
+
 ```Bash
 curl -sS --fail-with-body \
   "https://ark.ap-southeast.bytepluses.com/api/v3/sessions/<SESSION_ID>/archive" \
@@ -192,7 +196,9 @@ The archive API supports idempotent calls. When an already terminated session is
 
 > **Note**
 
-> **Deleting a session is irreversible.** Deletion permanently removes the session record, all events, and the associated sandbox. Sessions whose `status` is `idle` or `terminated` can be deleted directly. For other statuses, the API returns `InvalidAction`. If `status` is `running`, send an [interrupt event](session-event-stream.md) first, wait until `status` returns to `idle`, and then delete the session.
+> **Deleting a session is irreversible.** Deletion permanently removes the session record, all events, and the built\-in session sandbox. If the session is bound to an independent sandbox instance, deleting the session only unbinds it and does not delete the instance.
+
+> Sessions whose `status` is `idle` or `terminated` can be deleted directly. For other statuses, the API returns `InvalidAction`. If `status` is `running`, send an [interrupt event](session-event-stream.md) first, wait until `status` returns to `idle`, and then delete the session.
 
 **Curl**
 
@@ -211,7 +217,8 @@ Session resource records, complete events, trace records, media data such as ima
 |Session resource record |Always retained unless explicitly deleted |Session configuration records remain queryable. |The resource record can no longer be queried. |
 |Session event history |Each persisted complete event is retained for 6 months by default. `event_start` and `event_delta` preview frames are not written to history. |The data continues to be stored for the original retention period; archiving does not extend it. |All events for this session are deleted. |
 |Trace records and media data such as images and videos |Follow the retention periods of the corresponding features |The data continues to follow its respective retention periods; archiving does not make it permanently retained. |Deleting a session does not mean the related data in external storage is cleaned up immediately. The retention rules of the corresponding features still apply. |
-|Sandbox state |When a session is `idle` and has not been terminated, the file system, installed packages, and temporary files in the sandbox can be restored. After a session remains continuously `idle` for 21 days, it enters `terminated`. |The session enters `terminated`, and the platform starts reclaiming runtime resources. |The associated sandbox and its temporary state are cleaned up. |
+|Built\-in session sandbox |When a session is `idle` and has not been terminated, the file system, installed packages, and temporary files in the sandbox can be restored. After a session remains continuously `idle` for 21 days, it enters `terminated`. |The session enters `terminated`, and the platform starts reclaiming runtime resources. |The built\-in sandbox and its temporary state are cleaned up. |
+|Independent sandbox instance |The instance is managed according to its own expiration settings (`ttl_seconds` or `expires_at`) and `expiration_policy`. For details, see [Configure sandbox instances](sandbox-instance-overview.md). |Not reclaimed when the session is archived |Only the session runtime is terminated; the instance, instance file system, and instance\-level TOS mounts are not deleted. |
 |Agent artifacts |ModelArk default storage is used only to temporarily store associated artifacts. Objects written to your own TOS bucket follow the bucket lifecycle you configure. |Associated artifacts in default storage are reclaimed along with runtime resources. Objects in your own TOS bucket are not affected. |Associated artifacts in default storage are cleaned up. Objects in your own TOS bucket are not affected. |
 
 > **Data retention tips**
@@ -220,4 +227,4 @@ Session resource records, complete events, trace records, media data such as ima
 
 * > **Retain agent artifacts long term**: If you need to retain agent artifacts long term, write the artifacts to your own TOS bucket before the associated artifacts in ModelArk default storage are cleaned up. If you also need to retain event records, save them to your own storage before the events expire. For details about how to configure artifact storage, see [Configure artifact storage](configure-cloud-environment.md#configure-output-storage).
 
-* > **Extend the sandbox state retention period**: To continue retaining the sandbox state, send a `user.message` with non\-empty `content` before the current 21\-day retention period expires. After the session completes the current task and enters `idle` again, the platform recalculates the 21\-day retention period. Omitting `content` or passing an empty array does not refresh the retention period.
+* > **Extend retention for the built\-in session sandbox state**: Send a `user.message` with non\-empty `content` before the current 21\-day retention period expires. After the session completes the current task and enters `idle` again, the platform recalculates the 21\-day retention period. Omitting `content` or passing an empty array does not refresh the retention period.

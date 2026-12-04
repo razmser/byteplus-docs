@@ -112,7 +112,7 @@ Provide the image as a Base64 string or an accessible URL.
 
 * Image URL: Ensure that the image URL is accessible.
 
-* Base64 encoding: The format must be `data:image/<image format>;base64,<Base64 encoding>`. Note that `<image format>` must be in lowercase, e.g., `data:image/png;base64,<base64_image>`.
+* Base64 encoding: The format must be `data:image/<IMAGE_FORMAT>;base64,<BASE64_ENCODING>`. Replace `<IMAGE_FORMAT>` with a lowercase image format, for example `data:image/png;base64,<BASE64_IMAGE>`.
 
 **Image generation scenario ** **`Optional`**
 
@@ -807,7 +807,7 @@ The Base64 information of the image; returned when **response_format** is specif
 
 `data.size`
 
-The width and height of the image in pixels, in the format `<width>x<height>`, such as `2048x2048`.
+The width and height of the image in pixels, in the format `<WIDTH>x<HEIGHT>`, such as `2048x2048`.
 
 **output_formatnew** `string`  |  Output format
 

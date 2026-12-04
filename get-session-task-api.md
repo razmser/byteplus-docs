@@ -100,7 +100,7 @@ The failure type when the task has failed, been cancelled, or has an unknown sta
 
 **error_message** `string`  |  Failure information
 
-The reason description when the task has failed, been cancelled, or has an unknown status, and the server has recorded the failure reason. When `error_code` is `internal`, a platform\-side failure description is returned, and the underlying error cause is not returned.
+The reason description when the task has failed, been cancelled, or has an unknown status, and the server has recorded the failure reason. When `error_code` is `internal`, the response returns a caller\-facing failure description and does not return the underlying error cause.
 
 **finished_at** `integer`  |  End time
 

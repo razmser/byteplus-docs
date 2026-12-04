@@ -31,9 +31,11 @@ The error message used for troubleshooting.
 error response example
 
 ```Plain Text
-"error": {
-  "code": "BadRequest",
-  "message": "The request failed because it is missing one or multiple required parameters. Request ID: {id}"
+{
+  "error": {
+    "code": "BadRequest",
+    "message": "The request failed because it is missing one or multiple required parameters. Request ID: {id}"
+  }
 }
 ```
 
@@ -51,7 +53,7 @@ The Unix timestamp in seconds when this event was created.
 
 `image_generation.completed.model`
 
-The model ID used for this request, in the format `<model_name>-<version>`.
+The model ID used for this request, in the format `<MODEL_NAME>-<VERSION>`.
 
 **type** `string`  |  Event type
 
@@ -90,7 +92,7 @@ image_generation.completed response example
 ```Plain Text
 {
   "type": "image_generation.completed",
-  "model": "dola-seedream-5-0-pro-260628",
+  "model": "seedream-5-0-260128",
   "created": 1589478378,
   "usage": {
     "generated_images": 2,
@@ -114,7 +116,7 @@ The Unix timestamp in seconds when this event was created.
 
 `image_generation.partial_failed.model`
 
-The model ID used for this request, in the format `<model_name>-<version>`.
+The model ID used for this request, in the format `<MODEL_NAME>-<VERSION>`.
 
 **type** `string`  |  Event type
 
@@ -153,7 +155,7 @@ image_generation.partial_failed response example
 ```Plain Text
 {
   "type": "image_generation.partial_failed",
-  "model": "dola-seedream-5-0-pro-260628",
+  "model": "seedream-5-0-260128",
   "created": 1589478378,
   "image_index": 2,
   "error": {
@@ -177,7 +179,7 @@ The Unix timestamp in seconds when this event was created.
 
 `image_generation.partial_succeeded.model`
 
-The model ID used for this request, in the format `<model_name>-<version>`.
+The model ID used for this request, in the format `<MODEL_NAME>-<VERSION>`.
 
 **type** `string`  |  Event type
 
@@ -203,7 +205,7 @@ The position of the image corresponding to the current event in the image group.
 
 `image_generation.partial_succeeded.size`
 
-The actual generated image size, in the format `<width>x<height>`, such as `2048x2048`.
+The actual generated image size, in the format `<WIDTH>x<HEIGHT>`, such as `2048x2048`.
 
 **url** `string`  |  Image URL
 
@@ -216,7 +218,7 @@ image_generation.partial_succeeded response example
 ```Plain Text
 {
   "type": "image_generation.partial_succeeded",
-  "model": "dola-seedream-5-0-pro-260628",
+  "model": "seedream-5-0-260128",
   "created": 1589478378,
   "image_index": 0,
   "url": "https://...",

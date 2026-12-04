@@ -37,6 +37,10 @@ You can use the Files API or TOS to upload files that need to be read by agents.
 
 When creating a session, declare the files to mount in the `resources` array.
 
+> **Note**
+
+> If a session is bound to a dedicated sandbox instance, `resources` cannot include the TOS type. When you need to access TOS in the instance, configure it through `config_overrides.mounts` when creating the instance. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts). Resources of the `file` and `memory_store` types can still be used.
+
 > **Tip**
 
 > You can also create a session on the [Sessions page](https://ai.byteplus.com/ark/region:ap-southeast-1/managed-agents/sessions?projectName=default).
@@ -112,6 +116,8 @@ echo "Session ID: $SESSION_ID"
 * > `tos_key` must be a directory in the TOS bucket and must end with `/`. For example, `project-resources/`.
 
 * > Files are mounted to the `/mnt/session/storage/` directory in the cloud sandbox.
+
+* > This method applies only to sessions that are not bound to a dedicated sandbox instance. After an instance is bound, the TOS directory is instead mounted through `config_overrides.mounts` when the instance is created, and the mount path is specified by `mount_path`.
 
 ## Mount multiple files
 
@@ -201,7 +207,7 @@ For details about how to configure environment artifact storage and temporary ov
 
 > **Tip**
 
-> Configure `config.tos` when you need to save agent artifacts. Its value is the storage location of output artifacts registered by the Files API. Configure `type: tos` in `resources` when you need to mount input or shared data. This corresponds to `/mnt/session/storage/` in the sandbox.
+> Configure `config.tos` when you need to save agent artifacts. Its value is the storage location of output artifacts registered by the Files API. When you need to mount input or shared data, sessions that are not bound to a dedicated sandbox instance can configure `type: tos` in `resources`, which corresponds to `/mnt/session/storage/` in the sandbox. Sessions bound to a dedicated sandbox instance should instead mount it through `config_overrides.mounts` when creating the instance.
 
 ## Supported file types
 

@@ -63,7 +63,7 @@ Code samples:
                "content": [
                    {
                        "type": "input_image",
-                       "file_id": "file-20251018****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",
@@ -433,7 +433,7 @@ Code samples:
                "content": [
                    {
                        "type": "input_video",
-                       "file_id": "file-20251018****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",
@@ -851,7 +851,7 @@ Code samples:
                "content": [
                    {
                        "type": "input_file",
-                       "file_id": "file-20251018****"
+                       "file_id": "<FILE_ID>"
                    },
                    {
                        "type": "input_text",

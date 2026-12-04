@@ -10,15 +10,17 @@ When creating a session, pass the current user's vault ID through `vault_ids`; w
 
 ## Prerequisites
 
-Before you begin, make sure you have:
+Before you start, you need:
 
-* An API key configured as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey).
+* A preset policy with `ArkAgentDevAccess` or higher permissions. When permissions are isolated by project, you need `ArkGlobalInitAccess` and project\-level `ArkAgentDevAccess`. For details, see [Use IAM to manage permissions](use-iam-to-manage-permissions.md).
 
-* A created Agent. For details, see [Define an Agent](define-agent.md).
+* An API key. Configure it as the `ARK_API_KEY` environment variable. For details, see [API key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey). Sub\-accounts with only the `ArkAgentDevAccess` permission cannot create API keys or view API keys in plaintext. If you use this type of account, contact the account administrator to obtain an available API key.
 
-* A created Environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+* An agent. For details, see [Define an agent](define-agent.md).
 
-For the base URL and authentication used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
+* An environment. For details, see [Configure cloud environments](configure-cloud-environment.md).
+
+For details about the base URL and authentication method used in the examples in this section, see [Base URL and authentication](base-url-and-authentication.md).
 
 ## Create a vault
 
@@ -302,6 +304,10 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions \
 * **If multiple vaults contain matching credentials, the first matching vault is used.**
 
 * **Multi\-agent credential scope**: In [multi-agent](multi-agent.md), vault credentials take effect **per thread**; if an agent's own definition declares a matching MCP server, the agent uses these credentials for authentication.
+
+> **Tip**
+
+> A vault is bound through the session's `vault_ids` and is not part of the sandbox instance configuration. Multiple sessions do not automatically share a vault or its credentials even if they are bound to the same sandbox instance. For details about resource ownership in a shared instance, see [Resource boundaries when multiple sessions share an instance](sandbox-instance-overview.md#shared-sandbox-resource-boundaries).
 
 ## Rotate credentials
 

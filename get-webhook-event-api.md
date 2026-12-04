@@ -48,6 +48,24 @@ The resource ID that triggered the event. Thread events return the owning sessio
 
 Webhook event type. For supported values and trigger conditions, see [Webhook event structure reference](webhook-events-reference.md).
 
+**file_path** `string`  |  File path
+
+`data.file_path`
+
+The full file path under the outputs directory in the sandbox, starting with `/mnt/session/outputs/`. This parameter is returned only for output file events.
+
+**sandbox_instance_id** `string`  |  Sandbox instance ID
+
+`data.sandbox_instance_id`
+
+The instance ID of the shared sandbox instance file, mutually exclusive with `session_id`. This parameter is returned only for output file events.
+
+**session_id** `string`  |  Session ID
+
+`data.session_id`
+
+The session ID of the regular session file, mutually exclusive with `sandbox_instance_id`. This parameter is returned only for output file events.
+
 **session_thread_id** `string`  |  Thread ID.
 
 `data.session_thread_id`

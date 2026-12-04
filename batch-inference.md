@@ -687,7 +687,7 @@ class Config:
     LOCAL_FILE_NAME = "/usr/local/data.jsonl"
     # The model version and name. You can query it here: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-list
     MODEL_VERSION = "250115"
-    MODEL_NAME = "Skylark-***"
+    MODEL_NAME = "<MODEL_ID>"
     # Name your batch inference task.
     JOB_NAME = "demo"
     # The name of the project where the batch inference task is located. The default is "default".
@@ -761,7 +761,7 @@ class Config:
     AK = os.environ.get("BYTEPLUS_ACCESS_KEY")
     SK = os.environ.get("BYTEPLUS_SECRET_KEY")
     # Replace it with the ID of the batch inference task you created.
-    BATCH_JOB_ID = "bi-2025030****"
+    BATCH_JOB_ID = "<BATCH_JOB_ID>"
 
 # List the information of the batch inference task with the specified ID.
 def list_batch_inference_jobs(ark_instance, batch_job_id):
@@ -836,7 +836,7 @@ After the batch inference task is completed, you can download the result files t
    import tos
    
    # Replace it with your batch inference task ID
-   batch_job_id = "bi-20250305220634-****"
+   batch_job_id = "<BATCH_JOB_ID>"
    # Read your Access Key from the environment variable. For security reasons, it is recommended that you configure the Access Key in the environment variable.
    ak = os.environ.get("BYTEPLUS_ACCESS_KEY")
    sk = os.environ.get("BYTEPLUS_SECRET_KEY")

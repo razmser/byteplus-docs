@@ -4,7 +4,7 @@ Skills are reusable capability packs used to add domain knowledge, operation pro
 
 ## Get skills
 
-ModelArk Managed Agents supports uploading local skills through the `CreateSkill` API.
+ModelArk Managed Agents supports uploading local skills through the [Create skill](create-skill-api.md) API.
 
 Two upload methods are currently supported:
 
@@ -89,19 +89,31 @@ After the upload succeeds, the API returns a skill record. Pay attention to `id`
 
 Here, `id` is the `skill_id` to reference when mounting the skill to an agent later.
 
+## Create a new version for an existing skill
+
+After you have created a custom skill through [Create skill](create-skill-api.md) and obtained the `skill_id`, if you need to update the skill content, call [Create new skill version](create-skill-version-api.md) (`POST /api/v3/skills/{skill_id}/versions`) to create a new version for the skill.
+
+Creating a new version uses a different API than the initial upload, but the upload methods and skill package rules are the same: You can upload by file or upload a ZIP file, and use the directory structure and size limits described above.
+
+After the version is created, save the `version` in the response (the server increments the current maximum version number by 1). The skill's `latest_version`, `name`, and `description` are updated to the new version content. When you reference this skill in an agent's `skills` parameter, you can use `version` to specify the version to use.
+
 ## Reference skills on an agent
 
-After getting skills, you need to reference the skill in the `skills` parameter of `CreateAgent` or `UpdateAgent`.
+After getting skills, you need to reference the skill in the `skills` parameter of [Create agent](create-agent-api.md) or [Update agent](update-agent-api.md).
 
-First call `CreateSkill` to upload the skill. After you get the `skill_id`, write it to `skills`. If you need to specify a custom skill version, explicitly pass in `version`. Otherwise, the default version is usually used.
+First call [Create skill](create-skill-api.md) to upload the skill. After you get the `skill_id`, write it to `skills`. If you need to specify a custom skill version, explicitly pass in `version`. Otherwise, the default version is usually used.
 
 > **Tip**
 
 > A single agent can be configured with at most 50 skills.
 
+> **Tip**
+
+> Skills take effect with the agent configuration. Even if multiple sessions are bound to the same sandbox instance, skills are installed according to their respective agent configurations. Skills are not automatically shared because the sessions use the same instance. For details about resource ownership in a shared instance, see [Resource boundaries when multiple sessions share an instance](sandbox-instance-overview.md#shared-sandbox-resource-boundaries).
+
 ### `skills` parameter structure
 
-In a `CreateAgent` or `UpdateAgent` request, each skill entry is declared through the `skills` array. For details about the parameter structure, see [Create agent](create-agent-api.md).
+In requests to create or update an agent, each skill entry is declared in the `skills` array. For details about the parameter structure, see [Create agent](create-agent-api.md) and [Update agent](update-agent-api.md).
 
 ### Code samples
 
@@ -119,7 +131,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/agents \
     "skills": [
       {
         "type": "custom",
-        "skill_id": "skill-20260812080348-****",
+        "skill_id": "<SKILL_ID_2>",
         "version": "1"
       }
     ]
@@ -128,7 +140,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/agents \
 
 Note the following:
 
-* `skill-20260812080348-****` indicates the custom skill ID returned by `CreateSkill`.
+* `skill-20260812080348-****` indicates the custom skill ID returned by [Create skill](create-skill-api.md).
 
 ## Usage tips
 

@@ -37,7 +37,7 @@ Seedream 5.5 builds on the image\-generation and layer\-decomposition capabiliti
 
 ## Basic usage
 
-Text\-to\-image, single\-image\-to\-image, multi\-reference\-to\-image, and interactive editing use the same workflow as Seedream 5.0 pro / flash. Set `model` to `dola-seedream-5-5-261028`.
+Text\-to\-image, single\-image\-to\-image, multi\-reference\-to\-image, and interactive editing use the same workflow as Seedream 5.0 pro / flash. Set `model` to the Seedream 5.5 model ID (for example, `dola-seedream-5-5-261028`), or to an inference endpoint ID (for example, `ep-...`).
 
 For common workflows and code samples, see:
 
@@ -1178,7 +1178,7 @@ For both scenarios, pass images in either of the following forms:
 
    Example: `https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-transparent-input.png`
 
-* **Base64 encoding**: Use the format `data:image/<image format>;base64,<Base64 encoding>`. `<image format>` must be lowercase, for example `data:image/png;base64,<base64_image>`.
+* **Base64 encoding**: Use the format `data:image/<IMAGE_FORMAT>;base64,<BASE64_ENCODING>`. Replace `<IMAGE_FORMAT>` with a lowercase image format, for example `data:image/png;base64,<BASE64_IMAGE>`.
 
 |Constraint |Image generation |Layer decomposition |
 |---|---|---|

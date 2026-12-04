@@ -1,6 +1,6 @@
 # Configure cloud environments
 
-This topic describes how to create and manage cloud sandbox environments for ModelArk Managed Agents, including environment templates, resource specifications, outbound network policies, prebuild scripts, environment variables, startup scripts, and artifact storage.
+This topic describes how to create and manage cloud sandbox environments for ModelArk Managed Agents, including image categories, preset scene templates, sandbox specifications, outbound network policies, build scripts, environment variables, startup scripts, and artifact storage.
 
 **Environment** describes the sandbox template used by the agent at runtime. An environment can be reused by multiple sessions, but each session starts an independent sandbox instance, and their file system states are isolated from each other.
 
@@ -12,19 +12,29 @@ You can create an environment on the [Environments](https://ai.byteplus.com/ark/
 
 In the console, click **Create environment** and configure the following items as needed:
 
-* **Type**: Select the cloud\-hosted environment.
+* **Run mode**: Select a cloud\-hosted environment.
 
-* **Environment template**: Select a base template. `base` is suitable for standard command\-line, code execution, and file processing tasks; `browser` is suitable for web access, page parsing, or automation tasks that require browser runtime dependencies.
+* **Preset scene template** (optional): Select a scene template to quickly populate the configuration. The preset templates currently available in ModelArk are listed in the following table and can be viewed in the console.
 
-* **Resource specification**: Select the CPU and memory specification for the cloud sandbox. If no option is selected, `1x` is used by default.
+|Template ID |Purpose |Description |
+|---|---|---|
+|`env_preset_code-runner` |Code execution |Preinstalled with Python, Node.js, Go, and other runtimes, suitable for command execution, script running, and code debugging |
+|`env_preset_browser-ops` |Browser operations |Preinstalled with Chromium and browser automation dependencies, suitable for web page access, page parsing, and automation tasks. |
+|`env_preset_media-studio` |Multimedia processing |Preinstalled with FFmpeg, image processing libraries, and other dependencies, suitable for audio and video conversion and image processing. |
+|`env_preset_data-analysis` |Data analysis |Preinstalled with data science libraries such as pandas, numpy, and matplotlib, suitable for data processing and visualization. |
+|`env_preset_feishu-office` |General office work (Lark) |Preinstalled with dependencies related to Lark document processing, suitable for document generation and office automation. |
+
+A preset scene template is a complete configuration catalog. Each template includes fields such as the image category (`config.template_id` is `base` or `browser`), specifications, preinstalled packages, and networking. After you select a template, these configurations become the initial configuration of the current environment. After you save it, it becomes your own environment configuration. `config.template_id` is still only `base` or `browser`, and does not use a template ID that starts with `env_preset_`. Template versions are read\-only. When creating an instance, you can specify `template_version` to pin a version. If you omit it, the current latest version is frozen.
+
+* **Sandbox specification**: Select the CPU and memory specification for the cloud sandbox. If no option is selected, `1x` is used by default.
 
 * **Preinstalled packages**: Configure the system packages and language dependencies installed during the prebuild phase.
 
-* **Prebuild script**: Configure the build script to run after dependencies are installed.
+* **Build script**: Configure the script to run after dependencies are installed.
 
 * **Environment variables**: Configure non\-sensitive key\-value pairs to inject into the sandbox process.
 
-* **Initialization script**: Set the initialization commands to run when each session starts, such as creating directories or pulling data required for the current task.
+* **Startup script**: Set the commands to run when each session starts, such as creating directories or pulling data required for the current task.
 
 * **Product storage**: Optional. When you need to retain agent artifacts long\-term, select your own TOS directory. If you do not select one, ModelArk public TOS bucket is used.
 
@@ -32,7 +42,9 @@ In the console, click **Create environment** and configure the following items a
 
 > Use a clear and unique name when creating an environment, so you can distinguish different purposes such as development, testing, and production.
 
-Use the following code sample to create an environment by using the API:
+### Create an environment by using the API
+
+Create an environment by directly specifying the configuration:
 
 ```bash
 environment=$(
@@ -69,7 +81,9 @@ ENVIRONMENT_ID=$(jq -er '.id' <<<"$environment")
 echo "Environment ID: $ENVIRONMENT_ID"
 ```
 
-Main configuration items:
+If you do not need a custom configuration, you can directly use the ID of a platform built\-in environment as `environment_id` without creating an environment first. You can view the IDs of platform built\-in environments in the console.
+
+The main configuration items for creating an environment are as follows:
 
 * **`name`**: The environment name, which must be unique in the current project.
 
@@ -79,9 +93,9 @@ Main configuration items:
 
 * **`config.networking.type`**: The outbound network access policy for the sandbox. `unrestricted` does not restrict access targets, but it is still subject to the platform's general security blocking policies. `limited` allows access only to explicitly configured domain names and network rules required for platform operation.
 
-* **`config.template_id`**: The cloud environment template. `base` is the default template and is suitable for standard command\-line and code execution tasks; `browser` includes preinstalled browser runtime dependencies and is suitable for tasks that need to access web pages or perform browser automation. For template differences, see [Environment template](cloud-sandbox-reference.md#environment-templates).
+* **`config.template_id`**: The image category of the cloud environment. `base` is the default image and is suitable for standard command\-line and code execution tasks; `browser` includes preinstalled browser runtime dependencies and is suitable for tasks that need to access web pages or perform browser automation. For image differences, see [Environment template](cloud-sandbox-reference.md#environment-templates).
 
-* **`config.spec`**: The resource specification for the cloud sandbox. If this parameter is not configured, `1x` is used by default. `1x`, `2x`, `4x`, and `8x` correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory. For optional specifications and resource mappings, see [Sandbox specifications](cloud-sandbox-reference.md#sandbox-specs).
+* **`config.spec`**: The cloud sandbox specification. If this parameter is not configured, `1x` is used by default. `1x`, `2x`, `4x`, and `8x` correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory. For optional specifications and resource mappings, see [Sandbox specifications](cloud-sandbox-reference.md#sandbox-specs).
 
 * **`config.packages`**: Install system packages and language dependencies during the prebuild phase. After configuration, sessions that use this environment can use these dependencies directly without reinstalling them. Dependency versions can be explicitly specified. If no version is specified, the latest version is installed.
 
@@ -98,7 +112,7 @@ Main configuration items:
 
 * **`config.build_script`**: Executes after `config.packages` is installed, and is used to download dependencies in advance, compile projects, or generate files that can be reused by subsequent sessions.
 
-* **`config.setup_script`**: The initialization script executed during the sandbox startup phase in each session. Configure this when you need to prepare directories for the current session, pull runtime data, or read environment variables and session files.
+* **`config.setup_script`**: The startup script executed during the sandbox startup phase in each session. Configure this when you need to prepare directories for the current session, pull runtime data, or read environment variables and session files.
 
 * **`config.tos`**: The TOS storage location for the agent's final artifacts. Configure this when you need to retain reports, files, or code generated by the agent long\-term. If this is not configured, artifacts use ModelArk public TOS.
 
@@ -181,6 +195,10 @@ The limited outbound access policy includes the following configuration items:
 ## Configure artifact storage
 
 When you need to store artifacts long\-term in your own TOS bucket, configure `config.tos` for the environment. To continue using ModelArk public TOS, omit this parameter. `config.tos` controls the persistent location used when the platform registers output artifacts with the Files API. It is not the same as the sandbox mount directory with `type: tos` in `resources`.
+
+> **Tip**
+
+> `config.tos` only determines the artifact storage location. When you need to read from or write to a TOS directory in the sandbox, sessions that are not bound to a dedicated instance use `resources[type=tos]`; sessions bound to a dedicated instance are mounted through `config_overrides.mounts` when the instance is created. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
 
 |Your configuration |Artifact location |What you need to do |
 |---|---|---|
@@ -354,3 +372,33 @@ Archiving only changes the availability of the environment configuration. It doe
 ## Preinstalled runtimes
 
 Cloud sandboxes include common language runtimes, databases, and tools by default. To confirm the specific built\-in versions, directory purposes, or full list, see [Cloud sandbox reference](cloud-sandbox-reference.md).
+
+## Environment build
+
+The dependency packages configured in `config.packages` and the build script in `config.build_script` are processed during the prebuild phase to generate a sandbox **snapshot**. Subsequent sandbox instances start directly from the snapshot (warm start), avoiding repeated dependency installation on each startup.
+
+> A snapshot is a prebuilt sandbox image used to accelerate sandbox instance startup. The platform automatically determines the snapshot validity period based on the stability of the snapshot contents:
+
+* **Static snapshot**: Contains only fixed\-version dependencies (such as `pandas==2.2.0`) and does not have `config.build_script` configured. Such snapshots have stable contents and are valid for **120 hours after their last use**.
+
+* **Dynamic snapshot**: Contains `latest` version dependencies or has `config.build_script` configured. Such snapshots **automatically expire 24 hours after creation**. After expiration, the first creation of the next instance is a cold start, and the platform automatically generates a new snapshot.
+
+When you run an asynchronous build, pass in an environment ID or a published template ID:
+
+```Bash
+curl -sS -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Idempotency-Key: $(uuidgen)"
+```
+
+After the request is accepted, track the progress through [query build history](list-environment-builds-api.md) until the status changes to `succeeded` or `failed`. A failure does not roll back previously successful build results.
+
+After the build succeeds, pass the same `environment_id` when creating subsequent instances, and the platform automatically uses the built image.
+
+> **Note**
+
+> If the outbound network policy is `limited`, the build may fail. External domains required by `config.packages` and `config.build_script` must be added to `allowed_hosts`, or `allow_package_managers` must be enabled; otherwise, dependencies cannot be fetched. If prebuilding is not supported in a restricted network environment, 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported` is returned.
+
+## Next step
+
+After you configure the environment, you can create a sandbox instance to run code. For details, see [Configure sandbox instances](sandbox-instance-overview.md).

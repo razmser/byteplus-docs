@@ -1555,7 +1555,7 @@ After uploading a file, you must wait until file processing is complete (that is
                  "content": [
                      {
                          "type": "input_file",
-                         "file_id": "file-20251018****"
+                         "file_id": "<FILE_ID>"
                      },
                      {
                          "type": "input_text",

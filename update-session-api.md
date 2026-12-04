@@ -40,6 +40,16 @@ The ID of the session to be updated. It is a string that starts with `sesn-`.
 
 ### Body parameters
 
+**sandbox** `object`  |  Standalone sandbox binding
+
+For a session bound to a standalone sandbox, you must pass the currently bound `sandbox_id` when updating it to verify the binding. This API does not support the `environment`, `environment_id`, or `resources` parameters.
+
+**sandbox_id** `string` `Required`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`. A session can be bound to only one sandbox instance at a time.
+
 **tags** `object[]`  |  Tag list
 
 The updated session tag list, up to 20 items. If omitted, the original value is retained. Passing `[]` clears custom tags. Passing a non\-empty array replaces all custom tags. Reserved tags maintained by the server are not affected.
@@ -1018,10 +1028,6 @@ Custom tool name snapshot created when the session is created.
 
 The session creation time in RFC 3339 format.
 
-**environment_id** `string`  |  Environment ID
-
-The environment ID actually used by the session.
-
 **id** `string`  |  Session ID
 
 The unique identifier of the session, in the format `sesn-xxxxx`.
@@ -1262,6 +1268,22 @@ The business scene associated with the environment snapshot.
 
 * `dreams`: A scene for memory organization tasks.
 
+**tag** `string`  |  Resource source
+
+`environment.tag`
+
+The source type of the session environment snapshot.`template` indicates that the session uses a platform preset template, and `environment` indicates that it uses an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+`environment.template_version`
+
+The template version number corresponding to the session environment snapshot; returned when a preset template is used, and not returned when a regular environment is used.
+
+**environment_id** `string`  |  Environment ID
+
+The environment ID actually used by the session. This parameter is not returned in standalone sandbox mode.
+
 **resources** `object[]`  |  Resource list
 
 The updated list of resources currently mounted to the session's runtime environment.
@@ -1419,6 +1441,16 @@ The object prefix of the mounted directory in TOS.
 `resources.tos_region`
 
 The ID of the region where the TOS mount source is located.
+
+**sandbox** `object`  |  Standalone sandbox binding
+
+Information about the standalone sandbox instance bound at creation. Returned only when the session is bound to a standalone sandbox.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`sandbox.sandbox_id`
+
+The standalone sandbox instance ID, which is a string that starts with `sbi-`. A session can be bound to only one sandbox instance at a time.
 
 **scene** `string`  |  Session scene
 

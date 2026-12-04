@@ -20,11 +20,11 @@ This API supports the following authentication method(s). For details, see [Base
 
 **created_at_gte** `string`  |  Creation time lower limit
 
-Filter by creation time and return agents whose creation time is later than or equal to this value. It is in ISO 8601 format.
+Filter by creation time and return agents whose creation time is later than or equal to this value. It is UTC time in RFC 3339 format.
 
 **created_at_lte** `string`  |  Creation time upper limit
 
-Filter by creation time and return agents whose creation time is earlier than or equal to this value. It is in ISO 8601 format.
+Filter by creation time and return agents whose creation time is earlier than or equal to this value. It is UTC time in RFC 3339 format.
 
 **display_name** `string`  |  Display name
 
