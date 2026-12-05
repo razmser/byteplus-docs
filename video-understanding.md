@@ -36,7 +36,7 @@ After the upload succeeds and the file status changes to `active`, both the Resp
 
 If the TOS parameter is not passed, the file is stored in the default managed storage space of ModelArk by default. Code samples:
 
-### Responses API code samples (default storage)
+### Responses API code sample (default storage)
 
 **Curl**
 
@@ -295,7 +295,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code samples (default storage)
+### Chat API code sample (default storage)
 
 **Curl**
 
@@ -515,7 +515,7 @@ public class Main {
 
 If the TOS parameter is passed, the file is stored in the BytePlus TOS Bucket specified by the user. Video files up to 2 GB can be uploaded. Code samples:
 
-### Responses API code samples (TOS storage)
+### Responses API code sample (TOS storage)
 
 **Curl**
 
@@ -673,7 +673,7 @@ public class demo {
 }
 ```
 
-### Chat API code samples (TOS storage)
+### Chat API code sample (TOS storage)
 
 **Curl**
 
@@ -1376,7 +1376,7 @@ print(response)
 
 ### Chat API code samples
 
-For the sample code, see [Precision control of video understanding](video-understanding.md#bf4d9224).
+For code samples, see [Precision control of video understanding](video-understanding.md#bf4d9224).
 
 **Python SDK**
 

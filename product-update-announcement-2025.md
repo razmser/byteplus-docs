@@ -24,11 +24,11 @@ Key feature updates of the ModelArk platform in 2025.
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
-|Foundation Models |* Optimized Smart Assistant's response quality and performance; added shortcut key support for screenshot\-based queries<br><br>* Optimized Seedance 1.0 Lite model details page; added information on reference image model capabilities |[Foundation Models](foundation-models.md) |
+|Foundation Models |* Optimized Smart Assistant's response quality and performance; added shortcut key support for screenshot\-based queries<br><br>* Optimized Seedance\-1.0\-lite model details page; added information on reference image model capabilities |[Foundation Models](foundation-models.md) |
 |Playground |\* Experience SeedEdit 3.0L image\-to\-image model |[Playground](experience-center-overview.md) |
 |Monitoring |\* Split and display usage by billing items |[Monitoring](1159199.md) |
 |Model Activation |\* Optimized One\-Click Model Experience Activation: Added Select All/Unselect All toggle, Worry\-Free Experience, Error Alerts, and other enhancements. |[Model Activation](1159200.md) |
-|API |* Seedance 1.0 Lite model adds a reference image parameter, supporting video generation with multi\-image reference.<br><br>* Responses API SDK now supports Python SDK |[Chat API](chat-api.md) |
+|API |* Seedance\-1.0\-lite model adds a reference image parameter, supporting video generation with multi\-image reference.<br><br>* Responses API SDK now supports Python SDK |[Chat API](chat-api.md) |
 
 # Release note \- 202508
 

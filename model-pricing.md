@@ -16,7 +16,7 @@ Features and unit prices vary with model services. This topic introduces the bil
 
    * > 3D generation prices are **per call**.
 
-* > The peak and off\-peak hours for DeepSeek V4.1 Flash series models are as follows:
+* > The peak and off\-peak hours for DeepSeek\-V4.1\-Flash series models are as follows:
 
    * > **Peak hours**: (UTC+8) Monday to Friday, 09:00\-12:00 and 14:00\-18:00.
 
@@ -147,7 +147,7 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 * > A video generated with video input costs more than one generated without video input.
 
-> You can use the [Seedance 2.0 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIHSU1yg0GtzCX4pyW3g3yb) and [Seedance 2.5 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIYBa28VajWRTpAPEwR4icf) to estimate the cost of each video.
+> You can use the [Dreamina\-Seedance\-2.0 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIHSU1yg0GtzCX4pyW3g3yb) and [Dreamina\-Seedance\-2.5 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIYBa28VajWRTpAPEwR4icf) to estimate the cost of each video.
 
 **Input without video**
 
@@ -183,25 +183,25 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 * Some models support Draft mode:
 
-   * Dreamina Seedance 2.5 generates Draft videos at a fixed 480p resolution. The token consumption and token rate are the same as normal 480p videos.
+   * Dreamina\-Seedance\-2.5 generates Draft videos at a fixed 480p resolution. The token consumption and token rate are the same as normal 480p videos.
 
-   * Seedance 1.5 Pro uses the following formula: `Draft video token consumption = Estimated normal video token consumption × conversion factor`. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.
+   * Seedance\-1.5\-pro uses the following formula: `Draft video token consumption = Estimated normal video token consumption × conversion factor`. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.
 
 * Token consumption values are estimates. Actual consumption is determined by `usage.completion_tokens` in the API response.
 
 > **Minimum token consumption**
 
-> For the Dreamina Seedance 2.0 series and Dreamina Seedance 2.5 series, minimum token consumption applies when the input includes video:
+> For the Dreamina\-Seedance\-2.0 series and Dreamina\-Seedance\-2.5 series, minimum token consumption applies when the input includes video:
 
 * > If estimated token consumption is below the minimum, the video is billed at the minimum token consumption.
 
-* > The minimum depends on resolution, aspect ratio, and output duration. Check the [Dreamina Seedance 2.0 series minimum token consumption table](https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblnV1KjhYJO12Zh&view=vewWPcN5zJ) or [Dreamina Seedance 2.5 minimum token consumption table](https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblTUnmKaxBSqpU7&view=vewpCgsiHf).
+* > The minimum depends on resolution, aspect ratio, and output duration. Check the [Dreamina\-Seedance\-2.0 series minimum token consumption table](https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblnV1KjhYJO12Zh&view=vewWPcN5zJ) or [Dreamina\-Seedance\-2.5 minimum token consumption table](https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblTUnmKaxBSqpU7&view=vewpCgsiHf).
 
 ### Billing examples
 
 The following estimated prices illustrate typical input and output specifications.
 
-#### Dreamina Seedance 2.5 series
+#### Dreamina\-Seedance\-2.5 series
 
 **Input without video**
 
@@ -209,8 +209,8 @@ The following estimated prices illustrate typical input and output specification
 |---|---|---|---|---|
 |Aspect ratio |16:9 |16:9 |16:9 |16:9 |
 |Output video duration (seconds) |5 |5 |5 |5 |
-|Dreamina Seedance 2.5 |* $0.514 per video<br><br>* $0.103 per second |* $1.156 per video<br><br>* $0.231 per second |* $2.843 per video<br><br>* $0.569 per second |* $4.568 per video<br><br>* $0.914 per second |
-|Dreamina Seedance 2.5 Flash |* $0.34 per video<br><br>* $0.07 per second |* $0.76 per video<br><br>* $0.15 per second |Not supported |Not supported |
+|Dreamina\-Seedance\-2.5 |* $0.514 per video<br><br>* $0.103 per second |* $1.156 per video<br><br>* $0.231 per second |* $2.843 per video<br><br>* $0.569 per second |* $4.568 per video<br><br>* $0.914 per second |
+|Dreamina\-Seedance\-2.5\-flash |* $0.34 per video<br><br>* $0.07 per second |* $0.76 per video<br><br>* $0.15 per second |Not supported |Not supported |
 
 **Input with video**
 
@@ -219,10 +219,10 @@ The following estimated prices illustrate typical input and output specification
 |Aspect ratio |16:9 |16:9 |16:9 |16:9 |
 |Input duration (seconds) |2\-30 |2\-30 |2\-30 |2\-30 |
 |Output duration (seconds) |5 |5 |5 |5 |
-|Dreamina Seedance 2.5 |$0.553\-$2.152<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$1.244\-$4.838<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$3.062\-$11.907<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$5.074\-$19.732<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |
-|Dreamina Seedance 2.5 Flash |$0.37\-$1.45<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$0.84\-$3.25<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |Not supported |Not supported |
+|Dreamina\-Seedance\-2.5 |$0.553\-$2.152<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$1.244\-$4.838<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$3.062\-$11.907<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$5.074\-$19.732<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |
+|Dreamina\-Seedance\-2.5\-flash |$0.37\-$1.45<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$0.84\-$3.25<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |Not supported |Not supported |
 
-#### Dreamina Seedance 2.0 series
+#### Dreamina\-Seedance\-2.0 series
 
 **Input without video**
 
@@ -230,9 +230,9 @@ The following estimated prices illustrate typical input and output specification
 |---|---|---|---|---|
 |Aspect ratio |16:9 |16:9 |16:9 |16:9 |
 |Output video duration (seconds) |5 |5 |5 |5 |
-|Dreamina Seedance 2.0 |* $0.35 per video<br><br>* $0.07 per second |* $0.76 per video<br><br>* $0.15 per second |* $1.87 per video<br><br>* $0.37 per second |* $3.89 per video<br><br>* $0.78 per second |
-|Dreamina Seedance 2.0 Fast |* $0.28 per video<br><br>* $0.06 per second |* $0.60 per video<br><br>* $0.12 per second |Not supported |Not supported |
-|Dreamina Seedance 2.0 Mini |* $0.18 per video<br><br>* $0.04 per second |* $0.38 per video<br><br>* $0.08 per second |Not supported |Not supported |
+|Dreamina\-Seedance\-2.0 |* $0.35 per video<br><br>* $0.07 per second |* $0.76 per video<br><br>* $0.15 per second |* $1.87 per video<br><br>* $0.37 per second |* $3.89 per video<br><br>* $0.78 per second |
+|Dreamina\-Seedance\-2.0\-fast |* $0.28 per video<br><br>* $0.06 per second |* $0.60 per video<br><br>* $0.12 per second |Not supported |Not supported |
+|Dreamina\-Seedance\-2.0\-mini |* $0.18 per video<br><br>* $0.04 per second |* $0.38 per video<br><br>* $0.08 per second |Not supported |Not supported |
 
 **Input with video**
 
@@ -241,11 +241,11 @@ The following estimated prices illustrate typical input and output specification
 |Aspect ratio |16:9 |16:9 |16:9 |16:9 |
 |Input duration (seconds) |2\-15 |2\-15 |2\-15 |2\-15 |
 |Output duration (seconds) |5 |5 |5 |5 |
-|Dreamina Seedance 2.0 |$0.39\-$0.86<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.84\-$1.86<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$2.06\-$4.57<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$4.20\-$9.33<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |
-|Dreamina Seedance 2.0 Fast |$0.30\-$0.66<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.64\-$1.43<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
-|Dreamina Seedance 2.0 Mini |$0.19\-$0.42<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.41\-$0.91<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
+|Dreamina\-Seedance\-2.0 |$0.39\-$0.86<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.84\-$1.86<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$2.06\-$4.57<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$4.20\-$9.33<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |
+|Dreamina\-Seedance\-2.0\-fast |$0.30\-$0.66<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.64\-$1.43<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
+|Dreamina\-Seedance\-2.0\-mini |$0.19\-$0.42<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.41\-$0.91<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
 
-#### Seedance 1.0 Pro
+#### Seedance\-1.0\-pro
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
@@ -276,7 +276,7 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 ||21:9 |2176×928 |<br>24<br> |<br>5<br> |<br>236640<br> |<br>$0.59<br> |
 ||21:9 |2176×928 |<br>24<br> |<br>10<br> |<br>473280<br> |<br>$1.18<br> |
 
-#### Seedance 1.0 Pro Fast
+#### ByteDance\-Seedance\-1.0\-pro\-fast
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
@@ -327,9 +327,9 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 
 * Images that are not successfully output due to reasons such as content moderation are not billed.
 
-* In Seedream 5.5 and Seedream 5.0 pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.
+* In Dola\-Seedream\-5.5 and Dola\-Seedream\-5.0\-pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.
 
-* For Seedream 5.0 lite, Seedream 4.5, and Seedream 4.0, sequential image generation is billed based on the actual number of generated images.
+* For Dola\-Seedream\-5.0\-lite, ByteDance\-Seedream\-4.5, and ByteDance\-Seedream\-4.0, sequential image generation is billed based on the actual number of generated images.
 
 ## Audio generation models
 

@@ -138,7 +138,7 @@ The source environment ID. It can be a user\-created environment (starting with 
 
 **expiration_policy** `string` `Default pause`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance, and `delete` deletes the instance and shared files. Shared sandbox instances created with `template_id` support only `pause`.
+The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files. Shared sandbox instances created with `template_id` support only `pause`.
 
 **metadata** `object`  |  Custom metadata
 
@@ -344,7 +344,7 @@ Object prefix, up to 512 characters long. Artifacts are written to `{prefix}outp
 
 **created_at** `string`  |  Creation time
 
-The time when the instance was created, in UTC using RFC 3339 format.
+The time when the instance was created in UTC using RFC 3339 format.
 
 **environment_id** `string`  |  Environment ID
 
@@ -356,15 +356,15 @@ The instance expiration time, in UTC using RFC 3339 format. After expiration, th
 
 **id** `string`  |  Instance ID
 
-The instance ID, in the format of a string starting with `sbi-`.
+The instance ID in the format of a string starting with `sbi-`.
 
 **max_expires_at** `string`  |  Maximum expiration time
 
-The latest time to which the instance can be extended, in UTC using RFC 3339 format.
+The latest time to which the instance can be extended in UTC using RFC 3339 format.
 
 **name** `string`  |  Instance name
 
-The instance name, specified during creation and unique within the account.
+The instance name specified during creation and unique within the account.
 
 **runtime_status** `string`  |  Run status
 
@@ -400,7 +400,7 @@ The type identifier of the response object is fixed as `sandbox_instance` and is
 
 **updated_at** `string`  |  Update time
 
-The time when the instance was last updated, in UTC using RFC 3339 format.
+The time when the instance was last updated in UTC using RFC 3339 format.
 
 **description** `string`  |  Instance description
 
@@ -424,7 +424,7 @@ Error details.
 
 **expiration_policy** `string` `Default pause`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance, and `delete` deletes the instance and shared files.
+The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files.
 
 **metadata** `object`  |  Custom metadata
 

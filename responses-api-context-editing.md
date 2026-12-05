@@ -216,7 +216,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                     "properties": {
                         "location": {
                             "type": "string",
-                            "description": "City names, such as Beijing and Shanghai."
+                            "description": "City names, such as Beijing and Shanghai"."
                         }
                     },
                     "required": ["location"]

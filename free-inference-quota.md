@@ -45,7 +45,7 @@ ModelArk offers new users a free inference trial quota, allowing them to get sta
 
 You can query the free quotas of various models through the following channels.
 
-* [Model list](model-list.md): There is no need to log in to query the free quotas of various models.
+* [Model catalog](model-list.md): There is no need to log in to query the free quotas of various models.
 
 * [Model Activation](1159200.md): Log in to the main account to query the deduction of the free quota under the account in real time on the console.
 

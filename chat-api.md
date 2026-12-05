@@ -634,9 +634,9 @@ Chain\-of\-thought content in the model message.
 
 * `Seed series models`
 
-* `deepseek-v4-pro`
+* `DeepSeek-V4-Pro`
 
-* `deepseek-v4-flash`
+* `DeepSeek-V4-Flash`
 
 **tool_calls** `object[]`  |  Tool calling
 
@@ -978,11 +978,11 @@ If the value is positive, new tokens are penalized based on their frequency of o
 
 > **Note**
 
-* > Seed 2.0 and later series, Deepseek V4.1 Flash, and GLM 5.4 do not support this parameter.
+* > Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
 
-* > Deepseek V4 Pro and Deepseek V4 Flash also do not support this parameter in reasoning mode.
+* > DeepSeek\-V4\-Pro and DeepSeek\-V4\-Flash also do not support this parameter in reasoning mode.
 
-* > Glm 5.3 Flash supports this parameter.
+* > GLM\-5.3\-Flash supports this parameter.
 
 **Range**: `[-2.0, 2.0]`
 
@@ -1011,6 +1011,8 @@ Whether to return the log probabilities of output tokens.
 * `false`: Does not return log probability information.
 
 * `true`: Returns the log probability of each output token in the message content.
+
+> **warning**
 
 > Most [models with deep reasoning capabilities](model-list.md) do not support this parameter, except the following ones:`deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-pro-ga-260813`, and `deepseek-v4-flash-ga-260731`.
 
@@ -1054,11 +1056,11 @@ If the value is positive, new tokens are penalized based on whether they have ap
 
 > **Note**
 
-* > Seed 2.0 and later series, Deepseek V4.1 Flash, and GLM 5.4 do not support this parameter.
+* > Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
 
-* > Deepseek V4 Pro and Deepseek V4 Flash also do not support this parameter in reasoning mode.
+* > DeepSeek\-V4\-Pro and DeepSeek\-V4\-Flash also do not support this parameter in reasoning mode.
 
-* > Glm 5.3 Flash supports this parameter.
+* > GLM\-5.3\-Flash supports this parameter.
 
 **Range**: `[-2.0, 2.0]`
 
@@ -1150,17 +1152,19 @@ Answer format type. Options: `text`, `json_schema`, `json_object`.
 
 **service_tier** `string`  |  Inference mode
 
-Controls the online inference mode used.
+Specifies the online inference mode used for this request.
+
+When `service_tier` is not specified, the configured inference mode is used; if no inference mode is configured, the `default` mode is used by default.
+
+* `default`: This request only uses the [Online inference (standard)](online-inference-standard.md) mode, maintaining the standard service tier.
+
+   * Even if the inference endpoint being called has low\-latency throttling quota, it uses only online inference (regular) mode.
 
 * `fast`: This request preferentially uses the [online inference (fast)](online-inference-low-latency.md) mode.
 
    * If the inference endpoint (specified by the `model` parameter) has low latency throttling quota, this request will preferentially use the low latency throttling quota to obtain a higher service tier (latency, availability, etc.).
 
    * If the inference endpoint has no low latency throttling quota, or the throttling quota is full, it will be downgraded to the **online inference (regular)**  mode to maintain the regular service tier.
-
-* `default`: This request only uses the [Online inference (standard)](online-inference-standard.md) mode, maintaining the standard service tier.
-
-   * Even if the inference endpoint being called has low\-latency throttling quota, it uses only online inference (regular) mode.
 
 * `flex`: This request uses the [online inference (flex)](online-inference-flex.md) mode.
 
@@ -1170,11 +1174,11 @@ When the model encounters the string specified by the `stop` parameter, it will 
 
 * By default, up to `4` stop words are supported.
 
-* DeepSeek V4 series models support up to `16` stop words.
+* DeepSeek\-V4 series models support up to `16` stop words.
 
 * Kimi series (not available for BytePlus users) models support up to `5` stop words.
 
-* DeepSeek V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
+* DeepSeek\-V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
 
 * Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop` parameter only when deep reasoning is disabled.
 
@@ -1516,9 +1520,9 @@ Chain\-of\-thought content of the model processing the problem.
 
 * `Seed series models`
 
-* `deepseek-v4-pro`
+* `DeepSeek-V4-Pro`
 
-* `deepseek-v4-flash`
+* `DeepSeek-V4-Flash`
 
 **tool_calls** `object[]`  |  Tool calling
 
@@ -1730,9 +1734,9 @@ Starting from version `seed-2-0-lite-260428`, this parameter is used to return t
 
 * `Seed series models`
 
-* `deepseek-v4-pro`
+* `DeepSeek-V4-Pro`
 
-* `deepseek-v4-flash`
+* `DeepSeek-V4-Flash`
 
 **role** `string`  |  Role
 

@@ -158,13 +158,13 @@ The file system of the cloud sandbox is divided by purpose into three categories
 |`$HOME` |User home |● |● |
 |`/workspace` |Workspace, the agent's main working directory<br><br>**Note**: `/workspace/AGENTS.md` (system prompt) has read\-only permissions. |● |● |
 |`/mnt` |Mount directory |● |● |
-|`/mnt/memory` |Agent memory directory, see [Memory](persistent-memory.md). |● |— |
-|`/mnt/skills` |Agent skills directory, see [Skills](skills.md). |● |— |
-|`/mnt/session/uploads` |Files API uploaded file mount directory, see [Upload and mount files](upload-and-mount-files.md). |● |— |
+|`/mnt/memory` |Agent memory directory, see [Memory](persistent-memory.md). |● |\- |
+|`/mnt/skills` |Agent skills directory, see [Skills](skills.md). |● |\- |
+|`/mnt/session/uploads` |Files API uploaded file mount directory, see [Upload and mount files](upload-and-mount-files.md). |● |\- |
 |`/mnt/session/outputs` |Agent output directory. Files written here are registered with the Files API; when you need to write artifacts to your own TOS bucket, configure `config.tos`. |● |● |
 |`/mnt/session/storage` |TOS resource mount directory for the session. Not applicable when an independent instance is bound; TOS is instead mounted at the instance level. For details, see [Configure instance-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts). |● |● |
 |`/tmp` |Temporary directory |● |● |
-|Any other path |\- |— |— |
+|Any other path |\- |\- |\- |
 
 ### Distinguish artifact storage from TOS resource mounts
 

@@ -299,7 +299,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                 },
                 {
                     "type": "input_text",
-                    "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"
+                    "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"
                 }
             ]
         }
@@ -643,7 +643,7 @@ func main() {
 
 * [Video generation tutorial](video-generation-tutorial.md): Learn how to use the model's video generation capabilities, including text\-to\-video, first\-and\-last\-frame\-to\-video, and first\-frame\-to\-video.
 
-* [Dreamina Seedance 2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts when using video generation models.
+* [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts when using video generation models.
 
 ## Image generation
 
@@ -828,11 +828,11 @@ print(imagesResponse.data[0].url)
 
 ## Audio generation
 
-Audio generation models support text\-to\-audio and multimodal reference\-to\-audio. They can generate complete audio with voices, ambience, sound effects, and music from text, image, audio, or video inputs. They also support audio track separation and video translation and dubbing.
+Audio generation models support text\-to\-audio and multimodal reference\-to\-audio generation. They can generate complete audio that includes vocals, ambient sound, sound effects, and background music from text, images, audio, or video. They also support splitting mixed audio into separate tracks, as well as video translation and dubbing.
 
-|Input: Text |Output: Audio |
+|Input: text |Output: audio |
 |---|---|
-|A male stand\-up comedian speaks in American English... (See the code below for the full prompt.) |[English text-to-audio example](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-t2a-bp.wav)<br> |
+|A male stand\-up comedian speaks in American English... (See the code below for the full prompt.) |[English text-to-audio example](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio/seed-audio-1-5-t2a-bp.wav)<br> |
 
 **Curl**
 
@@ -863,9 +863,9 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
   }'
 ```
 
-* [Seed Audio 1.5 tutorial](seed-audio-1-5.md): Learn about the audio generation model's capabilities and how to invoke it through the API.
+* [Seed Audio 1.5 tutorial](seed-audio-1-5.md): Learn about the capabilities of the audio generation model and how to call its API.
 
-* [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md): Learn how to write audio generation prompts.
+* [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md): Learn how to write prompts for audio generation.
 
 ## Tool use
 
@@ -883,4 +883,4 @@ Use tools or plugins to enable the model to read external data and call function
 
 Now that you have completed your first API call to the ModelArk models, you can explore more model capabilities, including:
 
-* [Model list](model-list.md): Quickly browse the full list of models provided by ModelArk and the capabilities of each model, and quickly find a suitable model for your actual business requirements.
+* [Model catalog](model-list.md): Quickly browse the full list of models provided by ModelArk and the capabilities of each model, and quickly find a suitable model for your actual business requirements.

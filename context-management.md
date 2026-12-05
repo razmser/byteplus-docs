@@ -422,7 +422,7 @@ In addition, the platform supports controlling token usage by controlling the le
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/1d7c7f33e7b9451893989339e7e7017c~tplv-goo7wpa0wc-image.image)
 
-> The context window, maximum input, and maximum chain\-of\-thought length supported by different models vary. You can query them in the [Model list](model-list.md).
+> The context window, maximum input, and maximum chain\-of\-thought length supported by different models vary. You can query them in the [Model catalog](model-list.md).
 
 ## Control the output (answer + chain\-of\-thought) length
 
@@ -796,7 +796,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
                     "type": "image_url"
                 },
                 {
-                    "text": "What is in the image",
+                    "text": "What is the image mainly about?",
                     "type": "text"
                 }
             ]
@@ -1182,7 +1182,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                     "properties": {
                         "location": {
                             "type": "string",
-                            "description": "The location for which to query the weather.",                    
+                            "description": "The location for which to query the weather."                    
                         }
                     },
                     "required": ["location"]

@@ -85,7 +85,7 @@ The EU region currently supports the following models:
 
 * `seed-2-0-lite`
 
-For the full supported model list, see [Model list](model-list.md).
+For the full supported model list, see [Model catalog](model-list.md).
 
 ## APIs supported in the EU region
 

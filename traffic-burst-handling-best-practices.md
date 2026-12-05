@@ -24,7 +24,7 @@ Rate limits are a common practice for API services, and configuring rate limits 
 
 ModelArk currently supports the following rate limit targets:
 
-* **Model rate limits**: under the same primary account, limits are enforced per model (regardless of version). They are set by ModelArk and cannot be manually adjusted. For each model's default rate limit information, see [Model list](model-list.md).
+* **Model rate limits**: under the same primary account, limits are enforced per model (regardless of version). They are set by ModelArk and cannot be manually adjusted. For each model's default rate limit information, see [Model catalog](model-list.md).
 
    > **Tip**
 
@@ -66,7 +66,7 @@ Burst traffic rate\-limiting error codes are as follows:
 
 |Status code |Error type |Error Code |Error message |Description |
 |---|---|---|---|---|
-|429 |TooManyRequests |ServerOverloaded |The service is currently unable to handle additional requests due to server overload. Please retry later. Request ID: |Service resources are insufficient. Please try again later. It often occurs when there is a sudden increase in calling traffic or when an inference endpoint is called after being idle for a long time.<br><br>> **tip**<br><br><br>> If you hit the burst\-traffic limit when calling the `seed-1-8` models or earlier models, this error code is returned.<br> |
+|429 |TooManyRequests |ServerOverloaded |The service is currently unable to handle additional requests due to server overload. Please retry later. Request ID: {id} |Service resources are insufficient. Please try again later. It often occurs when there is a sudden increase in calling traffic or when an inference endpoint is called after being idle for a long time.<br><br>> **tip**<br><br><br>> If you hit the burst\-traffic limit when calling the `seed-1-8` models or earlier models, this error code is returned.<br> |
 |429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |The surge in request volume has triggered system protection. Please slow down the ramp\-up rate, gradually increase traffic, and try again.<br><br>> **tip**<br><br><br>> If you hit the burst\-traffic limit when calling the `seed-2-0` models or later models, this error code is returned.<br> |
 
 # Client\-side handling strategies

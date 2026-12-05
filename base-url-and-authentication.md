@@ -61,7 +61,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   }'
 ```
 
-* Replace the model ID as needed. To look up the model ID, see [Model list](model-list.md).
+* Replace the model ID as needed. To look up the model ID, see [Model catalog](model-list.md).
 
 ## Access Key signature authentication
 

@@ -126,9 +126,9 @@ print(response)
 
 # Models
 
-Complete model list: [Model list](model-list.md)
+Complete model list: [Model catalog](model-list.md)
 
-**Dola Seed 2.1 Turbo**
+**Dola\-Seed\-2.1\-turbo**
 
 ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
 
@@ -136,7 +136,7 @@ Complete model list: [Model list](model-list.md)
 
 * **Key limits:**  256K context, 256K max output (incl. CoT), and 0.5K max RPM
 
-**Dreamina Seedance 2.5**
+**Dreamina\-Seedance\-2.5**
 
 ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
 
@@ -144,7 +144,7 @@ Complete model list: [Model list](model-list.md)
 
 * **Key limits:**  Up to 4K, 4\-30 seconds, and 0.6K default max RPM for enterprise users
 
-**Dola Seedream 5.5**
+**Dola\-Seedream\-5.5**
 
 ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
 

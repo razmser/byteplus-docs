@@ -10,7 +10,7 @@
 
 ## Overview
 
-To ensure that creators can fully leverage the powerful video generation capabilities of Dreamina Seedance 2.0 (Seedance 2.0) and Dreamina Seedance 2.5 (Seedance 2.5) to efficiently generate video content, while mitigating potential risks associated with AI\-generated content, ModelArk has launched a private trusted asset library. Trusted assets that have been successfully added will be included in your private asset library and can be used for video generation.
+To ensure that creators can fully leverage the powerful video generation capabilities of Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5 to efficiently generate video content, while mitigating potential risks associated with AI\-generated content, ModelArk has launched a private trusted asset library. Trusted assets that have been successfully added will be included in your private asset library and can be used for video generation.
 
 The private asset library supports adding **real\-human portrait** assets. Through **real\-person verification**, the ownership of portrait rights is secured at the source, reducing the risk of subsequent portrait rights disputes. Human actors only need to authorize once; subsequent additions of makeup and styling do not require repeating the real\-person verification process, significantly reducing costs.
 
@@ -18,7 +18,7 @@ The private asset library supports adding **real\-human portrait** assets. Throu
 
 ## Add assets of human actor to the asset library
 
-The real human asset library helps you compliantly use real people as actors in video generation with Seedance 2.0 and Seedance 2.5, greatly improving the quality and production efficiency of AI\-generated videos.
+The real human asset library helps you compliantly use real people as actors in video generation with Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5, greatly improving the quality and production efficiency of AI\-generated videos.
 
 You can generate a QR code invitation for adding real\-human assets in the ModelArk Model Playground. The authorizing party (such as an artist) can quickly complete real\-person verification, upload their own assets via mobile, and authorize your account to use their image.
 
@@ -114,9 +114,9 @@ Real\-human assets must be used only after the actor's consent and authorization
 
       * > Total pixels (W×H):
 
-         * > **Dreamina Seedance 2.5 series:** [614 × 664 = 407696, 4096 × 2160 = 8847360]
+         * > **Dreamina\-Seedance\-2.5 series:** [614 × 664 = 407696, 4096 × 2160 = 8847360]
 
-         * > **Dreamina Seedance 2.0 series:** [614 × 664 = 407696, 3326 × 2494 = 8295044]
+         * > **Dreamina\-Seedance\-2.0 series:** [614 × 664 = 407696, 3326 × 2494 = 8295044]
 
    * > Size: ≤ 200 MB per video
 
@@ -130,7 +130,7 @@ Real\-human assets must be used only after the actor's consent and authorization
 
    * > Size: ≤ 15 MB per audio
 
-   > Different models support different input audio and video durations. We recommend recording the duration of uploaded audio and video files before upload, so end users can identify which assets can be used with Dreamina Seedance 2.0 and Seedance 2.5 models.
+   > Different models support different input audio and video durations. We recommend recording the duration of uploaded audio and video files before upload, so end users can identify which assets can be used with Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5 models.
 
 * After passing the consistency check, the materials are stored in the database.
 

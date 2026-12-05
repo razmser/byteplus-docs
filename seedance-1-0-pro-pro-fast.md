@@ -1,14 +1,14 @@
 # Seedance-1.0-pro&pro-fast prompt guide
 
-This article introduces prompt tips for text\-to\-video and image\-to\-video functions of Seedance\-1.0\-pro and Seedance\-1.0\-pro\-fast. It helps you quickly get started with video creation and turn ideas into video content.
+This article introduces prompt tips for text\-to\-video and image\-to\-video functions of Seedance\-1.0\-pro and ByteDance\-Seedance\-1.0\-pro\-fast. It helps you quickly get started with video creation and turn ideas into video content.
 
 ## Model introduction
 
-**Seedance 1.0** is a series of basic video generation models newly launched by the ByteDance Doubao Large Model Team.
+**Seedance\-1.0** is a series of basic video generation models newly launched by the ByteDance Doubao Large Model Team.
 
-* **Seedance 1.0 Pro**, as the large\-parameter version of this model series, has unique multi\-shot narrative capability and performs excellently in all dimensions. It has made breakthroughs in semantic understanding and instruction following capabilities, capable of generating 1080P high\-definition videos with smooth movement, rich details, diverse styles, and cinematic aesthetics.
+* **Seedance\-1.0\-pro**, as the large\-parameter version of this model series, has unique multi\-shot narrative capability and performs excellently in all dimensions. It has made breakthroughs in semantic understanding and instruction following capabilities, capable of generating 1080P high\-definition videos with smooth movement, rich details, diverse styles, and cinematic aesthetics.
 
-* **Seedance 1.0 Pro Fast** is a full\-scale model that delivers top performance at a low cost, achieving an excellent balance between video production quality, speed, and cost. Based on the core advantages of the Seedance 1.0 Pro model, the generation speed is up to 3 times faster than that of Seedance 1.0 Pro, and the price is highly competitive, bringing creators an experience optimized for efficiency and cost.
+* **ByteDance\-Seedance\-1.0\-pro\-fast** is a full\-scale model that delivers top performance at a low cost, achieving an excellent balance between video production quality, speed, and cost. Based on the core advantages of the Seedance\-1.0\-pro model, the generation speed is up to 3 times faster than that of Seedance\-1.0\-pro, and the price is highly competitive, bringing creators an experience optimized for efficiency and cost.
 
 ## Prompt parameters
 
@@ -67,7 +67,7 @@ In [Create video generation task API](create-video-generation-task-api.md), the 
 
 ### Basic camera movements
 
-> The Seedance 1.0 Pro version can accurately respond to camera movement prompt, such as **Tracking Shot, Pan Left/Right, Truck Left/Right.**
+> The Seedance\-1.0\-pro version can accurately respond to camera movement prompt, such as **Tracking Shot, Pan Left/Right, Truck Left/Right.**
 
 |Video generation example |||
 |---|---|---|
@@ -94,7 +94,7 @@ In [Create video generation task API](create-video-generation-task-api.md), the 
 
 ## Multi\-stylized videos
 
-> Seedance 1.0 pro\-t2v has the capability to directly output various styles, including 2D/3D, as well as more subdivided types such as **voxel**, **pixel, felt**, **clay**, **illustration,**  etc.
+> Seedance\-1.0\-pro\-t2v has the capability to directly output various styles, including 2D/3D, as well as more subdivided types such as **voxel**, **pixel, felt**, **clay**, **illustration,**  etc.
 
 |Video Generation Example |||
 |---|---|---|
@@ -132,7 +132,7 @@ In [Create video generation task API](create-video-generation-task-api.md), the 
 
 ## Multi\-lens capability
 
-> Seedance 1.0 pro supports including multiple scene switches in the same prompt. These scene switches will maintain the continuity of the **subject/style/scene** according to the content of the prompt. Lens changes are connected by "**camera/scene switch**". After each scene is switched, if the scene and characters change, the prompt can be used to depict the characteristics of the newly appeared characters/scenes.
+> Seedance\-1.0\-pro supports including multiple scene switches in the same prompt. These scene switches will maintain the continuity of the **subject/style/scene** according to the content of the prompt. Lens changes are connected by "**camera/scene switch**". After each scene is switched, if the scene and characters change, the prompt can be used to depict the characteristics of the newly appeared characters/scenes.
 
 |Video generation example || |
 |---|---|---|
@@ -151,6 +151,6 @@ In [Create video generation task API](create-video-generation-task-api.md), the 
 
 ## The frame size following
 
-Seedance 1.0 pro aspect ratios supported by the model include: 1:1, 3:4, 4:3, 16:9, 9:16, 21:9.
+Seedance\-1.0\-pro aspect ratios supported by the model include: 1:1, 3:4, 4:3, 16:9, 9:16, 21:9.
 
 i2v recommends using images with these aspect ratios as the first/last frame. If the images do not conform to these aspect ratios, the automatic matching will adapt them by cropping to the closest applicable ratio.

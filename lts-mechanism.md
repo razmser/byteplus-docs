@@ -13,7 +13,7 @@ LTS applies to **specific model versions** that ModelArk explicitly announces as
 |[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) |2026\-04\-28 |2027\-04\-30 |
 |[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) |2026\-04\-28 |2027\-04\-30 |
 
-The model IDs in the table identify the specific model versions covered by LTS guarantees. For calling methods and model capability information, see [Model list](model-list.md) and the corresponding model descriptions.
+The model IDs in the table identify the specific model versions covered by LTS guarantees. For calling methods and model capability information, see [Model catalog](model-list.md) and the corresponding model descriptions.
 
 ## Support period and coverage
 
@@ -21,7 +21,7 @@ LTS models provide **lifecycle coverage of at least one year**. After a model ve
 
 |Coverage item |Note |
 |---|---|
-|Support period |Except for [exceptions](lts-mechanism.md#exceptions), a model version will not stop providing service before the published earliest retirement date. |
+|Support period |Except for [exceptions](https://docs.byteplus.com/en/docs/178/125798#exceptions), a model version will not stop providing service before the published earliest retirement date. |
 |Retirement notification |A notification will be issued at least three months before formal retirement, leaving time for business evaluation and migration. |
 |Replacement model |A replacement model will be provided before retirement. In principle, it will be no worse than the original model in terms of performance, stability, API capabilities, and availability. Different models may perform differently in specific business scenarios. You still need to complete validation before migration. |
 |Service maintenance |Model services are continuously maintained during the support period, and issues and defects that affect normal operation will be fixed or handled. |

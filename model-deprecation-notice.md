@@ -28,7 +28,7 @@
 
 |**Model ID** |**Recommended Replacement** |**Automated Replacement** |
 |---|---|---|
-|`deepseek-v3-2-251201` (Bot API supported) |`deepseek-v4-flash-ga-260731` |`seed-2-0-lite-260428` [LTS](lts-mechanism.md#lts-model-list) |
+|`deepseek-v3-2-251201`<br><br>(Bot API supported) |`deepseek-v4-flash-ga-260731` |`seed-2-0-lite-260428` [LTS](lts-mechanism.md#lts-model-list) |
 |`gpt-oss-120b-250805` |`seed-2-0-mini-260428` [LTS](lts-mechanism.md#lts-model-list) |`seed-2-0-mini-260428` [LTS](lts-mechanism.md#lts-model-list) |
 |`kimi-k2-5-260127` |`dola-seed-2-1-turbo-260628` |`dola-seed-2-1-turbo-260628` |
 |`glm-5-1-260408` |`dola-seed-2-1-turbo-260628` |`dola-seed-2-1-turbo-260628` |

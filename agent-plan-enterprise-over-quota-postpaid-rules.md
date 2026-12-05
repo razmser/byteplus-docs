@@ -25,11 +25,11 @@ The following table lists the models that support overage postpaid billing and t
 |Text generation (advanced) |deepseek\-v4\-pro |● |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Text generation (advanced) |deepseek\-v4.1\-flash |● |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Embedding |skylark\-embedding\-vision |● |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
-|Image generation |dola\-seedream\-5.5 |— |\- |\- |
-|Image generation |dola\-seedream\-5.0\-flash |— |\- |\- |
-|Image generation |dola\-seedream\-5.0\-pro |— |\- |\- |
-|Video generation |dreamina\-seedance\-2.5\-flash |— |\- |\- |
-|Video generation |dreamina\-seedance\-2.5 |— |\- |\- |
+|Image generation |dola\-seedream\-5.5 |\- |\- |\- |
+|Image generation |dola\-seedream\-5.0\-flash |\- |\- |\- |
+|Image generation |dola\-seedream\-5.0\-pro |\- |\- |\- |
+|Video generation |dreamina\-seedance\-2.5\-flash |\- |\- |\- |
+|Video generation |dreamina\-seedance\-2.5 |\- |\- |\- |
 
 # Harness overage postpaid rules
 

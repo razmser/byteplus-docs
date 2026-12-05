@@ -4,7 +4,7 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 
 ## Featured models
 
-**Dola Seed 2.1 Turbo**
+**Dola\-Seed\-2.1\-turbo**
 
 ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
 
@@ -12,7 +12,7 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 
 * **Key limits:**  256K context, 256K max output (incl. CoT), and 0.5K max RPM
 
-**Dreamina Seedance 2.5**
+**Dreamina\-Seedance\-2.5**
 
 ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
 
@@ -20,7 +20,7 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 
 * **Key limits:**  Up to 4K, 4\-30 seconds, and 0.6K default max RPM for enterprise users
 
-**Dola Seedream 5.5**
+**Dola\-Seedream\-5.5**
 
 ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
 
@@ -32,7 +32,7 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 
 * > **Region availability**:
 
-   * > Currently, all the models listed in [Model list](model-list.md) are supported in the `ap-southeast-1` region.
+   * > Currently, all the models listed in [Model catalog](model-list.md) are supported in the `ap-southeast-1` region.
 
    * > The seed\-2\-0 and seedream\-5\-0\-lite models are also supported in the `eu-west-1` region.
 
@@ -149,7 +149,7 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 
 ## Video generation
 
-Tutorials: [Video generation tutorial](video-generation-tutorial.md) | [Dreamina Seedance 2.5 series tutorial](seedance-2-5.md) | [Dreamina Seedance 2.5 series prompt guide](seedance-2-5-prompt-guide.md)
+Tutorials: [Video generation tutorial](video-generation-tutorial.md) | [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) | [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md)
 
 API documentation: [Create task](create-video-generation-task-api.md) | [List tasks](list-video-generation-tasks-api.md) | [Get task](get-video-generation-task-api.md) | [Cancel or delete task](cancel-or-delete-video-generation-tasks-api.md)
 
@@ -192,7 +192,7 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 
 ## Image generation
 
-Tutorials: [Image generation tutorial](image-generation-tutorial.md) | [Seedream 5.0 pro / flash tutorial](seedream-5-0-pro.md)
+Tutorials: [Image generation tutorial](image-generation-tutorial.md) | [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash tutorial](seedream-5-0-pro.md)
 
 API documentation: [Generate images](image-generation-api.md)
 

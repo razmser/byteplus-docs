@@ -1296,6 +1296,7 @@ client = OpenAI(
     api_key=api_key,
 )
 
+# Retrieve the file metadata.
 response = client.files.retrieve(
     file_id="<FILE_ID>"
 )

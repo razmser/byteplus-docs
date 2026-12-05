@@ -996,13 +996,13 @@ import (
 
 func main() {
         client := arkruntime.NewClientWithApiKey(
-// Get ARK_API_KEY from environment variable
+                // Get ARK_API_KEY from environment variable
                 os.Getenv("ARK_API_KEY"),
                 arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
         )
         ctx := context.Background()
 
-// Construct user input: audio URL + text prompt
+        // Construct user input: audio URL + text prompt
         inputMessage := responses.InputItem{
         OneOf: responses.NewItemEasyMessageInputItemSum(
             responses.ItemEasyMessage{
@@ -1017,7 +1017,7 @@ func main() {
         ),
     }
 
-// Send request to CreateResponses API
+        // Send request to CreateResponses API
         resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
                 Model: "seed-2-0-lite-260428",
                 Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{inputMessage}),
@@ -1196,8 +1196,8 @@ public class Sample {
         List<ChatCompletionContentPart> contentParts = new ArrayList<>();
 
         ChatCompletionContentPartAudioInputAudio inputAudio = new ChatCompletionContentPartAudioInputAudio();
-
         inputAudio.setUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/resources/demo_audio.mp3");
+
         inputAudio.setFormat("mp3");
 
         contentParts.add(ChatCompletionContentPartAudio.builder()
@@ -1207,8 +1207,8 @@ public class Sample {
 
         contentParts.add(ChatCompletionContentPartText.builder()
                 .type(ChatCompletionContentPartType.TEXT)
-
                 .text("Recognize the content in the audio.")
+
                 .build());
 
         messagesForReqList.add(ChatCompletionRequestUserMessage.builder()
@@ -1541,7 +1541,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1587,7 +1587,7 @@ Here are some simple code samples:
      }'
    ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 First round response:
 
@@ -1706,7 +1706,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1756,7 +1756,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1800,7 +1800,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1832,7 +1832,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
           },
           {
               "type": "input_text",
-              "text": "Transcribe the audio. The corresponding transcription result of the audio is: 'I found my holy-grail face cream it has a cloud-like creamy texture that absorbs instantly perfect for post all nighter rescue deep hydration and moisturization my skin glows naturally even without makeup'. You need to match each character in the audio with its start time and end time based on the transcription result of the audio. You are required not to modify the transcription result, and only output the corresponding time information according to the audio transcription result.\nYou need to arrange the results in a one-word-per-line format, with each line separated by '';''. Each line consists of three parts, namely the start time, end time and transcribed character, which are separated by ''-''. Note that the unit of start time and end time is second, accurate to two decimal places.\nPlease refer to the template below:\n{start time}-{end time}-{transcribed character};...;{start time}-{end time}-{transcribed character};\nNote that you shall only output content in accordance with the template, and do not output any other irrelevant information and content."
+              "text": "Transcribe the audio. The corresponding transcription result of the audio is: ‘I found my holy-grail face cream it has a cloud-like creamy texture that absorbs instantly perfect for post all nighter rescue deep hydration and moisturization my skin glows naturally even without makeup’. You need to match each character in the audio with its start time and end time based on the transcription result of the audio. You are required not to modify the transcription result, and only output the corresponding time information according to the audio transcription result.\nYou need to arrange the results in a one-word-per-line format, with each line separated by '';''. Each line consists of three parts, namely the start time, end time and transcribed character, which are separated by ''-''. Note that the unit of start time and end time is second, accurate to two decimal places.\nPlease refer to the template below:\n{start time}-{end time}-{transcribed character};...;{start time}-{end time}-{transcribed character};\nNote that you shall only output content in accordance with the template, and do not output any other irrelevant information and content."
           }
         ]
       }
@@ -1840,7 +1840,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1880,7 +1880,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1926,7 +1926,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -1983,7 +1983,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   }'
 ```
 
-Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+Replace the model ID as needed. To query the model ID, see [Model catalog](model-list.md).
 
 Response preview
 
@@ -2092,80 +2092,86 @@ if __name__ == "__main__":
 package main
 
 import (
-        "context"
-        "fmt"
-        "io"
-        "os"
+    "context"
+    "fmt"
+    "io"
+    "os"
 
-        "github.com/volcengine/ark-runtime-go/arkruntime"
-        "github.com/volcengine/ark-runtime-go/arkruntime/model/responses"
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/responses"
 )
 
 func main() {
-        client := arkruntime.NewClientWithApiKey(
-                // Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
-                os.Getenv("ARK_API_KEY"),
-                arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
-        )
-        ctx := context.Background()
+    client := arkruntime.NewClientWithApiKey(
+        // Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
 
-        fmt.Println("----- Use remote audio URL -----")
+    fmt.Println("----- Use remote audio URL -----")
 
-        inputMessage := responses.InputItem{
+    inputMessage := responses.InputItem{
         OneOf: responses.NewItemEasyMessageInputItemSum(
             responses.ItemEasyMessage{
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemAudioContentItemSum(responses.ContentItemAudio{Type: responses.ContentItemAudioTypeInputAudio, AudioURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/resources/demo_audio.mp3")})},
-            responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Recognize the content in the audio."})},
+                        {OneOf: responses.NewContentItemAudioContentItemSum(responses.ContentItemAudio{Type: responses.ContentItemAudioTypeInputAudio, AudioURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/resources/demo_audio.mp3")})},
+                        {OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Recognize the content in the audio."})},
                     },
                 ),
             },
         ),
     }
 
-        createResponsesReq := &responses.ResponsesRequest{
-                Model: "seed-2-0-lite-260428",
-                Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{inputMessage}),
-        }
+    request := &responses.ResponsesRequest{
+        Model: "seed-2-0-lite-260428",
+        Input: responses.NewInputItemArrayResponsesInput(
+            []responses.InputItem{inputMessage},
+        ),
+    }
 
-        resp, err := client.CreateResponsesStream(ctx, createResponsesReq)
+    stream, err := client.CreateResponsesStream(ctx, request)
+    if err != nil {
+        fmt.Printf("stream error: %v\n", err)
+        return
+    }
+
+    for {
+        event, err := stream.Recv()
+        if err == io.EOF {
+            break
+        }
         if err != nil {
-                fmt.Printf("stream error: %v\n", err)
-                return
+            fmt.Printf("stream error: %v\n", err)
+            return
         }
-
-        var responseId string
-        for {
-                event, err := resp.Recv()
-                if err == io.EOF {
-                        break
-                }
-                if err != nil {
-                        fmt.Printf("stream error: %v\n", err)
-                        return
-                }
-                handleEvent(event)
-                if event.OneOf.Type == responses.ResponseCreatedEventResponseStreamEventSum {
-                        responseId = event.OneOf.ResponseCreatedEvent.Response.ID
-                        fmt.Printf("\nResponse ID: %s\n", responseId)
-                }
+        handleEvent(event)
+        if event.OneOf.Type == responses.ResponseCreatedEventResponseStreamEventSum {
+            fmt.Printf("\nResponse ID: %s\n", event.OneOf.ResponseCreatedEvent.Response.ID)
         }
+    }
 
-        fmt.Println("\n----- Audio recognition completed -----")
+    fmt.Println("\n----- Audio recognition completed -----")
 }
 
 func handleEvent(event *responses.ResponseStreamEvent) {
     switch event.OneOf.Type {
     case responses.ResponseReasoningSummaryTextDeltaEventResponseStreamEventSum:
-        print(event.OneOf.ResponseReasoningSummaryTextDeltaEvent.Delta.Or(""))
+        fmt.Print(event.OneOf.ResponseReasoningSummaryTextDeltaEvent.Delta.Or(""))
     case responses.ResponseReasoningSummaryTextDoneEventResponseStreamEventSum:
-        fmt.Printf("\nAggregated reasoning text: %s\n", event.OneOf.ResponseReasoningSummaryTextDoneEvent.Text.Or(""))
+        fmt.Printf(
+            "\nAggregated reasoning text: %s\n",
+            event.OneOf.ResponseReasoningSummaryTextDoneEvent.Text.Or(""),
+        )
     case responses.ResponseTextDeltaEventResponseStreamEventSum:
-        print(event.OneOf.ResponseTextDeltaEvent.Delta.Or(""))
+        fmt.Print(event.OneOf.ResponseTextDeltaEvent.Delta.Or(""))
     case responses.ResponseTextDoneEventResponseStreamEventSum:
-        fmt.Printf("\nAggregated output text: %s\n", event.OneOf.ResponseTextDoneEvent.Text.Or(""))
+        fmt.Printf(
+            "\nAggregated output text: %s\n",
+            event.OneOf.ResponseTextDoneEvent.Text.Or(""),
+        )
     }
 }
 ```
@@ -2191,11 +2197,11 @@ public class demo {
                 .stream(true)
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofList(java.util.Arrays.asList(ContentItemAudio.builder()
-
                                                 .audioUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/resources/demo_audio.mp3")
-                                                .build(), ContentItemText.builder()
 
+                                                .build(), ContentItemText.builder()
                                                 .text("Recognize the content in the audio.")
+
                                                 .build()))
                         ).build())))
                 .build();

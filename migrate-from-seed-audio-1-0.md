@@ -13,10 +13,10 @@ Compared with Seed Audio 1.0, Seed Audio 1.5 improves long\-audio, multilingual,
 |Text\-to\-audio ||● |● |
 |Multimodal reference\-to\-audio |Text + audio |● |● |
 ||Text + image |● |● |
-||Text + video |— |● |
-||Text + audio + video |— |● |
-|Audio track separation ||— |●, outputs up to 6 audio tracks; supports vocals, sound effects, background music, and composite tracks |
-|Video translation and dubbing ||— |●, supports automatic translation and dubbing or dubbing from target\-language subtitles; optionally outputs the translated and dubbed video, source\-language subtitles, and target\-language subtitles |
+||Text + video |\- |● |
+||Text + audio + video |\- |● |
+|Audio track separation ||\- |●, outputs up to 6 audio tracks; supports vocals, sound effects, background music, and composite tracks |
+|Video translation and dubbing ||\- |●, supports automatic translation and dubbing or dubbing from target\-language subtitles; optionally outputs the translated and dubbed video, source\-language subtitles, and target\-language subtitles |
 |Maximum number of reference assets ||1 image or 3 audio clips |1 image, up to 6 audio clips (total duration no more than 180 seconds), 1 video; note that image cannot be passed in together with audio or video |
 |Maximum prompt length ||3000 characters |10000 characters |
 |Output audio duration ||Up to 2 minutes |Up to 6 minutes |

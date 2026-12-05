@@ -2,7 +2,7 @@
 
 Markdown mirror of [BytePlus ModelArk's documentation](https://docs.byteplus.com/en/docs/ModelArk/).
 
-Contains **459 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
+Contains **468 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -290,6 +290,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [List memory stores](list-memory-stores-api.md)
 - [ListModelActivations - List activated models](list-model-activations-api.md)
 - [Query model inference limits](list-model-inference-limits-api.md)
+- [ListModelPrices - List model prices](list-model-prices-api.md)
 - [Retrieve a model response](list-model-responses-api.md)
 - [List session resources](list-resources-api.md)
 - [Query sandbox instance events](list-sandbox-instance-events-api.md)
@@ -393,6 +394,13 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Retrieve file](search-files-api.md)
 - [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
 - [Seed Audio 1.5 tutorial](seed-audio-1-5.md)
+- [Authentication and configuration](seed3d-studio-cli-auth-and-configuration.md)
+- [Batch submission](seed3d-studio-cli-batch.md)
+- [Generation and assets](seed3d-studio-cli-generation-and-assets.md)
+- [Seed3D Studio CLI quickstart](seed3d-studio-cli-quickstart.md)
+- [SimReady](seed3d-studio-cli-simready.md)
+- [TOS file upload](seed3d-studio-cli-tos.md)
+- [Usage and billing](seed3d-studio-cli-usage-and-billing.md)
 - [Seedance-1.0-pro&pro-fast prompt guide](seedance-1-0-pro-pro-fast.md)
 - [Seedance-1.5-pro prompt guide](seedance-1-5-pro.md)
 - [Limited-time discount campaign rules for Seedance models](seedance-2-0-mini-fast-limited-time-discount.md)
@@ -439,6 +447,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Tools & Platform](tools-and-platform.md)
 - [Tools](tools.md)
 - [Best practices for handling burst traffic](traffic-burst-handling-best-practices.md)
+- [Documentation MCP](tutorials-mcp.md)
 - [Resume deployment](unpause-deployment-api.md)
 - [Update agent](update-agent-api.md)
 - [UpdateBatchInferenceJob](update-batch-inference-job-api.md)

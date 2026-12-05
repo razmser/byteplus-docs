@@ -1,6 +1,6 @@
 # Read ModelArk documentation with llms.txt
 
-The `llms.txt` files are suitable for AI agents that do not use a documentation MCP but can fetch public URLs. An agent can discover documents through the index and fetch only the matched Markdown content to reduce irrelevant context.
+The `llms.txt` files are the fallback for AI agents that can fetch public URLs when the documentation MCP is unavailable or not configured. An agent can discover documents through the index and fetch only the matched Markdown content to reduce irrelevant context. For MCP configuration, see [Documentation MCP](tutorials-mcp.md).
 
 ## Get file addresses
 
@@ -70,6 +70,8 @@ official documentation instead of prior knowledge alone.
 ```
 
 ## Related documents
+
+* Connect to the documentation MCP. See [Documentation MCP](tutorials-mcp.md).
 
 * Compare all retrieval methods. See [Choose a retrieval method](read-docs-with-ai-agents.md).
 

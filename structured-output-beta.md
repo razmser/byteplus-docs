@@ -439,7 +439,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -d '{
   "model": "dola-seed-2-1-turbo-260628",
   "messages": [
-    {"role": "user", "content": "What are common cruciferous plants? Output in json"}
+    {"role": "user", "content": "What are common cruciferous plants? Output in JSON"}
   ],
   "thinking": {
     "type": "disabled"

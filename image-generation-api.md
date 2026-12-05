@@ -8,13 +8,13 @@ This document describes the API for invoking image generation models, including 
 
 > All times below are in UTC+8.
 
-* > **Accounts with Seedream 5.5 enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM.
+* > **Accounts with Dola\-Seedream\-5.5 enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM.
 
-* > **Accounts with Seedream 5.5 enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM.
+* > **Accounts with Dola\-Seedream\-5.5 enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM.
 
 **Image generation capabilities by model**
 
-* **Seedream 5.5new**
+* **Dola\-Seedream\-5.5new**
 
    * Layer decomposition: Supports decomposing a single image into one base image and multiple output layers, with up to 99 layers. You can control the maximum total number of output images.
 
@@ -32,7 +32,7 @@ This document describes the API for invoking image generation models, including 
 
    * Sequential image generation, web search, and streaming output are not currently supported.
 
-* **Seedream 5.0 pro**, **Seedream 5.0 flash**
+* **Dola\-Seedream\-5.0\-pro**, **Dola\-Seedream\-5.0\-flash**
 
    * Layer decomposition: Supports decomposing a single image into one base image and multiple output layers, with up to 16 layers.
 
@@ -48,7 +48,7 @@ This document describes the API for invoking image generation models, including 
 
    * Sequential image generation, web search, and streaming output are not currently supported.
 
-* **Seedream 5.0 lite**, **Seedream 4.5 / 4.0**
+* **Dola\-Seedream\-5.0\-lite**, **ByteDance\-Seedream\-4.5 / ByteDance\-Seedream\-4.0**
 
    * Generate multiple images in sequence \- i.e., a batch of related images generated based on your input; set `sequential_image_generation` to `auto`
 
@@ -92,13 +92,13 @@ The text prompt used to generate an image or specify the intended layer decompos
 
 * > **Prompt language support**: All models support Chinese and English prompts.
 
-   * > `Seedream 5.5`, `Seedream 5.0 pro`, and `Seedream 5.0 flash` also support Russian, Arabic, Filipino, Thai, Turkish, Korean, Malay, Spanish, Portuguese, Indonesian, French, German, Vietnamese, and Japanese.
+   * > `Dola-Seedream-5.5`, `Dola-Seedream-5.0-pro`, and `Dola-Seedream-5.0-flash` also support Russian, Arabic, Filipino, Thai, Turkish, Korean, Malay, Spanish, Portuguese, Indonesian, French, German, Vietnamese, and Japanese.
 
 * > **Prompt length recommendation**: Use no more than 300 Chinese characters or 600 English words. Excessively long prompts may scatter information, causing the model to overlook details and focus only on major elements, which can result in missing details in the generated image.
 
 **Image generation scenario ** **`Required`**
 
-Describes the content to generate. The model generates the corresponding image based on the prompt. Prompt guide: [Seedream 4.0-5.0 prompt guide](seedream-4-0-5-0-prompt-guide.md).
+Describes the content to generate. The model generates the corresponding image based on the prompt. Prompt guide: [Seedream-4.0-5.0 prompt guide](seedream-4-0-5-0-prompt-guide.md).
 
 **Layer decomposition scenario ** **`Optional`**
 
@@ -116,7 +116,7 @@ Provide the image as a Base64 string or an accessible URL.
 
 **Image generation scenario ** **`Optional`**
 
-Seedream 5.5, Seedream 5.0 pro, and Seedream 5.0 flash support up to 10 reference images. Seedream 5.0 lite, 4.5, and 4.0 support up to 14 reference images.
+Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro, and Dola\-Seedream\-5.0\-flash support up to 10 reference images. Dola\-Seedream\-5.0\-lite, ByteDance\-Seedream\-4.5, and 4.0 support up to 14 reference images.
 
 **Single\-image input requirements**:
 
@@ -132,7 +132,7 @@ Seedream 5.5, Seedream 5.0 pro, and Seedream 5.0 flash support up to 10 referenc
 
 **Layer decomposition scenario ** **`Required`**
 
-When layer decomposition mode is enabled for Seedream 5.5, Seedream 5.0 pro, or Seedream 5.0 flash (`layer_decomposition` is `true`), `image` is required. Only one image is supported. Passing multiple images causes an error.
+When layer decomposition mode is enabled for Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro, or Dola\-Seedream\-5.0\-flash (`layer_decomposition` is `true`), `image` is required. Only one image is supported. Passing multiple images causes an error.
 
 **Single\-image input requirements**:
 
@@ -166,11 +166,11 @@ Layer decomposition automatically decomposes subjects, backgrounds, text, and ot
 
 **Supported models**:
 
-* **Seedream 5.5**: Up to one base image and 99 layers; supports setting the maximum output image count (including the base image) and recognizing rich\-text OCR for regular text.
+* **Dola\-Seedream\-5.5**: Up to one base image and 99 layers; supports setting the maximum output image count (including the base image) and recognizing rich\-text OCR for regular text.
 
-* **Seedream 5.0 pro**: Up to one base image and 16 layers.
+* **Dola\-Seedream\-5.0\-pro**: Up to one base image and 16 layers.
 
-* **Seedream 5.0 flash**: Up to one base image and 16 layers.
+* **Dola\-Seedream\-5.0\-flash**: Up to one base image and 16 layers.
 
 **layer_decomposition_optionsnew** `object`  |  Layer decomposition configuration
 
@@ -178,7 +178,7 @@ Configuration for the layer decomposition feature. Takes effect only when `layer
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
 **max_imagesnew** `integer` `Default 30`  |  Maximum output image count
 
@@ -206,7 +206,7 @@ Controls whether to additionally return rich\-text OCR results for regular text 
 
 > **Note**
 
-* > For the supported font range, see [Seedream 5.5 OCR supported fonts](ocr-supported-fonts.md).
+* > For the supported font range, see [Dola\-Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
 
 * > OCR results are not returned for non\-text layers or for irregular text layers such as artistic text and handwriting.
 
@@ -214,7 +214,7 @@ Controls whether to additionally return rich\-text OCR results for regular text 
 
 Specifies the dimensions of the generated image. The configuration methods, supported resolutions, default values, total pixel ranges, and aspect ratio ranges vary by model and scenario. Expand the corresponding section below for details.
 
-**Seedream 5.5 (image generation)**
+**Dola\-Seedream\-5.5 (image generation)**
 
 Choose one of the following methods; do not combine them:
 
@@ -269,7 +269,7 @@ For method 1, common reference values mapped by the model are:
 ||2:3 |1664x2496 |
 ||21:9 |3136x1344 |
 
-**Seedream 5.5 (layer decomposition)**
+**Dola\-Seedream\-5.5 (layer decomposition)**
 
 Only the resolution tier can be specified. The resolution rules for output images are as follows:
 
@@ -322,7 +322,7 @@ Common width and height pixel values mapped by the model (not limited to the sta
 ||2:3 |1664x2496 |
 ||21:9 |3136x1344 |
 
-**Seedream 5.0 pro / Seedream 5.0 flash (image generation scenario)**
+**Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash (image generation scenario)**
 
 Two methods are available, but they cannot be used at the same time.
 
@@ -379,7 +379,7 @@ When using method 1 and describing a specific aspect ratio in the prompt, refer 
 ||2:3 |1664x2496 |
 ||21:9 |3136x1344 |
 
-**Seedream 5.0 pro / Seedream 5.0 flash (layer decomposition scenario)**
+**Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash (layer decomposition scenario)**
 
 Only resolution levels are supported. The output image resolution rules are as follows:
 
@@ -432,7 +432,7 @@ The following table lists common reference mappings for the actual width and hei
 ||2:3 |1664x2496 |
 ||21:9 |3136x1344 |
 
-**Seedream 5.0 lite**
+**Dola\-Seedream\-5.0\-lite**
 
 Specify the output image dimensions. Two methods are available, but they cannot be used at the same time.
 
@@ -489,7 +489,7 @@ When using method 1 and describing a specific aspect ratio in the prompt, refer 
 ||2:3 |3328x4992 |
 ||21:9 |6240x2656 |
 
-**Seedream 4.5**
+**ByteDance\-Seedream\-4.5**
 
 Specify the output image dimensions. Two methods are available, but they cannot be used at the same time.
 
@@ -538,7 +538,7 @@ When using method 1 and describing a specific aspect ratio in the prompt, refer 
 ||2:3 |3328x4992 |
 ||21:9 |6240x2656 |
 
-**Seedream 4.0**
+**ByteDance\-Seedream\-4.0**
 
 Specify the output image dimensions. Two methods are available, but they cannot be used at the same time.
 
@@ -611,17 +611,17 @@ Sets the mode used for prompt optimization.
 
 **Supported models**:
 
-* **Seedream 5.5**: Default `standard`; Options `standard`
+* **Dola\-Seedream\-5.5**: Default `standard`; Options `standard`
 
-* **Seedream 5.0 pro**: Default `standard`; Options `standard`, `fast`
+* **Dola\-Seedream\-5.0\-pro**: Default `standard`; Options `standard`, `fast`
 
-* **Seedream 5.0 flash**: Default `standard`; Options `standard`
+* **Dola\-Seedream\-5.0\-flash**: Default `standard`; Options `standard`
 
-* **Seedream 5.0 lite**: Default `standard`; Options `standard`
+* **Dola\-Seedream\-5.0\-lite**: Default `standard`; Options `standard`
 
-* **Seedream 4.5**: Default `standard`; Options `standard`
+* **ByteDance\-Seedream\-4.5**: Default `standard`; Options `standard`
 
-* **Seedream 4.0**: Default `standard`; Options `standard`, `fast`
+* **ByteDance\-Seedream\-4.0**: Default `standard`; Options `standard`, `fast`
 
 **output_format** `string`  |  Image format
 
@@ -635,13 +635,13 @@ Specifies the file format of generated images. Valid values: `png` and `jpeg`.
 
 **Supported models**:
 
-* **Seedream 5.5**: Default `png`; Options `png`, `jpeg`
+* **Dola\-Seedream\-5.5**: Default `png`; Options `png`, `jpeg`
 
-* **Seedream 5.0 pro**: Default `jpeg`; Options `png`, `jpeg`
+* **Dola\-Seedream\-5.0\-pro**: Default `jpeg`; Options `png`, `jpeg`
 
-* **Seedream 5.0 flash**: Default `jpeg`; Options `png`, `jpeg`
+* **Dola\-Seedream\-5.0\-flash**: Default `jpeg`; Options `png`, `jpeg`
 
-* **Seedream 5.0 lite**: Default `jpeg`; Options `png`, `jpeg`
+* **Dola\-Seedream\-5.0\-lite**: Default `jpeg`; Options `png`, `jpeg`
 
 **backgroundnew** `string`  |  Transparency mode
 
@@ -659,7 +659,7 @@ Controls whether the generated image includes an alpha (transparency) channel. V
 
 * > When using `transparent` mode, requirements vary by model:
 
-   > |Model |Seedream 5.5 |Seedream 5.0 pro / 5.0 flash |
+   > |Model |Dola\-Seedream\-5.5 |Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash |
 >    |---|---|---|
 >    |Text\-to\-RGBA |Supported |Not supported |
 >    |Image\-to\-RGBA |Supported<br><br>Up to 10 reference images |Supported<br><br>Only one reference image is supported |
@@ -667,11 +667,11 @@ Controls whether the generated image includes an alpha (transparency) channel. V
 
 **Supported models**:
 
-* **Seedream 5.5**: Default `auto`; Options `auto`, `transparent`, `opaque`
+* **Dola\-Seedream\-5.5**: Default `auto`; Options `auto`, `transparent`, `opaque`
 
-* **Seedream 5.0 pro**: Default `opaque`; Options `transparent`, `opaque`
+* **Dola\-Seedream\-5.0\-pro**: Default `opaque`; Options `transparent`, `opaque`
 
-* **Seedream 5.0 flash**: Default `opaque`; Options `transparent`, `opaque`
+* **Dola\-Seedream\-5.0\-flash**: Default `opaque`; Options `transparent`, `opaque`
 
 **response_format** `string` `Default url`  |  Response format
 
@@ -693,11 +693,11 @@ For an example, see [Sequential image generation](image-generation-tutorial.md#e
 
 **Supported models**:
 
-* `Seedream 5.0 lite`
+* `Dola-Seedream-5.0-lite`
 
-* `Seedream 4.5`
+* `ByteDance-Seedream-4.5`
 
-* `Seedream 4.0`
+* `ByteDance-Seedream-4.0`
 
 **sequential_image_generation_options** `object`  |  Sequential image generation settings
 
@@ -705,11 +705,11 @@ Configuration for sequential image generation. This parameter takes effect only 
 
 **Supported models**:
 
-* `Seedream 5.0 lite`
+* `Dola-Seedream-5.0-lite`
 
-* `Seedream 4.5`
+* `ByteDance-Seedream-4.5`
 
-* `Seedream 4.0`
+* `ByteDance-Seedream-4.0`
 
 **max_images** `integer` `Default 15`  |  Maximum number of generated images
 
@@ -737,11 +737,11 @@ For an example, see [Streaming output](image-generation-tutorial.md#e5bef0d7).
 
 **Supported models**:
 
-* `Seedream 5.0 lite`
+* `Dola-Seedream-5.0-lite`
 
-* `Seedream 4.5`
+* `ByteDance-Seedream-4.5`
 
-* `Seedream 4.0`
+* `ByteDance-Seedream-4.0`
 
 **watermark** `boolean` `Default true`  |  Watermark
 
@@ -759,11 +759,11 @@ We recommend passing a string generated by hashing the username, user ID, or ema
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 ## Response parameters
 
@@ -785,7 +785,7 @@ Image return format (`url` or `b64_json`), image size (`size`), output format (`
 
 * **Sequential image generation**: If an image fails to generate, returns error information for that image (`error`).
 
-* **Layer decomposition**: Returns the stacking order (`z_index`), name (`name`), description (`description`), and bounding box coordinates (`bounding_box`) of each layer. Seedream 5.5 can additionally return the rich\-text OCR results (`text_recognition`) for regular text layers.
+* **Layer decomposition**: Returns the stacking order (`z_index`), name (`name`), description (`description`), and bounding box coordinates (`bounding_box`) of each layer. Dola\-Seedream\-5.5 can additionally return the rich\-text OCR results (`text_recognition`) for regular text layers.
 
 **Common fields**
 
@@ -821,11 +821,11 @@ The output image format (`png` or `jpeg`).
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **backgroundnew** `string`  |  Actual transparency type
 
@@ -839,7 +839,7 @@ The actual transparency type of the generated image, which can differ from the r
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
 **Special fields (layer decomposition)**
 
@@ -851,11 +851,11 @@ The stacking order index of the layer. The base image is fixed to `0`. Layers st
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **namenew** `string`  |  Layer name
 
@@ -865,11 +865,11 @@ The name or label of the current decomposed layer. The model generates this fiel
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **descriptionnew** `string`  |  Layer description
 
@@ -879,11 +879,11 @@ The detailed description of the current decomposed layer. This model\-generated 
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **bounding_boxnew** `object`  |  Layer bounding box
 
@@ -901,11 +901,11 @@ The bounding box of the output layer in the coordinate system of the output base
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **absolute** `array`  |  Absolute coordinates
 
@@ -983,7 +983,7 @@ The rich\-text OCR result for the current regular text layer, including the comp
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
 **text** `string`  |  Complete text
 
@@ -1073,7 +1073,7 @@ The name of the most similar font matched by the model based on the text's appea
 
 * > Returns `unknown` when the font cannot be recognized or confidence is insufficient.
 
-* > For the supported font range, see [Seedream 5.5 OCR supported fonts](ocr-supported-fonts.md).
+* > For the supported font range, see [Dola\-Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
 
 **foreground_color** `string`  |  Text color
 
@@ -1159,11 +1159,11 @@ Error information returned when an individual image fails to generate. Other suc
 
 **Supported models**:
 
-* `Seedream 5.0 lite`
+* `Dola-Seedream-5.0-lite`
 
-* `Seedream 4.5`
+* `ByteDance-Seedream-4.5`
 
-* `Seedream 4.0`
+* `ByteDance-Seedream-4.0`
 
 **code** `string`  |  Error code
 
@@ -1199,11 +1199,11 @@ The unique identifier for the end user. If `safety_identifier` is set in the req
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **usage** `object`  |  Usage information
 
@@ -1223,11 +1223,11 @@ The number of images input to the model.
 
 **Supported models**:
 
-* `Seedream 5.5`
+* `Dola-Seedream-5.5`
 
-* `Seedream 5.0 pro`
+* `Dola-Seedream-5.0-pro`
 
-* `Seedream 5.0 flash`
+* `Dola-Seedream-5.0-flash`
 
 **output_tokens** `integer`  |  Output tokens
 

@@ -34,9 +34,9 @@ The artifact verification APIs require [Access Key authentication](https://docs.
 
 * **Supported model versions for artifact verification**:
 
-   * **Image generation**: Seedream 5.0 series and later models.
+   * **Image generation**: Seedream\-5.0 series and later models.
 
-   * **Video generation**: Seedance 2.0 / 2.0 fast / 2.0 mini series and later models.
+   * **Video generation**: Dreamina\-Seedance\-2.0 / 2.0 fast / 2.0 mini series and later models.
 
 * **Query time limit**: Supports queries for artifacts generated within the last **30 days**.
 

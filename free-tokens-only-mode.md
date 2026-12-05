@@ -30,7 +30,7 @@ Free Tokens Only mode is configured at the account level and applies to all mode
 
 * **Accounts**: Accounts that have not activated model services and have never enabled or disabled Free Tokens Only mode (including both identity\-verified personal accounts and enterprise accounts) are eligible to enable this mode.
 
-* **Models**: All models are supported except for Multimodal embedding (vectorization) models, Simultaneous interpretation models, and two third\-party models: Deemos (hyper3d\-gen2) and Hitem3D (hitem3d\-2\-0).
+* **Models**: All models are supported except for Multimodal embedding (vectorization) models, Simultaneous interpretation models, and two third\-party models: Deemos (Hyper3D\-Gen2) and Hitem3D (Hitem3D\-2.0).
 
 * **Billing behavior**:
 
@@ -72,7 +72,7 @@ Service will be automatically suspended when the free quota is exceeded. The fol
 
 |HTTP Error Code |Type |Code |Message |Description |
 |---|---|---|---|---|
-|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set inference limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the "Free Tokens Only Mode".<br><br>Request ID: |The current account [%s] inference quota for [%s] model has been consumed. If you want to continue calling, please go to the ModelArk console to open the management page and turn off the "Free Tokens Only Mode" option. |
+|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set inference limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the "Free Tokens Only Mode".<br><br>Request ID: {id} |The current account [%s] inference quota for [%s] model has been consumed. If you want to continue calling, please go to the ModelArk console to open the management page and turn off the "Free Tokens Only Mode" option. |
 
 # FAQs
 

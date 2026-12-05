@@ -1,6 +1,6 @@
 # Video generation tutorial
 
-The Seedance models have excellent semantic understanding capabilities and can quickly generate high\-quality video clips from multimodal input such as text, images, videos, and audio. This tutorial introduces the general capabilities of video generation models and helps you quickly call the [Create a video generation task API](create-video-generation-task-api.md). For details about the capabilities specific to each model version, see [Dreamina Seedance 2.5 series tutorial](seedance-2-5.md) and [Dreamina Seedance 2.0 series tutorial](seedance-2-0.md).
+The Seedance models have excellent semantic understanding capabilities and can quickly generate high\-quality video clips from multimodal input such as text, images, videos, and audio. This tutorial introduces the general capabilities of video generation models and helps you quickly call the [Create a video generation task API](create-video-generation-task-api.md). For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
 
 # Demo
 
@@ -16,7 +16,7 @@ Visit the [model card](https://ai.byteplus.com/ark/region:ap-southeast-1/model/d
 
 * > If you want to quickly experience API calls, we recommend using the [API Explorer](https://api.byteplus.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=Chat%20API&serviceCode=ark&version=2024-01-01). It has built\-in preset parameters that allow you to initiate API calls with one click. It also supports flexible parameter adjustment (such as setting video watermarks) to meet diverse testing and usage needs.
 
-* > If you want to start developing but have difficulties setting up the development environment or installing dependencies, see [Get started with Dreamina Seedance 2.5 series](seedance-2-5.md#2.5_quick_start) or [Get started with Dreamina Seedance 2.0 series](seedance-2-0.md).
+* > If you want to start developing but have difficulties setting up the development environment or installing dependencies, see [Get started with Dreamina\-Seedance\-2.5 series](seedance-2-5.md#2.5_quick_start) or [Get started with Dreamina\-Seedance\-2.0 series](seedance-2-0.md).
 
 Video generation is an asynchronous process:
 
@@ -376,29 +376,29 @@ After the task status changes to succeeded, you can download the final generated
 
 # Model capabilities
 
-This table lists the capabilities supported by all Seedance models to help you compare and select a model. For details about the capabilities specific to each model version, see [Dreamina Seedance 2.5 series tutorial](seedance-2-5.md) and [Dreamina Seedance 2.0 series tutorial](seedance-2-0.md).
+This table lists the capabilities supported by all Seedance models to help you compare and select a model. For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
 
-|Model name | |[Dreamina Seedance 2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5&projectName=default) |[Dreamina Seedance 2.5 flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash&projectName=default) |[Dreamina Seedance 2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0&projectName=default) |[Dreamina Seedance 2.0 fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast&projectName=default) |[Dreamina Seedance 2.0 mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini&projectName=default) |[Seedance 1.0 pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro&projectName=default) |[Seedance 1.0 pro fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro-fast&projectName=default) |
+|Model name | |[Dreamina-Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5&projectName=default) |[Dreamina-Seedance-2.5-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash&projectName=default) |[Dreamina-Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0&projectName=default) |[Dreamina-Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast&projectName=default) |[Dreamina-Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini&projectName=default) |[Seedance-1.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro&projectName=default) |[ByteDance-Seedance-1.0-pro-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro-fast&projectName=default) |
 |---|---|---|---|---|---|---|---|---|
 |Model ID | |`dreamina-seedance-2-5-260628` |`dreamina-seedance-2-5-flash-261115` |`dreamina-seedance-2-0-260128` |`dreamina-seedance-2-0-fast-260128` |`dreamina-seedance-2-0-mini-260615` |`seedance-1-0-pro-250528` |`seedance-1-0-pro-fast-251015` |
 |[Text to video](video-generation-tutorial.md#4e74bcee) | |● |● |● |● |● |● |● |
 |[Image to video - first frame](video-generation-tutorial.md#979b2d28) | |● |● |● |● |● |● |● |
-|[Image to video - first and last frames](video-generation-tutorial.md#0d55ca07) | |● |● |● |● |● |● |— |
-|[Omni reference](seedance-2-0.md#50e1b4ea) |Image reference |● |● |● |● |● |— |— |
-||Video reference |● |● |● |● |● |— |— |
-||Audio reference |● |● |— (must be used with an image or video) |— (must be used with an image or video) |— (must be used with an image or video) |— |— |
-||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |● |● |● |● |● |— |— |
-|[Edit video](seedance-2-0.md#75a28782) | |● |● |● |● |● |— |— |
-|[Extend video](seedance-2-0.md#46d77653) | |● |● |● |● |● |— |— |
-|[Generate videos with audio](video-generation-tutorial.md#979b2d28) | |● |● |● |● |● |— |— |
-|[Draft mode](https://docs.byteplus.com/en/docs/178/121391#5acd28c8) | |● |— |— |— |— |— |— |
+|[Image to video - first and last frames](video-generation-tutorial.md#0d55ca07) | |● |● |● |● |● |● |\- |
+|[Omni reference](seedance-2-0.md#50e1b4ea) |Image reference |● |● |● |● |● |\- |\- |
+||Video reference |● |● |● |● |● |\- |\- |
+||Audio reference |● |● |— (must be used with an image or video) |— (must be used with an image or video) |— (must be used with an image or video) |\- |\- |
+||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |● |● |● |● |● |\- |\- |
+|[Edit video](seedance-2-0.md#75a28782) | |● |● |● |● |● |\- |\- |
+|[Extend video](seedance-2-0.md#46d77653) | |● |● |● |● |● |\- |\- |
+|[Generate videos with audio](video-generation-tutorial.md#979b2d28) | |● |● |● |● |● |\- |\- |
+|[Draft mode](https://docs.byteplus.com/en/docs/178/121391#5acd28c8) | |● |\- |\- |\- |\- |\- |\- |
 |[Return the last frame of the generated video](video-generation-tutorial.md#141cf7fa) | |● |● |● |● |● |● |● |
 |[Output video specifications](video-generation-tutorial.md#9fe4cce0) |Resolution |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth)<br><br>* 1080p (10\-bit color depth)<br><br>* 4k (10\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth)<br><br>* 1080p (8\-bit color depth)<br><br>* 4k (10\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |480p<br><br>720p<br><br>1080p |480p<br><br>720p<br><br>1080p |
 | |Aspect ratio |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |
 | |Frame rate |24 fps |24 fps |24 fps |24 fps |24 fps |24 fps |24 fps |
 | |Duration |4\-30 seconds |4\-30 seconds |4\-15 seconds |4\-15 seconds |4\-15 seconds |2\-12 seconds |2\-12 seconds |
 | |Output format |MP4, MOV |MP4, MOV |MP4 |MP4 |MP4 |MP4 |MP4 |
-|[Offline inference](video-generation-tutorial.md#a0badaae) | |— |— |— |— |— |● |● |
+|[Offline inference](video-generation-tutorial.md#a0badaae) | |\- |\- |\- |\- |\- |● |● |
 
 # Basic usage
 
@@ -1453,7 +1453,7 @@ Use the following parameters to control the output video resolution and aspect r
 
 > **tip**
 
-> For Dreamina Seedance 2.5 series video editing, video extension, first\-frame image\-to\-video, and first\-and\-last\-frame image\-to\-video tasks, `ratio` only supports `adaptive`, which automatically preserves the aspect ratio of the input video. You cannot specify another aspect ratio. For details, see [Configuration methods](seedance-2-5.md#2.5_param_constraints).
+> For Dreamina\-Seedance\-2.5 series video editing, video extension, first\-frame image\-to\-video, and first\-and\-last\-frame image\-to\-video tasks, `ratio` only supports `adaptive`, which automatically preserves the aspect ratio of the input video. You cannot specify another aspect ratio. For details, see [Configuration methods](seedance-2-5.md#2.5_param_constraints).
 
 ```Json
 {
@@ -1464,7 +1464,7 @@ Use the following parameters to control the output video resolution and aspect r
 
 The pixel dimensions of output videos for each model are listed below:
 
-|Resolution |Aspect ratio |Dreamina Seedance 2.5 series |Dreamina Seedance 2.0 series |Seedance 1.0 series |
+|Resolution |Aspect ratio |Dreamina\-Seedance\-2.5 series |Dreamina\-Seedance\-2.0 series |Seedance\-1.0 series |
 |---|---|---|---|---|
 |480p |16:9 |854×480 |864×496 |864×480 |
 ||4:3 |752×560 |752×560 |736×544 |
@@ -1478,13 +1478,13 @@ The pixel dimensions of output videos for each model are listed below:
 ||3:4 |834×1112 |834×1112 |832×1120 |
 ||9:16 |720×1280 |720×1280 |704×1248 |
 ||21:9 |1470×630 |1470×630 |1504×640 |
-|1080p<br><br>> Dreamina Seedance 2.5 flash, Dreamina Seedance 2.0 Fast, and Dreamina Seedance 2.0 Mini do not support 1080p |16:9 |1920×1080 |1920×1080 |1920×1088 |
+|1080p<br><br>> Dreamina\-Seedance\-2.5\-flash, Dreamina\-Seedance\-2.0\-fast, and Dreamina\-Seedance\-2.0\-mini do not support 1080p |16:9 |1920×1080 |1920×1080 |1920×1088 |
 ||4:3 |1664×1248 |1664×1248 |1664×1248 |
 ||1:1 |1440×1440 |1440×1440 |1440×1440 |
 ||3:4 |1248×1664 |1248×1664 |1248×1664 |
 ||9:16 |1080×1920 |1080×1920 |1088×1920 |
 ||21:9 |2206×946 |2206×946 |2176×928 |
-|4k<br><br>> Dreamina Seedance 2.5 flash, Dreamina Seedance 2.0 Fast, and Dreamina Seedance 2.0 Mini do not support 4K |16:9 |3840×2160 |3840×2160 |\- |
+|4k<br><br>> Dreamina\-Seedance\-2.5\-flash, Dreamina\-Seedance\-2.0\-fast, and Dreamina\-Seedance\-2.0\-mini do not support 4K |16:9 |3840×2160 |3840×2160 |\- |
 ||4:3 |3326×2494 |3326×2494 |\- |
 ||1:1 |2880×2880 |2880×2880 |\- |
 ||3:4 |2494×3326 |2494×3326 |\- |
@@ -1495,17 +1495,17 @@ The pixel dimensions of output videos for each model are listed below:
 
 Use the `duration` parameter to control the generated video length, in whole seconds:
 
-* **Seedance 1.0 series:**  `[2, 12]`
+* **Seedance\-1.0 series:**  `[2, 12]`
 
-* **Seedance 2.0 series:**  `[4, 15]` or `-1`
+* **Dreamina\-Seedance\-2.0 series:**  `[4, 15]` or `-1`
 
-* **Dreamina Seedance 2.5 series:**  `[4, 30]` or `-1`
+* **Dreamina\-Seedance\-2.5 series:**  `[4, 30]` or `-1`
 
 > A value of `-1` enables intelligent duration selection, allowing the model to choose an appropriate video length within the supported range.
 
 > **tip**
 
-> For Dreamina Seedance 2.5 series [video editing tasks](seedance-2-5.md#2.5_task_type_intro), `duration` only supports `-1`, which automatically keeps the output duration approximately the same as the input video. You cannot specify a duration in seconds. For details, see [Configuration methods](seedance-2-5.md#2.5_param_constraints).
+> For Dreamina\-Seedance\-2.5 series [video editing tasks](seedance-2-5.md#2.5_task_type_intro), `duration` only supports `-1`, which automatically keeps the output duration approximately the same as the input video. You cannot specify a duration in seconds. For details, see [Configuration methods](seedance-2-5.md#2.5_param_constraints).
 
 ```json
 {
@@ -1513,7 +1513,7 @@ Use the `duration` parameter to control the generated video length, in whole sec
 }
 ```
 
-Seedance 1.0 models also support the `frames` parameter, which lets you specify the number of generated frames and create videos with fractional\-second durations.
+Seedance\-1.0 models also support the `frames` parameter, which lets you specify the number of generated frames and create videos with fractional\-second durations.
 
 * **Calculation**: `frames = duration × frame rate (24)`
 
@@ -1555,13 +1555,13 @@ Use the `watermark` parameter to control whether an AI\-generated watermark is a
 
 * When the generated video does not meet expectations, it is recommended to modify the prompt, replace abstract descriptions with concrete ones, remove unimportant parts, and place important content at the front.
 
-* For more prompt usage tips, see [Dreamina Seedance 2.0 series prompt guide](seedance-2-0-prompt-guide.md).
+* For more prompt usage tips, see [Dreamina-Seedance-2.0 series prompt guide](seedance-2-0-prompt-guide.md).
 
 # Advanced usage
 
 ## Offline inference
 
-> Dreamina Seedance 2.5 series and Dreamina Seedance 2.0 series models are not supported.
+> Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models are not supported.
 
 For scenarios with low inference latency sensitivity (e.g., hour\-level response), it is recommended to set **service_tier** to `flex` to switch to offline inference mode with one click. The cost is only 50% of that of online inference, which significantly reduces costs.
 
@@ -1831,7 +1831,7 @@ Video task IDs have a validity period, measured from the `created_at` timestamp.
 
 * **Other video task IDs:**  Valid for seven days.
 
-Currently, only Dreamina Seedance 2.5 supports Draft mode. Dreamina Seedance 2.5 flash does not support it. For parameter restrictions, billing, and instructions, see [Dreamina Seedance 2.5 Draft mode](seedance-2-5.md#2.5_draft_mode).
+Currently, only Dreamina\-Seedance\-2.5 supports Draft mode. Dreamina\-Seedance\-2.5\-flash does not support it. For parameter restrictions, billing, and instructions, see [Dreamina-Seedance-2.5 Draft mode](seedance-2-5.md#2.5_draft_mode).
 
 ## Generate multiple consecutive videos
 
@@ -2100,13 +2100,13 @@ if __name__ == '__main__':
 
 > **Note**
 
-> Dreamina Seedance 2.5 series and Dreamina Seedance 2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides several solutions to help you use portrait assets. For details, see [Create portrait videos with Dreamina Seedance models](seedance-portrait-asset-guide.md).
+> Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides several solutions to help you use portrait assets. For details, see [Create portrait videos with Dreamina\-Seedance models](seedance-portrait-asset-guide.md).
 
 **Image requirements**
 
 * Input methods: Image URL, Base64 string of image, or asset ID.
 
-* Image formats: .jpeg, .png, .webp, .bmp, .tiff, .gif. Seedance 2.0 series and later model versions also support .heic and .heif.
+* Image formats: .jpeg, .png, .webp, .bmp, .tiff, .gif. Dreamina\-Seedance\-2.0 series and later model versions also support .heic and .heif.
 
 * Single image dimensions:
 
@@ -2122,11 +2122,11 @@ if __name__ == '__main__':
 
    * Image\-to\-video (first and last frames): 2 images
 
-   * Dreamina Seedance 2.5 omni reference\-to\-video: 30 images
+   * Dreamina\-Seedance\-2.5 omni reference\-to\-video: 30 images
 
-   * Dreamina Seedance 2.5 flash omni reference\-to\-video: 10 images
+   * Dreamina\-Seedance\-2.5\-flash omni reference\-to\-video: 10 images
 
-   * Dreamina Seedance 2.0 series omni reference\-to\-video: 1–9 images
+   * Dreamina\-Seedance\-2.0 series omni reference\-to\-video: 1–9 images
 
 **Video requirements**
 
@@ -2138,7 +2138,7 @@ if __name__ == '__main__':
 
 * Duration:
 
-   * Dreamina Seedance 2.5 series:
+   * Dreamina\-Seedance\-2.5 series:
 
       * Non\-video\-editing tasks: Each video must be 2–30 seconds long.
 
@@ -2146,7 +2146,7 @@ if __name__ == '__main__':
 
       * The total duration of all videos must not exceed 30 seconds.
 
-   * Dreamina Seedance 2.0 series: Each video must be 2–15 seconds long. The total duration of all videos must not exceed 15 seconds.
+   * Dreamina\-Seedance\-2.0 series: Each video must be 2–15 seconds long. The total duration of all videos must not exceed 15 seconds.
 
 * Single video dimensions:
 
@@ -2156,9 +2156,9 @@ if __name__ == '__main__':
 
    * Total pixel count:
 
-      * **Dreamina Seedance 2.5 series:**  [614 × 664 = 407696, 4096 × 2160 = 8847360]
+      * **Dreamina\-Seedance\-2.5 series:**  [614 × 664 = 407696, 4096 × 2160 = 8847360]
 
-      * **Dreamina Seedance 2.0 series:**  [614 × 664 = 407696, 3326 × 2494 = 8295044]
+      * **Dreamina\-Seedance\-2.0 series:**  [614 × 664 = 407696, 3326 × 2494 = 8295044]
 
 * Size: Each video must not exceed 200 MB.
 
@@ -2166,11 +2166,11 @@ if __name__ == '__main__':
 
 * Quantity limit:
 
-   * Dreamina Seedance 2.5: 10 videos
+   * Dreamina\-Seedance\-2.5: 10 videos
 
-   * Dreamina Seedance 2.5 flash: 5 videos
+   * Dreamina\-Seedance\-2.5\-flash: 5 videos
 
-   * Dreamina Seedance 2.0 series: 3 videos
+   * Dreamina\-Seedance\-2.0 series: 3 videos
 
       |**Container format** |**Common file extensions** |**MIME** |**Supported encoding** |
       |---|---|---|---|
@@ -2185,17 +2185,17 @@ if __name__ == '__main__':
 
 * Duration:
 
-   * Dreamina Seedance 2.5 series: Each audio clip must be 2–30 seconds long. The total duration of all audio clips must not exceed 30 seconds.
+   * Dreamina\-Seedance\-2.5 series: Each audio clip must be 2–30 seconds long. The total duration of all audio clips must not exceed 30 seconds.
 
-   * Dreamina Seedance 2.0 series: Each audio clip must be 2–15 seconds long. The total duration of all audio clips must not exceed 15 seconds.
+   * Dreamina\-Seedance\-2.0 series: Each audio clip must be 2–15 seconds long. The total duration of all audio clips must not exceed 15 seconds.
 
 * Quantity limit:
 
-   * Dreamina Seedance 2.5: 10 audio clips
+   * Dreamina\-Seedance\-2.5: 10 audio clips
 
-   * Dreamina Seedance 2.5 flash: 5 audio clips
+   * Dreamina\-Seedance\-2.5\-flash: 5 audio clips
 
-   * Dreamina Seedance 2.0 series: 3 audio clips
+   * Dreamina\-Seedance\-2.0 series: 3 audio clips
 
 * Size: Each audio file must not exceed 15 MB, and the request body size must not exceed 64 MB. Do not use Base64 encoding for large files.
 

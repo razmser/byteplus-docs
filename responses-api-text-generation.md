@@ -1621,7 +1621,7 @@ The store feature is enabled by default. You can enable it by setting `"store": 
 
    * When `store: true` (storage enabled), the input limits are constrained by both the model context window/maximum input length and the number of stored items. The actual available input upper limit is determined by whichever limit is reached first.
 
-      * Model length limit: See the length limit for the corresponding model in the [Model list](model-list.md).
+      * Model length limit: See the length limit for the corresponding model in the [Model catalog](model-list.md).
 
       * Item number limit: Up to 1000 items are supported. A message from any role counts as 1 item. One question and one answer are considered two items. After this limit is reached, the conversation cannot continue. You can manually clean up records through the [Delete a model response](delete-model-responses-api.md).
 

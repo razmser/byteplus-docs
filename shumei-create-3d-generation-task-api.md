@@ -10,7 +10,7 @@ Create a Hitem3d Generation Task API. The model will generate 3D content based o
 
 **Model capabilities**
 
-* **Hitem3d\-2.0**
+* **Hitem3D\-2.0**
 
    * **Image\-to\-3D**: Generates a 3D model file based on your input images (1–4 images) + text prompt (optional) + parameters (optional).
 

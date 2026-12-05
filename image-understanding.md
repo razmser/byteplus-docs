@@ -28,7 +28,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                 },
                 {
                     "type": "input_text",
-                    "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"
+                    "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"
                 }
             ]
         }
@@ -581,25 +581,25 @@ BASE64_IMAGE=$(base64 < planet_comparison.png | tr -d '\n') && curl https://ark.
   -H "Content-Type: application/json"  \
   -H "Authorization: Bearer $ARK_API_KEY"  \
   -d @- <<EOF
-       {
-        "model": "dola-seed-2-1-turbo-260628",
-        "input": [
+   {
+    "model": "dola-seed-2-1-turbo-260628",
+    "input": [
+      {
+        "role": "user",
+        "content": [
           {
-            "role": "user",
-            "content": [
-              {
-                "type": "input_image",
-                "image_url": "data:image/png;base64,$BASE64_IMAGE"
-              },
-              {
-                "type": "input_text",
-                "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"
-              }
-            ]
+            "type": "input_image",
+            "image_url": "data:image/png;base64,$BASE64_IMAGE"
+          },
+          {
+            "type": "input_text",
+            "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"
           }
         ]
       }
-    EOF
+    ]
+  }
+EOF
 ```
 
 **Python**
@@ -791,28 +791,28 @@ BASE64_IMAGE=$(base64 < planet_comparison.png | tr -d '\n') && curl https://ark.
   -H "Content-Type: application/json"  \
   -H "Authorization: Bearer $ARK_API_KEY"  \
   -d @- <<EOF
-       {
-        "model": "dola-seed-2-1-turbo-260628",
-        "messages": [
+   {
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
           {
-            "role": "user",
-            "content": [
-              {
-                "type": "image_url",
-                "image_url": {
-                  "url": "data:image/png;base64,$BASE64_IMAGE"
-                }
-              },
-              {
-                "type": "text",
-                "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"
-              }
-            ]
+            "type": "image_url",
+            "image_url": {
+              "url": "data:image/png;base64,$BASE64_IMAGE"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"
           }
-        ],
-        "max_tokens": 300
+        ]
       }
-    EOF
+    ],
+    "max_tokens": 300
+  }
+EOF
 ```
 
 **Python**
@@ -1017,7 +1017,7 @@ If the image already has a publicly accessible URL, you can directly fill in the
 
 ### Responses API code samples
 
-For the sample code, see [Quick start](image-understanding.md#18cf565a).
+For code samples, see [Quick start](image-understanding.md#18cf565a).
 
 ### Chat API code samples
 
@@ -1028,18 +1028,18 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "messages": [
-            {
-                "role": "user",
-                "content": [
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "user",
+            "content": [
                 {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"}},
-                    {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"}
-                ]
-            }
-        ],
-        "max_tokens": 300
-      }'
+                {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"}
+            ]
+        }
+    ],
+    "max_tokens": 300
+  }'
 ```
 
 **Python**
@@ -1353,19 +1353,19 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json"  \
   -H "Authorization: Bearer $ARK_API_KEY"  \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"}},
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/country_list.png"}},
-                {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth? In the other image, how many countries are listed in the table?"}
-                ]
-            }
-        ],
-        "max_tokens": 300
-      }'
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
+                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_2.jpg"}},
+                {"type": "text", "text": "Which model series supports image input? Also, what are the advantages of Skylark-Pro?"}
+            ]
+        }
+    ],
+    "max_tokens": 300
+  }'
 ```
 
 **Python**
@@ -1544,9 +1544,9 @@ Control the precision of the model's image understanding via the `detail` parame
 
 > **Tip**
 
-> The default value of detail for Seed 2.0 and later models is `high`, with a fixed 1280 tokens per image, consuming fewer tokens without losing quality.
+> The default value of detail for Seed\-2.0 and later models is `high`, with a fixed 1280 tokens per image, consuming fewer tokens without losing quality.
 
-|Detail options |Seed 2.0 and later models<br><br>> The default value of detail is `high` ||
+|Detail options |Seed\-2.0 and later models<br><br>> The default value of detail is `high` ||
 |---|---|---|
 | |Token range per image |Image pixel range |
 |low |[1, 1280] |[1764, 2257920] |
@@ -1570,7 +1570,7 @@ The detail options and scaling rules supported by `deepseek-v4-1-flash-260910` f
 |auto |||||
 |xhigh |1690000 |Images are automatically scaled to 1300 × 1300 while preserving the aspect ratio. |Images are automatically scaled to 1300 × 1300 while preserving the aspect ratio. ||
 
-DeepSeek V4.1 Flash series has the following **limits** for image understanding:
+DeepSeek\-V4.1\-Flash series has the following **limits** for image understanding:
 
 |Limitations |Requirements |
 |---|---|
@@ -1590,24 +1590,24 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "input": [
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "input_image",
+    "model": "dola-seed-2-1-turbo-260628",
+    "input": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_image",
                     "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
-                        "detail": "high"
-                    },
-                    {
-                        "type": "input_text",
-                        "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"
-                    }
-                ]
-            }
-        ]
-    }'
+                    "detail": "high"
+                },
+                {
+                    "type": "input_text",
+                    "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"
+                }
+            ]
+        }
+    ]
+  }'
 ```
 
 **Python**
@@ -1734,17 +1734,17 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "messages": [
-            {
-                "role": "user",
-                "content": [
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "user",
+            "content": [
                 {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png","detail": "high"}},
-                    {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"}
-                ]
-            }
-        ]
-      }'
+                {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"}
+            ]
+        }
+    ]
+  }'
 ```
 
 **Python**
@@ -1918,27 +1918,27 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "input": [
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "input_image",
+    "model": "dola-seed-2-1-turbo-260628",
+    "input": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_image",
                     "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
-                        "image_pixel_limit":  {
-                            "max_pixels": 3014080,
-                            "min_pixels": 3136
-                         }
-                    },
-                    {
-                        "type": "input_text",
-                        "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"
-                    }
-                ]
-            }
-        ]
-    }'
+                    "image_pixel_limit":  {
+                        "max_pixels": 3014080,
+                        "min_pixels": 3136
+                     }
+                },
+                {
+                    "type": "input_text",
+                    "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"
+                }
+            ]
+        }
+    ]
+  }'
 ```
 
 **Python**
@@ -1987,18 +1987,18 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png","image_pixel_limit": {"max_pixels": 3014080,"min_pixels": 3136}}},
-                    {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"}
-                ]
-            }
-        ],
-        "max_tokens": 300
-      }'
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg","image_pixel_limit": {"max_pixels": 3014080,"min_pixels": 3136}}},
+                {"type": "text", "text": "Which model series supports image input?"}
+            ]
+        }
+    ],
+    "max_tokens": 300
+  }'
 ```
 
 **Python**
@@ -2058,48 +2058,48 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "input": [
-            {
-                "role": "system",
-                "content": [
-                    {
-                        "type": "input_text",
+    "model": "dola-seed-2-1-turbo-260628",
+    "input": [
+        {
+            "role": "system",
+            "content": [
+                {
+                    "type": "input_text",
                     "text": "The following person is the target person."
-                    },
-                    {
-                        "type": "input_image",
+                },
+                {
+                    "type": "input_image",
                     "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png"
-                    },
-                    {
-                        "type": "input_text",
+                },
+                {
+                    "type": "input_text",
                     "text": "Please confirm whether the following images contain the target person."
-                    }
-                ]
-            },
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "input_text",
+                }
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
                     "text": "Does image 1 contain the target person?"
-                    },
-                    {
-                        "type": "input_image",
+                },
+                {
+                    "type": "input_image",
                     "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
-                    },
-                    {
-                        "type": "input_text",
+                },
+                {
+                    "type": "input_text",
                     "text": "Does image 2 contain the target person?"
-                    },
-                    {
-                        "type": "input_image",
+                },
+                {
+                    "type": "input_image",
                     "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
-                    }
-                ]
-            }
-        ]
-    }'
+                }
+            ]
+        }
+    ]
+  }'
 ```
 
 **Python**
@@ -2270,43 +2270,43 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-        "model": "dola-seed-2-1-turbo-260628",
-        "messages": [
-            {
-                "role": "system",
-                "content": [
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "system",
+            "content": [
                 {"type": "text", "text": "The following person is the target person."},
-                    {
-                        "type": "image_url",
-                        "image_url": {
+                {
+                    "type": "image_url",
+                    "image_url": {
                         "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png"
-                        }
-                    },
-                {"type": "text", "text": "Please confirm whether the following images contain the target person."}
-                ]
-            },
-            {
-                "role": "user",
-                "content": [
-                {"type": "text", "text": "Does image 1 contain the target person?"},
-                    {
-                        "type": "image_url",
-                        "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
-                        }
-                    },
-                {"type": "text", "text": "Does image 2 contain the target person?"},
-                    {
-                        "type": "image_url",
-                        "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
-                        }
                     }
-                ]
-            }
-        ],
-        "max_tokens": 300
-      }'
+                },
+                {"type": "text", "text": "Please confirm whether the following images contain the target person."}
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Does image 1 contain the target person?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
+                    }
+                },
+                {"type": "text", "text": "Does image 2 contain the target person?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
+                    }
+                }
+            ]
+        }
+    ],
+    "max_tokens": 300
+  }'
 ```
 
 **Python**
@@ -2544,7 +2544,7 @@ public class MultiImageSample {
 
 Token usage is calculated based on the width and height pixels of the image. The logic for estimating image token usage for different models is as follows. For the token range of a single image, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
 
-How to estimate for Seed 2.0 and later models:
+How to estimate for Seed\-2.0 and later models:
 
 ```Text
 min(image_width * image_height ÷ 1764, max_image_tokens)
@@ -2562,7 +2562,7 @@ Taking the maximum token count of 1280 for a single image passed to the bytedanc
 
 The number of images passed in a single request is limited by the model's context window. When the input is too long to be held in the model's context window, the information will be truncated.
 
-> For model context windows, see [Model list](model-list.md).
+> For model context windows, see [Model catalog](model-list.md).
 
 > Examples:
 
@@ -2576,7 +2576,7 @@ The number of images passed in a single request is limited by the model's contex
 
 ## About image size
 
-* The **usage limits** for image files for models other than the DeepSeek V4.1 Flash series are as follows:
+* The **usage limits** for image files for models other than the DeepSeek\-V4.1\-Flash series are as follows:
 
    * When passing images via URL, a single image cannot exceed 10 MB.
 
@@ -2584,7 +2584,7 @@ The number of images passed in a single request is limited by the model's contex
 
    * When passing images via filepath, the image cannot exceed 512 MB.
 
-* For the **usage limits** of image files for the DeepSeek V4.1 Flash series, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
+* For the **usage limits** of image files for the DeepSeek\-V4.1\-Flash series, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
 
 ## Supported image formats
 

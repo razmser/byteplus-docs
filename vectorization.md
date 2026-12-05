@@ -16,7 +16,7 @@ The current model supports the following vector output types:
 
 * Activate the required model service on the [Model activation Page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=LLM).
 
-* Obtain the required **Model ID** from the [Model list](model-list.md).
+* Obtain the required **Model ID** from the [Model catalog](model-list.md).
 
 > If your scenarios require granular control and monitoring of model service calls (e.g., multi\-application model invocation), you can choose to call model services via **Endpoint ID** (inference access point). For details, see [Create Standard inference endpoint](online-inference-standard.md).
 
@@ -516,7 +516,7 @@ After Base64 encoding, the image URL must be in the following format:
 
 The following program demonstrates how to retrieve relevant assets from an image library using a text description.
 
-The program reads a list of five fruit image URLs and uses the skylark\-embedding\-vision model to generate vector representations for each image. When the user enters the query text "banana", the program converts the text into a vector and matches it against the image vector library using cosine similarity, then outputs the most similar image along with its similarity score.
+The program reads a list of five fruit image URLs and uses the Skylark\-embedding\-vision model to generate vector representations for each image. When the user enters the query text "banana", the program converts the text into a vector and matches it against the image vector library using cosine similarity, then outputs the most similar image along with its similarity score.
 
 This workflow implements semantic text\-to\-image retrieval, enabling users to quickly locate target content within an image library. It is well suited for scenarios such as e\-commerce product search, media asset management, and similar applications.
 

@@ -30,6 +30,8 @@ This API supports the following authentication method(s). For details, see [Base
 
 List of sandbox instance IDs, such as those starting with `sbi-`. The number of IDs must be 1 to 100, and IDs must be unique.
 
+Pass each instance ID as a separate `ids` parameter, for example, `?ids=sbi-xxxx&ids=sbi-yyyy`. Do not concatenate multiple IDs into a single parameter with commas.
+
 ## Response parameters
 
 **data** `object`  |  Metric results
@@ -52,37 +54,37 @@ Indicates the percentage of CPU used.
 
 `data.disk_total`
 
-Indicates total disk space, in bytes.
+Indicates total disk space in bytes.
 
 **disk_used** `number`  |  Used disk
 
 `data.disk_used`
 
-Indicates used disk space, in bytes.
-
-**mem_total** `number`  |  Total memory
-
-`data.mem_total`
-
-Indicates total memory, in bytes.
-
-**mem_used** `number`  |  Used memory
-
-`data.mem_used`
-
-Indicates the amount of used memory, in bytes.
+Indicates used disk space in bytes.
 
 **mem_cache** `number`  |  Cached memory
 
 `data.mem_cache`
 
-Indicates cached memory, in bytes.
+Indicates cached memory in bytes.
+
+**mem_total** `number`  |  Total memory
+
+`data.mem_total`
+
+Indicates total memory in bytes.
+
+**mem_used** `number`  |  Used memory
+
+`data.mem_used`
+
+Indicates the amount of used memory in bytes.
 
 **timestamp** `string`  |  Sampling time
 
 `data.timestamp`
 
-Sampling time, in UTC using RFC 3339 format.
+Sampling time in UTC using RFC 3339 format.
 
 **timestamp_unix** `number`  |  Sampling timestamp
 

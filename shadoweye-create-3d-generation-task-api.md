@@ -10,7 +10,7 @@ Create a Hyper3D generation task. The model will generate 3D content based on th
 
 **Model capabilities**
 
-**Hyper3d\-Gen2**
+**Hyper3D\-Gen2**
 
 * **Text\-to\-3D**: Generates a 3D model file based on your input text prompt + parameters (optional).
 

@@ -40,8 +40,8 @@ Models and harness availability vary by plan, as detailed below:
 ||Image generation |dola\-seedream\-5.5 |\- |● |● |● |● |
 ||Image generation |dola\-seedream\-5.0\-flash |\- |● |● |● |● |
 ||Image generation |dola\-seedream\-5.0\-pro |\- |● |● |● |● |
-||Video generation |dreamina\-seedance\-2.5\-flash |\- |— |— |● |● |
-||Video generation |dreamina\-seedance\-2.5 |\- |— |— |● |● |
+||Video generation |dreamina\-seedance\-2.5\-flash |\- |\- |\- |● |● |
+||Video generation |dreamina\-seedance\-2.5 |\- |\- |\- |● |● |
 |Harness |BytePlus Searchinfinity |\- |\- |● |● |● |● |
 
 ### Usage notes

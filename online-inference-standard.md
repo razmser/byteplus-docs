@@ -45,7 +45,7 @@ Create a custom inference endpoint in the target project. If you plan to use a p
 
 * For a custom inference endpoint, go to [Online inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint), then view and copy the endpoint ID.
 
-* For a preset inference endpoint, get the model ID from [Model list](model-list.md).
+* For a preset inference endpoint, get the model ID from [Model catalog](model-list.md).
 
 ## 3. Call a model by endpoint ID or model ID
 

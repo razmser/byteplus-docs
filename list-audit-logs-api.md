@@ -74,7 +74,7 @@ The start of the query time range, as a Unix timestamp in seconds.
 
 **ResourceId** `string` `Required`  |  Resource ID
 
-The ID of the audited resource, used together with *ResourceType*. When *ResourceType* is `endpoint`, specify an inference endpoint ID (such as `ep-**************-*****`). When *ResourceType* is `modelcustomizationjob`, specify a model fine\-tuning job ID (such as `mcj-**************-*****`).
+The ID of the audited resource, used together with *ResourceType*. When *ResourceType* is `endpoint`, specify an inference endpoint ID (such as `ep-20240101000000-abcde`). When *ResourceType* is `modelcustomizationjob`, specify a model fine\-tuning job ID (such as `mcj-20240101000000-abcde`).
 
 **ResourceType** `string` `Required`  |  Resource type
 
@@ -152,7 +152,7 @@ The audit log type. `SshLogin` indicates SSH login to a secure sandbox, `Contain
 
 `Items.ResourceId`
 
-The ID of the audited resource, which identifies the resource together with *ResourceType*. An inference endpoint ID has the form `ep-**************-*****`; a model fine\-tuning job ID has the form `mcj-**************-*****`.
+The ID of the audited resource, which identifies the resource together with *ResourceType*. An inference endpoint ID has the form `ep-20240101000000-abcde`; a model fine\-tuning job ID has the form `mcj-20240101000000-abcde`.
 
 **ResourceType** `string`  |  Resource type
 

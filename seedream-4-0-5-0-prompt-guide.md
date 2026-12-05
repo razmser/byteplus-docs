@@ -1,10 +1,10 @@
 # Seedream 4.0-4.5 prompt guide
 
-This article introduces prompt usage tips for Seedream 4.5 and 4.0's text\-to\-image generation, image editing, reference\-based generation and multi\-image creation, helping you quickly get started with image creation and turn ideas into image creations.
+This article introduces prompt usage tips for ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0's text\-to\-image generation, image editing, reference\-based generation and multi\-image creation, helping you quickly get started with image creation and turn ideas into image creations.
 
 # General guidelines
 
-Seedream 4.5 and 4.0 support a wide range of tasks such as text\-to\-image generation, image editing, reference\-based generation and multi\-image creation. For optimal image creation results, consider the following best practices when crafting prompts:
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 support a wide range of tasks such as text\-to\-image generation, image editing, reference\-based generation and multi\-image creation. For optimal image creation results, consider the following best practices when crafting prompts:
 
 1. **Clearly describe the scene using natural language**
 
@@ -60,14 +60,14 @@ Seedream 4.5 and 4.0 support a wide range of tasks such as text\-to\-image gener
 
 Use clear and detailed **natural language** to describe the scene. For complex images, describe elements thoroughly to control the output precisely.
 
-> Compared to the older version Seedream 3.0, Seedream 4.5 and 4.0 have a stronger understanding of text prompts, allowing them to generate the expected images with less description, and **the images are no longer washed out**. Therefore, when using Seedream 4.5 and 4.0, using concise and precise prompts is usually better than repeatedly stacking ornate and complex vocabulary.
+> Compared to the older version Seedream\-3.0, ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 have a stronger understanding of text prompts, allowing them to generate the expected images with less description, and **the images are no longer washed out**. Therefore, when using ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0, using concise and precise prompts is usually better than repeatedly stacking ornate and complex vocabulary.
 
 |Input |Output |
 |---|---|
 | **[prompt]**  A cluttered office desk. On the desk, there is an open laptop with a screen displaying green code. Next to it, a mug with the word "Developer" on it, with steam rising from the top. An open book lies on the desk, with pages showing a Venn diagram illustrating the nesting relationships of three circles in gray, blue, and light green. A sticky note with a mind map drawn on it, organized in a three\-level vertical structure. A fountain pen, with the cap lying beside it. Next to the pen is a smartphone, with a new message notification displayed on the screen. In the corner of the desk, there is a small pot of succulent plants. The background is a blurred bookshelf. Sunlight shines from the right side, casting light and shadow on the desk. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/216793277320424a90a06ee992ebd9ff~tplv-goo7wpa0wc-image.image) |
 | **[prompt]**  Interior view of an open refrigerator: Top shelf: On the left, there is a carton of milk featuring an illustration of three cows of different sizes grazing on a grassland. On the right, there is an egg holder containing eight eggs. Middle shelf: A plate holds leftover roasted chicken with a small red flag stuck into it. Next to it is a transparent container filled with strawberries, the container is decorated with images of a pineapple, strawberries and oranges. Bottom shelf: The vegetable drawer contains lettuce, carrots and tomatoes. On the door shelves, there are bottles of ketchup and mayonnaise. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/b0ecb3ea9c644cbfa6bc3ecffcdd1ae7~tplv-goo7wpa0wc-image.image) |
 
-Seedream 4.5 and 4.0 can transform knowledge and reasoning outcomes into high\-density visual content, such as formulas, diagrams, and educational illustrations. When generating such images, we recommend that you use **precise** **technical** **terminology** to ensure accurate representation of the concepts. Additionally, clearly specify the desired visualization format, layout, and style.
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 can transform knowledge and reasoning outcomes into high\-density visual content, such as formulas, diagrams, and educational illustrations. When generating such images, we recommend that you use **precise** **technical** **terminology** to ensure accurate representation of the concepts. Additionally, clearly specify the desired visualization format, layout, and style.
 
 |Input |Output |
 |---|---|
@@ -76,11 +76,11 @@ Seedream 4.5 and 4.0 can transform knowledge and reasoning outcomes into high\-d
 
 ## Image\-to\-Image
 
-Seedream 4.5 and 4.0 support combining text and images to perform image editing and reference\-based generation tasks. Visual cues like **arrows**, **bounding** **boxes** and **doodles** can help designate specific regions within the image.
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 support combining text and images to perform image editing and reference\-based generation tasks. Visual cues like **arrows**, **bounding** **boxes** and **doodles** can help designate specific regions within the image.
 
 ### Image editing
 
-Seedream 4.5 and 4.0 support image editing operations such as **addition**, **deletion**, **replacement**, and **modification** through text prompts. It is recommended to use clear and concise language to precisely indicate the target elements for editing and the specific changes required.
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 support image editing operations such as **addition**, **deletion**, **replacement**, and **modification** through text prompts. It is recommended to use clear and concise language to precisely indicate the target elements for editing and the specific changes required.
 
 |Input |Output |
 |---|---|
@@ -98,7 +98,7 @@ When the image content is complex and **difficult to describe accurately using t
 
 ### Reference\-based generation
 
-Seedream 4.5 and 4.0 support extracting key information from reference images, such as character design, artistic style, and product features, to enable tasks like character creation, style transfer, and product design.
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 support extracting key information from reference images, such as character design, artistic style, and product features, to enable tasks like character creation, style transfer, and product design.
 
 When there are specific features that need to be preserved (e.g., character identity, visual style, product design), you can upload a reference image to ensure the generated result aligns with expectations.
 
@@ -130,7 +130,7 @@ When converting sketches (like wireframes, floor plans, hand\-drawn prototypes) 
 
 ## Multi\-image input
 
-Seedream 4.5 and 4.0 support multi\-image inputs for **composite editing** such as **combination**, **replacement**, or **style transfer**. When using this feature, it's recommended to clearly specify what to reference or edit from each image.
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 support multi\-image inputs for **composite editing** such as **combination**, **replacement**, or **style transfer**. When using this feature, it's recommended to clearly specify what to reference or edit from each image.
 
 For example, replace **the character in Image 2** with **the character from Image 1**, and generate the result in **the style of Image 3**.
 
@@ -142,7 +142,7 @@ For example, replace **the character in Image 2** with **the character from Imag
 
 ## Multi\-image output
 
-Seedream 4.5 and 4.0 support generating image sequences with **consistent character continuity** and **unified style**, making it suitable for storyboarding, comic creation, and set\-based design scenarios that require a cohesive visual identity, such as IP product design or emoji pack creation.
+ByteDance\-Seedream\-4.5 and ByteDance\-Seedream\-4.0 support generating image sequences with **consistent character continuity** and **unified style**, making it suitable for storyboarding, comic creation, and set\-based design scenarios that require a cohesive visual identity, such as IP product design or emoji pack creation.
 
 When generating multiple images, **you can trigger series generation with phrases like "a series", "a set", or by specifying the number of images**.
 

@@ -650,9 +650,9 @@ Limits the deep reasoning effort. Reducing the deep reasoning workload can make 
 
 The inference mode actually used for this request.
 
-* `fast`: This request uses the [online inference (fast)](online-inference-low-latency.md) mode.
-
 * `default`: This request uses the [Online inference (standard)](online-inference-standard.md) mode.
+
+* `fast`: This request uses the [online inference (fast)](online-inference-low-latency.md) mode.
 
 * `flex`: This request uses the [online inference (flex)](online-inference-flex.md) mode.
 

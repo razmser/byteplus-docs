@@ -363,7 +363,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
   -H "Content-Type: application/json" \
   -d '{
     "model": "dola-seed-2-1-turbo-260628",
-    "input": "Based on the original excerpt and the diary Della just wrote, imagine how Jame would feel when he read the diary entry.",
+    "input": "Based on the original excerpt and the diary Della just wrote, imagine how would Jame feel when he read the diary entry.",
     "caching":{
         "type":"enabled"
     },

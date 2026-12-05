@@ -528,7 +528,7 @@ In addition to default network\-layer encryption, ModelArk also provides free ap
 
    * Requests processed per minute (RPM): The maximum number of requests that the same model under an account (regardless of version) can process per minute. This is similar to TPM above. If the default RPM limit cannot meet your business needs, you can contact support ([Ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00001514)) to increase the quota.
 
-   * For detailed specifications of each model, see [Model list](model-list.md).
+   * For detailed specifications of each model, see [Model catalog](model-list.md).
 
 * Usage query:
 
