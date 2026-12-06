@@ -557,7 +557,7 @@ For the complete example and instructions, see [Control CoT length](context-mana
 
 ## Pass thinking content back
 
-Models earlier than seed\-1.8 will directly discard chain\-of\-thought content if deep thinking is enabled when tools are called. To provide more detailed and accurate responses, seed\-1.8 and some other models will not directly discard chain\-of\-thought content. The chain\-of\-thought content may participate in subsequent rounds of reasoning, which will increase input tokens. For details, see [How it works](deep-thinking.md#e1e56b26).
+Models earlier than Seed\-1.8 will directly discard chain\-of\-thought content if deep thinking is enabled when tools are called. To provide more detailed and accurate responses, Seed\-1.8 and some other models will not directly discard chain\-of\-thought content. The chain\-of\-thought content may participate in subsequent rounds of reasoning, which will increase input tokens. For details, see [How it works](deep-thinking.md#e1e56b26).
 
 > **Tip**
 

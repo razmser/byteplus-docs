@@ -863,9 +863,9 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
   }'
 ```
 
-* [Seed Audio 1.5 tutorial](seed-audio-1-5.md): Learn about the capabilities of the audio generation model and how to call its API.
+* [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md): Learn about the capabilities of the audio generation model and how to call its API.
 
-* [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md): Learn how to write prompts for audio generation.
+* [Dola-Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md): Learn how to write prompts for audio generation.
 
 ## Tool use
 

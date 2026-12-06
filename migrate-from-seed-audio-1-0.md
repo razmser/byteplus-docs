@@ -1,14 +1,14 @@
 # Migrate from Seed Audio 1.0 to 1.5
 
-Seed Audio 1.5 improves generation duration, language support, and the number of reference assets. It also adds reference\-video\-to\-audio, audio track separation, and video translation and dubbing.
+Dola\-Seed\-Audio\-1.5 (referred to as Seed\-Audio\-1.5) improves generation duration, language support, and the number of reference assets. It also adds reference\-video\-to\-audio, audio track separation, and video translation and dubbing.
 
-Seed Audio 1.5 uses the ModelArk Content Generation API, which differs from the OpenSpeech API used by Seed Audio 1.0. This guide is for users upgrading from Seed Audio 1.0 to Seed Audio 1.5 and explains the API, authentication, request field, and response field changes required for migration.
+Seed\-Audio\-1.5 uses the ModelArk Content Generation API, which differs from the OpenSpeech API used by Seed\-Audio\-1.0. This guide is for users upgrading from Seed\-Audio\-1.0 to Seed\-Audio\-1.5 and explains the API, authentication, request field, and response field changes required for migration.
 
-## Key advantages of Seed Audio 1.5
+## Key advantages of Seed\-Audio\-1.5
 
-Compared with Seed Audio 1.0, Seed Audio 1.5 improves long\-audio, multilingual, and multi\-reference\-asset generation capabilities. It also adds capabilities such as video reference, audio track separation, and video translation and dubbing.
+Compared with Seed\-Audio\-1.0, Seed\-Audio\-1.5 improves long\-audio, multilingual, and multi\-reference\-asset generation capabilities. It also adds capabilities such as video reference, audio track separation, and video translation and dubbing.
 
-|Model capability | |Seed Audio 1.0 |Seed Audio 1.5 |
+|Model capability | |Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |
 |---|---|---|---|
 |Text\-to\-audio ||● |● |
 |Multimodal reference\-to\-audio |Text + audio |● |● |
@@ -26,18 +26,18 @@ Compared with Seed Audio 1.0, Seed Audio 1.5 improves long\-audio, multilingual,
 
 ## Examples for comparison
 
-This section uses text\-to\-audio and reference\-audio\-to\-audio scenarios as examples to compare the differences in request and response structures between Seed Audio 1.5 and Seed Audio 1.0. For more usage examples of Seed Audio 1.5, see [Seed Audio 1.5 tutorial](seed-audio-1-5.md).
+This section uses text\-to\-audio and reference\-audio\-to\-audio scenarios as examples to compare the differences in request and response structures between Seed\-Audio\-1.5 and Seed\-Audio\-1.0. For more usage examples of Seed\-Audio\-1.5, see [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
 
 **Text\-to\-audio**
 
-|Seed Audio 1.0 |Seed Audio 1.5 |
+|Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |
 |---|---|
 |Request example<br><br>```Bash```<br>```curl https://voice.ap-southeast-1.bytepluses.com/api/v3/tts/create \```<br>```  -H "Content-Type: application/json" \```<br>```  -H "X-Api-Key: $SEED_AUDIO_1_0_API_KEY" \```<br>```  -d '{```<br>```  "model": "seed-audio-1.0",```<br>```  "text_prompt": "A female voice says clearly and naturally: Welcome to audio generation. Duration: about 5 seconds. No background music.",```<br>```  "audio_config": {```<br>```    "format": "wav",```<br>```    "sample_rate": 44100```<br>```  },```<br>```  "watermark": {```<br>```    "aigc_watermark": true```<br>```  }```<br>```}'```<br>``````<br>``````<br>``````<br> |Request example<br><br>```Bash```<br>```curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \```<br>```  -H "Content-Type: application/json" \```<br>```  -H "Authorization: Bearer $ARK_API_KEY" \```<br>```  -d '{```<br>```  "model": "dola-seed-audio-1-5-261128",```<br>```  "content": [```<br>```    {```<br>```      "type": "text",```<br>```      "text": "A female voice says clearly and naturally: Welcome to audio generation. Duration: about 5 seconds. No background music."```<br>```    }```<br>```  ],```<br>```  "output_format": "wav",```<br>```  "audio_config": {```<br>```    "sample_rate": 44100```<br>```  },```<br>```  "watermark": true```<br>```}'```<br> |
 |Response example<br><br>```HTTP```<br>```status: 200```<br>```X-Tt-Logid: 2026070219553428A01BE5CBAB2D831E92```<br>``````<br>```{```<br>```  "audio": "<BASE64_AUDIO>",```<br>```  "duration": 5.0,```<br>```  "original_duration": 5.0,```<br>```  "url": "https://example.com/generated/audio.wav"```<br>```}```<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br> |Response example<br><br>```JSON```<br>``````<br>``````<br>``````<br>```{```<br>```  "id": "<REQUEST_ID>",```<br>```  "model": "<ACTUAL_MODEL_VERSION>",```<br>```  "content": {```<br>```    "audios": [```<br>```      {```<br>```        "url": "https://example.com/generated/audio.wav"```<br>```      }```<br>```    ]```<br>```  },```<br>```  "output_format": "wav",```<br>```  "audio_config": {```<br>```    "sample_rate": 44100```<br>```  },```<br>```  "created": 1779348818,```<br>```  "usage": {```<br>```    "duration_ms": 5000,```<br>```    "final_duration_ms": 5000```<br>```  }```<br>```}```<br> |
 
 **Reference audio\-to\-audio**
 
-|Seed Audio 1.0 |Seed Audio 1.5 |
+|Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |
 |---|---|
 |Request example<br><br>```Bash```<br>```curl https://voice.ap-southeast-1.bytepluses.com/api/v3/tts/create \```<br>```  -H "Content-Type: application/json" \```<br>```  -H "X-Api-Key: $SEED_AUDIO_1_0_API_KEY" \```<br>```  -d '{```<br>```  "model": "seed-audio-1.0",```<br>```  "text_prompt": "Use the voice from @Audio 1 to say: Welcome to audio generation",```<br>```  "references": [```<br>```    {```<br>```      "audio_url": "https://example.com/reference.wav"```<br>```    }```<br>```  ],```<br>```  "audio_config": {```<br>```    "format": "wav",```<br>```    "sample_rate": 44100```<br>```  }```<br>```}'```<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br> |Request example<br><br>```Bash```<br>```curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \```<br>```  -H "Content-Type: application/json" \```<br>```  -H "Authorization: Bearer $ARK_API_KEY" \```<br>```  -d '{```<br>```  "model": "dola-seed-audio-1-5-261128",```<br>```  "content": [```<br>```    {```<br>```      "type": "audio_url",```<br>```      "audio_url": {```<br>```        "url": "https://example.com/reference.wav"```<br>```      },```<br>```      "role": "reference_audio"```<br>```    },```<br>```    {```<br>```      "type": "text",```<br>```      "text": "Use the voice from @Audio 1 to say: Welcome to audio generation"```<br>```    }```<br>```  ],```<br>```  "output_format": "wav",```<br>```  "audio_config": {```<br>```    "sample_rate": 44100```<br>```  }```<br>```}'```<br> |
 |Response example<br><br>```HTTP```<br>```status: 200```<br>```X-Tt-Logid: 2026070219553428A01BE5CBAB2D831E92```<br>``````<br>```{```<br>```  "audio": "<BASE64_AUDIO>",```<br>```  "duration": 3.2,```<br>```  "original_duration": 3.2,```<br>```  "url": "https://example.com/generated/audio.wav"```<br>```}```<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br>``````<br> |Response example<br><br>```JSON```<br>``````<br>``````<br>``````<br>```{```<br>```  "id": "<REQUEST_ID>",```<br>```  "model": "<ACTUAL_MODEL_VERSION>",```<br>```  "content": {```<br>```    "audios": [```<br>```      {```<br>```        "url": "https://example.com/generated/audio.wav"```<br>```      }```<br>```    ]```<br>```  },```<br>```  "output_format": "wav",```<br>```  "audio_config": {```<br>```    "sample_rate": 44100```<br>```  },```<br>```  "created": 1779348818,```<br>```  "usage": {```<br>```    "duration_ms": 3200,```<br>```    "final_duration_ms": 3200```<br>```  }```<br>```}```<br> |
@@ -46,28 +46,28 @@ This section uses text\-to\-audio and reference\-audio\-to\-audio scenarios as e
 
 ### Endpoint and authentication
 
-Seed Audio 1.5 and Seed Audio 1.0 use different APIs, request URLs, and authentication methods.
+Seed\-Audio\-1.5 and Seed\-Audio\-1.0 use different APIs, request URLs, and authentication methods.
 
-|Item |Seed Audio 1.0 |Seed Audio 1.5 |
+|Item |Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |
 |---|---|---|
 |Request URL |`POST https://voice.ap-southeast-1.bytepluses.com/api/v3/tts/create` |`POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations` |
 |Authentication |* Current: `X-Api-Key: <API_KEY>`<br><br>* Legacy: `X-Api-App-Id` and `X-Api-Access-Key` |`Authorization: Bearer $ARK_API_KEY`<br><br>> Visit the [API Key management page](https://ai.byteplus.com/ark/region:ap-southeast-1/apikey) to obtain an API key. |
 
 ### Billing and usage
 
-This section describes the changes in billing and usage for Seed Audio 1.5 and Seed Audio 1.0.
+This section describes the changes in billing and usage for Seed\-Audio\-1.5 and Seed\-Audio\-1.0.
 
-* Seed Audio 1.0 uses `original_duration` to record billable usage, with the unit in seconds. Seed Audio 1.5 uses `usage.duration_ms` to record billable usage duration, with the unit in milliseconds.
+* Seed\-Audio\-1.0 uses `original_duration` to record billable usage, with the unit in seconds. Seed\-Audio\-1.5 uses `usage.duration_ms` to record billable usage duration, with the unit in milliseconds.
 
-* Seed Audio 1.0 and Seed Audio 1.5 belong to different services. The resource pack balance, free quota, and rate limiting configuration of Seed Audio 1.0 will not be automatically migrated to Seed Audio 1.5. The final billing method, pricing, and free quota of Seed Audio 1.5 are subject to the official billing documentation and the console display.
+* Seed\-Audio\-1.0 and Seed\-Audio\-1.5 belong to different services. The resource pack balance, free quota, and rate limiting configuration of Seed\-Audio\-1.0 will not be automatically migrated to Seed\-Audio\-1.5. The final billing method, pricing, and free quota of Seed\-Audio\-1.5 are subject to the official billing documentation and the console display.
 
 ### Field mapping
 
-The following tables list request and response fields that changed, were added, or were removed between Seed Audio 1.0 and Seed Audio 1.5. For complete field descriptions, see the [Seed Audio 1.0 API documentation](https://docs.byteplus.com/en/docs/byteplusvoice/seedaudio-01) and [Audio generation API](generate-audio-api.md).
+The following tables list request and response fields that changed, were added, or were removed between Seed\-Audio\-1.0 and Seed\-Audio\-1.5. For complete field descriptions, see the [Seed-Audio-1.0 API documentation](https://docs.byteplus.com/en/docs/byteplusvoice/seedaudio-01) and [Audio generation API](generate-audio-api.md).
 
 **Request fields**
 
-|Seed Audio 1.0 |Seed Audio 1.5 |Change type |Description |
+|Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |Change type |Description |
 |---|---|---|---|
 |`model` |`model` |Value adjustment |* 1.0: Use `seed-audio-1.0`.<br><br>* 1.5: Use `dola-seed-audio-1-5-261128`. |
 |`references` |`content` |Structural adjustment |* 1.0: Use the optional `references` array to pass reference assets, and use `@Audio N` in `text_prompt` to reference audio in array order.<br><br>* 1.5: Use the required `content` array to uniformly pass in text and reference assets, and distinguish content types through `type`. |
@@ -80,7 +80,7 @@ The following tables list request and response fields that changed, were added, 
 |`references[].image_url` |`content[].image_url.url` |Structural adjustment |* 1.0: Pass in the image URL in `references[].image_url`. JPEG, PNG, and WebP are supported; at most 1 image can be passed in, with a size no larger than 10 MB, and it cannot be mixed with reference audio.<br><br>* 1.5: Pass in the image URL in `content[].image_url.url`. JPEG, PNG, WebP, BMP, TIFF, GIF, HEIC, and HEIF are supported; at most 1 image can be passed in, with a size no larger than 10 MB. Base64 input is subject to the 128 MB request body limit, and images cannot be passed in together with audio or video. |
 |`references[].image_data` |`content[].image_url.url` |Structural adjustment |* 1.0: Use the separate `image_data` field to pass Base64 images; the image restrictions are the same as `references[].image_url`.<br><br>* 1.5: Pass in Base64 images in `content[].image_url.url`; the image restrictions are the same as the URL method. |
 |N/A |`content[].video_url.url` |Added field |1.5 adds video input. Pass 1 MP4 or MOV video through an HTTP/HTTPS URL or TOS URI, and use `content[].role` to distinguish video reference and video translation and dubbing tasks. The video duration must be 4–360 seconds. |
-|`audio_config.format` |`output_format` |Structural adjustment |* **Seed Audio 1.0**: Set `audio_config.format`.<br><br>* **Seed Audio 1.5**: Set the top\-level `output_format`. |
+|`audio_config.format` |`output_format` |Structural adjustment |* **Seed\-Audio\-1.0**: Set `audio_config.format`.<br><br>* **Seed\-Audio\-1.5**: Set the top\-level `output_format`. |
 |`audio_config` |`audio_config` |Requiredness adjustment |* 1.0: Configure output fields through `audio_config`.<br><br>* 1.5: `audio_config` and its child fields can be omitted; default values are used when omitted. |
 |`audio_config.sample_rate` |`audio_config.sample_rate` |Value adjustment |* 1.0: The field name and type remain unchanged; the default value for WAV and PCM is `40000`.<br><br>* 1.5: The field name and type remain unchanged; the default value for WAV and PCM is `44100`, and `40000` is no longer supported. |
 |`audio_config.speech_rate` |`audio_config.speech_rate` |Applicable scenario adjustment |* The field name, type, and value range are consistent between 1.0 and 1.5.<br><br>* 1.5: Text\-to\-audio and multimodal reference\-to\-audio support this field; audio track separation and video translation and dubbing do not support it. |
@@ -94,7 +94,7 @@ The following tables list request and response fields that changed, were added, 
 
 **Response fields**
 
-|Seed Audio 1.0 |Seed Audio 1.5 |Change type |Description |
+|Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |Change type |Description |
 |---|---|---|---|
 |`code`, `message` |`error` |Structural adjustment |* 1.0: Use the top\-level `code` and `message` to return error information.<br><br>* 1.5: Use the `error` object to return error information. This field is not returned on success. The HTTP status code also indicates the request result. |
 |`audio` |N/A |Removed field |1.5 no longer returns Base64 audio; download generated audio through its URL. |
@@ -112,28 +112,28 @@ The following tables list request and response fields that changed, were added, 
 
 Before migrating, complete the prerequisites, implementation changes, and validation steps in the following checklist.
 
-1. Activate Seed Audio 1.5 on the [ModelArk activation management page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false), and confirm the available `dola-seed-audio-1-5-261128` Model ID or Endpoint ID.
+1. Activate Seed\-Audio\-1.5 on the [ModelArk activation management page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false), and confirm the available `dola-seed-audio-1-5-261128` Model ID or Endpoint ID.
 
 2. Prepare an [API key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) for the current account.
 
 3. Confirm that the target account's invocation quota, concurrency, timeout, and retry policies can support the expected traffic after migration.
 
-4. Complete capability mapping and update request construction, response parsing, result storage, usage statistics, log monitoring, and error handling. Explicitly set the correct `content[].role` for each input asset. For field differences, see [Field mapping](migrate-from-seed-audio-1-0.md#migration-mapping). For complete field descriptions, see [Audio generation API](generate-audio-api.md). For more examples, see [Seed Audio 1.5 tutorial](seed-audio-1-5.md).
+4. Complete capability mapping and update request construction, response parsing, result storage, usage statistics, log monitoring, and error handling. Explicitly set the correct `content[].role` for each input asset. For field differences, see [Field mapping](migrate-from-seed-audio-1-0.md#migration-mapping). For complete field descriptions, see [Audio generation API](generate-audio-api.md). For more examples, see [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
 
 5. Run migration regression tests with real workloads. Confirm that the primary workflow, key input combinations, additional artifacts, result downloads, and error handling meet your requirements.
 
 6. Confirm that logging, monitoring, alerting, and request tracing work after migration.
 
-7. Prepare cutover and rollback plans, and verify that you can restore the Seed Audio 1.0 call path if an error occurs.
+7. Prepare cutover and rollback plans, and verify that you can restore the Seed\-Audio\-1.0 call path if an error occurs.
 
-8. Retain the Seed Audio 1.0 invocation configuration and required resources until Seed Audio 1.5 runs stably.
+8. Retain the Seed\-Audio\-1.0 invocation configuration and required resources until Seed\-Audio\-1.5 runs stably.
 
 ## FAQ
 
-**When will Seed Audio 1.0 be retired?**
+**When will Seed\-Audio\-1.0 be retired?**
 
-Refer to official announcements for the retirement date of Seed Audio 1.0. Plan and complete the migration based on your business requirements before the model is retired.
+Refer to official announcements for the retirement date of Seed\-Audio\-1.0. Plan and complete the migration based on your business requirements before the model is retired.
 
-**Can the resource pack balance and quota of Seed Audio 1.0 be migrated to 1.5?**
+**Can the resource pack balance and quota of Seed\-Audio\-1.0 be migrated to 1.5?**
 
-Seed Audio 1.0 and Seed Audio 1.5 belong to different billing systems. The resource pack balance, free quota, and rate\-limiting configuration of Seed Audio 1.0 will not be automatically migrated to Seed Audio 1.5.
+Seed\-Audio\-1.0 and Seed\-Audio\-1.5 belong to different billing systems. The resource pack balance, free quota, and rate\-limiting configuration of Seed\-Audio\-1.0 will not be automatically migrated to Seed\-Audio\-1.5.

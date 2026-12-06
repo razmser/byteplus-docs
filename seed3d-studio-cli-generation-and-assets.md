@@ -95,7 +95,7 @@ The acceptance result includes `result.submission_id` and `result.status`. `subm
 
 ### `3d submit`
 
-Generate a 3D model from one image, or one Seed3D 3.0 model from multiple views of the same object.
+Generate a 3D model from one image, or one Seed3D\-3.0 model from multiple views of the same object.
 
 Save the following as `model.json`, and place `chair.png` in the same directory:
 
@@ -107,7 +107,7 @@ Save the following as `model.json`, and place `chair.png` in the same directory:
 }
 ```
 
-To generate one model from front and back photos, use the following `model.json` instead. The target environment must support Seed3D 3.0.
+To generate one model from front and back photos, use the following `model.json` instead. The target environment must support Seed3D\-3.0.
 
 ```json
 {
@@ -133,8 +133,8 @@ s3dcli 3d submit --input @model.json
 |JSON field |Type |Description |
 |---|---|---|
 |`idempotency_key` |string |Required. UUID v4 |
-|`images` |array |Required. One image by default; Seed3D 3.0 accepts 1–6 images. Supports the `file`, `asset`, and `resource` forms in [Input files and image sources](seed3d-studio-cli-generation-and-assets.md#input-files-and-image-sources) |
-|`images[].role` |string |Seed3D 3.0 only. Values: `front_view`, `back_view`, `left_view`, `right_view`, `top_view`, `bottom_view`. Omission means front view. A front view is required, and views must not be duplicated |
+|`images` |array |Required. One image by default; Seed3D\-3.0 accepts 1–6 images. Supports the `file`, `asset`, and `resource` forms in [Input files and image sources](seed3d-studio-cli-generation-and-assets.md#input-files-and-image-sources) |
+|`images[].role` |string |Seed3D\-3.0 only. Values: `front_view`, `back_view`, `left_view`, `right_view`, `top_view`, `bottom_view`. Omission means front view. A front view is required, and views must not be duplicated |
 |`seed3d_v3.geometry_quality` |string |Enables multiview modeling. Values: `low`, `medium`, `high`, `xhigh`, `ultra`. Cannot be used with `target_face_level` |
 |`target_face_level` |string |Required when `seed3d_v3` is not provided. `Low`, `Medium`, or `High`, with an uppercase first letter |
 |`topic_id` |string |Optional. Associated platform topic ID |

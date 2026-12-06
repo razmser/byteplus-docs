@@ -68,7 +68,7 @@ One JSON format data per line:
 
 * **reasoning_content**  *(str, optional)* : model's in\-depth thinking content, only allowed to be carried by the last message where the role is assistant.
 
-   * Because during the reasoning process of multi\-turn conversations in the seed\-1.6 model, the reasoning_content from previous rounds of conversations will not participate in reasoning. Therefore, to ensure the reasoning effect after fine\-tuning, only carry reasoning_content in the last round of conversation.
+   * Because during the reasoning process of multi\-turn conversations in the Seed\-1.6 model, the reasoning_content from previous rounds of conversations will not participate in reasoning. Therefore, to ensure the reasoning effect after fine\-tuning, only carry reasoning_content in the last round of conversation.
 
       * If there is a fine\-tuning requirement to optimize the in\-depth thinking ability in multi\-turn conversation scenarios, split a sample carrying multi\-turn reasoning_content into multiple samples where only the last round of conversation carries reasoning_content. For more content, refer to [Appendix 2: Sample File Splitting for Multi-turn reasoning_content](fine-tuning-dataset-format.md#5d730edd).
 

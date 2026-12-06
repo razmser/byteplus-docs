@@ -60,7 +60,7 @@ Next, follow the [generation and assets guide](seed3d-studio-cli-generation-and-
 |View help and version |`help`, `version` |[Authentication and configuration](seed3d-studio-cli-auth-and-configuration.md) |
 |View models and activate the entire model group |`models list`, `models activate` |[Generation and assets](seed3d-studio-cli-generation-and-assets.md) |
 |Generate images from text or reference images |`image submit` |[Image generation example](seed3d-studio-cli-generation-and-assets.md#image-submit) |
-|Generate a 3D model from one image, or a Seed3D 3.0 model from multiple views of the same object |`3d submit` |[Single-image and multiview input examples](seed3d-studio-cli-generation-and-assets.md#3d-submit) |
+|Generate a 3D model from one image, or a Seed3D\-3.0 model from multiple views of the same object |`3d submit` |[Single-image and multiview input examples](seed3d-studio-cli-generation-and-assets.md#3d-submit) |
 |Submit image, 3D, or SimReady tasks in batches |`batch submit` |[Batch submission](seed3d-studio-cli-batch.md) |
 |Query generation tasks |`task list`, `task show` |[Generation and assets](seed3d-studio-cli-generation-and-assets.md) |
 |Browse, view, and download generated assets |`asset list`, `asset show`, `asset download` |[Generation and assets](seed3d-studio-cli-generation-and-assets.md) |

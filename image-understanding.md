@@ -2550,7 +2550,7 @@ How to estimate for Seed\-2.0 and later models:
 min(image_width * image_height ÷ 1764, max_image_tokens)
 ```
 
-Taking the maximum token count of 1280 for a single image passed to the bytedance\-seed\-2.0 model as an example, the logic for calculating the number of tokens consumed by an image is as follows:
+Taking the maximum token count of 1280 for a single image passed to the ByteDance\-Seed\-2.0 model as an example, the logic for calculating the number of tokens consumed by an image is as follows:
 
 * Image of `1280 px × 960 px`: The tokens consumed to understand this image are `1280×960÷1764=697`, which is less than 1280. According to the formula, the number of tokens consumed is 697.
 
@@ -2603,8 +2603,8 @@ The supported image formats are shown in the table below. Note that the file suf
 |ICNS |.icns |`image/x-icns` |
 |SGI |.sgi |`image/sgi` |
 |JPEG2000 |.j2c, .j2k, .jp2, .jpc, .jpf, .jpx |`image/jp2` |
-|HEIC |.heic |`image/heic`<br><br>> Supported by bytedance\-1.5\-vision\-pro and later models |
-|HEIF |.heif |`image/heic`<br><br>> Supported by bytedance\-1.5\-vision\-pro and later models |
+|HEIC |.heic |`image/heic`<br><br>> Supported by ByteDance\-1.5\-vision\-pro and later models |
+|HEIF |.heif |`image/heic`<br><br>> Supported by ByteDance\-1.5\-vision\-pro and later models |
 
 > **Tip**
 

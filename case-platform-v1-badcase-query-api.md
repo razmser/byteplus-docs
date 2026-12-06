@@ -18,7 +18,7 @@ If `Status` is `processing`, the investigation is still in progress and `Problem
 
 > What the agreement covers:
 
-* > **Scope** — asynchronous inference models only (Seedance 2.x, models and similar). Synchronous inference models such as Seed and Seedream are **not** included.
+* > **Scope** — asynchronous inference models only (Seedance\-2.x, models and similar). Synchronous inference models such as Seed and Seedream are **not** included.
 
 * > **Retention** — all asynchronous task logs under your primary account are stored for **3 days (72 hours)** in Johor, and dropped afterwards.
 

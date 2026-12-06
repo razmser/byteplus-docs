@@ -143,8 +143,8 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 ||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |Yes |No |No |Yes |
 ||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |No |No |No |Yes |
 ||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |No |No |No |Yes |
-|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |Yes |No |\- |
-||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |Yes |No |\- |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |Yes |No |Yes |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |Yes |No |Yes |
 ||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |Yes |No |No |Yes |
 
 ## Video generation
@@ -220,7 +220,7 @@ API documentation: [Generate images](image-generation-api.md)
 
 ## Audio generation
 
-Tutorials: [Seed Audio 1.5 tutorial](seed-audio-1-5.md) | [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
+Tutorials: [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md) | [Dola-Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
 
 API documentation: [Audio generation API](generate-audio-api.md)
 

@@ -16,7 +16,7 @@ Keep track of newly released models on ModelArk.
 
 |**Provider** |**Model ID** |**Model type** |**Change type** |**Instructions** |
 |---|---|---|---|---|
-|ByteDance |dola\-seed\-audio\-1\-5\-261128 |Audio generation model |New release |A professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotional expression, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic dramas. For instructions, see [Seed Audio 1.5 tutorial](seed-audio-1-5.md). |
+|ByteDance |dola\-seed\-audio\-1\-5\-261128 |Audio generation model |New release |A professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotional expression, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic dramas. For instructions, see [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md). |
 |ByteDance |dreamina\-seedance\-2\-5\-flash\-261115 |Video generation |New release |Dreamina\-Seedance\-2.5\-flash supports text\-to\-video, first\-frame\-to\-video, first\-and\-last\-frame\-to\-video, omni reference\-to\-video, video editing, and video extension. It does not support Draft mode. Supported resolutions are 480p and 720p. For instructions, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md). |
 
 # 202610
@@ -78,7 +78,7 @@ Keep track of newly released models on ModelArk.
 |**Provider** |**Model ID** |**Model type** |**Change type** |**Instructions** |
 |---|---|---|---|---|
 |ByteDance |seed\-2\-0\-pro\-260328 |Deep reasoning |New release |Built for the Agent era, it delivers stable performance in complex reasoning and long\-horizon tasks, including multi\-step planning, visual\-text reasoning, video understanding, and advanced analysis. For instructions, see [Text generation](text-generation.md). |
-|ByteDance |seed\-2\-0\-lite\-260228 |Deep reasoning |New release |A cost\-efficient, high\-throughput enterprise model that outperforms seed\-1\-8, with strong long\-context understanding and reliable structured outputs for core production workflows. For instructions, see [Text generation](text-generation.md). |
+|ByteDance |seed\-2\-0\-lite\-260228 |Deep reasoning |New release |A cost\-efficient, high\-throughput enterprise model that outperforms Seed\-1.8, with strong long\-context understanding and reliable structured outputs for core production workflows. For instructions, see [Text generation](text-generation.md). |
 |ByteDance |seed\-2\-0\-mini\-260215 |Deep reasoning |New release |Designed for low\-latency, high\-concurrency, and cost\-sensitive scenarios, with an emphasis on fast responses and flexible deployment for inference. For instructions, see [Text generation](text-generation.md). |
 
 # 202601

@@ -2186,7 +2186,7 @@ ModelArk compresses frame images based on the number of frame images to balance 
 
 Different models have different frame sampling strategies, as detailed below:
 
-|Frame sampling strategy |Seed 2.0 and later models |
+|Frame sampling strategy |Seed\-2.0 and later models |
 |---|---|
 |Tokens per frame |* `max_frame_tokens`: The maximum number of tokens per frame, used to control the upper limit of single\-frame quality.<br><br>* `min_frame_tokens`: The minimum number of tokens per frame used as the lower limit of single\-frame compression. It supports continuous dynamic adjustment of tokens within the `[64, 384]` range. The default value is 384. |
 |Max pixels per frame |Maximum tokens per frame \* 42 \* 42<br><br>[110000, 670000] |
@@ -2201,9 +2201,9 @@ The core method of video processing is "structured concatenation of frames and t
 
 * For each frame image sampled from the video, insert timestamp text before it.
 
-   * Seed 2.0 and later models: The timestamp format is `<timestamp> second`. For example: `4.0 second` and `4.5 second`.
+   * Seed\-2.0 and later models: The timestamp format is `<timestamp> second`. For example: `4.0 second` and `4.5 second`.
 
-   * Models before Seed 2.0: The timestamp format is `<timestamp> second`. For example: `[4.0 second]` and `[4.5 second]`.
+   * Models before Seed\-2.0: The timestamp format is `<timestamp> second`. For example: `[4.0 second]` and `[4.5 second]`.
 
 * After concatenation, an ordered sequence of "timestamp + image" is formed, and the model understands the temporal logic and content changes of the video through this sequence.
 

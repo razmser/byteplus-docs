@@ -1,14 +1,14 @@
 # Seed Audio 1.5 tutorial
 
-Seed Audio 1.5 is a professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotion, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic drama. This tutorial explains how to use Seed Audio 1.5 through the [Audio generation API](generate-audio-api.md).
+Dola\-Seed\-Audio\-1.5 (referred to as Seed\-Audio\-1.5) is a professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotion, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic drama. This tutorial explains how to use Seed\-Audio\-1.5 through the [Audio generation API](generate-audio-api.md).
 
 > **tip**
 
-> Seed Audio 1.5 is available on ModelArk and uses the Content Generation API, as do video generation and 3D generation models. Seed Audio 1.0 remains available through its original product and uses the OpenSpeech API.
+> Seed\-Audio\-1.5 is available on ModelArk and uses the Content Generation API, as do video generation and 3D generation models. Seed\-Audio\-1.0 remains available through its original product and uses the OpenSpeech API.
 
-* > If you still use Seed Audio 1.0, see the [Seed Audio 1.0 documentation](https://docs.byteplus.com/en/docs/byteplusvoice/seedaudio-01).
+* > If you still use Seed\-Audio\-1.0, see the [Seed\-Audio\-1.0 documentation](https://docs.byteplus.com/en/docs/byteplusvoice/seedaudio-01).
 
-* > To upgrade from 1.0 to 1.5, see [Migrate from Seed Audio 1.0 to 1.5](migrate-from-seed-audio-1-0.md).
+* > To upgrade from 1.0 to 1.5, see [Migrate from Seed\-Audio\-1.0 to 1.5](migrate-from-seed-audio-1-0.md).
 
 **Get started with Skills**
 
@@ -152,15 +152,15 @@ See [Usage examples](seed-audio-1-5.md#basic-usage) for more task examples.
 
 ## Model capabilities
 
-For the specific features supported by the Seed Audio 1.5 model, see the table below.
+For the specific features supported by the Seed\-Audio\-1.5 model, see the table below.
 
 > **tip**
 
-> Seed Audio 1.5 is a **non\-streaming** model and **is not suitable for real\-time conversations**.
+> Seed\-Audio\-1.5 is a **non\-streaming** model and **is not suitable for real\-time conversations**.
 
 > For real\-time conversations, use the TTS 2.0 model in BytePlus Seed Speech. See [Bidirectional Streaming Speech Synthesis WebSocket](https://docs.byteplus.com/en/docs/byteplusvoice/streaming_tts) for details.
 
-|Model name | |Seed Audio 1.5 |
+|Model name | |Seed\-Audio\-1.5 |
 |---|---|---|
 |Model ID | |dola\-seed\-audio\-1\-5\-261128 |
 |**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |● |
@@ -186,7 +186,7 @@ The following table summarizes the determination rules and input/output for the 
 
 > **warning**
 
-> Seed Audio 1.5 distinguishes task types by **the****`role`****field of assets in the****`content`****array**. Explicitly specify `role` for each asset because it has no default value. Each request can perform only one task. Mixing `role` values from different tasks returns a parameter error.
+> Seed\-Audio\-1.5 distinguishes task types by **the****`role`****field of assets in the****`content`****array**. Explicitly specify `role` for each asset because it has no default value. Each request can perform only one task. Mixing `role` values from different tasks returns a parameter error.
 
 |Task type |Determination rule (`content[].role`) |Input |Output |
 |---|---|---|---|
@@ -513,13 +513,13 @@ This parameter supports the following levels:
 
 ### Referencing a fixed voice
 
-In multimodal reference audio generation tasks, Seed Audio 1.5 supports referencing a fixed voice by voice ID.
+In multimodal reference audio generation tasks, Seed\-Audio\-1.5 supports referencing a fixed voice by voice ID.
 
 * **Avoid repeatedly uploading original audio**: Configure once and reuse multiple times, reducing the asset transfer overhead for each request.
 
 * **Ensure voice consistency**: The same ID corresponds to the same voice characteristics, remaining stable across requests and scenarios, and avoiding voice drift in long audio or multi\-segment stitching.
 
-Seed Audio 1.5 supports two types of voices:
+Seed\-Audio\-1.5 supports two types of voices:
 
 * **Preset voices**: Premium voices preset by the platform, uniquely identified by speaker ID. The reference format is `speaker://<SPEAKER_ID>`.
 
@@ -571,7 +571,7 @@ Key fields:
 
 * `purpose=voice`: A fixed value that marks the file for voice enrollment.
 
-* `model`: Required. The value must be consistent with the Model ID of Seed Audio 1.5 (`dola-seed-audio-1-5-261128`).
+* `model`: Required. The value must be consistent with the Model ID of Seed\-Audio\-1.5 (`dola-seed-audio-1-5-261128`).
 
 * `file`: A local audio file. Supported formats: wav / mp3; single file ≤ 15 MB, duration [2, 30] s.
 
@@ -745,11 +745,11 @@ For **generation scenarios** (text\-to\-audio, multimodal reference\-to\-audio g
 
 * **Video reference**: In TV2A / TAV2A scenarios, directly describe the audio content to be generated in the prompt. Referencing videos in the prompt using methods such as "@Video" is not supported. The model automatically reads the input video frames.
 
-For the complete prompt writing guide and examples, see [Seed Audio 1.5 prompt guide](seed-audio-1-5-prompt-guide.md).
+For the complete prompt writing guide and examples, see [Dola-Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md).
 
 ## Multilingual support
 
-Seed Audio 1.5 supports multilingual generation and video translation and dubbing. The languages supported for **generation scenarios** (text\-to\-audio, multimodal reference\-to\-audio generation) differ from those supported for **video translation and dubbing scenarios**.
+Seed\-Audio\-1.5 supports multilingual generation and video translation and dubbing. The languages supported for **generation scenarios** (text\-to\-audio, multimodal reference\-to\-audio generation) differ from those supported for **video translation and dubbing scenarios**.
 
 ### Generation scenarios
 

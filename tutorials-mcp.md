@@ -137,11 +137,11 @@ Example prompt: "The `<model ID to retire>` used by this project is on the retir
 
 Assistant behavior: finds the recommended replacement \> checks capability compatibility \> retrieves the new model's code examples \> outputs a migration checklist.
 
-### End\-to\-end example: Seed Audio 1.5
+### End\-to\-end example: Dola\-Seed\-Audio\-1.5
 
 This example shows how the assistant can trace a model from documentation search to a runnable example.
 
-1. `ark_search_docs("Seed Audio 1.5")` returns the Seed Audio 1.5 tutorial, prompt guide, migration guide, and Audio generation API reference.
+1. `ark_search_docs("Seed Audio 1.5")` returns the Dola\-Seed\-Audio\-1.5 tutorial, prompt guide, migration guide, and Audio generation API reference.
 
 2. `ark_fetch_doc` reads the matched pages:
 

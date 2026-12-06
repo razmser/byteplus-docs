@@ -4,7 +4,7 @@
 
 ## Usage
 
-After generating a video with Seedance 2.x, you can use this API to report the corresponding task_id as a badcase.
+After generating a video with Seedance\-2.x, you can use this API to report the corresponding task_id as a badcase.
 
 This API retrieves the original task data from upstream using `task_id`, so reports must be submitted within the **3\-day (72\-hour)**  window. BytePlus cleans up task logs on the hour; plan to submit within **72 hours**. Once the logs expire, ModelArk may no longer be able to retrieve the task data needed to accept and investigate the report. Enable Model Generations Quality Diagnostics before generating the task, as described below.
 
@@ -16,7 +16,7 @@ This API retrieves the original task data from upstream using `task_id`, so repo
 
 > What the agreement covers:
 
-* > **Scope** — asynchronous inference models only (Seedance 2.x, and similar). Synchronous inference models such as Seed and Seedream are **not** included.
+* > **Scope** — asynchronous inference models only (Seedance\-2.x, and similar). Synchronous inference models such as Seed and Seedream are **not** included.
 
 * > **Retention** — all asynchronous task logs under your primary account are stored for **3 days (72 hours)** in Johor, and dropped afterwards.
 
@@ -34,8 +34,8 @@ Choose `CaseType` according to the purpose of your feedback and decide whether t
 
 |Case type |Purpose |Model requirements |Incentive program |
 |---|---|---|---|
-|`Badcase` |Report a quality issue for investigation. |Supported Seedance models. |Participates when `JoinIncentive=true` for Seedance 2.5 or later; earlier models do not participate. |
-|`Goodcase` |Report a good\-quality video without investigation. |Seedance 2.5 or later only. |All Goodcases participate, regardless of `JoinIncentive`. |
+|`Badcase` |Report a quality issue for investigation. |Supported Seedance models. |Participates when `JoinIncentive=true` for Seedance\-2.5 or later; earlier models do not participate. |
+|`Goodcase` |Report a good\-quality video without investigation. |Seedance\-2.5 or later only. |All Goodcases participate, regardless of `JoinIncentive`. |
 
 When reporting a Goodcase or participating in the incentive program, `Feedback` is required and the task must belong to the caller's account.
 
@@ -156,7 +156,7 @@ Example: 2000000000. The BytePlus account ID the Id (task_id) belongs to. Requir
 
 **BadcaseType** `string / string[]`  |  Badcase types
 
-    Example: character_id_drift. Must be one of the enum values listed below; an invalid value returns a 422 parameter validation error for the whole request. Note that task_id\-based import currently supports Seedance 2.x tasks; if the model behind the task_id is out of scope, the backend returns a business error (for example 60002).
+    Example: character_id_drift. Must be one of the enum values listed below; an invalid value returns a 422 parameter validation error for the whole request. Note that task_id\-based import currently supports Seedance\-2.x tasks; if the model behind the task_id is out of scope, the backend returns a business error (for example 60002).
 
 BadcaseType is accepted only when the task's model ID is one of the following:
 
@@ -200,7 +200,7 @@ The type of case. Values:
 
 * **`Badcase`**: Report a quality issue for investigation.
 
-* **`Goodcase`**: Report a good\-quality video without investigation. Supported only for Seedance 2.5 or later. All Goodcases participate in the incentive program, and `Feedback` is required.
+* **`Goodcase`**: Report a good\-quality video without investigation. Supported only for Seedance\-2.5 or later. All Goodcases participate in the incentive program, and `Feedback` is required.
 
 Defaults to `Badcase` if omitted or `null`.
 
@@ -238,7 +238,7 @@ Defaults to `task` if omitted or `null`.
 
 **JoinIncentive** `boolean`  |  Incentive participation
 
-Whether to participate in the case incentive program. Applies only to Seedance 2.5 or later.
+Whether to participate in the case incentive program. Applies only to Seedance\-2.5 or later.
 
 * **`Badcase`**: Participates when set to `true`.
 
@@ -316,7 +316,7 @@ The table below lists the business\-logic error codes for this interface.
 |422 |40010 |"badcase_type list must contain at least one value" or "badcase_type contains invalid value ''. Allowed values:" |BadcaseType was passed as an empty list, or with an invalid enum value |
 |422 |40011 |"id must contain at least one task_id" or "id may contain at most 50 task_ids" |After splitting, Id contains no valid task_id, or more than 50 task_ids |
 |422 |40014 |at least one of feedback and timeline_feedbacks must be provided |Neither `Feedback` nor `TimelineFeedbacks` is provided. Provide at least one of them. |
-|200 |40037 |See the error message returned by the API. |`CaseType` is `Goodcase`, but the task uses a model earlier than Seedance 2.5. Check the supported model range. |
+|200 |40037 |See the error message returned by the API. |`CaseType` is `Goodcase`, but the task uses a model earlier than Seedance\-2.5. Check the supported model range. |
 |400 |40038 |See the error message returned by the API. |`IdType` is `session`, but Session reporting is not yet available in this environment. The request is rejected before validation and writing. Use `task` reporting instead. |
 |200 |40039 |See the error message returned by the API. |When reporting by Session, the task count is outside the range of 1 to 50. Adjust the count. Parameter validation usually catches this first and returns `40011`. |
 |200 |40040 |See the error message returned by the API. |This task passed validation, but another task in the same Session did not, so the entire Session was not saved. Check the other tasks' error codes. |

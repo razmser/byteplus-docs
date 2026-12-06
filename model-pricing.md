@@ -32,7 +32,7 @@ Features and unit prices vary with model services. This topic introduces the bil
 
 |Provider |Model ID |Prompt length (K tokens) |<br>Input<br> |<br>Cached input<br> |<br>Cache storage<br> |<br>Output<br> |
 |---|---|---|---|---|---|---|
-|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$2.50<br> |
+|ByteDance |`dola-seed-2-1-turbo-260628` |[0, 256] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$2.50<br> |
 ||`seed-2-0-lite-260428` |[0, 128] |<br>$0.25<br> |<br>$0.05<br> |<br>$0.0083<br> |<br>$2.00<br> |
 |||(128, 256] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$4.00<br> |
 ||`seed-2-0-mini-260428` |[0, 128] |<br>$0.10<br> |<br>$0.02<br> |<br>$0.0083<br> |<br>$0.40<br> |
@@ -66,7 +66,7 @@ Features and unit prices vary with model services. This topic introduces the bil
 
 |Provider |Model ID |Prompt length (K tokens) |<br>Input<br> |<br>Cached input<br> |<br>Output<br> |
 |---|---|---|---|---|---|
-|ByteDance |`dola-seed-2-1-turbo` |[0, 256] |<br>$0.25<br> |<br>$0.10<br> |<br>$1.25<br> |
+|ByteDance |`dola-seed-2-1-turbo-260628` |[0, 256] |<br>$0.25<br> |<br>$0.10<br> |<br>$1.25<br> |
 ||`seed-2-0-pro-260328` |[0, 128] |<br>$0.25<br> |<br>$0.10<br> |<br>$1.50<br> |
 |||(128, 256] |<br>$0.50<br> |<br>$0.20<br> |<br>$3.00<br> |
 ||`seed-2-0-lite-260428` |[0, 128] |<br>$0.125<br> |<br>$0.05<br> |<br>$1.00<br> |
@@ -185,7 +185,7 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
    * Dreamina\-Seedance\-2.5 generates Draft videos at a fixed 480p resolution. The token consumption and token rate are the same as normal 480p videos.
 
-   * Seedance\-1.5\-pro uses the following formula: `Draft video token consumption = Estimated normal video token consumption × conversion factor`. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.
+   * ByteDance\-Seedance\-1.5\-pro uses the following formula: `Draft video token consumption = Estimated normal video token consumption × conversion factor`. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.
 
 * Token consumption values are estimates. Actual consumption is determined by `usage.completion_tokens` in the API response.
 
@@ -245,7 +245,7 @@ The following estimated prices illustrate typical input and output specification
 |Dreamina\-Seedance\-2.0\-fast |$0.30\-$0.66<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.64\-$1.43<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
 |Dreamina\-Seedance\-2.0\-mini |$0.19\-$0.42<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.41\-$0.91<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
 
-#### Seedance\-1.0\-pro
+#### ByteDance\-Seedance\-1.0\-pro
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
@@ -337,7 +337,7 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 
 |Model name |Task type |<br>Output unit price (per minute)<br> |
 |---|---|---|
-|dola\-seed\-audio\-1\-5 |Text\-to\-audio |<br>$0.15<br> |
+|Dola\-Seed\-Audio\-1.5 |Text\-to\-audio |<br>$0.15<br> |
 ||Multimodal reference\-to\-audio (input without video) |<br>$0.15<br> |
 ||Multimodal reference\-to\-audio (input with video) |<br>$0.90<br> |
 ||Video translation and dubbing |<br>$0.60<br> |
@@ -374,7 +374,7 @@ Billing is based on the number of successfully output 3D files.
 Input, including images, is converted into tokens for billing.
 
 |Model |Service type |<br>Unit price<br> |<br>Free quota<br> |
-|`skylark-embedding-vision`<br><br>^^ |Image input<br><br>Text input |<br>$0.325<br><br><br><br>$0.125<br> |<br>500K tokens<br> |
+|`Skylark-Embedding-Vision`<br><br>^^ |Image input<br><br>Text input |<br>$0.325<br><br><br><br>$0.125<br> |<br>500K tokens<br> |
 |---|---|---|---|
 
 ### Billing rules
