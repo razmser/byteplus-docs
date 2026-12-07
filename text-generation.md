@@ -8,6 +8,8 @@ Generate coherent and clear text content based on the prompt.
 
 # Quick start
 
+The following example shows how to send a prompt to the model through the Chat API and retrieve the generated text.
+
 |Input |Output preview |
 |---|---|
 |```Plain```<br>```Please structure the following content: ModelArk is a large model service platform launched by BytePlus. It provides comprehensive functions and services such as model training, inference, evaluation, and fine-tuning, and focuses on supporting the large model ecosystem. Through stable and reliable secure mutual trust solutions, ModelArk ensures the model security of model providers and the information security of model users, accelerates the adoption of large model capabilities across industries, and helps model providers and users achieve new business growth.```<br> |```Plain```<br>```# Structured information about the ModelArk large model service platform```<br>``````<br>```## I. Basic attributes```<br>```1. **Launched by**: BytePlus```<br>```2. **Platform positioning**: Large model service platform```<br>``````<br>```## II. Core functions and services```<br>```Provides comprehensive large model-related functions and services such as model training, inference, evaluation, and fine-tuning. Core positioning includes:```<br>```1.  Support large model ecosystem development```<br>```2.  Promote the adoption of large model capabilities across industries```<br>``````<br>```## III. Security assurance solution```<br>```Provides two-way information security protection through stable and reliable secure mutual trust solutions:```<br>```1.  Model providers: The platform ensures the security of their models```<br>```2.  Model users: The platform ensures the security of their information```<br>``````<br>```## IV. Value goals```<br>```Help model providers and users achieve new business growth and build a win-win business model in the large model ecosystem.```<br> |
@@ -163,10 +165,36 @@ Supported APIs:
 
 To implement a multi\-turn conversation, combine the conversation history that includes system messages, assistant messages, and user messages into a list, so that the model can understand the context and continue the previous topic for Q&A.
 
-|Input method |Manage context manually |Manage context by ID |
-|---|---|---|
-|Usage examples |```JSON```<br>```...```<br>```    "model": "dola-seed-2-1-turbo-260628",```<br>```    "messages":[```<br>```        {"role": "user", "content": "Hi, tell a joke."},```<br>```        {"role": "assistant", "content": "Why did the math book look sad? Because it had too many problems! 😄"},```<br>```        {"role": "user", "content": "What's the punchline of this joke?"}```<br>```    ]```<br>```...```<br> |```JSON```<br>```...```<br>```    "model": "dola-seed-2-1-turbo-260628",```<br>```    "previous_response_id":"<id>",```<br>```    "input": "What is the punchline of this joke?"```<br>```...```<br> |
-|API |[Chat API](chat-api.md) |[Responses API](create-model-responses-api.md) |
+**Manage context manually**
+
+* Usage examples
+
+   ```JSON
+   ...
+       "model": "dola-seed-2-1-turbo-260628",
+       "messages":[
+           {"role": "user", "content": "Hi, tell a joke."},
+           {"role": "assistant", "content": "Why did the math book look sad? Because it had too many problems! 😄"},
+           {"role": "user", "content": "What's the punchline of this joke?"}
+       ]
+   ...
+   ```
+
+* **API**: [Chat API](chat-api.md)
+
+**Manage context by ID**
+
+* Usage examples
+
+   ```JSON
+   ...
+       "model": "dola-seed-2-1-turbo-260628",
+       "previous_response_id":"<id>",
+       "input": "What is the punchline of this joke?"
+   ...
+   ```
+
+* **API**: [Responses API](create-model-responses-api.md)
 
 > For more information and complete examples, see [Context management](context-management.md).
 
@@ -196,7 +224,7 @@ To control costs or response time, you can limit the model's response length. Wh
 
 > **Note**
 
-> `deepseek-v4-1-flash-260910`: `max_tokens` controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
+> `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
 
 ```JSON
 ...

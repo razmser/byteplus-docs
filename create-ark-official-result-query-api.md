@@ -1,4 +1,4 @@
-# CreateArkOfficialResultQuery - Create a ModelArk artifact verification query
+# Create an official ModelArk model output verification query
 
 `POST https://ark.ap-southeast-1.byteplusapi.com/?Action=CreateArkOfficialResultQuery&Version=2024-01-01`
 

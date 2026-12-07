@@ -162,9 +162,9 @@ To use files in Managed Agents sessions or agent\-related workflows, set `purpos
 
 ```Bash
 curl https://ark.ap-southeast.bytepluses.com/api/v3/files \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -F 'purpose=agent' \
-    -F 'file=@/Users/doc/agent_context.pdf'
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -F 'purpose=agent' \
+  -F 'file=@/Users/doc/agent_context.pdf'
 ```
 
 **Python SDK**

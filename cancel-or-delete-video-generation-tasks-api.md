@@ -22,7 +22,7 @@ This API supports only API Key authentication. Obtain a long\-term API Key on th
 
 ## Request parameters
 
-> See [Response parameters](cancel-or-delete-video-generation-tasks-api.md#7mi8G8RI)
+> See [Response parameters](https://docs.byteplus.com/en/docs/178/121596#7mi8G8RI)
 
 ### Path parameters
 
@@ -45,6 +45,6 @@ Operation performed by the `DELETE` API varies depending on the status of the vi
 
 ## Response parameters
 
-> See [Request parameters](cancel-or-delete-video-generation-tasks-api.md#RxN8G2nH)
+> See [Request parameters](https://docs.byteplus.com/en/docs/178/121596#RxN8G2nH)
 
 This API operation has no response parameters.

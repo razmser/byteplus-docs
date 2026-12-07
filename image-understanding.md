@@ -1544,9 +1544,9 @@ Control the precision of the model's image understanding via the `detail` parame
 
 > **Tip**
 
-> The default value of detail for Seed\-2.0 and later models is `high`, with a fixed 1280 tokens per image, consuming fewer tokens without losing quality.
+> The default value of detail for Seed 2.0 and later models is `high`, with a fixed 1280 tokens per image, consuming fewer tokens without losing quality.
 
-|Detail options |Seed\-2.0 and later models<br><br>> The default value of detail is `high` ||
+|Detail options |Seed 2.0 and later models<br><br>> The default value of detail is `high` ||
 |---|---|---|
 | |Token range per image |Image pixel range |
 |low |[1, 1280] |[1764, 2257920] |
@@ -1561,7 +1561,7 @@ Control the precision of the model's image understanding via the `detail` parame
 
 **Method 2**:
 
-The detail options and scaling rules supported by `deepseek-v4-1-flash-260910` for image understanding are as follows:
+The detail options and scaling rules supported by DeepSeek\-V4.1\-Flash for image understanding are as follows:
 
 |Detail options |Image pixel range |Chat API |Responses API |Messages API |
 |---|---|---|---|---|
@@ -1570,7 +1570,7 @@ The detail options and scaling rules supported by `deepseek-v4-1-flash-260910` f
 |auto |||||
 |xhigh |1690000 |Images are automatically scaled to 1300 × 1300 while preserving the aspect ratio. |Images are automatically scaled to 1300 × 1300 while preserving the aspect ratio. ||
 
-DeepSeek\-V4.1\-Flash series has the following **limits** for image understanding:
+DeepSeek V4.1 Flash series has the following **limits** for image understanding:
 
 |Limitations |Requirements |
 |---|---|
@@ -2544,13 +2544,13 @@ public class MultiImageSample {
 
 Token usage is calculated based on the width and height pixels of the image. The logic for estimating image token usage for different models is as follows. For the token range of a single image, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
 
-How to estimate for Seed\-2.0 and later models:
+How to estimate for Seed 2.0 and later models:
 
 ```Text
 min(image_width * image_height ÷ 1764, max_image_tokens)
 ```
 
-Taking the maximum token count of 1280 for a single image passed to the ByteDance\-Seed\-2.0 model as an example, the logic for calculating the number of tokens consumed by an image is as follows:
+Taking the maximum token count of 1280 for a single image passed to the bytedance\-seed\-2.0 model as an example, the logic for calculating the number of tokens consumed by an image is as follows:
 
 * Image of `1280 px × 960 px`: The tokens consumed to understand this image are `1280×960÷1764=697`, which is less than 1280. According to the formula, the number of tokens consumed is 697.
 
@@ -2576,7 +2576,7 @@ The number of images passed in a single request is limited by the model's contex
 
 ## About image size
 
-* The **usage limits** for image files for models other than the DeepSeek\-V4.1\-Flash series are as follows:
+* The **usage limits** for image files for models other than the DeepSeek V4.1 Flash series are as follows:
 
    * When passing images via URL, a single image cannot exceed 10 MB.
 
@@ -2584,7 +2584,7 @@ The number of images passed in a single request is limited by the model's contex
 
    * When passing images via filepath, the image cannot exceed 512 MB.
 
-* For the **usage limits** of image files for the DeepSeek\-V4.1\-Flash series, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
+* For the **usage limits** of image files for the DeepSeek V4.1 Flash series, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
 
 ## Supported image formats
 
@@ -2603,8 +2603,8 @@ The supported image formats are shown in the table below. Note that the file suf
 |ICNS |.icns |`image/x-icns` |
 |SGI |.sgi |`image/sgi` |
 |JPEG2000 |.j2c, .j2k, .jp2, .jpc, .jpf, .jpx |`image/jp2` |
-|HEIC |.heic |`image/heic`<br><br>> Supported by ByteDance\-1.5\-vision\-pro and later models |
-|HEIF |.heif |`image/heic`<br><br>> Supported by ByteDance\-1.5\-vision\-pro and later models |
+|HEIC |.heic |`image/heic`<br><br>> Supported by Bytedance\-1.5\-vision\-pro and later models |
+|HEIF |.heif |`image/heic`<br><br>> Supported by Bytedance\-1.5\-vision\-pro and later models |
 
 > **Tip**
 

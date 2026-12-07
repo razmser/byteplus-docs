@@ -978,9 +978,9 @@ If the value is positive, new tokens are penalized based on their frequency of o
 
 > **Note**
 
-* > Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
+* > Dola\-Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
 
-* > DeepSeek\-V4\-Pro and DeepSeek\-V4\-Flash also do not support this parameter in reasoning mode.
+* > Deepseek\-V4\-Pro and Deepseek\-V4\-Flash also do not support this parameter in reasoning mode.
 
 * > GLM\-5.3\-Flash supports this parameter.
 
@@ -1012,7 +1012,7 @@ Whether to return the log probabilities of output tokens.
 
 * `true`: Returns the log probability of each output token in the message content.
 
-> **warning**
+> **Note**
 
 > Most [models with deep reasoning capabilities](model-list.md) do not support this parameter, except the following ones:`deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-pro-ga-260813`, and `deepseek-v4-flash-ga-260731`.
 
@@ -1056,9 +1056,9 @@ If the value is positive, new tokens are penalized based on whether they have ap
 
 > **Note**
 
-* > Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
+* > Dola\-Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
 
-* > DeepSeek\-V4\-Pro and DeepSeek\-V4\-Flash also do not support this parameter in reasoning mode.
+* > Deepseek\-V4\-Pro and Deepseek\-V4\-Flash also do not support this parameter in reasoning mode.
 
 * > GLM\-5.3\-Flash supports this parameter.
 

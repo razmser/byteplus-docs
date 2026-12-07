@@ -8,6 +8,8 @@ Deep reasoning means that the model analyzes the problem and performs multi\-ste
 
 # Quick start
 
+The following example shows how to call a deep reasoning model through the Chat API and retrieve its chain of thought and final answer.
+
 **Curl**
 
 ```Bash

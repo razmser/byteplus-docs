@@ -26,7 +26,7 @@ ModelArk provides you with two ways to invoke the batch inference service. You c
 
 |Method |Batch Jobs (create batch inference tasks) |Batch Chat (calling batch inference endpoints) |
 |---|---|---|
-|Way of working |Use a `JSONL` file to store a large number of requests to be processed and upload it to TOS (object storage). Create a batch task with [CreateBatchInferenceJob](create-batch-inference-job-api.md). After all requests are completed, the results are written back to TOS.<br><br>Supports console operations. You can also access [batch inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint?config=%7B%7D). |Send processing tasks to the model through the API. After a period of time (depending on load and resource availability), the ModelArk platform directly returns the processing results. |
+|Way of working |Use a `JSONL` file to store a large number of requests to be processed and upload it to TOS (object storage). Create a batch task with [Create a batch inference task](create-batch-inference-job-api.md). After all requests are completed, the results are written back to TOS.<br><br>Supports console operations. You can also access [batch inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint?config=%7B%7D). |Send processing tasks to the model through the API. After a period of time (depending on load and resource availability), the ModelArk platform directly returns the processing results. |
 |Application scenarios |* Data is already stored in object storage, HDFS, or ES on BytePlus or other cloud vendors.<br><br>* The data volume is large, with more than 100B tokens processed per day.<br><br>* Multimodal batch inference places high pressure on internet bandwidth. |* Data is not stored statically in object storage, and the organization and transformation of data is complex.<br><br>* The upstream and downstream components of the model call are online links.<br><br>* One component in the end\-to\-end service pipeline is expensive to transform on its own. |
 |Core process |1. Upload data or upload it in shards to object storage.<br><br>2. Create a batch inference task.<br><br>3. Query batch inference task status.<br><br>4. Read inference results from object storage |1. Create batch inference endpoints.<br><br>2. Run batch inference by using the Batch Chat API.<br><br>3. Configure the timeout (greater than 30 minutes) and concurrency based on business requirements. |
 |Advantages<br><br>Disadvantages |* Supports larger\-scale data processing or stricter internet\-bandwidth constraints.<br><br>* Hosted resource scheduling for all requests supports flexible task scheduling and helps achieve optimal throughput.<br><br>   Requires additional engineering work, such as data upload, sharding, and directory management. |* With a low retrofit cost, your project can switch to batch inference with only small adjustments based on the online inference interface.<br><br>* Flexible task scheduling helps maintain processing efficiency even during peak periods.<br><br>* You may receive more `ServerOverloaded` errors during peak periods.<br><br>* Daily throughput depends on platform resource limits and user concurrency control, so it is slightly less predictable than Batch Jobs. |
@@ -664,7 +664,7 @@ client.put_object_from_file(bucket_name, object_key, file_name)
 
 ### Create a batch inference task
 
-You can call the [CreateBatchInferenceJob](create-batch-inference-job-api.md) interface to configure and create batch inference tasks, including the input file path, output path, and model to use.
+You can call the [Create a batch inference task](create-batch-inference-job-api.md) interface to configure and create batch inference tasks, including the input file path, output path, and model to use.
 
 > Before running the script, fill in your task information in the `Config` class and store your Access Key credentials in the environment variables `BYTEPLUS_ACCESS_KEY` and `BYTEPLUS_SECRET_KEY` (see [Configure API Key to environment variables](quick-start.md#da0e9d90) for instructions).
 
@@ -747,7 +747,7 @@ Batch inference task created, task ID: bi-20250305220634-****
 
 ### Query batch inference task status
 
-You can check the task status at any time, including filtering by task ID, model, and running status. See [ListBatchInferenceJobs](list-batch-inference-jobs-api.md) for the available filters.
+You can check the task status at any time, including filtering by task ID, model, and running status. See [List batch inference tasks](list-batch-inference-jobs-api.md) for the available filters.
 
 ```Python
 import os
@@ -893,6 +893,6 @@ If you have a lot of business processing tasks, you can apply for a quota increa
 
 ## Related documents
 
-* [CreateBatchInferenceJob](create-batch-inference-job-api.md): View the interface used to create batch inference tasks and the meaning of each field.
+* [Create a batch inference task](create-batch-inference-job-api.md): View the interface used to create batch inference tasks and the meaning of each field.
 
 * [Batch inference (via console)](batch-inference-via-console.md): How to use the console to manage batch inference tasks.

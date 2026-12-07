@@ -597,7 +597,7 @@ public class ChatCompletionsExample {
 
 > **Note**
 
-> `deepseek-v4-1-flash-260910`: `max_tokens` controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
+> `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
 
 **Curl**
 

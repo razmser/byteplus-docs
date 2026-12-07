@@ -4,7 +4,7 @@
 
 ModelArk currently provides the following versions:
 
-* **Recommended version ** **`deepseek-v4-1-flash-261017`**: On ModelArk, this version supports the multimodal understanding, deep reasoning, prefix completion, context cache, and other capabilities of DeepSeek\-V4.1\-Flash. Compared with `deepseek-v4-1-flash-260910`, it further improves complex programming and full project development capabilities, and reduces task runtime and output length.
+* **Recommended version ** **`deepseek-v4-1-flash-261017`**: On ModelArk, this version supports the multimodal understanding, deep reasoning, prefix completion, context cache, and other capabilities of DeepSeek V4.1 Flash. Compared with `deepseek-v4-1-flash-260910`, it further improves complex programming and full project development capabilities, and reduces task runtime and output length.
 
 * **Economy edition ** **`deepseek-v4-1-flash-economy-261017`**: Uses exactly the same model weights as the standard edition, with identical capabilities and results. It is lower priced and generates responses slightly more slowly, making it suitable for scenarios that focus on cost and do not require high generation speed.
 
@@ -25,7 +25,7 @@ The ModelArk `deepseek-v4-1-flash-260910` model has been upgraded to bring more 
 |Scenario |DeepSeek |ModelArk |
 |---|---|---|
 |Image understanding |A single image must not exceed `32 MB` |A single image must not exceed `50 MB`, and detail mode (`low`/`high`/`auto`/`xhigh`) is supported.<br><br>> For details, see [Image understanding](https://docs.byteplus.com/en/docs/178/121382#multimodal-differences). |
-|Video understanding |Not supported |Supported<br><br>A single video file must not exceed `50 MB`. The file ID method is supported.<br><br>> The frame sampling strategy is the same as that of Seed\-2.0 and later models. For details, see [Video understanding](https://docs.byteplus.com/en/docs/178/121382#video-understanding). |
+|Video understanding |Not supported |Supported<br><br>A single video file must not exceed `50 MB`. The file ID method is supported.<br><br>> The frame sampling strategy is the same as that of Seed 2.0 and later models. For details, see [Video understanding](https://docs.byteplus.com/en/docs/178/121382#video-understanding). |
 |Implicit cache |Supported |Supported<br><br>The minimum number of tokens for caching is 256. |
 |Explicit cache |Not supported |Supported |
 |Prefix completion |Supported<br><br>> Supported in the beta API. |Supported<br><br><br>* Chat API: Aligned with DeepSeek.<br><br>* Responses API: Supported through existing ModelArk API parameters.<br><br>> For details, see [Prefix completion](https://docs.byteplus.com/en/docs/178/121382#prefix-continuation). |
@@ -43,7 +43,7 @@ The ModelArk `deepseek-v4-1-flash-260910` model has been upgraded to bring more 
 |Stop sequence: **stop** |Up to `16` strings are supported. |* Chat API default: Up to 4 stop sequences are supported.<br><br>* Chat API for `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-260910` model: Up to `16` strings are supported. |
 |Whether the value of **role** can be developer |Not supported |Supported |
 |**tool_choice** |In thinking mode, **tool_choice** as `required` is not supported, and the API reports an error. |In thinking mode, **tool_choice** as `required` is supported. |
-|Parallel tool calls: **parallel_tool_calls** |Not supported. Parallel tool calls are always enabled. |The parameter can be passed normally, but it does not take effect for DeepSeek\-V4.1\-Flash (including the Economy edition): when `false` is passed, the model may still return multiple tool calls at once. |
+|Parallel tool calls: **parallel_tool_calls** |Not supported. Parallel tool calls are always enabled. |The parameter can be passed normally, but it does not take effect for DeepSeek V4.1 Flash (including the Economy edition): when `false` is passed, the model may still return multiple tool calls at once. |
 |Overall compatibility of the Responses API |Weak validation: all unsupported parameters are not validated, and no error will be reported. |Strict validation: unsupported parameters are still validated, and an error is returned.<br><br>> **Tip**<br><br><br>> If the User Agent contains `codex`, weak validation is also used, but **store** is not supported.<br> |
 
 # Model usage notes
@@ -86,7 +86,7 @@ The **detail modes and scaling rules** supported by `deepseek-v4-1-flash-260910`
 
 > For supported input methods and usages of video understanding, see [Video understanding](video-understanding.md).
 
-`deepseek-v4-1-flash-260910` uses the same frame sampling strategy as Seed\-2.0 and later models in video understanding scenarios, as follows:
+`deepseek-v4-1-flash-260910` uses the same frame sampling strategy as Seed 2.0 and later models in video understanding scenarios, as follows:
 
 |Frame sampling strategy |`deepseek-v4-1-flash-260910` |
 |---|---|
@@ -110,7 +110,7 @@ The core method of video processing is "structured concatenation of frames and t
 
 > For the tutorial on passing chain\-of\-thought back, see [Best practices of model calling for agents](agent-model-invocation-practice.md).
 
-The DeepSeek\-V4.1\-Flash model supports **passing back the original thinking content** (plaintext). In agent scenarios, you need to add the original thinking content back into the next request.
+The DeepSeek V4.1 Flash model supports **passing back the original thinking content** (plaintext). In agent scenarios, you need to add the original thinking content back into the next request.
 
 ## Adjust reasoning length: **reasoning_effort**/**reasoning.effort**/**output_config.effort**
 

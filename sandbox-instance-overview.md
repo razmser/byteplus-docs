@@ -126,7 +126,7 @@ To share the same set of TOS data across multiple sessions, mount a TOS director
 
 The following example mounts a read\-only TOS directory when creating an instance:
 
-```bash
+```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \

@@ -54,7 +54,7 @@ OpenClaw and other AI agents
 
 Send the following content to the AI agent and let it complete the installation.
 
-\`\`\`Plain
+\`\`\`plaintext
 Install the ModelArk documentation MCP.
 {
   "mcpServers": {
@@ -103,8 +103,8 @@ Ark Docs MCP provides 11 read\-only tools. The tools are grouped by purpose: mig
 |Documentation |`ark_fetch_doc` |Fetches the body of a documentation page by URL. Key parameters: `url` (required), `chunk_start`, and `chunk_count` (default 5). Use the chunk parameters to read long pages. |
 |Models |`ark_list_models` |Lists model summaries with filters. Key parameters: `domain`, `status`, `vendor`, capability flags such as `web_browsing`, `mcp`, `knowledge_base`, `thinking`, and `tools`, price filters `min_price` / `max_price` / `price_type`, rate\-limit filters `min_tpm` / `max_tpm` / `min_rpm` / `max_rpm`, and `page` / `page_size`. |
 |Models |`ark_get_model` |Returns details for one model. Key parameter: `model_id` (required). |
-|API |`ark_get_spec` |Returns the OpenAPI specification for ModelArk APIs. Provide `service` (for example, `audio-generation`) or `api_path` (for example, `/api/v3/contents/generations`); optionally pass `method`. Do not request the full specification without a filter. |
-|API |`ark_list_apis` |Lists API endpoints. Key parameters: `query` (natural\-language description), `service`, `method`, `top_k`, and `detail`. |
+|API |`ark_get_spec` |Returns the OpenAPI specification for ModelArk APIs. Supports filtering by `method`. Provide `service` (for example, `audio-generation`) or `api_path` (for example, `/api/v3/contents/generations`); if you omit both, the full specification (several MB) is returned. |
+|API |`ark_list_apis` |Lists API endpoints. `query` performs natural\-language semantic search and results include a `score` (maximum 1.0). Default output is `METHOD PATH — summary`. `output_format` supports `text` or `json`. `top_k` defaults to 10 and accepts up to 50; it applies only to query mode. `detail` supports `summary`, `paths`, and `full`. |
 |Skills |`ark_list_skills` |Lists available Agent Skills. Key parameter: `category`. |
 |Skills |`ark_get_skill` |Returns the installation bundle and installation instructions for one Skill. Key parameter: `skill_id` (required). |
 |Code examples |`ark_search_examples` |Searches official code examples in multiple languages (Python, Go, Java, Shell, and others) with hybrid retrieval. Key parameters: `query` (required), `top_k` (1\-20, default 5), and `output_format` (`text` or `json`). |
@@ -118,6 +118,14 @@ After you connect the server, describe the task in natural language. The AI assi
 Example prompt: "The `chat/completions` API returns 401. Search the ModelArk documentation for possible causes."
 
 Assistant behavior: searches the documentation for the error code \> reads the matching documents \> returns possible causes and remediation steps.
+
+### Find an API endpoint
+
+Example prompt: "Find the ModelArk API endpoints for audio generation."
+
+Assistant behavior: calls `ark_list_apis(query="audio generation")` for semantic search \> selects the target endpoint from the returned `METHOD PATH — summary` lines and `score` values \> calls `ark_get_spec(service="audio-generation", method="POST")` to retrieve the parameter specification.
+
+The endpoint, ranking, and summary in this example are illustrative; actual results vary by site and index.
 
 ### Generate API code
 
@@ -151,13 +159,15 @@ This example shows how the assistant can trace a model from documentation search
 
    * `https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api`
 
-3. `ark_get_spec(service="audio-generation")` or `ark_get_spec(api_path="/api/v3/contents/generations")` returns the OpenAPI specification for `POST /api/v3/contents/generations`.
+3. `ark_list_apis(query="audio generation", top_k=3)` returns candidate endpoints with `METHOD PATH — summary` lines and `score` values.
 
-4. `ark_get_model("dola-seed-audio-1-5-261128")` returns the model summary.
+4. `ark_get_spec(service="audio-generation")` or `ark_get_spec(api_path="/api/v3/contents/generations")` returns the OpenAPI specification for `POST /api/v3/contents/generations`.
 
-5. `ark_get_skill("seed-audio-1-5-pe")` returns the prompt\-optimization Skill package and installation instructions.
+5. `ark_get_model("dola-seed-audio-1-5-261128")` returns the model summary.
 
-6. `ark_search_examples("audio dubbing video")` returns the official cURL example `bash/audio-gen-generate-seed-audio-dubbing-video-curl.sh`, which you can adapt to other languages.
+6. `ark_get_skill("seed-audio-1-5-pe")` returns the prompt\-optimization Skill package and installation instructions.
+
+7. `ark_search_examples("audio dubbing video")` returns the official cURL example `bash/audio-gen-generate-seed-audio-dubbing-video-curl.sh`, which you can adapt to other languages.
 
 ## Usage limits
 
@@ -165,7 +175,7 @@ This example shows how the assistant can trace a model from documentation search
 
 * **No authentication**: All tools are publicly available and do not require an API key.
 
-* **Context budget**: `ark_get_spec` requires `service` or `api_path`, and `ark_fetch_doc` supports chunked reads. A single call therefore does not return an oversized payload that consumes the LLM context.
+* **Context budget**: `ark_list_apis` returns a concise `METHOD PATH — summary` output by default and limits the number of results with `top_k`. `ark_get_spec` should always include a `service` or `api_path` filter; otherwise it returns the full specification (several MB). `ark_fetch_doc` supports chunked reads. A single call therefore does not return an oversized payload that consumes the LLM context.
 
 * **Data freshness**: Documentation and model metadata are synchronized with ModelArk releases. If the client cache is stale, restart the MCP session to refresh it.
 
@@ -182,6 +192,33 @@ For Agent Skill and system prompt developers
 * **Authentication**: No API key
 
 * **Data freshness**: Real time, synchronized with ModelArk releases
+
+### API tool parameters
+
+|Tool |Parameter |Description |
+|---|---|---|
+|`ark_list_apis` |`query` |Natural\-language semantic search; results include `score` (maximum 1.0). |
+|`ark_list_apis` |`service` |Filters by service, for example `audio-generation`. |
+|`ark_list_apis` |`method` |Filters by HTTP method, for example `POST`. |
+|`ark_list_apis` |`top_k` |Number of results. Defaults to 10; maximum 50; applies only to query mode. |
+|`ark_list_apis` |`output_format` |Output format: `text` or `json`. JSON results include `path`, `method`, `summary`, `score`, and `match`. |
+|`ark_list_apis` |`detail` |Detail level: `summary`, `paths`, or `full`. |
+|`ark_get_spec` |`api_path` |Full API path, for example `/api/v3/contents/generations`. |
+|`ark_get_spec` |`service` |Service name, for example `audio-generation`. |
+|`ark_get_spec` |`method` |Filters by HTTP method, for example `POST`. |
+
+Call examples:
+
+```text
+ark_list_apis(query="audio generation")
+ark_list_apis(query="audio generation", top_k=3, output_format="json")
+ark_get_spec(service="audio-generation", method="POST")
+ark_get_spec(api_path="/api/v3/contents/generations", method="POST")
+```
+
+In text mode, `ark_list_apis` returns `No API endpoints found.` when no endpoints match the filters, or `No matching API endpoints found for query: <query>` when a semantic query returns no matches.
+
+When you filter by `service`, `api_path`, or `method`, the returned specification slice still includes `servers` and `securitySchemes`, but it does not guarantee path\-item\-level `parameters`.
 
 ### System prompt template
 
@@ -203,6 +240,10 @@ You are connected to the ark-docs-mcp toolset. Follow these rules:
 
 4. When ark_fetch_doc reports that more chunks are available, keep fetching
    with chunk_start += chunk_count until the document is complete.
+
+5. To find ModelArk APIs, first call ark_list_apis(query="...") for semantic
+   search, then call ark_get_spec to retrieve the parameters. Do not guess
+   endpoints from memory.
 ```
 
 Adapt the template to your own requirements.

@@ -27,9 +27,14 @@ The three APIs differ in parameter names, hierarchy, and default response polici
 
 Supported models:
 
-* Dola models: seed\-2\-0\-pro\-260328
-
-* Open\-source models: deepseek\-v4\-pro\-260425, deepseek\-v4\-flash\-ga\-260731, deepseek\-v4\-1\-flash\-261017, deepseek\-v4\-1\-flash\-260910, glm\-5\-2\-260617
+|Model category |Model ID |
+|---|---|
+|Dola models |`seed-2-0-pro-260328` |
+|Open\-source models |`deepseek-v4-pro-260425` |
+||`deepseek-v4-flash-ga-260731` |
+||`deepseek-v4-1-flash-261017` |
+||`deepseek-v4-1-flash-260910` |
+||`glm-5-2-260617` |
 
 |Dimension |[Chat API](chat-api.md) |[Responses API](create-model-responses-api.md) |[Messages API](messages-api.md) |
 |---|---|---|---|
@@ -39,7 +44,10 @@ Supported models:
 
 Supported models:
 
-* Seed models: dola\-seed\-2\-1\-turbo\-260628, seed\-2\-0\-lite\-260428
+|Model category |Model ID |
+|---|---|
+|Seed models |`dola-seed-2-1-turbo-260628` |
+||`seed-2-0-lite-260428` |
 
 > **Note**
 

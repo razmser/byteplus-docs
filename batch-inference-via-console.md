@@ -224,9 +224,9 @@ Batch inference is billed by token, which means you only need to pay for the amo
 
 * [Batch inference (via API)](batch-inference-via-console.md): Tutorial on implementing batch inference through APIs.
 
-* [CreateBatchInferenceJob](create-batch-inference-job-api.md): Use API to create batch inference tasks.
+* [Create a batch inference task](create-batch-inference-job-api.md): Use API to create batch inference tasks.
 
-* [ListBatchInferenceJobs](list-batch-inference-jobs-api.md): View batch inference tasks and task status.
+* [List batch inference tasks](list-batch-inference-jobs-api.md): View batch inference tasks and task status.
 
 # FAQs
 

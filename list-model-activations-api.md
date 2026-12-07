@@ -36,7 +36,7 @@ Filters by the domain of the foundation model.
 
 `Filter.FoundationModelNames`
 
-Filters by foundation model name. You can specify a model name used by [ActivateModels - Batch activation of foundation models](activate-models-api.md).
+Filters by foundation model name. You can specify a model name used by [Activate foundation models in batches](activate-models-api.md).
 
 **IncludeDeprecatedModels** `boolean`  |  Whether to include retired models
 
@@ -138,7 +138,7 @@ The display name of the model.
 
 `Items.FoundationModelName`
 
-The foundation model name, which can be used by [ActivateModels - Batch activation of foundation models](activate-models-api.md).
+The foundation model name, which can be used by [Activate foundation models in batches](activate-models-api.md).
 
 **FreeResourcePackItems** `object[]`  |  Free resource pack list
 

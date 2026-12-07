@@ -2,7 +2,7 @@
 
 `POST https://ark.ap-southeast-1.byteplusapi.com/? Action=RegeneratePersonalApiKey&Version=2024-01-01`
 
-Rotate the API key for the personal `AgentPlan` package. After rotation, the original API key becomes invalid immediately, and requests that use the old key will fail authentication. After rotation succeeds, obtain the new API key through the console or by calling the [GetApiKey](get-api-key-api.md) API. For security reasons, this API does not return the new key in the response body. Use this for emergency rotation after a key leak or for regular security rotation.
+Rotate the API key for the personal `AgentPlan` package. After rotation, the original API key becomes invalid immediately, and requests that use the old key will fail authentication. After rotation succeeds, obtain the new API key through the console or by calling the [Get a temporary API key](get-api-key-api.md) API. For security reasons, this API does not return the new key in the response body. Use this for emergency rotation after a key leak or for regular security rotation.
 
 > **Note**
 

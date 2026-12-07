@@ -37,10 +37,6 @@ Values marked with "default" in the table indicate the default values of this mo
 
 |Model ID |`thinking` |`reasoning_effort` |`service_tier` |
 |---|---|---|---|
-|`doubao-seed-evolving` (not available for BytePlus currently) |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default) |
-|`doubao-seed-2-1-pro-260915` (not available for BytePlus currently) |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default) |
-|`doubao-seed-2-1-lite-260915` (not available for BytePlus currently) |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default) |
-|`doubao-seed-2-1-pro-260628` (not available for BytePlus currently) |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default) |
 |`dola-seed-2-1-turbo-260628` |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default), fast |
 |`seed-2-0-lite-260428` |enabled (default), disabled |low, medium (default), high, minimal |auto, default (default), fast |
 |`deepseek-v4-pro-ga-260813` |enabled (default), disabled |none, low, high (default), max, minimal |auto, default (default) |

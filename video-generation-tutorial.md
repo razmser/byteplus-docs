@@ -252,7 +252,7 @@ Use the ID returned from the video generation task to query the detailed task st
 ```Bash
 # Replace <TASK_ID> with the ID acquired from "Create Video Generation Task".
 
-curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/<TASK_ID> \
+curl "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/<TASK_ID>" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
@@ -1311,7 +1311,7 @@ Cancel queued video generation tasks, or delete video generation task records.
 ```Bash
 # Replace <TASK_ID> with the ID acquired from "Create Video Generation Task".
 
-curl -X DELETE https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/<TASK_ID> \
+curl -X DELETE "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/<TASK_ID>" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```

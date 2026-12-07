@@ -144,7 +144,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Prefill-based response](continuation-mode.md)
 - [BytePlus Copyright and Portrait Feature Usage Rules](copyright_and_portrait_feature_usage_rules.md)
 - [Create agent](create-agent-api.md)
-- [CreateArkOfficialResultQuery - Create a ModelArk artifact verification query](create-ark-official-result-query-api.md)
+- [Create an official ModelArk model output verification query](create-ark-official-result-query-api.md)
 - [CreateBatchInferenceJob](create-batch-inference-job-api.md)
 - [Create credential](create-credential-api.md)
 - [Create deployment](create-deployment-api.md)
