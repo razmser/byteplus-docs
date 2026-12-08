@@ -1,6 +1,6 @@
 # Seedance-1.0-pro&pro-fast prompt guide
 
-This article introduces prompt tips for text\-to\-video and image\-to\-video functions of Seedance\-1.0\-pro and ByteDance\-Seedance\-1.0\-pro\-fast. It helps you quickly get started with video creation and turn ideas into video content.
+This article introduces prompt tips for text\-to\-video and image\-to\-video functions of Seedance\-1.0\-pro and Seedance\-1.0\-pro\-fast. It helps you quickly get started with video creation and turn ideas into video content.
 
 ## Model introduction
 
@@ -8,7 +8,7 @@ This article introduces prompt tips for text\-to\-video and image\-to\-video fun
 
 * **Seedance\-1.0\-pro**, as the large\-parameter version of this model series, has unique multi\-shot narrative capability and performs excellently in all dimensions. It has made breakthroughs in semantic understanding and instruction following capabilities, capable of generating 1080P high\-definition videos with smooth movement, rich details, diverse styles, and cinematic aesthetics.
 
-* **ByteDance\-Seedance\-1.0\-pro\-fast** is a full\-scale model that delivers top performance at a low cost, achieving an excellent balance between video production quality, speed, and cost. Based on the core advantages of the Seedance\-1.0\-pro model, the generation speed is up to 3 times faster than that of Seedance\-1.0\-pro, and the price is highly competitive, bringing creators an experience optimized for efficiency and cost.
+* **Seedance\-1.0\-pro\-fast** is a full\-scale model that delivers top performance at a low cost, achieving an excellent balance between video production quality, speed, and cost. Based on the core advantages of the Seedance\-1.0\-pro model, the generation speed is up to 3 times faster than that of Seedance\-1.0\-pro, and the price is highly competitive, bringing creators an experience optimized for efficiency and cost.
 
 ## Prompt parameters
 

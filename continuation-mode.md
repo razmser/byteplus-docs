@@ -1,50 +1,269 @@
 # Prefill-based response
 
-When calling a model, if you want to control and guide the model output, you can use prefill\-based response: prefill part of the content for the `assistant` role, and the model will continue generating based on that content to achieve output control. You can apply this output control mechanism to the following scenarios: forcing output in specific formats such as JSON/XML, bypassing the model's maximum output limit to generate very long content, and ensuring that the large model maintains role consistency in role\-playing scenarios.
+Prefill\-based response (assistant prefill) lets the model continue generating after the prefilled content, making it suitable for JSON guidance, long segmented content, and role\-playing. The API returns only the newly generated response chunk, and the client is responsible for validating it and appending it to the prefilled content. This topic uses minimal code samples of cURL, Python, Go, and Java, describes the configuration differences and result validation for the Chat, Responses, and Messages APIs, identifies the model applicability scope of the Messages API, and finally provides three typical scenarios: JSON, very long output, and role\-playing.
 
-## Models and APIs
+## Quick start
 
-Supported models are as follows:
+> **Tip**
 
-* Text generation models without deep reasoning capability: You can find specific models in the [Text and code generation](model-list.md#text-and-code) section.
+> If you're new to ModelArk, see [Quick start](quick-start.md) to get up and running quickly.
 
-* Some models with deep reasoning capability:
+The following examples in four languages all use the Chat API: They send a calculation question, then set the last message to `assistant` and set the prefilled content to an equals sign. The model continues generating after the equals sign. For how to use other APIs, see [supported models and APIs](https://docs.byteplus.com/en/docs/178/121405#supported-models).
 
-   * dola\-seed\-2\-1\-turbo\-260628
+|Call method |Last message |Response example |Description |
+|---|---|---|---|
+|Standard Chat call |`user` message: "Calculate: 1 + 1" |Expected response: The complete answer "1 + 1 equals 2." |The model generates the complete response on its own, and the client does not need to add the beginning of the answer back. |
+|Chat assistant prefill |`assistant` prefill `=` |Expected response chunk: `2`. The client appends it as `=2`. |The API returns only the newly generated chunk after the equals sign. It does not automatically include the prefilled content. |
 
-   * seed\-2\-0\-lite\-260428
+**cURL**
 
-   * seed\-2\-0\-mini\-260428
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d $'{
+    "messages": [
+        {
+            "content": "You are a calculator. Please calculate: 1 + 1",
+            "role": "user"
+        },
+        {
+            "content": "=",
+            "role": "assistant"
+        }
+    ],
+    "model": "dola-seed-2-1-turbo-260628"
+}'
+```
 
-   * seed\-2\-0\-pro\-260328
+**Python**
 
-   * seed\-2\-0\-code\-preview\-260328
+```Python
+import os
 
-   * glm\-5\-3\-flash\-260828
+from arkruntime import Ark
 
-   * deepseek\-v4\-1\-flash\-261017
+client = Ark(
+    api_key=os.environ.get("ARK_API_KEY"),
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+)
 
-   * deepseek\-v4\-1\-flash\-260910
+if __name__ == "__main__":
+    resp = client.chat.completions.create(
+        model="dola-seed-2-1-turbo-260628",
+        messages=[{"content":"You are a calculator. Please calculate: 1 + 1","role":"user"},{"content":"=","role":"assistant"}],
+    )
+    print(resp.choices[0].message.content)
+```
 
-   * deepseek\-v4\-1\-flash\-economy\-261017
+**Go**
 
-> **Note**
+```Go
+package main
 
-> Other deep reasoning models cannot use prefill\-based response. That is, when a request message ends with a message in the assistant role, the **thinking** parameter becomes invalid, and the model keeps its default behavior for whether to use deep reasoning.
+import (
+    "context"
+    "fmt"
+    "os"
 
-API support:
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
+)
 
-* [Chat API](chat-api.md)
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+    req := &chat.ChatCompletionRequest{
+        Model: "dola-seed-2-1-turbo-260628",
+        Messages: []chat.ChatCompletionRequestMessage{
+            userMessage("You are a calculator. Please calculate: 1 + 1"),
+            assistantMessage("="),
+        },
+    }
+    fmt.Println("----- standard request -----")
+    resp, err := client.CreateChatCompletion(ctx, req)
+    if err != nil {
+        fmt.Printf("standard chat error: %v\n", err)
+        return
+    }
+    fmt.Println(resp.Choices[0].Message.Content)
+}
 
-* [Responses API](create-model-responses-api.md)
+func userMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestUserMessage{
+                Role:    chat.ChatCompletionRequestUserMessageRoleUser,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
 
-## Core configuration
+func assistantMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestAssistantMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestAssistantMessage{
+                Role: chat.ChatCompletionRequestAssistantMessageRoleAssistant,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
+```
 
-### Method 1
+**Java**
 
-**Supported models**: Models other than `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, and `deepseek-v4-1-flash-economy-261017`.
+```Java
+package com.volcengine.sample;
 
-Set the **role** of the last message in the message list to `assistant`. The model will follow the existing format and content of the `assistant` message to continue generating.
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.volcengine.ark.runtime.models.chat.*;
+import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import okhttp3.ConnectionPool;
+import okhttp3.Dispatcher;
+
+/* Maven dependency for pom.xml:
+<dependency>
+  <groupId>com.volcengine</groupId>
+  <artifactId>ark-runtime</artifactId>
+  <version>0.9.0</version>
+</dependency>
+*/
+
+public class Sample {
+
+    static String apiKey = System.getenv("ARK_API_KEY");
+
+    static ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
+    static Dispatcher dispatcher = new Dispatcher();
+    static ArkService service =
+            ArkService.builder()
+                    .dispatcher(dispatcher)
+                    .connectionPool(connectionPool)
+                    .apiKey(apiKey)
+                    .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                    .build();
+
+    public static void main(String[] args) throws JsonProcessingException {
+
+        List<ChatCompletionRequestMessage> messagesForReqList = new ArrayList<>();
+
+        ChatCompletionRequestMessage elementForMessagesForReqList0 =
+                ChatCompletionRequestUserMessage.builder()
+                        .role(ChatCompletionRequestMessageType.USER)
+.content(ChatCompletionMessageContent.ofString("You are a calculator. Please calculate: 1 + 1"))
+                        .build();
+
+        ChatCompletionRequestMessage elementForMessagesForReqList1 =
+                ChatCompletionRequestAssistantMessage.builder().role(ChatCompletionRequestMessageType.ASSISTANT).content(ChatCompletionMessageContent.ofString("=")).build();
+
+        messagesForReqList.add(elementForMessagesForReqList0);
+        messagesForReqList.add(elementForMessagesForReqList1);
+
+        ChatCompletionRequest req =
+                ChatCompletionRequest.builder()
+                        .model("dola-seed-2-1-turbo-260628")
+                        .messages(messagesForReqList)
+                        .build();
+
+        service.createChatCompletion(req)
+                .getChoices()
+                .forEach(choice -> System.out.println(choice.getMessage().getContent()));
+        // shutdown service after all requests is finished
+        service.shutdownExecutor();
+    }
+}
+```
+
+After the call is complete, validate the result based on the signals in [Check the response and stop conditions](https://docs.byteplus.com/en/docs/178/121405#observability). If the request fails, first check the supported model scope and message order. If the format does not meet your requirements, adjust the prefilled content or use structured output capabilities instead. Do not retry indefinitely.
+
+## Supported models and APIs
+
+The Chat, Responses, and Messages APIs all continue generation by using the last `assistant` message as the beginning. Whether assistant prefill takes effect in Messages API depends on the model:
+
+* **Chat API**: Prefill directly. Some models also require `prefix=true`; `prefix` must be specified in the last assistant message object.
+
+* **Responses API**: You must explicitly set `partial=true`.
+
+* **Messages API**: No additional switch is required. Dola models and Kimi\-K3.1\-Pro support prefill\-based response. The DeepSeek\-V4.1\-Flash series and GLM\-5.3\-Flash ignore the prefill and return a complete answer. Do not rely on this behavior for unverified models.
+
+For the entry points and complete parameters of each API, see [Chat API](chat-api.md), [Responses API](create-model-responses-api.md), and [Messages API](messages-api.md). The following table lists the configuration for the three APIs by model.
+
+|Models |Chat API |Responses API |Messages API |
+|---|---|---|---|
+|Text models that do not support deep reasoning |Direct prefill |Direct prefill + `partial=true` |Depends on the model |
+|`dola-seed-2-1-turbo-260628` |Direct prefill |Direct prefill + `partial=true` |Direct prefill |
+|`seed-2-0-lite-260428` |Direct prefill |Direct prefill + `partial=true` |Direct prefill |
+|`seed-2-0-mini-260428` |Direct prefill |Direct prefill + `partial=true` |Direct prefill |
+|`seed-2-0-pro-260328` |Direct prefill |Direct prefill + `partial=true` |Direct prefill |
+|`glm-5-3-flash-260828` |Direct prefill |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-261017` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-260910` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-economy-261017` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+
+For other deep reasoning models not listed in the table, if the request ends with only an assistant message, the `thinking` setting becomes ineffective and the model keeps its default reasoning behavior.
+
+For all commercially available models, see [model catalog](model-list.md#text-and-code).
+
+## Check the response and stop conditions
+
+A successful request does not mean the result meets expectations. You need to check the returned fragment, format, and stop conditions separately.
+
+### How to evaluate the result
+
+|Check item |What to check |Expected |Exception or handling method |
+|---|---|---|---|
+|Chat: whether the returned chunk is complete |Compare `messages[-1].content` with `choices[0].message.content`. |The response contains the new chunk after the prefill and does not include the prefill prefix. Concatenate the two when you need the complete text. |If the content is incorrect, adjust the prefill or use a stricter capability. |
+|Responses: whether the returned chunk is complete |`output_text` in the `content` of `type=message` in `output` |The response contains the new chunk after the prefill. Concatenate it with the prefilled content to form the complete text. |If the content is incorrect, adjust the prefill or use structured output. If `partial=true` is not set, continuation is not performed. |
+|Messages: whether continuation is supported |Whether the returned `content[]` continues after the prefill |Dola and Kimi return new chunks. DeepSeek\-V4.1\-Flash and GLM return complete answers. |If a complete answer is returned, the prefill was ignored. Use the Chat API or Responses API instead. |
+|Whether JSON can be parsed |Parsing result from the JSON parser or `json_repair` |The concatenated result is valid JSON. |If parsing fails, apply limited repair. If it still fails, use structured output instead. |
+|Whether to stop overly long output |The `finish_reason`, `usage`, concatenated text, and loop count for each round |Continue when `finish_reason="length"`. Stop when the completion condition, token/length budget, or maximum number of rounds is reached. |Save the existing result. If it is not complete, adjust the limits and do not loop indefinitely. |
+
+A 200 response does not mean the result meets your requirements. Returning text also does not mean it is valid JSON. Continuation does not have a separate usage parameter.
+
+## How it works
+
+Continuation is performed jointly by the client and the model service. The following three\-stage sequence describes only the request, response, and client\-side processing. It does not cover server\-side sampling details.
+
+The following diagram shows the order of requests, responses, and concatenation between the client and the ModelArk model service.
+
+![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/continuation-mode-sequence-v1.svg)
+
+1. **The client prepares the request**
+
+   The client combines the user message, assistant prefilled content, and current model, and makes the last message `assistant`. The Chat API uses `messages`. For models that require `prefix=true`, add this parameter. The Responses API uses `input` and sets `partial=true`. The Messages API uses `messages` and does not require an additional switch. Whether it takes effect depends on the model. After the request body passes local validation, it is sent. Each request uses its own message array.
+
+2. **The model service generates a continuation chunk**
+
+   The model service reads the complete conversation and the trailing prefilled content, and generates the new chunk after the prefill. This stage ends with either a normal response or an error response. For response semantics, see [Check return results and stop conditions](https://docs.byteplus.com/en/docs/178/121405#observability).
+
+3. **The client validates and concatenates**
+
+   The client enters the validation and concatenation stage. For specific response checks and handling actions, see [Check return results and stop conditions](https://docs.byteplus.com/en/docs/178/121405#observability). The process ends when a business condition is met, the limited retry cap is reached, or an alternative path is used.
+
+## Usage notes and limits
+
+This section summarizes continuation\-related parameter combinations, configuration effects, and failure consequences. For complete parameter types, required rules, and general constraints, see [Chat API](chat-api.md), [Responses API](create-model-responses-api.md), and [Messages API](messages-api.md).
+
+### Parameter configuration and effects
+
+|Parameter/combination |Configuration method |Configuration effect |Not applicable or limited |
+|---|---|---|---|
+|Chat: direct prefill |The parameter is in the request body. Set the last message to `assistant` and provide non\-empty `content`. |No additional parameters are required. The model treats `content` as the prefix for continued generation. |If the last message is not assistant, the request generates a complete response as a normal conversation. |
+|Chat: models that require `prefix=true` |Set `prefix=true` (boolean) in the last assistant message. |The default is `false`. After it is set to `true`, the message is treated as the prefix to continue from. The DeepSeek\-V4.1\-Flash series and Kimi\-K3.1\-Pro on ModelArk require this configuration. |This cannot replace `role=assistant` and non\-empty `content`. If it is omitted, do not assume that the model will still continue from the prefill. |
+|Responses: direct prefill |Set the last message in `input` to `assistant`, put the prefix content in `content`, and explicitly set `partial=true`. |When `partial=true`, the model continues after the prefilled content, and `output_text` in `output` is the new chunk. |If `partial` is not set, Dola models return `MissingParameter`, and models such as DeepSeek treat it as a normal historical message and do not continue. |
+|Messages: direct prefill |Set the last message to `assistant` and put the prefix content in `content`. `prefix` is not required. |Models that support continuation return new chunks in `content[]`, which must be concatenated with the prefilled `content`. |Whether it takes effect depends on the model: Dola and Kimi support it, while DeepSeek\-V4.1\-Flash and GLM do not. |
+|`content="{"` |Prefill a left curly brace. After receiving the returned chunk, concatenate it on the client and run JSON validation. |Guide the model to continue directly with the body of the JSON object, reducing leading explanatory text. |This cannot guarantee valid JSON. If you need a strict format, use [structured output](structured-output-beta.md). |
+
+The following Chat API Python example shows that `prefix=true`, `role`, and non\-empty `content` are in the same assistant message object:
 
 ```Python
 import os
@@ -73,85 +292,346 @@ completion = client.chat.completions.create(
 print(messages[-1]["content"] + completion.choices[0].message.content)
 ```
 
-### Method 2
+### Limits and unsupported items
 
-**Supported models**: `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910` and `deepseek-v4-1-flash-economy-261017`.
+* **Unsupported model**: For deep reasoning models outside the support table, when the request ends with an assistant message, the `thinking` parameter becomes invalid and the model keeps its default reasoning behavior. Use a model that supports continuation instead, and choose the configuration according to [Supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models).
 
-Set the **role** of the last message in the message list to `assistant`, and set the **prefix** parameter of the last message to `true`. The model will follow the existing format and content of the `assistant` message to continue generating.
+* **Unsupported value**: If only `prefix=true` is set, but the last message is not set to `assistant` or `content` is empty, the request does not meet the continuation configuration requirements. Set the last message to `assistant` and provide non\-empty `content` at the same time.
 
-```Python
-messages = [
-    {"role": "user", "content": "You are a calculator, please calculate: 1 + 1"},
-    {"role": "assistant", "content": "=", "prefix": True}
-]
+* **Unsupported combination**: Treating continuation as strict structured output, or generating overly long content in an unbounded loop, may make the format unstable or cause unexpected token usage. Validate the format, and set completion conditions and a maximum number of turns for multi\-turn tasks.
+
+* **Invalid parameter**: If `thinking` is set for a deep reasoning model outside the support table, this parameter becomes invalid and the model keeps its default reasoning behavior. Check the model scope first. Do not assume that a model supports continuation just because the request ends with an assistant message.
+
+* **Messages API model differences**: The Messages API does not require an additional switch, but whether assistant prefill takes effect depends on the model. The DeepSeek\-V4.1\-Flash series and GLM\-5.3\-Flash ignore the prefill and return complete answers. Do not rely on unverified models.
+
+* **Scenario boundary**: Continuation cannot guarantee strict syntax such as JSON/XML, and downstream parsing may fail. If you need a strict format, use structured output and keep client\-side validation.
+
+## Typical scenario
+
+### JSON format guidance
+
+After prefilling a left curly brace, concatenate the prefilled content with the returned chunk, and then perform JSON parsing and business parameter validation. If any validation fails, stop consuming the result. If parsing fails, you can use `json_repair` in a limited way. If the repaired result still does not pass, use structured output instead.
+
+**cURL**
+
+```Bash
+PREFILL_PREFIX="{"
+
+# Requires jq to read the response and validate the assembled JSON.
+response=$(curl -sS https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "user",
+            "content": "Use JSON to describe the name and function of the Dola model."
+        },
+        {
+            "role": "assistant",
+            "content": "{"
+        }
+    ]
+}')
+
+json_string="\\${PREFILL_PREFIX}$(printf '%s' "$response" | jq -r '.choices[0].message.content // ""')"
+
+# The prefill is only a soft guide. Validate the assembled JSON before use.
+# On parse failure, apply a bounded repair or switch to structured output mode.
+if ! printf '%s' "$json_string" | jq .; then
+  echo "invalid JSON: $json_string" >&2
+  exit 1
+fi
 ```
 
-## Mode comparison
+**Python**
 
-|Normal mode |Prefill\-based response |
-|---|---|
-|Request example<br><br>```Python```<br>```import os```<br>```# Install SDK:  pip install arkruntime```<br>```from arkruntime import Ark```<br>``````<br>```client = Ark(```<br>```    # The base URL for model invocation```<br>```    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",```<br>```    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey```<br>```    api_key=os.getenv('ARK_API_KEY'),```<br>```)```<br>``````<br>```completion = client.chat.completions.create(```<br>```    # Replace with Model ID```<br>```    model = "dola-seed-2-1-turbo-260628",```<br>```    messages=[```<br>```        {"role": "user", "content": "You are a calculator, please calculate: 1 + 1 "},```<br>```    ]```<br>```)```<br>```print(completion.choices[0].message.content)```<br> |Request example<br><br>```Python```<br>```import os```<br>```# Install SDK:  pip install arkruntime```<br>```from arkruntime import Ark```<br>``````<br>```client = Ark(```<br>```    # The base URL for model invocation```<br>```    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",```<br>```    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey```<br>```    api_key=os.getenv('ARK_API_KEY'),```<br>```)```<br>``````<br>```completion = client.chat.completions.create(```<br>```    # Replace with Model ID```<br>```    model = "dola-seed-2-1-turbo-260628",```<br>```    messages=[```<br>```        {"role": "user", "content": "You are a calculator, please calculate: 1 + 1"},```<br>```        # Pass additional information for the model to continue generating based on it```<br>```        {"role": "assistant", "content": "="}```<br>```    ]```<br>```)```<br>```print(completion.choices[0].message.content)```<br> |
-|Response example<br><br>```Shell```<br>```1+1 equals 2.```<br><br><br>The output will be a complete natural language response generated by the model based on the question. |Response example<br><br>```Shell```<br>```2```<br><br><br>The model continues generating based on the information "=", while keeping the corresponding format and writing style. |
+```Python
+import json
 
-Next, the following examples describe several typical use cases.
+# Install json-repair: pip install json-repair
+import json_repair
+import os
+# Install SDK: python -m pip install --upgrade arkruntime
+from arkruntime import Ark
 
-## Scenario: Improve output format
+PREFILL_PREFIX = "{"
+client = Ark(
+    # The base URL for model invocation
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
+    api_key=os.getenv('ARK_API_KEY'),
+)
+completion = client.chat.completions.create(
+    # Replace with Model ID
+    model="dola-seed-2-1-turbo-260628",
+    messages=[
+        {"role": "user", "content": "Use JSON to describe the name and function of the Dola model"},
+        {"role": "assistant", "content": PREFILL_PREFIX},
+    ]
+)
+# Reconstruct the complete candidate JSON before parsing it.
+json_string = PREFILL_PREFIX + completion.choices[0].message.content
+try:
+    obj = json.loads(json_string)
+except json.JSONDecodeError:
+    # Use bounded repair for low-risk data; validate business fields afterwards.
+    obj = json_repair.loads(json_string)
 
-The model may output content based on its own understanding, making the result impossible for other programs to parse directly. You can prefill the `{` symbol to guide the model to skip some contextual replies and directly output a JSON object. This makes the answer more concise and well\-structured, and easier for other programs to parse.
+print(obj)
+```
 
-|Normal mode |Prefill\-based response |
-|---|---|
-|Request example<br><br>```Python```<br>```import os```<br>```# Install SDK:  pip install arkruntime```<br>```from arkruntime import Ark```<br>``````<br>```client = Ark(```<br>```    # The base URL for model invocation```<br>```    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",```<br>```    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey```<br>```    api_key=os.getenv('ARK_API_KEY'),```<br>```)```<br>``````<br>```completion = client.chat.completions.create(```<br>```    # Replace with Model ID```<br>```    model = "dola-seed-2-1-turbo-260628",```<br>```    messages=[```<br>```        {"role": "user", "content": "Use JSON to describe the name and function of the Dola model"}```<br>```    ]```<br>```)```<br>```print(completion.choices[0].message.content)```<br> |Request example<br><br>```Python```<br>```import os```<br>```# Install SDK:  pip install arkruntime```<br>```from arkruntime import Ark```<br>``````<br>```client = Ark(```<br>```    # The base URL for model invocation```<br>```    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",```<br>```    # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey```<br>```    api_key=os.getenv('ARK_API_KEY'),```<br>```)```<br>``````<br>```completion = client.chat.completions.create(```<br>```    # Replace with Model ID```<br>```    model = "dola-seed-2-1-turbo-260628",```<br>```    messages=[```<br>```        {"role": "user", "content": "Use JSON to describe the name and function of the Dola model"},```<br>```        # Pass in an additional message containing "{" for the model to continue generating based on it```<br>```        {"role": "assistant", "content": "{"},```<br>```    ]```<br>```)```<br>```print(completion.choices[0].message.content)```<br> |
-|Response example<br><br>Returns some explanatory text which cannot be directly parsed as JSON.<br><br>```Shell```<br>```Here's a JSON description of the Dola model, including its name and function:```<br>``````<br>``````<br>```{```<br>```  "model": {```<br>```    "name": "Dola",```<br>```    "alternative_names": ["dola"],```<br>```    "type": "large_language_model",```<br>```    "developer": "ByteDance",```<br>```    "primary_function": {```<br>```      "description": "Dola is an AI assistant designed to understand and generate human-like text responses",```<br>```      "capabilities": [```<br>```        "natural language understanding",```<br>```        "text generation",```<br>```        "question answering",```<br>```        "translation between languages",```<br>```        "text summarization",```<br>```        "creative writing",```<br>```        "code generation and explanation",```<br>```        "general knowledge provision"```<br>```      ]```<br>```    },```<br>```    "languages_supported": ["Chinese", "English"],```<br>```    "access_method": "API and web/mobile interfaces",```<br>```    "version": "1.0",```<br>```    "release_date": "2023"```<br>```  }```<br>```}```<br>``````<br>```Note: Some details about Dola might not be publicly available, as it's a relatively new model from ByteDance. The information here represents common capabilities of similar large language models.```<br> |Response example<br><br>It is combined with the preceding `assistant` message and returned as JSON.<br><br>```Shell```<br>```"model_name": "Dola",```<br>```  "functions": [```<br>```    {```<br>```      "name": "text_generation",```<br>```      "description": "Generates human-like text based on input prompts, supporting creative writing, summarization, and more."```<br>```    },```<br>```    {```<br>```      "name": "language_translation",```<br>```      "description": "Translates text between multiple languages with high accuracy and contextual understanding."```<br>```    },```<br>```    {```<br>```      "name": "sentiment_analysis",```<br>```      "description": "Analyzes the sentiment of input text, determining whether it is positive, negative, or neutral."```<br>```    },```<br>```    {```<br>```      "name": "question_answering",```<br>```      "description": "Provides accurate answers to questions based on the input context or general knowledge."```<br>```    },```<br>```    {```<br>```      "name": "code_generation",```<br>```      "description": "Generates code snippets in various programming languages based on natural language descriptions."```<br>```    },```<br>```    {```<br>```      "name": "conversational_ai",```<br>```      "description": "Engages in natural, context-aware conversations with users, simulating human-like interactions."```<br>```    }```<br>```  ]```<br>```}```<br> |
+**Go**
 
-### Notes
+```Go
+package main
 
-* ModelArk already provides structured output capability, allowing the model to output JSON content that strictly meets format requirements. For more information, see [Structured output (beta)](structured-output-beta.md).
+import (
+    "context"
+    "encoding/json"
+    "fmt"
+    "os"
 
-* Because the model has a certain level of randomness, there is no 100% guarantee that the response will be a standard JSON object. We recommend that you validate the model's response. The following example uses the [json_repair](https://github.com/mangiucugna/json_repair) library to check whether the returned result is a valid JSON object.
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
+)
 
-   ```Python
-   import json
-   
-   # Install json-repair: pip install json-repair
-   import json_repair
-   import os
-   # Install SDK: python -m pip install --upgrade arkruntime
-   from arkruntime import Ark
-   
-   PREFILL_PREFIX = "{"
-   client = Ark(
-       # The base URL for model invocation
-       base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
-       # Get API Key: https://ai.byteplus.com/ark/region:ap-southeast-1/apikey
-       api_key=os.getenv('ARK_API_KEY'),
-   )
-   completion = client.chat.completions.create(
-       # Replace with Model ID
-       model="dola-seed-2-1-turbo-260628",
-       messages=[
-           {"role": "user", "content": "Use JSON to describe the name and function of the Dola model"},
-           {"role": "assistant", "content": PREFILL_PREFIX},
-       ]
-   )
-   # Reconstruct the complete candidate JSON before parsing it.
-   json_string = PREFILL_PREFIX + completion.choices[0].message.content
-   try:
-       obj = json.loads(json_string)
-   except json.JSONDecodeError:
-       # Use bounded repair for low-risk data; validate business fields afterwards.
-       obj = json_repair.loads(json_string)
-   
-   print(obj)
-   ```
+const prefillPrefix = "{"
 
-## Scenario: output content that exceeds the model output limit
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+    req := &chat.ChatCompletionRequest{
+        Model: "dola-seed-2-1-turbo-260628",
+        Messages: []chat.ChatCompletionRequestMessage{
+            userMessage("Use JSON to describe the name and function of the Dola model."),
+            assistantMessage(prefillPrefix),
+        },
+    }
+    resp, err := client.CreateChatCompletion(ctx, req)
+    if err != nil {
+        fmt.Printf("chat error: %v\n", err)
+        return
+    }
 
-Use prefill\-based response to let the LLM continue generating content based on the previous request, and concatenate the outputs from multiple rounds into an extra\-long output. This avoids being unable to get the complete content due to the **max_tokens** (maximum output length) limit.
+    // The prefill is only a soft guide; validate the assembled JSON before use.
+    jsonString := prefillPrefix + resp.Choices[0].Message.Content
+    var obj map[string]interface{}
+    if err := json.Unmarshal([]byte(jsonString), &obj); err != nil {
+        // Apply bounded repair for low-risk data, or switch to structured output
+        // mode (response_format) when the payload must always be valid JSON.
+        fmt.Printf("invalid JSON: %v\nraw content: %s\n", err, jsonString)
+        return
+    }
 
-> This method returns the model output to the model multiple times, which consumes more tokens.
+    pretty, err := json.MarshalIndent(obj, "", "  ")
+    if err != nil {
+        fmt.Printf("marshal error: %v\n", err)
+        return
+    }
+    fmt.Println(string(pretty))
+}
 
-> Add safeguards such as a loop count limit to prevent special cases such as infinite output loops, which can cause unexpected costs.
+func userMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestUserMessage{
+                Role:    chat.ChatCompletionRequestUserMessageRoleUser,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
+
+func assistantMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestAssistantMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestAssistantMessage{
+                Role:    chat.ChatCompletionRequestAssistantMessageRoleAssistant,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
+```
+
+**Java**
+
+```Java
+package com.volcengine.sample;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.volcengine.ark.runtime.models.chat.*;
+import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import okhttp3.ConnectionPool;
+import okhttp3.Dispatcher;
+
+/* Maven dependency for pom.xml:
+<dependency>
+  <groupId>com.volcengine</groupId>
+  <artifactId>ark-runtime</artifactId>
+  <version>0.9.0</version>
+</dependency>
+*/
+
+public class Sample {
+
+    static final String PREFILL_PREFIX = "{";
+
+    static String apiKey = System.getenv("ARK_API_KEY");
+
+    static ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
+    static Dispatcher dispatcher = new Dispatcher();
+    static ArkService service =
+            ArkService.builder()
+                    .dispatcher(dispatcher)
+                    .connectionPool(connectionPool)
+                    .apiKey(apiKey)
+                    .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                    .build();
+
+    public static void main(String[] args) {
+
+        List<ChatCompletionRequestMessage> messages = new ArrayList<>();
+
+        messages.add(
+                ChatCompletionRequestUserMessage.builder()
+                        .role(ChatCompletionRequestMessageType.USER)
+                        .content(ChatCompletionMessageContent.ofString("Use JSON to describe the name and function of the Dola model."))
+                        .build());
+
+        messages.add(
+                ChatCompletionRequestAssistantMessage.builder()
+                        .role(ChatCompletionRequestMessageType.ASSISTANT)
+                        .content(ChatCompletionMessageContent.ofString(PREFILL_PREFIX))
+                        .build());
+
+        ChatCompletionRequest req =
+                ChatCompletionRequest.builder()
+                        .model("dola-seed-2-1-turbo-260628")
+                        .messages(messages)
+                        .build();
+
+        String content = service.createChatCompletion(req)
+                .getChoices().get(0).getMessage().getContent();
+
+        // The prefill is only a soft guide. Validate the assembled JSON before use.
+        String jsonString = PREFILL_PREFIX + content;
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            JsonNode obj = mapper.readTree(jsonString);
+            System.out.println(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(obj));
+        } catch (JsonProcessingException e) {
+            // Apply bounded repair for low-risk data, or switch to structured output
+            // mode (response_format) when the payload must always be valid JSON.
+            System.out.println("invalid JSON: " + e.getMessage());
+            System.out.println("raw content: " + jsonString);
+        } finally {
+            // shutdown service after all requests is finished
+            service.shutdownExecutor();
+        }
+    }
+}
+```
+
+### Segmented continuation for long content
+
+The client saves and concatenates the output from each turn, includes the existing result in subsequent requests, and sets business completion conditions and the maximum number of loops. Losing existing text causes content breaks. Passing content back over multiple turns increases input and output token usage.
+
+**cURL**
+
+```Bash
+# Requires jq for request construction and response parsing.
+MODEL="dola-seed-2-1-turbo-260628"
+BASE_URL="https://ark.ap-southeast.bytepluses.com/api/v3"
+USER_CONTENT="Please translate the following text into English: <TEXT_TO_BE_TRANSLATED>"
+
+MAX_LOOPS=3
+MAX_TOTAL_TOKENS=100000
+MAX_TOTAL_CHARACTERS=200000
+
+is_business_complete() {
+  # Replace this placeholder with your own task-specific acceptance check.
+  return 1
+}
+
+loop_count=0
+total_tokens=0
+combined_text=""
+finish_reason=""
+
+while true; do
+  request_body=$(jq -n \
+    --arg model "$MODEL" \
+    --arg user "$USER_CONTENT" \
+    --arg prefill "$combined_text" \
+    '{
+      model: $model,
+      messages: (
+        if $prefill == ""
+        then [{role: "user", content: $user}]
+        else [{role: "user", content: $user}, {role: "assistant", content: $prefill}]
+        end
+      )
+    }')
+
+  response=$(curl -sS "$BASE_URL/chat/completions" \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $ARK_API_KEY" \
+    -d "$request_body")
+
+  error_message=$(printf '%s' "$response" | jq -r '.error.message // ""')
+  if [ -n "$error_message" ]; then
+    echo "chat error: $error_message" >&2
+    exit 1
+  fi
+
+  content=$(printf '%s' "$response" | jq -r '.choices[0].message.content // ""')
+  finish_reason=$(printf '%s' "$response" | jq -r '.choices[0].finish_reason // ""')
+  round_tokens=$(printf '%s' "$response" | jq -r '.usage.total_tokens // 0')
+  total_tokens=$((total_tokens + round_tokens))
+  combined_text="\\${combined_text}\\${content}"
+
+  if [ -z "$content" ]; then
+    echo "Warning: empty content returned; stopping." >&2
+    break
+  fi
+
+  # Continue only when the current response is truncated by the output length limit.
+  if [ "$finish_reason" != "length" ]; then
+    break
+  fi
+  if is_business_complete "$combined_text"; then
+    break
+  fi
+  if [ "$loop_count" -ge "$MAX_LOOPS" ] ||
+     [ "$total_tokens" -ge "$MAX_TOTAL_TOKENS" ] ||
+     [ "\\${#combined_text}" -ge "$MAX_TOTAL_CHARACTERS" ]; then
+    break
+  fi
+
+  # Reuse the non-empty accumulated text as the assistant prefill in the next round.
+  loop_count=$((loop_count + 1))
+done
+
+if [ "$finish_reason" = "length" ]; then
+  echo "Warning: a loop, token, or character budget was reached; returning partial content." >&2
+fi
+
+printf '%s\n' "$combined_text"
+```
+
+**Python**
 
 ```Python
 import os
@@ -218,9 +698,259 @@ if completion.choices[0].finish_reason == "length":
 print(combined_text)
 ```
 
-## Scenario: improve role\-playing consistency
+**Go**
 
-We usually use system messages to specify some information about a role, but as the number of conversation turns increases, the model may break out of the role constraints. With prefill\-based response, you can remind the model of the role it should play in the current output to ensure the conversation meets expectations.
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
+)
+
+const (
+    maxLoops           = 3
+    maxTotalTokens     = 100000
+    maxTotalCharacters = 200000
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+    prompt := "Please translate the following text into English: <TEXT_TO_BE_TRANSLATED>"
+
+    combinedText := ""
+    totalTokens := 0
+    loopCount := 0
+    var finishReason chat.FinishReason
+
+    for {
+        messages := []chat.ChatCompletionRequestMessage{userMessage(prompt)}
+        if combinedText != "" {
+            // Reuse the non-empty accumulated text as the assistant prefill for the next round.
+            messages = append(messages, assistantMessage(combinedText))
+        }
+
+        req := &chat.ChatCompletionRequest{
+            Model:    "dola-seed-2-1-turbo-260628",
+            Messages: messages,
+        }
+        resp, err := client.CreateChatCompletion(ctx, req)
+        if err != nil {
+            fmt.Printf("chat error: %v\n", err)
+            return
+        }
+        if len(resp.Choices) == 0 {
+            fmt.Println("chat error: empty choices")
+            return
+        }
+
+        choice := resp.Choices[0]
+        finishReason = choice.FinishReason
+        combinedText += choice.Message.Content
+        if usage, ok := resp.Usage.Get(); ok {
+            totalTokens += int(usage.TotalTokens)
+        }
+
+        if finishReason != chat.FinishReasonLength ||
+            isBusinessComplete(combinedText) ||
+            totalTokens >= maxTotalTokens ||
+            len(combinedText) >= maxTotalCharacters {
+            break
+        }
+        if loopCount >= maxLoops {
+            break
+        }
+        loopCount++
+    }
+
+    if finishReason == chat.FinishReasonLength {
+        fmt.Println("Warning: a loop, token, or character budget was reached; returning partial content.")
+    }
+    fmt.Println(combinedText)
+}
+
+// isBusinessComplete is a task-specific acceptance check. Replace the body
+// with your own validation; this sample relies on finish_reason and budgets.
+func isBusinessComplete(text string) bool {
+    return false
+}
+
+func userMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestUserMessage{
+                Role:    chat.ChatCompletionRequestUserMessageRoleUser,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
+
+func assistantMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestAssistantMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestAssistantMessage{
+                Role:    chat.ChatCompletionRequestAssistantMessageRoleAssistant,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
+```
+
+**Java**
+
+```Java
+package com.volcengine.sample;
+
+import com.volcengine.ark.runtime.models.chat.*;
+import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import okhttp3.ConnectionPool;
+import okhttp3.Dispatcher;
+
+/* Maven dependency for pom.xml:
+<dependency>
+  <groupId>com.volcengine</groupId>
+  <artifactId>ark-runtime</artifactId>
+  <version>0.9.0</version>
+</dependency>
+*/
+
+public class Sample {
+
+    static final int MAX_LOOPS = 3;
+    static final int MAX_TOTAL_TOKENS = 100_000;
+    static final int MAX_TOTAL_CHARACTERS = 200_000;
+
+    static String apiKey = System.getenv("ARK_API_KEY");
+
+    static ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
+    static Dispatcher dispatcher = new Dispatcher();
+    static ArkService service =
+            ArkService.builder()
+                    .dispatcher(dispatcher)
+                    .connectionPool(connectionPool)
+                    .apiKey(apiKey)
+                    .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                    .build();
+
+    public static void main(String[] args) {
+
+        String prompt = "Please translate the following text into English: <TEXT_TO_BE_TRANSLATED>";
+
+        StringBuilder combinedText = new StringBuilder();
+        int totalTokens = 0;
+        int loopCount = 0;
+        FinishReason finishReason = null;
+
+        while (true) {
+            List<ChatCompletionRequestMessage> messages = new ArrayList<>();
+            messages.add(
+                    ChatCompletionRequestUserMessage.builder()
+                            .role(ChatCompletionRequestMessageType.USER)
+                            .content(ChatCompletionMessageContent.ofString(prompt))
+                            .build());
+
+            if (combinedText.length() > 0) {
+                // Reuse the non-empty accumulated text as the assistant prefill for the next round.
+                messages.add(
+                        ChatCompletionRequestAssistantMessage.builder()
+                                .role(ChatCompletionRequestMessageType.ASSISTANT)
+                                .content(ChatCompletionMessageContent.ofString(combinedText.toString()))
+                                .build());
+            }
+
+            ChatCompletionRequest req =
+                    ChatCompletionRequest.builder()
+                            .model("dola-seed-2-1-turbo-260628")
+                            .messages(messages)
+                            .build();
+
+            ChatCompletionResponse response = service.createChatCompletion(req);
+            ChatCompletionResponseChoice choice = response.getChoices().get(0);
+
+            finishReason = choice.getFinishReason();
+            String content = choice.getMessage().getContent();
+            if (content != null) {
+                combinedText.append(content);
+            }
+            if (response.getUsage() != null && response.getUsage().getTotalTokens() != null) {
+                totalTokens += response.getUsage().getTotalTokens();
+            }
+
+            if (finishReason != FinishReason.LENGTH
+                    || isBusinessComplete(combinedText.toString())
+                    || totalTokens >= MAX_TOTAL_TOKENS
+                    || combinedText.length() >= MAX_TOTAL_CHARACTERS) {
+                break;
+            }
+            if (loopCount >= MAX_LOOPS) {
+                break;
+            }
+            loopCount++;
+        }
+
+        if (finishReason == FinishReason.LENGTH) {
+            System.out.println("Warning: a loop, token, or character budget was reached; returning partial content.");
+        }
+        System.out.println(combinedText);
+
+        // shutdown service after all requests is finished
+        service.shutdownExecutor();
+    }
+
+    // isBusinessComplete is a task-specific acceptance check. Replace the body
+    // with your own validation; this sample relies on finish_reason and budgets.
+    static boolean isBusinessComplete(String text) {
+        return false;
+    }
+}
+```
+
+### Role\-playing consistency
+
+The system message defines the role, and the trailing assistant prefill provides the opening words for the role in the current turn. When you need to switch roles, replace the prefilled content for the current turn. If the role drifts, first adjust the system instruction and the current prefill. If instability persists, shorten the context or escalate to manual handling.
+
+**cURL**
+
+```Bash
+PREFILL="Wukong said:"
+
+# Requires jq to combine the prefill with the returned continuation.
+response=$(curl -sS https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
+    "model": "dola-seed-2-1-turbo-260628",
+    "messages": [
+        {
+            "role": "system",
+            "content": "The following is a scene from Journey to the West. Please converse according to the specified role. For each round of dialogue, only reply with the content of the current role; do not add any additional content.\n\nAfter leaving Wuzhuang Guan, Tang Seng and his disciples traveled for more than a month and arrived at the foot of a great mountain. Wukong looked around and saw lofty mountains, steep ridges, overgrown weeds, and extremely dangerous terrain."
+        },
+        {
+            "role": "assistant",
+            "content": "Wukong said:"
+        }
+    ]
+}')
+
+# To switch the speaking role, change PREFILL and the assistant content to "Tang Seng said:".
+printf '%s%s\n' "$PREFILL" "$(printf '%s' "$response" | jq -r '.choices[0].message.content // ""')"
+```
+
+**Python**
 
 ```Python
 import os
@@ -248,13 +978,7 @@ completion = client.chat.completions.create(
 print(messages[-1]['content']+completion.choices[0].message.content)
 ```
 
-Model output example:
-
-```Plain Text
-Wukong said, "Master, this mountain looks very dangerous. I will go explore the way first. You wait here."
-```
-
-You can also switch roles by changing the last message in `messages`.
+Switch the role for the current turn:
 
 ```Python
 import os
@@ -292,8 +1016,173 @@ completion = client.chat.completions.create(
 print(messages[-1]["content"] + completion.choices[0].message.content)
 ```
 
-Model output example:
+**Go**
 
-```Plain Text
-Tang Seng said: "Wukong, this mountain looks very dangerous, you must be careful to check it out, don't fall into the trap of the monster."
+```Go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    "github.com/volcengine/ark-runtime-go/arkruntime"
+    "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
+)
+
+const (
+    systemPrompt = "The following is a scene from Journey to the West. Please converse according to the specified role. For each round of dialogue, only reply with the content of the current role; do not add any additional content.\n\nAfter leaving Wuzhuang Guan, Tang Seng and his disciples traveled for more than a month and arrived at the foot of a great mountain. Wukong looked around and saw lofty mountains, steep ridges, overgrown weeds, and extremely dangerous terrain."
+    prefill      = "Wukong said:"
+)
+
+func main() {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"),
+        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx := context.Background()
+    req := &chat.ChatCompletionRequest{
+        Model: "dola-seed-2-1-turbo-260628",
+        Messages: []chat.ChatCompletionRequestMessage{
+            systemMessage(systemPrompt),
+            assistantMessage(prefill),
+        },
+    }
+    resp, err := client.CreateChatCompletion(ctx, req)
+    if err != nil {
+        fmt.Printf("chat error: %v\n", err)
+        return
+    }
+
+    // To switch the speaking role, change prefill to "Tang Seng said:".
+    fmt.Println(prefill + resp.Choices[0].Message.Content)
+}
+
+func systemMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestSystemMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestSystemMessage{
+                Role:    chat.ChatCompletionRequestSystemMessageRoleSystem,
+                Content: chat.NewStringChatCompletionMessageContent(content),
+            },
+        ),
+    }
+}
+
+func assistantMessage(content string) chat.ChatCompletionRequestMessage {
+    return chat.ChatCompletionRequestMessage{
+        OneOf: chat.NewChatCompletionRequestAssistantMessageChatCompletionRequestMessageSum(
+            chat.ChatCompletionRequestAssistantMessage{
+                Role:    chat.ChatCompletionRequestAssistantMessageRoleAssistant,
+                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
+            },
+        ),
+    }
+}
 ```
+
+**Java**
+
+```Java
+package com.volcengine.sample;
+
+import com.volcengine.ark.runtime.models.chat.*;
+import com.volcengine.ark.runtime.models.chat.ChatCompletionRequest.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import okhttp3.ConnectionPool;
+import okhttp3.Dispatcher;
+
+/* Maven dependency for pom.xml:
+<dependency>
+  <groupId>com.volcengine</groupId>
+  <artifactId>ark-runtime</artifactId>
+  <version>0.9.0</version>
+</dependency>
+*/
+
+public class Sample {
+
+    static final String SYSTEM_PROMPT =
+            "The following is a scene from Journey to the West. Please converse according to the specified role. "
+                    + "For each round of dialogue, only reply with the content of the current role; do not add any additional content.\n\n"
+                    + "After leaving Wuzhuang Guan, Tang Seng and his disciples traveled for more than a month and arrived at the foot of a great mountain. "
+                    + "Wukong looked around and saw lofty mountains, steep ridges, overgrown weeds, and extremely dangerous terrain.";
+    static final String PREFILL = "Wukong said:";
+
+    static String apiKey = System.getenv("ARK_API_KEY");
+
+    static ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
+    static Dispatcher dispatcher = new Dispatcher();
+    static ArkService service =
+            ArkService.builder()
+                    .dispatcher(dispatcher)
+                    .connectionPool(connectionPool)
+                    .apiKey(apiKey)
+                    .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                    .build();
+
+    public static void main(String[] args) {
+
+        List<ChatCompletionRequestMessage> messages = new ArrayList<>();
+
+        messages.add(
+                ChatCompletionRequestSystemMessage.builder()
+                        .role(ChatCompletionRequestMessageType.SYSTEM)
+                        .content(ChatCompletionMessageContent.ofString(SYSTEM_PROMPT))
+                        .build());
+
+        // To switch the speaking role, change PREFILL to "Tang Seng said:".
+        messages.add(
+                ChatCompletionRequestAssistantMessage.builder()
+                        .role(ChatCompletionRequestMessageType.ASSISTANT)
+                        .content(ChatCompletionMessageContent.ofString(PREFILL))
+                        .build());
+
+        ChatCompletionRequest req =
+                ChatCompletionRequest.builder()
+                        .model("dola-seed-2-1-turbo-260628")
+                        .messages(messages)
+                        .build();
+
+        String content = service.createChatCompletion(req)
+                .getChoices().get(0).getMessage().getContent();
+        System.out.println(PREFILL + content);
+
+        // shutdown service after all requests is finished
+        service.shutdownExecutor();
+    }
+}
+```
+
+## FAQs
+
+### Why doesn't the returned content include the prefilled equals sign or left curly brace?
+
+The API only returns the newly generated chunk after the prefill; see [check returned results and stop conditions](https://docs.byteplus.com/en/docs/178/121405#observability) for complete checks and handling actions.
+
+### Can prefilling a left curly brace guarantee valid JSON?
+
+No. It only guides the beginning of the output; you should perform JSON validation or use [structured output](structured-output-beta.md) instead.
+
+### Does the current model require additional settings for different APIs?
+
+First, check [supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models). In the Chat API, only some models require `prefix=true`; in the Responses API, all models require `partial=true`; the Messages API does not require an additional switch, but whether assistant prefill takes effect depends on the model: Dola and Kimi support continuation, while DeepSeek\-V4.1\-Flash and GLM do not.
+
+### How can I avoid unexpected costs when using continuation to generate very long content?
+
+Set a maximum loop count and business completion conditions for the loop, check `usage` in each round, and stop when any condition is met. For configuration, see [typical scenarios](https://docs.byteplus.com/en/docs/178/121405#long-output-continuation).
+
+## Related documents
+
+* **Quick start**: Follow the instructions of [quick start](quick-start.md) to obtain an API key and complete a standard model call first.
+
+* **Model catalog**: See [model catalog](model-list.md#text-and-code) to check the current models and their capability tags.
+
+* **Chat API**: Use [Chat API](chat-api.md) to check the complete definitions of the `messages`, `role`, `content`, and `prefix` parameters.
+
+* **Responses API**: Use [Responses API](create-model-responses-api.md) to check the current request and response definitions.
+
+* **Structured output**: When you need a strict JSON structure, use [structured output](structured-output-beta.md) instead.

@@ -1,6 +1,6 @@
 # Seedream 5.5 OCR supported fonts
 
-During layer decomposition, Dola\-Seedream\-5.5 can return rich\-text OCR results for regular text layers. This document lists the 101 frequently used Chinese fonts and 127 frequently used non\-Chinese fonts currently supported for recognition.
+During layer decomposition, Seedream\-5.5 can return rich\-text OCR results for regular text layers. This document lists the 101 frequently used Chinese fonts and 127 frequently used non\-Chinese fonts currently supported for recognition.
 
 ## Chinese fonts
 

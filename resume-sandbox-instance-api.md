@@ -226,11 +226,11 @@ Object prefix, up to 512 characters long. Artifacts are written to `{prefix}outp
 
 **created_at** `string`  |  Creation time
 
-The time when the instance was created, in UTC using RFC 3339 format.
+The time when the instance was created in UTC using RFC 3339 format.
 
 **environment_id** `string`  |  Environment ID
 
-The source environment ID. When created from an environment, the corresponding ID is populated. When the instance is created from a template, this is an empty string.
+The source environment ID. The corresponding ID is populated when created from an environment. This is an empty string when the instance is created from a template.
 
 **expires_at** `string`  |  Expiration time
 
@@ -238,15 +238,15 @@ The instance expiration time, in UTC using RFC 3339 format. After expiration, th
 
 **id** `string`  |  Instance ID
 
-The instance ID, in the format of a string starting with `sbi-`.
+The instance ID in the format of a string starting with `sbi-`.
 
 **max_expires_at** `string`  |  Maximum expiration time
 
-The latest time to which the instance can be extended, in UTC using RFC 3339 format.
+The latest time to which the instance can be extended in UTC using RFC 3339 format.
 
 **name** `string`  |  Instance name
 
-The instance name, specified during creation and unique within the account.
+The instance name specified during creation and unique within the account.
 
 **runtime_status** `string`  |  Run status
 
@@ -278,11 +278,11 @@ The number of seconds of continuous inactivity after there are no active session
 
 **type** `string`  |  Object type
 
-The type identifier of the response object, fixed as `sandbox_instance`.
+The type identifier of the response object fixed as `sandbox_instance`.
 
 **updated_at** `string`  |  Update time
 
-The time when the instance was last updated, in UTC using RFC 3339 format.
+The time when the instance was last updated in UTC using RFC 3339 format.
 
 **description** `string`  |  Instance description
 
@@ -306,7 +306,7 @@ Error details.
 
 **expiration_policy** `string`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance, and `delete` deletes the instance and shared files.
+The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files.
 
 **metadata** `object`  |  Custom metadata
 
@@ -315,6 +315,10 @@ Custom metadata returned as string key\-value pairs.
 **pause_reason** `string`  |  Pause reason
 
 Pause reason. Returned only when the instance is pausing or paused. Valid values: `manual` (manual pause), `ttl` (automatic pause due to timeout), and `platform` (platform\-triggered).
+
+**runtime** `string`  |  Runtime type
+
+The sandbox runtime type.`loop` is the default runtime; this parameter may not be returned for legacy instances that do not record the runtime type.
 
 **template_id** `string`  |  Template ID
 

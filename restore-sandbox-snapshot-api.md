@@ -330,6 +330,10 @@ Custom metadata returned as string key\-value pairs.
 
 Pause reason. Returned only when the instance is pausing or paused. Valid values: `manual` (manual pause), `ttl` (automatic pause due to timeout), and `platform` (platform\-triggered).
 
+**runtime** `string`  |  Runtime type
+
+The sandbox runtime type.`loop` is the default runtime; this parameter may not be returned for legacy instances that do not record the runtime type.
+
 **template_id** `string`  |  Template ID
 
 The source template ID. The corresponding ID is returned when the instance is created from a template.

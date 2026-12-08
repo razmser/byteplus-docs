@@ -560,7 +560,7 @@ public class Main {
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
 
-> **Note**
+> **tip**
 
 > Convert the image file to a Base64 encoded string, concatenate it in the format `data:{mime_type};base64,{base64_data}`, and pass it to the model.
 
@@ -1546,7 +1546,7 @@ Control the precision of the model's image understanding via the `detail` parame
 
 > The default value of detail for Seed 2.0 and later models is `high`, with a fixed 1280 tokens per image, consuming fewer tokens without losing quality.
 
-|Detail options |Seed 2.0 and later models<br><br>> The default value of detail is `high` ||
+|Detail options |Dola\-Seed\-2.0 and later models | |
 |---|---|---|
 | |Token range per image |Image pixel range |
 |low |[1, 1280] |[1764, 2257920] |

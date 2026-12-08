@@ -222,7 +222,7 @@ Enable streaming output by setting **stream** to `true`.
 
 To control costs or response time, you can limit the model's response length. When the response is long, such as when translating long text, you can set `max_tokens` to a larger value to avoid truncation.
 
-> **Note**
+> **tip**
 
 > `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
 

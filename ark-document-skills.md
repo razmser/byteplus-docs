@@ -7,8 +7,8 @@ This topic lists the Skills currently available with this documentation.
 |Skill |Function |
 |---|---|
 |`ark-docs-reader` |Read the latest official documentation through an entry point available on the target site and list the sources used |
-|`sd25-pe` |Optimize prompts for Dreamina\-Seedance\-2.5 video generation |
-|`sd2-pe` |Optimize prompts for Dreamina\-Seedance\-2.0 video generation |
+|`sd25-pe` |Optimize prompts for Seedance\-2.5 video generation |
+|`sd2-pe` |Optimize prompts for Seedance\-2.0 video generation |
 
 ## Install Skills
 
@@ -52,11 +52,11 @@ After installation, enter the following in the AI Agent dialog box:
 /sd25-pe + your prompt
 ```
 
-This Skill only generates or optimizes prompts. It does not submit video generation tasks. For information about writing Dreamina\-Seedance\-2.5 prompts, see [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md).
+This Skill only generates or optimizes prompts. It does not submit video generation tasks. For information about writing Seedance\-2.5 prompts, see [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md).
 
 ### sd2\-pe
 
-`sd2-pe` organizes the subjects, actions, scenes, camera movements, styles, and asset references in Dreamina\-Seedance\-2.0 video generation prompts based on the task type.
+`sd2-pe` organizes the subjects, actions, scenes, camera movements, styles, and asset references in Seedance\-2.0 video generation prompts based on the task type.
 
 Run the following command to install the Skill:
 
@@ -72,4 +72,4 @@ After installation, enter the following in the AI Agent dialog box:
 /sd2-pe + your prompt
 ```
 
-For information about Dreamina\-Seedance\-2.0 model capabilities and prompt rules, see [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
+For information about Seedance\-2.0 model capabilities and prompt rules, see [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).

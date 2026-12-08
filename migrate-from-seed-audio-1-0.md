@@ -1,6 +1,6 @@
 # Migrate from Seed Audio 1.0 to 1.5
 
-Dola\-Seed\-Audio\-1.5 (referred to as Seed\-Audio\-1.5) improves generation duration, language support, and the number of reference assets. It also adds reference\-video\-to\-audio, audio track separation, and video translation and dubbing.
+Seed\-Audio\-1.5 improves generation duration, language support, and the number of reference assets. It also adds reference\-video\-to\-audio, audio track separation, and video translation and dubbing.
 
 Seed\-Audio\-1.5 uses the ModelArk Content Generation API, which differs from the OpenSpeech API used by Seed\-Audio\-1.0. This guide is for users upgrading from Seed\-Audio\-1.0 to Seed\-Audio\-1.5 and explains the API, authentication, request field, and response field changes required for migration.
 
@@ -10,13 +10,13 @@ Compared with Seed\-Audio\-1.0, Seed\-Audio\-1.5 improves long\-audio, multiling
 
 |Model capability | |Seed\-Audio\-1.0 |Seed\-Audio\-1.5 |
 |---|---|---|---|
-|Text\-to\-audio ||● |● |
-|Multimodal reference\-to\-audio |Text + audio |● |● |
-||Text + image |● |● |
-||Text + video |\- |● |
-||Text + audio + video |\- |● |
-|Audio track separation ||\- |●, outputs up to 6 audio tracks; supports vocals, sound effects, background music, and composite tracks |
-|Video translation and dubbing ||\- |●, supports automatic translation and dubbing or dubbing from target\-language subtitles; optionally outputs the translated and dubbed video, source\-language subtitles, and target\-language subtitles |
+|Text\-to\-audio ||⬤ |⬤ |
+|Multimodal reference\-to\-audio |Text + audio |⬤ |⬤ |
+||Text + image |⬤ |⬤ |
+||Text + video |— |⬤ |
+||Text + audio + video |— |⬤ |
+|Audio track separation ||— |⬤, outputs up to 6 audio tracks; supports vocals, sound effects, background music, and composite tracks |
+|Video translation and dubbing ||— |⬤, supports automatic translation and dubbing or dubbing from target\-language subtitles; optionally outputs the translated and dubbed video, source\-language subtitles, and target\-language subtitles |
 |Maximum number of reference assets ||1 image or 3 audio clips |1 image, up to 6 audio clips (total duration no more than 180 seconds), 1 video; note that image cannot be passed in together with audio or video |
 |Maximum prompt length ||3000 characters |10000 characters |
 |Output audio duration ||Up to 2 minutes |Up to 6 minutes |
@@ -26,7 +26,7 @@ Compared with Seed\-Audio\-1.0, Seed\-Audio\-1.5 improves long\-audio, multiling
 
 ## Examples for comparison
 
-This section uses text\-to\-audio and reference\-audio\-to\-audio scenarios as examples to compare the differences in request and response structures between Seed\-Audio\-1.5 and Seed\-Audio\-1.0. For more usage examples of Seed\-Audio\-1.5, see [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
+This section uses text\-to\-audio and reference\-audio\-to\-audio scenarios as examples to compare the differences in request and response structures between Seed\-Audio\-1.5 and Seed\-Audio\-1.0. For more usage examples of Seed\-Audio\-1.5, see [Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
 
 **Text\-to\-audio**
 
@@ -118,7 +118,7 @@ Before migrating, complete the prerequisites, implementation changes, and valida
 
 3. Confirm that the target account's invocation quota, concurrency, timeout, and retry policies can support the expected traffic after migration.
 
-4. Complete capability mapping and update request construction, response parsing, result storage, usage statistics, log monitoring, and error handling. Explicitly set the correct `content[].role` for each input asset. For field differences, see [Field mapping](migrate-from-seed-audio-1-0.md#migration-mapping). For complete field descriptions, see [Audio generation API](generate-audio-api.md). For more examples, see [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
+4. Complete capability mapping and update request construction, response parsing, result storage, usage statistics, log monitoring, and error handling. Explicitly set the correct `content[].role` for each input asset. For field differences, see [Field mapping](migrate-from-seed-audio-1-0.md#migration-mapping). For complete field descriptions, see [Audio generation API](generate-audio-api.md). For more examples, see [Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
 
 5. Run migration regression tests with real workloads. Confirm that the primary workflow, key input combinations, additional artifacts, result downloads, and error handling meet your requirements.
 

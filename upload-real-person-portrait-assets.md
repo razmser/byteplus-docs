@@ -18,7 +18,7 @@ The private asset library supports adding **real\-human portrait** assets. Throu
 
 ## Add assets of human actor to the asset library
 
-The real human asset library helps you compliantly use real people as actors in video generation with Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5, greatly improving the quality and production efficiency of AI\-generated videos.
+The real human asset library helps you compliantly use real people as actors in video generation with Seedance\-2.0 and Seedance\-2.5, greatly improving the quality and production efficiency of AI\-generated videos.
 
 You can generate a QR code invitation for adding real\-human assets in the ModelArk Model Playground. The authorizing party (such as an artist) can quickly complete real\-person verification, upload their own assets via mobile, and authorize your account to use their image.
 
@@ -130,7 +130,7 @@ Real\-human assets must be used only after the actor's consent and authorization
 
    * > Size: ≤ 15 MB per audio
 
-   > Different models support different input audio and video durations. We recommend recording the duration of uploaded audio and video files before upload, so end users can identify which assets can be used with Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5 models.
+   > Different models support different input audio and video durations. We recommend recording the duration of uploaded audio and video files before upload, so end users can identify which assets can be used with Dreamina\-Seedance\-2.0 and Seedance\-2.5 models.
 
 * After passing the consistency check, the materials are stored in the database.
 

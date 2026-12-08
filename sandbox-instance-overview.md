@@ -260,7 +260,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SAND
 
 When resuming, pass `ttl_seconds` to reset the idle duration. If you do not pass it, the value from before the pause is used.
 
-Billing for compute pauses while the instance is paused, but disk space is still billed. Pause retains only disk files. Started programs and network connections do not automatically reconnect after the instance is resumed, so you need to re\-establish them.
+Pause retains only disk files. Started programs and network connections do not automatically reconnect after the instance is resumed, so you need to re\-establish them.
 
 ### Adjust the runtime period
 

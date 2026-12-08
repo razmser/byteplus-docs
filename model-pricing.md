@@ -147,7 +147,7 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 * > A video generated with video input costs more than one generated without video input.
 
-> You can use the [Dreamina\-Seedance\-2.0 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIHSU1yg0GtzCX4pyW3g3yb) and [Dreamina\-Seedance\-2.5 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIYBa28VajWRTpAPEwR4icf) to estimate the cost of each video.
+> You can use the [Seedance\-2.0 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIHSU1yg0GtzCX4pyW3g3yb) and [Seedance\-2.5 Series Pricing Calculator](https://bytedance.larkoffice.com/share/base/form/shrcnIYBa28VajWRTpAPEwR4icf) to estimate the cost of each video.
 
 **Input without video**
 
@@ -185,7 +185,7 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
    * Dreamina\-Seedance\-2.5 generates Draft videos at a fixed 480p resolution. The token consumption and token rate are the same as normal 480p videos.
 
-   * ByteDance\-Seedance\-1.5\-pro uses the following formula: `Draft video token consumption = Estimated normal video token consumption × conversion factor`. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.
+   * Seedance\-1.5\-pro uses the following formula: `Draft video token consumption = Estimated normal video token consumption × conversion factor`. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.
 
 * Token consumption values are estimates. Actual consumption is determined by `usage.completion_tokens` in the API response.
 
@@ -245,7 +245,7 @@ The following estimated prices illustrate typical input and output specification
 |Dreamina\-Seedance\-2.0\-fast |$0.30\-$0.66<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.64\-$1.43<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
 |Dreamina\-Seedance\-2.0\-mini |$0.19\-$0.42<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |$0.41\-$0.91<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 15 seconds input |Not supported |Not supported |
 
-#### ByteDance\-Seedance\-1.0\-pro
+#### Seedance\-1.0\-pro
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
@@ -276,7 +276,7 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 ||21:9 |2176×928 |<br>24<br> |<br>5<br> |<br>236640<br> |<br>$0.59<br> |
 ||21:9 |2176×928 |<br>24<br> |<br>10<br> |<br>473280<br> |<br>$1.18<br> |
 
-#### ByteDance\-Seedance\-1.0\-pro\-fast
+#### Seedance\-1.0\-pro\-fast
 
 To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).
 
@@ -311,7 +311,7 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 
 ### Pricing
 
-|Model ID |Input image |Output image<br><br>> P is the total pixel count of a single output image. |
+|Model ID |Input image |Output image |
 |---|---|---|
 |`dola-seedream-5-5-261028` |$0.008 |* 921,600 ≤ P ≤ 1536² × 1.05² (2,601,123.84): $0.020<br><br>* 1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05² (4,624,220.16): $0.035<br><br>* 2048² × 1.05² (4,624,220.16) < P ≤ 2880² (8,294,400): $0.079 |
 |`dola-seedream-5-0-pro-260628` |* First image: Free<br><br>* From the second image: $0.003<br><br>> Pricing varies by image generation scenario. |* Single\-image generation:<br><br>   * P ≤ 2.61 million (1.5K or lower): $0.045<br><br>   * P \> 2.61 million (higher than 1.5K): $0.09<br><br>* Layer decomposition:<br><br>   * P ≤ 2.61 million (1.5K or lower): $0.0225<br><br>   * P \> 2.61 million (higher than 1.5K): $0.045 |
@@ -321,15 +321,15 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 |`seedream-4-0-250828` |Free |$0.03 |
 |`seededit-3-0-i2i-250628` |Free |$0.03 |
 
-> Billing formula: `Cost per request = Σ (each input image × input image unit price) + Σ (each output image × output image unit price at the applicable tier)`
+Billing formula: `Cost per request = Σ (each input image × input image unit price) + Σ (each output image × output image unit price at the applicable tier)`
 
 ### Billing rules
 
 * Images that are not successfully output due to reasons such as content moderation are not billed.
 
-* In Dola\-Seedream\-5.5 and Dola\-Seedream\-5.0\-pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.
+* In Seedream\-5.5 and Seedream\-5.0\-pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.
 
-* For Dola\-Seedream\-5.0\-lite, ByteDance\-Seedream\-4.5, and ByteDance\-Seedream\-4.0, sequential image generation is billed based on the actual number of generated images.
+* For Seedream\-5.0\-lite, Seedream\-4.5, and Seedream\-4.0, sequential image generation is billed based on the actual number of generated images.
 
 ## Audio generation models
 

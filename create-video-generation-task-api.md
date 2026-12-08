@@ -1,6 +1,6 @@
 # Create a video generation task
 
-`POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks` [Try](https://api.byteplus.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=Video%20Generation%20API&serviceCode=ark&version=2024-01-01)
+`POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks`
 
 This topic describes the input and output parameters of the API for creating video generation tasks. The model generates a video based on the input text, images, audio, videos, or sample task ID. After generation is complete, you can query the task and obtain the generated video.
 
@@ -50,7 +50,7 @@ For detailed rules, see [Activate, use, and cancel Dreamina-Seedance-2.5 and 2.0
 
    * Supports image\-to\-video (first and last frames), image\-to\-video (first frame), and text\-to\-video.
 
-* **ByteDance\-Seedance\-1.0\-pro\-fast**
+* **Seedance\-1.0\-pro\-fast**
 
    * Supports image\-to\-video (first frame) and text\-to\-video.
 
@@ -58,7 +58,7 @@ For detailed rules, see [Activate, use, and cancel Dreamina-Seedance-2.5 and 2.0
 
 > **tip**
 
-* > For `resolution`, `ratio`, `duration`, `frames`, `seed`, `camera_fixed`, and `watermark`, all models support both passing parameters directly in the request body and appending `--[parameters]` after the text prompt.
+* > For `resolution`, `ratio`, `duration`, `frames`, `seed`, `camera_fixed`, and `watermark`, in addition to passing them directly in the request body, you can append `--[parameters]` after the text prompt to use weak validation.
 
 * > Supported parameters and values vary by model. For details, see [Set video output specifications](video-generation-tutorial.md#9fe4cce0). When a parameter or value is invalid or unsupported:
 
@@ -100,29 +100,23 @@ For detailed rules, see [Activate, use, and cancel Dreamina-Seedance-2.5 and 2.0
 }
 ```
 
-**Try**
+## Authentication
 
-[去调试](https://api.byteplus.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=Video%20Generation%20API&serviceCode=ark&version=2024-01-01)
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
 
-**Quick start**
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
 
-[Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video) | [Model list](model-list.md) | [Model billing](model-pricing.md#video-generation-models) | [API key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D)
-
-[API tutorial](video-generation-tutorial.md) | [API reference](create-video-generation-task-api.md) | [FAQs](modelark-faq.md) | [Model activation](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision)
-
-**Authentication**
-
-This API supports only API Key authentication. Obtain a long\-term API Key on the [API keys](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D) page.
+---
 
 ## Request parameters
 
-### Request body
+### Body parameters
 
 **model** `string` `Required`  |  Model ID
 
-ID of the model you need to call. You can [activate a model service](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision) and [query the model ID](model-list.md).
+ID of the model you need to call. You can [activate a model service](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false) and [query the model ID](model-list.md).
 
-You can also use an endpoint ID to call a model, querying its rate limits, billing method (prepaid or postpaid), and status, and using its advanced capabilities such as monitoring and security. For more information, refer to [Obtaining an endpoint ID](online-inference-standard.md).
+You can also use an endpoint ID to call a model and access advanced capabilities such as rate limiting, billing methods (prepaid or postpaid), runtime status queries, monitoring, and security. For more information, refer to [Obtaining an endpoint ID](online-inference-standard.md).
 
 **content** `object[]` `Required`  |  Input content list
 
@@ -150,7 +144,7 @@ The following combinations are supported:
 
 > **Note**
 
-> Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models do not support directly uploading reference images or videos that contain real human faces. ModelArk provides the following solutions to help you create videos with portrait assets. For details, see [Create portrait videos with Dreamina Seedance models](seedance-portrait-asset-guide.md).
+> Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models do not support directly uploading reference images or videos that contain real human faces. ModelArk provides the following solutions to help you create videos with portrait assets. For details, see [the tutorial](seedance-2-0.md#5c67c9a1).
 
 * > Supports using original outputs containing human faces from certain models as input assets
 
@@ -158,7 +152,7 @@ The following combinations are supported:
 
 * > Supports using authorized real\-person assets as input assets
 
-**Text** `object`
+Text `object`
 
 The input text information for the model to generate a video.
 
@@ -176,7 +170,7 @@ Text prompt input to the model, describing the expected generated video.
 
 > **Tip**
 
-* > **Supported prompt languages**: All models support English prompts.
+* > **Supported prompt languages**: All models support Chinese and English prompts.
 
    * > **Dreamina\-Seedance\-2.5 series** additionally supports Spanish, Indonesian, Portuguese, Japanese, Malay, Thai, Arabic, Vietnamese, and Korean.
 
@@ -186,7 +180,7 @@ Text prompt input to the model, describing the expected generated video.
 
 * > See [Dreamina\-Seedance\-2.0 series prompt guide](seedance-2-0-prompt-guide.md) for more tips on using prompts.
 
-**Image** `object`
+Image `object`
 
 The input image information for the model to generate a video.
 
@@ -212,7 +206,7 @@ Accepts image URL, Base64\-encoded image, or asset ID.
 
 * Base64 encoding: Convert the local file to a Base64\-encoded string, then submit to the model. Follow the format: `data:image/<image format>;base64,<Base64 encoding>`. Note that `<image format>` must be lowercase, for example `data:image/png;base64,{base64_image}`.
 
-* Asset ID: The URI of the digital character used for video generation. It follows the format `asset://<ASSET_ID>` and can be obtained from the [Digital characters library](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
+* Asset ID: The ID of a preset asset or digital character image used for video generation. It follows the format `asset://<ASSET_ID>` and can be obtained from the [Digital characters library](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
 
 > **Requirements for uploading a single image**
 
@@ -244,7 +238,7 @@ Accepts image URL, Base64\-encoded image, or asset ID.
 
       * > Dreamina\-Seedance\-2.0 series: 9 images
 
-**role** `string` `Required under certain conditions`  |  Role/purpose
+**role** `string`  |  Role/purpose
 
 `content.role`
 
@@ -252,43 +246,37 @@ The location or purpose of the image.
 
 Image\-to\-video (first frame)
 
-* **Supported models:**  All models
-
-* **Values**: You need to pass in one **image_url** object, with the role field set to `first_frame` or leave **role** blank.
+**Values for ** **`role`**: Provide one `image_url` object and set `role` to `first_frame`, or omit `role`.
 
 Image\-to\-video (first and last frames)
 
-* **Supported models:**  Dreamina\-Seedance\-2.5 series, Dreamina\-Seedance\-2.0 series, and Seedance\-1.0\-pro.
+**Values for ** **`role`**: Provide two `image_url` objects. The `role` field is required.
 
-* **Values**: Two **image_url** objects must be provided, and the role field is required.
+* First\-frame image: `first_frame`
 
-   * Role of the first frame: `first_frame`
-
-   * Role of the last frame: `last_frame`
+* Last\-frame image: `last_frame`
 
 > **Tip**
 
-> The first\-frame and last\-frame images can be identical.
-
-> If the aspect ratios of the first and last frame images are inconsistent, the first frame image takes precedence, and the last frame image will be automatically cropped to fit.
+> The first\-frame and last\-frame images can be identical. If their aspect ratios differ, the first frame takes precedence and the last frame is automatically cropped to fit.
 
 Image\-to\-video (reference images)
 
-* **Supported models:**  Dreamina\-Seedance\-2.5 (1\-30 images), Dreamina\-Seedance\-2.5\-flash (1\-10 images), and Dreamina\-Seedance\-2.0 series (1\-9 images)
-
-* **Values**: Required. The **role** field for each reference image must be set to `reference_image`
+**Values for ** **`role`**: Required. Set `role` to `reference_image` for every reference image.
 
 > **Note**
 
-* > **Image\-to\-video (first frame)**, **image\-to\-video (first and last frames)**, and **omni reference\-to\-video** (including reference images, videos, and audio) are mutually exclusive scenarios and **cannot be mixed**.
+* > **Image\-to\-video (first frame)**, **image\-to\-video (first and last frames)**, and **omni reference\-to\-video** (including reference images, videos, and audio) are mutually exclusive and cannot be combined.
 
-* > For omni reference\-based video generation, you can specify reference images as the first and/or last frame in the prompt to indirectly achieve a "first/last frame + omni references" effect. If you need to strictly ensure the first and last frames exactly match the specified images, use **image to video \- first and last frames** instead (set `role` to `first_frame` or `last_frame`).
+* > For omni reference\-to\-video, you can state in the prompt that a reference image is the first and/or last frame to approximate a first/last\-frame plus omni\-reference effect. To ensure that the first and last frames exactly match the specified images, use **image\-to\-video (first and last frames)** instead and set `role` to `first_frame` or `last_frame`.
 
-**Video** `object`
+Video `object`
 
-Reference video provided to the model. Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models support video input.
+Video information provided to the model.
 
-ModelArk trusts face\-containing videos generated by these models. You can use the **original face\-containing videos generated by these models under your account within the past 30 days** as input assets. For details, see [Trust model outputs as input assets](seedance-portrait-asset-guide.md#trust-model-output).
+ModelArk trusts videos containing human faces generated by Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models. You can use the original videos containing human faces generated by these models **under your account within the past 30 days** as input assets for further creation.
+
+For details, see [the tutorial](seedance-portrait-asset-guide.md#trust-model-output).
 
 **type** `string` `Required`  |  Content type
 
@@ -310,7 +298,7 @@ Video URL or asset ID.
 
 * Video URL: Enter the public URL of the video.
 
-* Asset ID: The URI of the digital character used for video generation. It follows the format `asset://<ASSET_ID>` and can be obtained from the [digital characters library](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
+* Asset ID: The ID of a preset asset or digital character video used for video generation. It follows the format `asset://<ASSET_ID>` and can be obtained from the [digital characters library](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
 
 > **Video input requirements**
 
@@ -367,11 +355,15 @@ Video URL or asset ID.
 
 Position or purpose of the video. Fixed to `reference_video`.
 
-**Supported models:**  Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series.
-
-**Audio** `object`
+Audio `object`
 
 Audio provided to the model. Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models support audio input.
+
+**Supported models**:
+
+* **Dreamina\-Seedance\-2.5 series**: Supports audio\-only input and combining audio with images or videos.
+
+* **Dreamina\-Seedance\-2.0 series**: Audio\-only input is not supported; include at least one reference image or video.
 
 **type** `string` `Required`  |  Content type
 
@@ -397,7 +389,7 @@ URL, Base64\-encoded string or asset ID of the audio.
 
    `<audio format>` must be lowercase, for example, `data:audio/wav;base64,{base64_audio}`.
 
-* Asset ID: The URI of the digital character used for video generation. It follows the format `asset://<ASSET_ID>` and can be obtained from the [digital character library](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
+* Asset ID: The ID of a digital character audio asset used for video generation. It follows the format `asset://<ASSET_ID>` and can be obtained from the [digital character library](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
 
 > **Audio input requirements**
 
@@ -431,17 +423,11 @@ URL, Base64\-encoded string or asset ID of the audio.
 
 Position or purpose of the audio. Fixed to `reference_audio`.
 
-**Supported models:**
-
-* **Dreamina\-Seedance\-2.5 series:**  Supports audio\-only input and combining audio with images or videos.
-
-* **Dreamina\-Seedance\-2.0 series:**  Audio\-only input is not supported; include at least one reference image or video.
-
-**Draft information** `object`
+Draft information `object`
 
 Generate a final video based on a Draft video task ID. For instructions and important notes, see [Draft mode](video-generation-tutorial.md#5acd28c8).
 
-**Supported models:**
+**Supported models**:
 
 * `Dreamina-Seedance-2.5`
 
@@ -479,13 +465,17 @@ Two steps are required:
 
 * > Draft video task IDs created at or after 10:00 on October 28, 2026 (UTC+8) are valid for 14 days. IDs created before this time remain valid for seven days. After a Draft video task ID expires, it cannot be used to generate a final video.
 
-**omni_reference_task_typenew** `string` `Default value: auto`  |  Task type hint
+**omni_reference_task_typenew** `string` `Default auto`  |  Task type hint
 
 Dreamina\-Seedance\-2.5 series **omni reference\-to\-video tasks** include three subtasks: reference\-to\-video, video editing, and video extension. Different task types have special parameter constraints. To reduce asynchronous errors after task creation, use this parameter to specify the subtask type and validate the corresponding constraints earlier.
 
 * By default, when `omni_reference_task_type=auto`, the model automatically determines the task type from the input assets and prompt, and then validates the parameter values. If the parameters are incompatible with the actual task type, the task triggers an [asynchronous error](seedance-2-5.md#2.5_error_handling) (error code: [InvalidParameter.TaskTypeConstraint](error-codes.md)).
 
 * When `omni_reference_task_type` is explicitly set to `reference`, `edit`, or `extend`, the API validates the special constraints for the specified task when you submit the task. If the request does not meet the requirements, the API immediately returns an error and the task is not created.
+
+> **Note**
+
+> When actually processing the task, the model still further determines the task type based on the prompt. If the actual task type identified by the model does not match the specified value, the task still triggers an [asynchronous error](seedance-2-5.md#2.5_error_handling) (error code: [`InvalidParameter.TaskTypeMismatch`](error-codes.md)). Follow the [prompting guidance for each task type](seedance-2-5.md#2.5_param_constraints) to reduce the chance of errors.
 
 **Supported values:**
 
@@ -497,17 +487,13 @@ Dreamina\-Seedance\-2.5 series **omni reference\-to\-video tasks** include three
 
 * `extend`: A video extension task that extends an original video forward or backward. When set to `extend`, `content` must contain at least one `reference_video`, and `ratio` must be `adaptive`.
 
-> **Note**
-
-> When actually processing the task, the model still further determines the task type based on the prompt. If the actual task type identified by the model does not match the specified value, the task still triggers an [asynchronous error](seedance-2-5.md#2.5_error_handling) (error code: [`InvalidParameter.TaskTypeMismatch`](error-codes.md)). Follow the [prompting guidance for each task type](seedance-2-5.md#2.5_param_constraints) to reduce the chance of errors.
-
-**Supported models:**
+**Supported models**:
 
 * `Dreamina-Seedance-2.5 series`
 
 **resolution** `string`  |  Video resolution
 
-Video resolution.
+Video resolution. Options: `480p`, `720p`, `1080p`, `4k`.
 
 > **Tip**
 
@@ -517,23 +503,19 @@ Video resolution.
 
    * > H.265/HEVC encoding may not be compatible with some playback environments. If playback fails, upgrade your system, use another device, or try a player such as VLC, MPV, or QuickTime Player. For details, see [Playback compatibility for videos with 10\-bit color depth and H.265/HEVC encoding](seedance-2-0.md#4k_player).
 
-**Supported models and values:**
+**Supported models**:
 
-* **Dreamina\-Seedance\-2.5:**  Default `720p`; supports `480p`, `720p`, `1080p`, and `4k`.
+* **Seedance\-2.5**: Default `720p`; Options `480p`, `720p`, `1080p`, `4k`
 
-* **Dreamina\-Seedance\-2.5\-flash:**  Default `720p`; supports `480p` and `720p`.
+* **Seedance\-2.5\-flash**: Default `720p`; Options `480p`, `720p`
 
-* **Dreamina\-Seedance\-2.0:**  Default `720p`; supports `480p`, `720p`, `1080p`, and `4k`.
+* **Seedance\-2.0**: Default `720p`; Options `480p`, `720p`, `1080p`, `4k`
 
-* **Dreamina\-Seedance\-2.0\-fast:**  Default `720p`; supports `480p` and `720p`.
+* **Seedance\-2.0\-fast**: Default `720p`; Options `480p`, `720p`
 
-* **Dreamina\-Seedance\-2.0\-mini:**  Default `720p`; supports `480p` and `720p`.
+* **Seedance\-2.0\-mini**: Default `720p`; Options `480p`, `720p`
 
-* **Seedance\-1.0\-pro:**  Default `1080p`; supports `480p`, `720p`, and `1080p`.
-
-* **ByteDance\-Seedance\-1.0\-pro\-fast:**  Default `1080p`; supports `480p`, `720p`, and `1080p`.
-
-**ratio** `string`  |  Video aspect ratio
+**ratio** `string` `Default adaptive`  |  Video aspect ratio
 
 Aspect ratio of the generated video.
 
@@ -541,47 +523,47 @@ Aspect ratio of the generated video.
 
 Value restrictions and `adaptive` behavior by model
 
-|Task type | |Dreamina\-Seedance\-2.5 series |Dreamina\-Seedance\-2.0 series |Seedance\-1.0 series |
-|---|---|---|---|---|
-|Text\-to\-video | |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |Only supports specifying an available aspect ratio<br><br>> Does not support `adaptive` |
-|First\-frame or first\-and\-last\-frame image\-to\-video | |**Automatically preserves the aspect ratio of the first\-frame image specified by ** **`first_frame`**<br><br>> Defaults to and only supports `adaptive` |Supports specifying an available aspect ratio or allowing the model to select one based on the first\-frame image<br><br>> Supports `adaptive` or a specified aspect ratio |Supports specifying an available aspect ratio or allowing the model to select one based on the first\-frame image<br><br>> Supports `adaptive` or a specified aspect ratio |
-|Omni reference video generation |Video editing / video extension |**The model selects the video to edit or extend based on the prompt intent, then automatically preserves the aspect ratio of the selected video; you cannot specify another ratio**<br><br>> Defaults to and only supports `adaptive` |Supports specifying an available aspect ratio or allowing the model to select one based on the video to edit or extend<br><br>> Supports `adaptive` or a specified aspect ratio |— |
-||Reference\-to\-video |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |— |
+|Task type | |Dreamina\-Seedance\-2.5 series |Dreamina\-Seedance\-2.0 series |
+|---|---|---|---|
+|Text\-to\-video | |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |
+|First\-frame or first\-and\-last\-frame image\-to\-video | |**Automatically preserves the aspect ratio of the first\-frame image specified by ** **`first_frame`**<br><br>> Defaults to and only supports `adaptive` |Supports specifying an available aspect ratio or allowing the model to select one based on the first\-frame image<br><br>> Supports `adaptive` or a specified aspect ratio |
+|Omni reference\-to\-video |Video editing / video extension |**The model selects the video to edit or extend based on the prompt intent, then automatically preserves the aspect ratio of the selected video; you cannot specify another ratio**<br><br>> Defaults to and only supports `adaptive` |Supports specifying an available aspect ratio or allowing the model to select one based on the video to edit or extend<br><br>> Supports `adaptive` or a specified aspect ratio |
+||Reference\-to\-video |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |Supports specifying an available aspect ratio or allowing the model to select one based on the prompt<br><br>> Supports `adaptive` or a specified aspect ratio |
 
 Width and height pixel values corresponding to different aspect ratios
 
-For image to video tasks, when the selected video aspect ratio is inconsistent with the aspect ratio of your uploaded image, ModelArk will crop your image, and the cropping will be centered. See [Image cropping rules](video-generation-tutorial.md#f76aafc8) for detailed rules.
+For image\-to\-video tasks, if the selected video aspect ratio differs from that of the uploaded image, ModelArk crops the image from the center. For details, see [Image cropping rules](video-generation-tutorial.md#f76aafc8).
 
-|Resolution |Aspect ratio |Dreamina\-Seedance\-2.5 series |Dreamina\-Seedance\-2.0 series |Seedance\-1.0 series |
-|---|---|---|---|---|
-|480p |`16:9` |854×480 |864×496 |864×480 |
-||`4:3` |752×560 |752×560 |736×544 |
-||`1:1` |640×640 |640×640 |640×640 |
-||`3:4` |560×752 |560×752 |544×736 |
-||`9:16` |480×854 |496×864 |480×864 |
-||`21:9` |992×432 |992×432 |960×416 |
-|720p |`16:9` |1280×720 |1280×720 |1248×704 |
-||`4:3` |1112×834 |1112×834 |1120×832 |
-||`1:1` |960×960 |960×960 |960×960 |
-||`3:4` |834×1112 |834×1112 |832×1120 |
-||`9:16` |720×1280 |720×1280 |704×1248 |
-||`21:9` |1470×630 |1470×630 |1504×640 |
-|1080p<br><br>(Dreamina\-Seedance\-2.5\-flash, Dreamina\-Seedance\-2.0\-fast, and Dreamina\-Seedance\-2.0\-mini are not supported) |`16:9` |1920×1080 |1920×1080 |1920×1088 |
-||`4:3` |1664×1248 |1664×1248 |1664×1248 |
-||`1:1` |1440×1440 |1440×1440 |1440×1440 |
-||`3:4` |1248×1664 |1248×1664 |1248×1664 |
-||`9:16` |1080×1920 |1080×1920 |1088×1920 |
-||`21:9` |2206×946 |2206×946 |2176×928 |
-|4k<br><br>(Dreamina\-Seedance\-2.5\-flash, Dreamina\-Seedance\-2.0\-fast, and Dreamina\-Seedance\-2.0\-mini are not supported) |`16:9` |3840×2160 |3840×2160 |— |
-||`4:3` |3326×2494 |3326×2494 |— |
-||`1:1` |2880×2880 |2880×2880 |— |
-||`3:4` |2494×3326 |2494×3326 |— |
-||`9:16` |2160×3840 |2160×3840 |— |
-||`21:9` |4398×1886 |4398×1886 |— |
+|Resolution |Aspect ratio |Width and height in pixels: Dreamina\-Seedance\-2.5 series |Width and height in pixels: Dreamina\-Seedance\-2.0 series |
+|---|---|---|---|
+|480p |`16:9` |854×480 |864×496 |
+||`4:3` |752×560 |752×560 |
+||`1:1` |640×640 |640×640 |
+||`3:4` |560×752 |560×752 |
+||`9:16` |480×854 |496×864 |
+||`21:9` |992×432 |992×432 |
+|720p |`16:9` |1280×720 |1280×720 |
+||`4:3` |1112×834 |1112×834 |
+||`1:1` |960×960 |960×960 |
+||`3:4` |834×1112 |834×1112 |
+||`9:16` |720×1280 |720×1280 |
+||`21:9` |1470×630 |1470×630 |
+|1080p<br><br>(Dreamina\-Seedance\-2.5\-flash and Dreamina\-Seedance\-2.0\-fast/mini are not currently supported) |`16:9` |1920×1080 |1920×1080 |
+||`4:3` |1664×1248 |1664×1248 |
+||`1:1` |1440×1440 |1440×1440 |
+||`3:4` |1248×1664 |1248×1664 |
+||`9:16` |1080×1920 |1080×1920 |
+||`21:9` |2206×946 |2206×946 |
+|4K<br><br>(Dreamina\-Seedance\-2.5\-flash and Dreamina\-Seedance\-2.0\-fast/mini are not currently supported) |`16:9` |3840×2160 |3840×2160 |
+||`4:3` |3326×2494 |3326×2494 |
+||`1:1` |2880×2880 |2880×2880 |
+||`3:4` |2494×3326 |2494×3326 |
+||`9:16` |2160×3840 |2160×3840 |
+||`21:9` |4398×1886 |4398×1886 |
 
 > **Note**
 
-> Dreamina\-Seedance\-2.5 series has special constraints for **video editing, video extension, and first\-frame/first\-and\-last\-frame image\-to\-video tasks**. For task definitions, see [Task types and constraints](seedance-2-5.md#2.5_task_type_intro).
+> Dreamina\-Seedance\-2.5 series has special constraints for **video editing, video extension, and first\-frame/first\-and\-last\-frame image\-to\-video tasks**. For task definitions, see [Task types and identification criteria](seedance-2-5.md#2.5_task_type_intro).
 
 * > `ratio` only supports `adaptive`; you cannot specify another aspect ratio.
 
@@ -589,21 +571,13 @@ For image to video tasks, when the selected video aspect ratio is inconsistent w
 
    * > For first\-frame and first\-and\-last\-frame image\-to\-video, the model automatically preserves the aspect ratio of the first\-frame image specified by `first_frame`.
 
-**Supported models and defaults:**
-
-* **Dreamina\-Seedance\-2.5 series:**  Default `adaptive`.
-
-* **Dreamina\-Seedance\-2.0 series:**  Default `adaptive`.
-
-* **Seedance\-1.0\-pro:**  Defaults to `16:9` for text\-to\-video and `adaptive` for image\-to\-video.
-
-* **ByteDance\-Seedance\-1.0\-pro\-fast:**  Defaults to `16:9` for text\-to\-video and `adaptive` for image\-to\-video.
-
 **duration** `integer`  |  Video duration
 
 Generated video duration in seconds. Specify either `duration` or `frames`; `frames` takes precedence. To generate a whole\-second video, specify `duration`.
 
 Behavior when `duration` is `-1`
+
+When `duration` is set to `-1`, obtain the generated video duration from the `duration` field returned by the [Retrieve a video generation task API](get-video-generation-task-api.md). Video duration affects billing, so set this parameter carefully.
 
 |Model |Behavior when `duration` is `-1` |
 |---|---|
@@ -621,29 +595,23 @@ Behavior when `duration` is `-1`
 
 > **Note**
 
-> Dreamina\-Seedance\-2.5 series has special constraints for **video editing tasks**. For task definitions, see [Task types and constraints](seedance-2-5.md#2.5_task_type_intro).
+> Dreamina\-Seedance\-2.5 series has special constraints for **video editing tasks**. For task definitions, see [Task types and identification criteria](seedance-2-5.md#2.5_task_type_intro).
 
 * > `duration` only supports `-1`; you cannot specify an output duration.
 
-* > The video to edit must be 4–30 seconds long.
+* > The video to edit must be 4–30 seconds long; otherwise, an error is returned.
 
-**Supported models and values:**
+**Supported models**:
 
-* **Dreamina\-Seedance\-2.5 series:**  Default `-1`; supports `[4, 30]` or `-1`.
+* **Dreamina\-Seedance\-2.5 series**: Default `-1`; Range `[4, 30]`; or set to `-1` (automatic selection)
 
-* **Dreamina\-Seedance\-2.0 series:**  Default `5`; supports `[4, 15]` or `-1`.
-
-* **Seedance\-1.0\-pro:**  Default `5`; supports `[2, 12]`.
-
-* **ByteDance\-Seedance\-1.0\-pro\-fast:**  Default `5`; supports `[2, 12]`.
+* **Dreamina\-Seedance\-2.0 series**: Range `[4, 15]`; or set to `-1` (automatic selection)
 
 **frames** `integer`  |  Video frame count
 
 > You only need to specify either duration or frames, and frames takes precedence over duration. If you want to generate a video with fractional seconds, it is recommended to specify frames.
 
-Frame count of the generated video. By specifying the number of frames, you can flexibly control the length of the generated video and generate videos with fractional seconds.
-
-Due to the value limit of frames, only certain fractional seconds are supported. You need to calculate the closest number of frames according to the formula.
+Frame count of the generated video. By specifying the number of frames, you can flexibly control the length of the generated video and generate videos with fractional seconds. Due to the value limit of frames, only certain fractional seconds are supported. You need to calculate the closest number of frames according to the formula.
 
 * Calculation formula: Number of frames = duration × frame rate (24).
 
@@ -651,13 +619,15 @@ Due to the value limit of frames, only certain fractional seconds are supported.
 
 Example: If you need to generate a 2.4\-second video, the number of frames = 2.4 × 24 = 57.6. However, since frames value cannot be 57.6, you can only select the closest value. The closest number of frames calculated according to 25 + 4n is 57, and the actually generated video is 57 / 24 = 2.375 seconds.
 
+**Range**: `[29, 289]`
+
 **Supported models**:
 
 * `Seedance-1.0-pro`
 
 * `Seedance-1.0-pro-fast`
 
-**generate_audio** `boolean` `Default: true`  |  Generate audio
+**generate_audio** `boolean` `Default true`  |  Generate audio
 
 Controls whether the generated video includes sound synchronized with the footage.
 
@@ -667,15 +637,9 @@ Controls whether the generated video includes sound synchronized with the footag
 
 > **Note**
 
-> Audio\-enabled videos generated by Dreamina\-Seedance\-2.0 and later versions are dual\-channel (stereo), regardless of the number of input audio channels.
+> Audio\-enabled videos generated by Seedance\-2.0 and later versions are dual\-channel (stereo), regardless of the number of input audio channels.
 
-**Supported models:**
-
-* `Dreamina-Seedance-2.5 series`
-
-* `Dreamina-Seedance-2.0 series`
-
-**watermark** `boolean` `Default value: false`  |  Video watermark
+**watermark** `boolean` `Default false`  |  Video watermark
 
 Whether the generated video contains a watermark. Valid values:
 
@@ -683,7 +647,7 @@ Whether the generated video contains a watermark. Valid values:
 
 * `false`: The generated video does not contain a watermark.
 
-**output_formatnew** `string` `Default value: mp4`  |  Output format
+**output_formatnew** `string` `Default mp4`  |  Output format
 
 Output video format.
 
@@ -697,20 +661,18 @@ Output video format.
 
 > |Player |macOS |Windows |
 > |---|---|---|
-> |IINA |● |\- |
+> |IINA |● |— |
 > |VLC |● |● |
 > |MPV |● |● |
 > |ffplay |● |● |
 
-**Supported models**
+**Supported models**:
 
 * `Dreamina-Seedance-2.5 series`
 
-**seed** `integer` `Default value: -1`  |  Random seed
+**seed** `integer` `Default -1`  |  Random seed
 
-Seed integer, used to control the randomness of generated content.
-
-Value range: `[-1, 2147483647]`.
+Seed integer used to control the randomness of generated content. `-1` uses a random number instead.
 
 > **Note**
 
@@ -718,13 +680,9 @@ Value range: `[-1, 2147483647]`.
 
 * > For the same request, if the model receives the same seed value, similar results will be generated, but complete consistency is not guaranteed.
 
-**Supported models:**
+**Range**: `[-1, 2147483647]`
 
-* `Seedance-1.0-pro`
-
-* `Seedance-1.0-pro-fast`
-
-**camera_fixed** `boolean` `Default value: false`  |  Fix camera
+**camera_fixed** `boolean` `Default false`  |  Fix camera
 
 > Reference\-image scenarios are not supported.
 
@@ -734,23 +692,29 @@ Whether to fix the camera. Valid values:
 
 * `false`: Do not fix the camera.
 
-**Supported models:**
+**Supported models**:
 
 * `Seedance-1.0-pro`
 
 * `Seedance-1.0-pro-fast`
 
-**return_last_frame** `boolean` `Default value: false`  |  Return last frame
+**return_last_frame** `boolean` `Default false`  |  Return last frame
 
-* `true`: Return the last frame image of the generated video in `jpeg` format. After setting it to `true`, you can get the last frame image via the [Retrieve a video generation task API](get-video-generation-task-api.md). Its pixel dimensions are consistent with the generated video, and it has no watermark.
+Whether to return the last frame image of the generated video.
+
+* `true`: Return the last frame image of the generated video. Obtain it through the [Retrieve a video generation task API](get-video-generation-task-api.md).
 
 * `false`: Do not return the last frame image of the generated video.
 
 > **Tip**
 
-> You can use this parameter to generate multiple consecutive videos. Use the last frame of the previously generated video as the first frame of the next video task to quickly generate a sequence of videos. For an example, see [Generate multiple consecutive videos](video-generation-tutorial.md#141cf7fa).
+* > The last frame image is in `jpeg` format and has the same pixel dimensions as the generated video.
 
-**draft** `boolean` `Default: false`  |  Draft mode
+* > Whether the last frame image contains a watermark depends on `watermark`: `true` includes a watermark, and `false` does not.
+
+* > Use this parameter to generate multiple consecutive videos: use the last frame of one generated video as the first frame of the next task. For an example, see [the tutorial](video-generation-tutorial.md#141cf7fa).
+
+**draft** `boolean` `Default false`  |  Draft mode
 
 Controls whether to enable draft mode. See [Draft mode](video-generation-tutorial.md#5acd28c8) for detailed instructions and notes.
 
@@ -766,59 +730,59 @@ Controls whether to enable draft mode. See [Draft mode](video-generation-tutoria
 
 * > For parameter restrictions and billing rules, see [Dreamina\-Seedance\-2.5 Draft mode](seedance-2-5.md#2.5_draft_mode).
 
-**Supported models:**
+**Supported models**:
 
 * `Dreamina-Seedance-2.5`
 
-**service_tier** `string` `Default value: default`  |  Service tier
+**service_tier** `string` `Default default`  |  Service tier
 
 > Modifying the service tier of a submitted task is not supported.
 
 Specify the service tier type for processing this request. Valid values:
 
-* `default`: Online inference mode, with lower RPM and concurrency quotas (see [Model catalog](model-list.md)), suitable for scenarios with high requirements for inference efficiency.
+* `default`: Online inference mode, with lower RPM and concurrency quotas (see [Video generation](model-list.md#video-generation)), suitable for scenarios that require low inference latency.
 
-* `flex`: Offline inference mode, with higher TPD quota (see [Model catalog](model-list.md)), priced at 50% of online inference, suitable for scenarios with high tolerance for inference latency. Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models are not currently supported.
+* `flex`: Offline inference mode, with higher TPD quota (see [Video generation](model-list.md#video-generation)), priced at 50% of online inference, suitable for scenarios with high tolerance for inference latency. Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models are not currently supported.
+
+**Supported models**:
+
+* `Seedance-1.0-pro`
+
+* `Seedance-1.0-pro-fast`
 
 **callback_url** `string`  |  Callback URL
 
-Fill in the callback notification address for the result of this generation task. When the status of the video generation task changes, ModelArk will send a POST request to this address.
+Fill in the callback notification address for the result of this generation task. When the status of the video generation task changes, ModelArk will send a POST request to this address. The callback request content structure is consistent with the response body of the [Retrieve a video generation task API](get-video-generation-task-api.md).
 
-The callback request content structure is consistent with the response body of the [Retrieve a video generation task API](get-video-generation-task-api.md).
+> **tip**
 
-The status returned by the callback can be one of the following values:
+> The status returned by the callback can be one of the following values:
 
-* `queued`: In queue.
+* > `queued`: In queue.
 
-* `running`: Task is running.
+* > `running`: Task is running.
 
-* `succeeded`: Task succeeded. If sending fails, that is, no successful delivery confirmation is received within 5 seconds, the callback is retried three times.
+* > `succeeded`: Task succeeded. If sending fails, that is, no successful delivery confirmation is received within 5 seconds, the callback is sent three times.
 
-* `failed`: Task failed. If sending fails, that is, no successful delivery confirmation is received within 5 seconds, the callback is retried three times.
+* > `failed`: Task failed. If sending fails, that is, no successful delivery confirmation is received within 5 seconds, the callback is sent three times.
 
-* `expired`: Task timed out, that is, the task has been in the `running` or `queued` state for longer than the expiration time. You can set the expiration time via `execution_expires_after`.
+* > `expired`: Task timed out, that is, the task has been in the `running` or `queued` state for longer than the expiration time. You can set the expiration time via `execution_expires_after`.
 
-**execution_expires_after** `integer` `Default value: 172800`  |  Task expiration threshold
+**execution_expires_after** `integer` `Default 172800`  |  Task expiration threshold
 
-Task timeout threshold. Specifies the expiration time of the task after submission (unit: second), calculated from the **created at** timestamp. The default value is 172800 seconds, which is 48 hours. Value range: `[3600, 259200]`.
+The task expiration threshold in seconds, measured from the `created_at` timestamp. The default is 48 hours.
 
-No matter which **service_tier** you use, it is recommended to set an appropriate timeout according to your business scenario. After this time, the task will be automatically terminated and marked as `expired` status.
+If the task is not completed within this period, it is automatically terminated and marked as `expired`.
+
+Set an appropriate timeout based on your business scenario.
+
+**Range**: `[3600, 259200]`
 
 **priority** `integer` `Default 0`  |  Execution priority
 
-> Supported by Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series.
+Sets the execution priority of the current request and determines its position in the queue. Value range: `[0, 9]`.
 
-Sets the execution priority of the current request and determines its position in the queue.
-
-Value range: `[0, 9]`.
-
-A larger value indicates a higher priority.
-
-By default, requests are executed in **FIFO** (First In, First Out) order. After you set a higher priority, the request is inserted before all lower\-priority requests under the same **Endpoint**.
-
-**Example**:
-
-Assume an Endpoint currently has three queued tasks (`status=queued`), all with the default priority of 0.
+A larger value indicates a higher priority. By default, requests are executed in **FIFO** (First In, First Out) order. After you set a higher priority, the request is inserted before all lower\-priority requests under the same **Endpoint**. **Example**: Assume an Endpoint currently has three queued tasks (`status=queued`), all with the default priority of 0.
 
 ```text
 Queue: [Task A: priority=0] → [Task B: priority=0] → [Task C: priority=0]
@@ -838,7 +802,7 @@ Queue: [New request: priority=5] → [Task A: priority=0] → [Task B: priority=
 
 * > Priority takes effect only within the same Endpoint and does not affect other Endpoints.
 
-* > Offline inference mode (`service_tier=flex`) does not support priority configuration.
+**Range**: `[0, 9]`
 
 **safety_identifier** `string`  |  End\-user identifier
 

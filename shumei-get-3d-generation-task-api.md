@@ -2,134 +2,104 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/{id}`
 
-Retrieves the information of a 3D generation task.
+Queries the status of a Hitem3d generation task.
 
-**Quick start**
+> **Note**
 
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_b9c82890e851fc10cc31f48f9065abc6.png) [Model Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/vision?projectName=default)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_2abecd05ca2779567c6d32f0ddc7874d.png) [Model List](model-list.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_a5fdd3028d35cc512a10bd71b982b6eb.png) [Model Billing](model-pricing.md#video-generation-models)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_afbcf38bdec05c05089d5de5c3fd8fc8.png) [API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D)
+> Only historical data from the past 7 days can be queried. Time is calculated using UTC timestamps. The 7\-day range is based on the time when you actually submit the query request, to the second. The timestamp interval is `[T-7 days, T)`.
 
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_57d0bca8e0d122ab1191b40101b5df75.png) [API Call Guide](video-generation-tutorial.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_f45b5cd5863d1eed3bc3c81b9af54407.png) [API Reference](shumei-get-3d-generation-task-api.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_1609c71a747f84df24be1e6421ce58f0.png) [FAQs](modelark-faq.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_bef4bc3de3535ee19d0c5d6c37b0ffdd.png) [Model Activation](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision)
+## Authentication
 
-**Authentication**
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
 
-This interface only supports API Key authentication. Obtain a long\-term API Key on the [API Key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D) page.
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
 
 ---
 
 ## Request parameters
 
-> See [Response parameters](https://docs.byteplus.com/en/docs/178/121451#oGfhLxE4)
-
----
-
 ### Path parameters
 
-**id** `string` `Required`
+**id** `string` `Required`  |  Task ID
 
-The ID of the 3D generation task to query.
-
-> **Tip**
-
-> This parameter is a Path Parameter. You need to replace the `{id}` placeholder in the URL with the ID of the 3D generation task to be queried.
-
----
+The ID of the Hitem3d generation task to query. This ID is returned by the task creation API.
 
 ## Response parameters
 
-> See [Request parameters](https://docs.byteplus.com/en/docs/178/121451#5hHtDMXl)
+**id** `string`  |  Task ID
 
----
+The Hitem3d generation task ID.
 
-**id** `string`
+**model** `string`  |  Model name and version
 
-The ID of the 3D generation task.
+The name and version of the model used by the task (`Model name-Version`)
 
----
+**status** `string`  |  Task status
 
-**model** `string`
+Task status and related information:
 
-The name and version of the model used by the task (`Model name-Version`).
+* `queued`: Task is queued.
 
----
+* `running`: Task is running.
 
-**status** `string`
+* `cancelled`: Task has been canceled. Canceled task records are automatically deleted after 24 hours. Only tasks in the `queued` state can be canceled.
 
-The status of the task. Valid values:
+* `succeeded`: Task succeeded.
 
-* `queued`
+* `failed`: Task failed.
 
-* `running`
+**content** `object`  |  Output content
 
-* `cancelled` (Only tasks in the queued state can be canceled)
+The output content of the Hitem3d generation task.
 
-* `succeeded`
+**file_url** `string`  |  File URL
 
-* `failed`
+`content.file_url`
 
-* `expired`
+The URL of the generated 3D model file. For information security, the generated 3D model file is removed after 24 hours. Transfer it to your own storage promptly.
 
----
+> **Note**
 
-* **error** `object / null`
+* > The model automatically packages the generated 3D model file as a .zip file for download. The files in the archive use the format specified when you created the task.
 
-   The error information. If the task succeeds, `null` is returned. If the task fails, the error information is returned. For more information, refer to [Error codes](error-codes.md).
+* > We recommend configuring the data subscription feature provided by BytePlus TOS to automatically transfer model inference outputs to your own TOS bucket for long\-term backup or further processing. For details, see [TOS data subscription](https://docs.byteplus.com/en/docs/tos/data_subscription_overview).
 
-Attributes
-
----
-
-error.**code** `string`
-
-The error code.
-
----
-
-error.**message** `string`
-
-The error message.
-
----
-
-**created_at** `integer`
+**created_at** `integer`  |  Creation time
 
 The time when the task was created. The value is a Unix timestamp in seconds.
 
----
+**error** `object`  |  Error information
 
-**updated_at** `integer`
+The error information. If the task succeeds, `null` is returned. If the task fails, error data is returned. For details, see [Error handling](error-codes.md).
 
-The time when the task was last updated. The value is a Unix timestamp in seconds.
+**code** `string`  |  Error code
 
----
+`error.code`
 
-**content** `object`
+The error code.
 
-The output after the 3D generation task is completed.
+**message** `string`  |  Error message
 
-Attributes
+`error.message`
 
----
+The error message.
 
-content.**file_url** `string`
+**updated_at** `integer`  |  Update time
 
-The URL of the output 3D. For security purposes, the output 3D is deleted after 24 hours. Be sure to save it in time.
+The time when the task's current status was last updated. The value is a Unix timestamp in seconds.
 
----
+**usage** `object`  |  Token usage
 
-**usage** `object`
+The token usage of this request.
 
-The token usage for the request.
+**completion_tokens** `integer`  |  Tokens consumed to generate 3D content
 
-Attributes
+`usage.completion_tokens`
 
----
+The number of tokens consumed by the model to generate the 3D model file. This can be used for billing reconciliation.
 
-usage.**completion_tokens** `integer`
+**total_tokens** `integer`  |  Total tokens
 
-The number of tokens consumed for the 3D output by the model.
+`usage.total_tokens`
 
----
-
-usage.**total_tokens** `integer`
-
-Total tokens for this request. For 3D models, input tokens are always 0, therefore **total_tokens = completion_tokens**.
+The total number of tokens consumed by this request. 3D generation models do not count input tokens, so input tokens are 0 and `total_tokens` = `completion_tokens`.

@@ -14,7 +14,7 @@ BytePlus ModelArk model services support hourly billing and near real\-time bill
 |---|---|
 |Issue a bill for the previous hour every hour. |Issue a bill for the previous billing cycle every 5 minutes. |
 |The billing time is usually around 1\-2 hours after the end of the current billing cycle, subject to the actual billing time specified by the system. |The billing time is usually around 5\-10 minutes after the end of the current billing cycle, subject to the actual billing time specified by the system. |
-|For example, the bill for the period from 16:00 to 17:00 is expected to be issued between 18:00 and 19:00. |For example, the bill for the period from 16:00 to 16:05 is expected to be issued between 16:10 and 16:15.<br><br>> **warning**<br><br><br>> To further improve billing settlement timeliness and user experience, starting July 1, 2026, **the billing cycle for Dreamina\-Seedance\-2.0 and 2.5 model series, including later versions, is shortened from 5 minutes to 30 seconds**.<br> |
+|For example, the bill for the period from 16:00 to 17:00 is expected to be issued between 18:00 and 19:00. |For example, the bill for the period from 16:00 to 16:05 is expected to be issued between 16:10 and 16:15.<br><br>> **warning**<br><br><br>> To further improve billing settlement timeliness and user experience, starting July 1, 2026, **the billing cycle for Seedance\-2.0 and 2.5 model series, including later versions, is shortened from 5 minutes to 30 seconds**.<br> |
 
 > **Tip**
 

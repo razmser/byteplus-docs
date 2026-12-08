@@ -2,7 +2,7 @@
 
 Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash both provide interactive editing capabilities and support precise image editing by specifying position coordinates in the prompt. You can mark positions on a reference image by using coordinate points or annotations to establish positional relationships. The models then perform edits based on the marked positions, enabling fine\-grained operations such as object replacement, element positioning, and partial repainting.
 
-This document describes how to implement point\-based and bounding\-box\-based interactive editing with Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash. After a user uploads a reference image and specifies an edit position by selecting a point or drawing a bounding box, the frontend converts the selected position into **normalized coordinates**. The coordinate range is **0 to 999**, where the top\-left corner is 0,0 and the bottom\-right corner is 999,999. The frontend then marks the coordinates by using `<point>` or `<bbox>` and submits them together with the natural\-language prompt to the model. The model generates the edited image based on the reference image, coordinate positions, and text instructions.
+This document describes how to implement point\-based and bounding\-box\-based interactive editing with Seedream\-5.0\-pro and Seedream\-5.0\-flash. After a user uploads a reference image and specifies an edit position by selecting a point or drawing a bounding box, the frontend converts the selected position into **normalized coordinates**. The coordinate range is **0 to 999**, where the top\-left corner is 0,0 and the bottom\-right corner is 999,999. The frontend then marks the coordinates by using `<point>` or `<bbox>` and submits them together with the natural\-language prompt to the model. The model generates the edited image based on the reference image, coordinate positions, and text instructions.
 
 |Input image and bounding\-box selection |Preview |
 |---|---|
@@ -34,7 +34,7 @@ The model requires two key inputs: **the image to edit** and a **prompt** that c
 
       * `y = round(y_px / height * 1000)`
 
-      > **Note**
+      > **tip**
 
       * > `x` and `y`: The normalized coordinates.
 
@@ -74,7 +74,7 @@ The following flowchart shows the complete process for implementing interactive 
 
 # Implementation
 
-> **Note**
+> **tip**
 
 > This document provides code snippets that demonstrate the key logic. The following snippets alone are not sufficient to implement the complete workflow. For the complete implementation, see [Demo project](https://docs.byteplus.com/en/docs/178/121397#demo-project).
 
@@ -115,7 +115,7 @@ function addImageFromFile(file, dataUrl) {
 
 ## 1. Convert the target area into normalized coordinates
 
-This step converts the point selection or bounding\-box selection performed by the user on the canvas into coordinate location markers that can be used in the Dola\-Seedream\-5.0\-pro prompt.
+This step converts the point selection or bounding\-box selection performed by the user on the canvas into coordinate location markers that can be used in the Seedream\-5.0\-pro prompt.
 
 ### How it works
 
@@ -204,7 +204,7 @@ Replace the area <bbox>120 180 640 760</bbox> in Image 1 with a garden.
 
 ## 2. Assemble the prompt
 
-This step combines the user's natural\-language input with the spatial coordinates generated from point selection or bounding\-box selection to form the final prompt that Dola\-Seedream\-5.0\-pro can understand.
+This step combines the user's natural\-language input with the spatial coordinates generated from point selection or bounding\-box selection to form the final prompt that Seedream\-5.0\-pro can understand.
 
 ### Prompt suggestions
 
@@ -366,6 +366,6 @@ In multi\-subject scenarios, you can use the following approaches to specify the
 
 # Related documents
 
-* [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash tutorial](seedream-5-0-pro.md)
+* [Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
 
 * [Image generation API](image-generation-api.md)

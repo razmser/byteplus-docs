@@ -2,11 +2,11 @@
 
 Dola\-Seedream\-5.5 supports text\-to\-image, single\-image\-to\-image, and multi\-reference\-to\-image generation. It further improves multi\-turn editing consistency, native RGBA image generation, and layer decomposition. Layer decomposition can return one base image and up to 99 layers, plus rich\-text OCR information such as text content, position, and approximate visual styles for regular text layers.
 
-This document focuses on Dola\-Seedream\-5.5 capabilities. For complete Image Generation API field definitions, ranges, and response structures, see [Image generation API](image-generation-api.md).
+This document focuses on Seedream\-5.5 capabilities. For complete Image Generation API field definitions, ranges, and response structures, see [Image generation API](image-generation-api.md).
 
 ## Featured capabilities
 
-Dola\-Seedream\-5.5 provides the following featured capabilities.
+Seedream\-5.5 provides the following featured capabilities.
 
 |Featured capability |Description |Preview |
 |---|---|---|
@@ -16,19 +16,19 @@ Dola\-Seedream\-5.5 provides the following featured capabilities.
 
 ## Capability overview
 
-Dola\-Seedream\-5.5 builds on the image\-generation and layer\-decomposition capabilities of Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash. It improves multi\-turn editing consistency, expands RGBA image\-generation scenarios and input support, and provides finer layer decomposition and rich\-text OCR.
+Seedream\-5.5 builds on the image\-generation and layer\-decomposition capabilities of Seedream\-5.0\-pro / flash. It improves multi\-turn editing consistency, expands RGBA image\-generation scenarios and input support, and provides finer layer decomposition and rich\-text OCR.
 
-|Model ||[Dola-Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Dola-Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Dola-Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
+|Model ||[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 |---|---|---|---|---|
 |Model ID ||dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
-|[Text-to-image](image-generation-tutorial.md#9695d195) ||● |● |● |
-|[Single-image-to-image](image-generation-tutorial.md#8bc49063) ||● |● |● |
-|[Multi-reference-to-image](image-generation-tutorial.md#4a35e28f) ||●, up to 10 images |●, up to 10 images |●, up to 10 images |
+|[Text-to-image](image-generation-tutorial.md#9695d195) ||⬤ |⬤ |⬤ |
+|[Single-image-to-image](image-generation-tutorial.md#8bc49063) ||⬤ |⬤ |⬤ |
+|[Multi-reference-to-image](image-generation-tutorial.md#4a35e28f) ||⬤, up to 10 images |⬤, up to 10 images |⬤, up to 10 images |
 |Layer decomposition ||1 base image + up to 99 layers |1 base image + up to 16 layers |1 base image + up to 16 layers |
-|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |Text\-to\-image |● |\- |\- |
-||Image\-to\-image |●, up to 10 reference images; no alpha channel required for inputs |●, one PNG reference image with an alpha channel |●, one PNG reference image with an alpha channel |
-|Maximum output count for layer decomposition ||●, 2\-100 images including the base image and layers |\- |\- |
-|[Rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) ||● |\- |\- |
+|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |Text\-to\-image |⬤ |— |— |
+||Image\-to\-image |⬤, up to 10 reference images; no alpha channel required for inputs |⬤, one PNG reference image with an alpha channel |⬤, one PNG reference image with an alpha channel |
+|Maximum output count for layer decomposition ||⬤, 2\-100 images including the base image and layers |— |— |
+|[Rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) ||⬤ |— |— |
 |Model parameters |Resolution<br><br>> Image generation<br><br><br> |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
 ||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |
 ||Output format |png (default), jpeg |png, jpeg (default) |png, jpeg (default) |
@@ -37,7 +37,7 @@ Dola\-Seedream\-5.5 builds on the image\-generation and layer\-decomposition cap
 
 ## Basic usage
 
-Text\-to\-image, single\-image\-to\-image, multi\-reference\-to\-image, and interactive editing use the same workflow as Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash. Set `model` to the Dola\-Seedream\-5.5 model ID (for example, `dola-seedream-5-5-261028`), or to an inference endpoint ID (for example, `ep-...`).
+Text\-to\-image, single\-image\-to\-image, multi\-reference\-to\-image, and interactive editing use the same workflow as Seedream\-5.0\-pro / flash. Set `model` to the Seedream\-5.5 model ID (for example, `dola-seedream-5-5-261028`), or to an inference endpoint ID (for example, `ep-...`).
 
 For common workflows and code samples, see:
 
@@ -51,7 +51,7 @@ For common workflows and code samples, see:
 
 ## Multi\-turn editing consistency
 
-Dola\-Seedream\-5.5 supports continuous edits to the same image and improves consistency of subject features, composition, and unchanged regions across turns. Use the image generated in the preceding turn as the next input, and state clearly what to change and preserve.
+Seedream\-5.5 supports continuous edits to the same image and improves consistency of subject features, composition, and unchanged regions across turns. Use the image generated in the preceding turn as the next input, and state clearly what to change and preserve.
 
 > **Tip**
 
@@ -223,9 +223,9 @@ for item in response.data:
 
 ## Native RGBA images
 
-Dola\-Seedream\-5.5 supports generating RGBA images with alpha channels through text\-to\-image and image\-to\-image. Compared with Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash, it expands the scenarios and input range for transparent\-background image generation:
+Seedream\-5.5 supports generating RGBA images with alpha channels through text\-to\-image and image\-to\-image. Compared with Seedream\-5.0\-pro / flash, it expands the scenarios and input range for transparent\-background image generation:
 
-|Comparison |Dola\-Seedream\-5.5 |Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash |
+|Comparison |Seedream\-5.5 |Seedream\-5.0\-pro / flash |
 |---|---|---|
 |Text\-to\-RGBA |Supported |Not supported |
 |Image\-to\-RGBA |Supported<br><br>> Up to 10 reference images |Supported<br><br>> One reference image only |
@@ -571,7 +571,7 @@ for item in response.data:
 
 ## Fine\-grained layer decomposition
 
-The **layer\-decomposition workflow, prompting, and layer reconstruction** are the same as for Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash. See [Layer decomposition](seedream-5-0-pro.md#layer-decomposition). This section covers the Dola\-Seedream\-5.5 enhancements.
+The **layer\-decomposition workflow, prompting, and layer reconstruction** are the same as for Seedream\-5.0\-pro / flash. See [Layer decomposition](seedream-5-0-pro.md#layer-decomposition). This section covers the Seedream\-5.5 enhancements.
 
 |Enhancement |Description |
 |---|---|
@@ -790,7 +790,7 @@ for item in response.data:
 
 ## Extract text\-layer content and styles (rich\-text OCR)
 
-During layer decomposition, Dola\-Seedream\-5.5 can return rich\-text OCR results for regular text layers. The results include text content, line\-by\-line positions, and approximate visual styles. Design tools and applications can combine this data with decomposed layers to modify text, localize content, and reuse templates. Text editing and layer composition are performed by your tool or application.
+During layer decomposition, Seedream\-5.5 can return rich\-text OCR results for regular text layers. The results include text content, line\-by\-line positions, and approximate visual styles. Design tools and applications can combine this data with decomposed layers to modify text, localize content, and reuse templates. Text editing and layer composition are performed by your tool or application.
 
 ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview.svg)
 
@@ -1052,7 +1052,7 @@ The following example corresponds to the text layer containing `Presented By :` 
 
 ### Limitations
 
-* **Recognition coverage**: Only regular text layers return OCR results. See [Dola-Seedream-5.5 OCR supported fonts](ocr-supported-fonts.md) for supported fonts. Base images, non\-text layers, artistic text, and handwritten text do not return `text_recognition`.
+* **Recognition coverage**: Only regular text layers return OCR results. See [Seedream-5.5 OCR supported fonts](ocr-supported-fonts.md) for supported fonts. Base images, non\-text layers, artistic text, and handwritten text do not return `text_recognition`.
 
 * **Font recognition**: `similar_font_family` is an approximate match and is not guaranteed to equal the original font. It returns `unknown` when recognition is unavailable or confidence is insufficient.
 

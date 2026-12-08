@@ -50,7 +50,7 @@ You can search for digital characters in the Model Playground, view the asset ID
 
 ## Quickly obtain sample code from the template library
 
-The Model Playground for Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5 provides a video generation template library, with each template containing complete instructions and assets.
+The Model Playground for Seedance\-2.0 and Seedance\-2.5 provides a video generation template library, with each template containing complete instructions and assets.
 
 You can generate with one click using a template, or generate videos based on a template combined with digital characters and custom content.
 
@@ -58,7 +58,7 @@ The template library also supports viewing REST API call samples for templates. 
 
 Refer to the following steps to quickly view sample code:
 
-1. In the Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5 Playground, click the **Templates** tab at the bottom.
+1. In the Seedance\-2.0 and Seedance\-2.5 Playground, click the **Templates** tab at the bottom.
 
 2. Hover the mouse over a template and click the **Code** icon to view and copy the command.
 

@@ -1,6 +1,6 @@
 # Seed Audio 1.5 tutorial
 
-Dola\-Seed\-Audio\-1.5 (referred to as Seed\-Audio\-1.5) is a professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotion, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic drama. This tutorial explains how to use Seed\-Audio\-1.5 through the [Audio generation API](generate-audio-api.md).
+Seed\-Audio\-1.5 is a professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotion, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic drama. This tutorial explains how to use Seed\-Audio\-1.5 through the [Audio generation API](generate-audio-api.md).
 
 > **tip**
 
@@ -163,10 +163,10 @@ For the specific features supported by the Seed\-Audio\-1.5 model, see the table
 |Model name | |Seed\-Audio\-1.5 |
 |---|---|---|
 |Model ID | |dola\-seed\-audio\-1\-5\-261128 |
-|**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |● |
+|**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |⬤ |
 ||[Multimodal reference-to-audio](seed-audio-1-5.md#omni-reference-to-audio) |\* Audio reference (**TA2A**): text + audio<br><br>\* Image reference (**TI2A**): text + image<br><br>\* Video reference (**TV2A**): text + video<br><br>\* Audio\-video reference (**TAV2A**): text + audio + video |
-||[Audio track separation](seed-audio-1-5.md#separate-audio) |● |
-||[Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |● |
+||[Audio track separation](seed-audio-1-5.md#separate-audio) |⬤ |
+||[Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |⬤ |
 |**Languages and voices** |Languages supported for generation |29 languages (including Chinese, English, Japanese, Korean, Thai, and Arabic) |
 ||Languages for video translation and dubbing |30 languages (source languages: Chinese and English) |
 ||Dialects and accents |Supports mainstream accents such as British English / American English / Indian English; pure dialects are not supported |
@@ -177,14 +177,14 @@ For the specific features supported by the Seed\-Audio\-1.5 model, see the table
 |**Output specifications** |Output audio duration |Single request ≤ 6 min<br><br>(audio track separation: a single audio track ≤ 6 min, multiple audio tracks totaling ≤ 36 min) |
 ||[Output audio format](seed-audio-1-5.md#output-config) |wav / mp3 / pcm / ogg_opus |
 ||[Subtitle output](seed-audio-1-5.md#subtitles) |srt / jsonl |
-||[Watermark](seed-audio-1-5.md#watermark) |● |
+||[Watermark](seed-audio-1-5.md#watermark) |⬤ |
 |**Maximum number of reference assets** | |Up to 1 image, 1 video clip, and 6 audio clips |
 
 ## Task type quick reference
 
 The following table summarizes the determination rules and input/output for the 4 task types. For descriptions, output previews, code samples, and notes for each task, see [Usage examples](seed-audio-1-5.md#basic-usage).
 
-> **warning**
+> **tip**
 
 > Seed\-Audio\-1.5 distinguishes task types by **the****`role`****field of assets in the****`content`****array**. Explicitly specify `role` for each asset because it has no default value. Each request can perform only one task. Mixing `role` values from different tasks returns a parameter error.
 
@@ -682,7 +682,7 @@ For **text\-to\-audio** and **multimodal reference\-to\-audio** tasks, pass the 
 
 For **video translation and dubbing** and **multimodal reference\-to\-audio (TV2A / TAV2A)**  tasks that include a video reference, add `video_url` to `include` to return the finished video. If you omit it, the API returns only audio. The output video format matches the input format.
 
-> **warning**
+> **tip**
 
 > When returning a finished video, do not pass `audio_config.speech_rate`. The field changes only the audio speed while the video remains at its original speed, causing audio and video to become unsynchronized.
 
@@ -745,7 +745,7 @@ For **generation scenarios** (text\-to\-audio, multimodal reference\-to\-audio g
 
 * **Video reference**: In TV2A / TAV2A scenarios, directly describe the audio content to be generated in the prompt. Referencing videos in the prompt using methods such as "@Video" is not supported. The model automatically reads the input video frames.
 
-For the complete prompt writing guide and examples, see [Dola-Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md).
+For the complete prompt writing guide and examples, see [Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md).
 
 ## Multilingual support
 

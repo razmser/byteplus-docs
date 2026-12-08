@@ -6,13 +6,13 @@ This topic describes the activation requirements, billing methods, deduction ord
 
 ### Meet the activation requirements
 
-You can activate Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models by meeting any of the following requirements.
+You can activate Seedance\-2.5 series and Seedance\-2.0 series models by meeting any of the following requirements.
 
 |Activation method |Requirement |Validity period |Scope |Top\-up or purchase entry |
 |---|---|---|---|---|
 |Pay by Credits (Recommended) |If you are verified to use Pay by Credits, you can activate the models when your available balance for placing orders reaches **USD 30**. |No expiration |Credits can offset charges for BytePlus products. |[Billing overview](https://console.byteplus.com/finance/overview)<br><br>Credits rules: [Billing account](https://docs.byteplus.com/en/docs/byteplus-platform/billing_account) |
 |AI Savings Plan (Recommended) |Purchase a dedicated decreasing AI Savings Plan of **USD 30** or more and maintain a remaining balance. |\* The dedicated USD 30 decreasing AI Savings Plan is valid for one month.<br><br>\* The dedicated USD 60 and USD 100 decreasing AI Savings Plans are valid for three months. |Offsets charges for all BytePlus ModelArk models, including all Seedance models and language, image, and speech models. |\* [Purchase an AI Savings Plan](https://console.byteplus.com/common-buy/AI-SavingsPlans%7C%7Cd9urs77og65q382arfog)<br><br>\* [Purchase a higher-value AI Savings Plan](https://www.byteplus.com/en/product/ai-savingsplans) |
-|Resource pack |Purchase a resource pack of **USD 30** or more for any Dreamina\-Seedance\-2.0 or 2.5 series model and maintain a remaining quota. |90 days |Offsets charges only for the corresponding individual model version. |[Resource pack rules](seedance-2-0-model-resource-pack-rules.md) |
+|Resource pack |Purchase a resource pack of **USD 30** or more for any Seedance\-2.0 or 2.5 series model and maintain a remaining quota. |90 days |Offsets charges only for the corresponding individual model version. |[Resource pack rules](seedance-2-0-model-resource-pack-rules.md) |
 
 ### Activate models
 
@@ -50,13 +50,13 @@ For more information about using the models, see the following documents:
 
 * [Create a video generation task](create-video-generation-task-api.md): Learn how to integrate and use the API.
 
-* [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md): Learn about Dreamina\-Seedance\-2.5 series capabilities and how to use the Video Generation API.
+* [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md): Learn about Seedance\-2.5 series capabilities and how to use the Video Generation API.
 
-* [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts for Dreamina\-Seedance\-2.5 series models to generate high\-quality videos that meet your requirements.
+* [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts for Seedance\-2.5 series models to generate high\-quality videos that meet your requirements.
 
-* [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md): Learn about the capabilities of Dreamina\-Seedance\-2.0 series models and how to use the Video Generation API.
+* [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md): Learn about the capabilities of Seedance\-2.0 series models and how to use the Video Generation API.
 
-* [Dreamina-Seedance-2.0 series prompt guide](seedance-2-0-prompt-guide.md): Learn how to write prompts for Dreamina\-Seedance\-2.0 to generate high\-quality videos that meet your requirements.
+* [Dreamina-Seedance-2.0 series prompt guide](seedance-2-0-prompt-guide.md): Learn how to write prompts for Seedance\-2.0 to generate high\-quality videos that meet your requirements.
 
 ## Cancellation and withdrawal
 

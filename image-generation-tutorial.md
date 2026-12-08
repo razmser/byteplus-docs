@@ -1,8 +1,8 @@
 # Image generation tutorial
 
-The Dola\-Seedream model series supports text, single\-image, and multi\-image inputs for text\-to\-image generation, multi\-image blending, and image editing. This document explains how to use [Image generation API](image-generation-api.md) for image creation: use Dola\-Seedream\-5.5 for text\-to\-image, single\-image editing, and multi\-image blending; Dola\-Seedream\-5.0\-lite for batch image generation and streaming output; and Dola\-Seedream\-5.0\-pro for fast prompt optimization. To switch models, choose one from the model capability table below and configure the request according to its parameter constraints.
+The Dola\-Seedream model series supports text, single\-image, and multi\-image inputs for text\-to\-image generation, multi\-image blending, and image editing. This document explains how to use [Image generation API](image-generation-api.md) for image creation: use Seedream\-5.5 for text\-to\-image, single\-image editing, and multi\-image blending; Seedream\-5.0\-lite for batch image generation and streaming output; and Seedream\-5.0\-pro for fast prompt optimization. To switch models, choose one from the model capability table below and configure the request according to its parameter constraints.
 
-> **New model available**
+> **tip**
 
 > Dola\-Seedream\-5.5 (Model ID: `dola-seedream-5-5-261028`) improves consistency across multi\-turn edits and supports natively generated RGBA images from text\-to\-image and image\-to\-image. Layer decomposition can output one base image and up to 99 layers, and can provide rich\-text OCR results for regular text layers.
 
@@ -14,33 +14,33 @@ For more examples, see [Showcases](https://ai.byteplus.com/ark/region:ap-southea
 
 |Use cases |Input |Output |
 |---|---|---|
-|Layer decomposition<br><br> <br><br>\> Dola\-Seedream\-5.5 and Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash can decompose elements into independently editable layers for fine\-grained editing such as dragging, scaling, and recomposition. The following image shows layer decomposition with Dola\-Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br>Precisely decompose the image into layers. The text coordinates to separate are `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`. The parrot coordinates are `<bbox>347 305 642 997</bbox>`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
-|Interactive editing<br><br> <br><br>\> Dola\-Seedream\-5.5 and Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash let you specify the edit region with markers. The model recognizes the marked area and generates content that blends naturally into the original scene. The following image shows editing with Dola\-Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png)<br><br>Edit the image based on the hand\-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_output2.png) |
+|Layer decomposition<br><br> <br><br>\> Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash can decompose elements into independently editable layers for fine\-grained editing such as dragging, scaling, and recomposition. The following image shows layer decomposition with Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br>Precisely decompose the image into layers. The text coordinates to separate are `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`. The parrot coordinates are `<bbox>347 305 642 997</bbox>`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
+|Interactive editing<br><br> <br><br>\> Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash let you specify the edit region with markers. The model recognizes the marked area and generates content that blends naturally into the original scene. The following image shows editing with Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png)<br><br>Edit the image based on the hand\-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_output2.png) |
 |Multi\-reference image\-to\-image generation<br><br> <br><br>\> Input multiple images as reference, blend styles and elements to generate new images |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/2198d4bef000400bbfea18025850ed82~tplv-goo7wpa0wc-image.image)<br><br>Replace the clothing in image 1 with the outfit from image 2. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/94fa391195e248fbb709691892ea7eb9~tplv-goo7wpa0wc-image.image) |
-|Image sequence generation<br><br>\> Dola\-Seedream\-5.0\-lite / ByteDance\-Seedream\-4.5 / ByteDance\-Seedream\-4.0 can generate a set of content\-related images from user\-provided text and images. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/a215e8241dd94f50901948790da121e1~tplv-goo7wpa0wc-image.image)<br><br>Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-sequence-output.jpeg) |
+|Image sequence generation<br><br>\> Seedream\-5.0\-lite / 4.5 / 4.0 can generate a set of content\-related images from user\-provided text and images. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/a215e8241dd94f50901948790da121e1~tplv-goo7wpa0wc-image.image)<br><br>Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-sequence-output.jpeg) |
 
 # Model capabilities
 
 The following table compares the capabilities and parameters of each Seedream model version to help you choose the model that best fits your business needs.
 
-|Model Name | |[Dola-Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Dola-Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Dola-Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |[Dola-Seedream-5.0-lite](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0) |[ByteDance-Seedream-4.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |[ByteDance-Seedream-4.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |
+|Model Name | |[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |[Seedream-5.0-lite](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0) |[Seedream-4.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |[Seedream-4.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |
 |---|---|---|---|---|---|---|---|
 |Model ID | |dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |seedream\-5\-0\-260128 (also supports: seedream\-5\-0\-lite\-260128) |seedream\-4\-5\-251128 |seedream\-4\-0\-250828 |
-|[Text-to-image](image-generation-tutorial.md#9695d195) | |● |● |● |● |● |● |
-|[Text-to-multiple images](image-generation-tutorial.md#ec79cfda) | |\- |\- |\- |● |● |● |
-|[Single/multiple images to image](image-generation-tutorial.md#8bc49063) | |●, up to 10 reference images |●, up to 10 reference images |●, up to 10 reference images |●, up to 14 reference images |●, up to 14 reference images |●, up to 14 reference images |
-|[Single/multiple images to multiple images](image-generation-tutorial.md#fc9f85e4) | |\- |\- |\- |● |● |● |
-|[Interactive editing](https://docs.byteplus.com/en/docs/178/123529#interactive_edit) | |● |● |● |\- |\- |\- |
-|[Layer decomposition](seedream-5-0-pro.md#layer-decomposition) | |● |● |● |\- |\- |\- |
-|[Native RGBA images](seedream-5-5.md#native-rgba) | |●, text\-to\-image and image\-to\-image |●, single transparent PNG image\-to\-image only |●, single transparent PNG image\-to\-image only |\- |\- |\- |
-|[Rich-text OCR](seedream-5-5.md#rich-text-ocr) | |● |\- |\- |\- |\- |\- |
-|[Streaming output](image-generation-tutorial.md#e5bef0d7) | |\- |\- |\- |● |● |● |
+|[Text-to-image](image-generation-tutorial.md#9695d195) | |⬤ |⬤ |⬤ |⬤ |⬤ |⬤ |
+|[Text-to-multiple images](image-generation-tutorial.md#ec79cfda) | |— |— |— |⬤ |⬤ |⬤ |
+|[Single/multiple images to image](image-generation-tutorial.md#8bc49063) | |⬤, up to 10 reference images |⬤, up to 10 reference images |⬤, up to 10 reference images |⬤, up to 14 reference images |⬤, up to 14 reference images |⬤, up to 14 reference images |
+|[Single/multiple images to multiple images](image-generation-tutorial.md#fc9f85e4) | |— |— |— |⬤ |⬤ |⬤ |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/123529#interactive_edit) | |⬤ |⬤ |⬤ |— |— |— |
+|[Layer decomposition](seedream-5-0-pro.md#layer-decomposition) | |⬤ |⬤ |⬤ |— |— |— |
+|[Native RGBA images](seedream-5-5.md#native-rgba) | |⬤, text\-to\-image and image\-to\-image |⬤, single transparent PNG image\-to\-image only |⬤, single transparent PNG image\-to\-image only |— |— |— |
+|[Rich-text OCR](seedream-5-5.md#rich-text-ocr) | |⬤ |— |— |— |— |— |
+|[Streaming output](image-generation-tutorial.md#e5bef0d7) | |— |— |— |⬤ |⬤ |⬤ |
 |Model parameters |Resolution<br><br>> Image generation<br><br><br> |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `2K`, `3K`, `4K`<br><br>* Method 2: Width and height in pixels: [`1920x1920`, `4096x4096`] |* Method 1: Resolution preset: `2K`, `4K`<br><br>* Method 2: Width and height in pixels: [`1920x1920`, `4096x4096`] |* Method 1: Resolution preset: `1K`, `2K`, `4K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `4096x4096`] |
-||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |\- |\- |\- |
+||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |— |— |— |
 ||Output format |png, jpeg |png, jpeg |png, jpeg |png, jpeg |jpeg |jpeg |
 ||Prompt optimization mode |standard mode |standard mode, fast mode |standard mode |standard mode |standard mode |standard mode, fast mode |
 ||Number of generated images |Single image; layer decomposition supports up to one base image and 99 layers |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Number of input reference images + number of generated images ≤ 15. | | |
-||Maximum output image count<br><br>> Layer decomposition<br><br><br> |2\-100 images, including the base image |\- |\- |\- |\- |\- |
+||Maximum output image count<br><br>> Layer decomposition<br><br><br> |2\-100 images, including the base image |— |— |— |— |— |
 
 # Prerequisites
 
@@ -579,7 +579,7 @@ print(imagesResponse.data[0].url)
 
 ## Batch image output
 
-> Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash do not support this capability.
+> Seedream\-5.5, Seedream\-5.0\-pro and Seedream\-5.0\-flash do not support this capability.
 
 Generate a set of thematically related images—such as comic storyboards or brand visuals—using one or more images combined with text descriptions.
 
@@ -1268,7 +1268,7 @@ for image in imagesResponse.data:
 
 ## Streaming output
 
-> Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro, and Dola\-Seedream\-5.0\-flash do not support this capability.
+> Seedream\-5.5, Seedream\-5.0\-pro, and Seedream\-5.0\-flash do not support this capability.
 
 The models support streaming image generation. Results are returned as soon as an image is generated, enabling faster browsing and improving the waiting experience.
 
@@ -1540,11 +1540,11 @@ if __name__ == "__main__":
 
 Set **optimize_prompt_options.mode** to choose between `standard` and `fast` based on your image quality and generation speed requirements.
 
-* To balance generation speed and image quality, Dola\-Seedream\-5.0\-pro and ByteDance\-Seedream\-4.0 support setting **optimize_prompt_options.mode** to `fast`. This significantly increases generation speed but may reduce image quality.
+* To balance generation speed and image quality, Seedream\-5.0\-pro and Seedream\-4.0 support setting **optimize_prompt_options.mode** to `fast`. This significantly increases generation speed but may reduce image quality.
 
-* Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-flash, Dola\-Seedream\-5.0\-lite, and ByteDance\-Seedream\-4.5 support only `standard`.
+* Dola\-Seedream\-5.5, Seedream\-5.0\-flash, Seedream\-5.0\-lite, and Seedream\-4.5 support only `standard`.
 
-The following example uses `fast` mode with Dola\-Seedream\-5.0\-pro to generate a single image without batch\-image generation or streaming parameters. When switching to ByteDance\-Seedream\-4.0, you can use the same single\-image request; output images use JPEG format.
+The following example uses `fast` mode with Seedream\-5.0\-pro to generate a single image without batch\-image generation or streaming parameters. When switching to Seedream\-4.0, you can use the same single\-image request; output images use JPEG format.
 
 **Curl**
 
@@ -1754,7 +1754,7 @@ The following parameters control image output specifications. Available values a
 |`size` |Controls the dimensions of the output image. |Image generation and layer decomposition use different configuration methods. See [Image output dimensions](https://docs.byteplus.com/en/docs/178/123529#034e4a46). |
 |`response_format` |Controls how generated images are returned. |Supported by all models. See [Image output methods](https://docs.byteplus.com/en/docs/178/123529#b4306703). |
 |`output_format` |Controls the output image file format. |Supported by only some models. For layer decomposition, it controls only the base\-image format. See [Image output format](https://docs.byteplus.com/en/docs/178/123529#cbef7bec). |
-|`background` |Controls whether the generated image has a transparent background. |Supported for image generation only by Dola\-Seedream\-5.5 and Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash. See [Image background type](https://docs.byteplus.com/en/docs/178/123529#image-background). |
+|`background` |Controls whether the generated image has a transparent background. |Supported for image generation only by Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash. See [Image background type](https://docs.byteplus.com/en/docs/178/123529#image-background). |
 |`watermark` |Controls whether generated images include a watermark. |Supported by all models. See [Add a watermark to the image](https://docs.byteplus.com/en/docs/178/123529#6be7edc7). |
 
 ### Image output dimensions
@@ -1771,14 +1771,14 @@ Describe the image aspect ratio, shape, or purpose in natural language in the `p
 
 |Model |Available resolution presets |
 |---|---|
-|Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash |`1K`, `1.5K`, `2K` |
-|Dola\-Seedream\-5.0\-lite |`2K`, `3K`, `4K` |
-|ByteDance\-Seedream\-4.5 |`2K`, `4K` |
-|ByteDance\-Seedream\-4.0 |`1K`, `2K`, `4K` |
+|Dola\-Seedream\-5.5, Seedream\-5.0\-pro / flash |`1K`, `1.5K`, `2K` |
+|Seedream\-5.0\-lite |`2K`, `3K`, `4K` |
+|Seedream\-4.5 |`2K`, `4K` |
+|Seedream\-4.0 |`1K`, `2K`, `4K` |
 
 When selecting a resolution preset, the following are pixel mappings for common aspect ratios.
 
-**Dola\-Seedream\-5.5 and Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash: resolution\-to\-pixel mappings**
+**Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash: resolution\-to\-pixel mappings**
 
 |Aspect ratio |1K |1.5K |2K |
 |---|---|---|---|
@@ -1791,7 +1791,7 @@ When selecting a resolution preset, the following are pixel mappings for common 
 |2:3 |832x1248 |1248x1872 |1664x2496 |
 |21:9 |1568x672 |2352x1008 |3136x1344 |
 
-**Dola\-Seedream\-5.0\-lite: resolution\-to\-pixel mappings**
+**Seedream\-5.0\-lite: resolution\-to\-pixel mappings**
 
 |Aspect ratio |2K |3K |4K |
 |---|---|---|---|
@@ -1804,7 +1804,7 @@ When selecting a resolution preset, the following are pixel mappings for common 
 |2:3 |1664x2496 |2496x3744 |3328x4992 |
 |21:9 |3136x1344 |4704x2016 |6240x2656 |
 
-**ByteDance\-Seedream\-4.5: resolution\-to\-pixel mappings**
+**Seedream\-4.5: resolution\-to\-pixel mappings**
 
 |Aspect ratio |2K |4K |
 |---|---|---|
@@ -1817,7 +1817,7 @@ When selecting a resolution preset, the following are pixel mappings for common 
 |2:3 |1664x2496 |3328x4992 |
 |21:9 |3136x1344 |6240x2656 |
 
-**ByteDance\-Seedream\-4.0: resolution\-to\-pixel mappings**
+**Seedream\-4.0: resolution\-to\-pixel mappings**
 
 |Aspect ratio |1K |2K |4K |
 |---|---|---|---|
@@ -1837,9 +1837,9 @@ When setting explicit pixel dimensions, both the total pixel range and the aspec
 |Model |Total pixel range |Aspect ratio range |
 |---|---|---|
 |Dola\-Seedream\-5.5 |[921,600, 8,294,400] |[1/16, 16] |
-|Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash |[921,600, 4,624,220] |[1/16, 16] |
-|Dola\-Seedream\-5.0\-lite / ByteDance\-Seedream\-4.5 |[3,686,400, 16,777,216] |[1/16, 16] |
-|ByteDance\-Seedream\-4.0 |[921,600, 16,777,216] |[1/16, 16] |
+|Seedream\-5.0\-pro / flash |[921,600, 4,624,220] |[1/16, 16] |
+|Seedream\-5.0\-lite / 4.5 |[3,686,400, 16,777,216] |[1/16, 16] |
+|Seedream\-4.0 |[921,600, 16,777,216] |[1/16, 16] |
 
 The following examples show the two size configuration methods:
 
@@ -1867,8 +1867,8 @@ This scenario supports only a resolution preset or `auto`; explicit pixel dimens
 
 |Model |Available `size` values |
 |---|---|
-|Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash |`1K`, `1.5K`, `2K`, `auto` |
-|Dola\-Seedream\-5.0\-lite / ByteDance\-Seedream\-4.5 / ByteDance\-Seedream\-4.0 |Layer decomposition is not supported. |
+|Dola\-Seedream\-5.5, Seedream\-5.0\-pro / flash |`1K`, `1.5K`, `2K`, `auto` |
+|Seedream\-5.0\-lite / 4.5 / 4.0 |Layer decomposition is not supported. |
 
 The output image resolution follows these rules:
 
@@ -1909,10 +1909,10 @@ The `output_format` parameter specifies the generated image file format.
 |Model |Available `output_format` values |Default |
 |---|---|---|
 |Dola\-Seedream\-5.5 |`png`, `jpeg` |`png` |
-|Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash / Dola\-Seedream\-5.0\-lite |`png`, `jpeg` |`jpeg` |
-|ByteDance\-Seedream\-4.5 / ByteDance\-Seedream\-4.0 |Not configurable; fixed as `jpeg` |`jpeg` |
+|Seedream\-5.0\-pro / flash / lite |`png`, `jpeg` |`jpeg` |
+|Seedream\-4.5 / 4.0 |Not configurable; fixed as `jpeg` |`jpeg` |
 
-> **Note**
+> **tip**
 
 > In layer decomposition scenarios, `output_format` controls only the output format of the base image. Layers are always output in PNG format.
 
@@ -1929,14 +1929,14 @@ The `background` parameter controls whether a generated image has an alpha chann
 |Model |Available `background` values |Default |
 |---|---|---|
 |Dola\-Seedream\-5.5 |`auto`, `transparent`, `opaque` |`auto` |
-|Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash |`transparent`, `opaque` |`opaque` |
-|Dola\-Seedream\-5.0\-lite / ByteDance\-Seedream\-4.5 / ByteDance\-Seedream\-4.0 |Not configurable |— |
+|Seedream\-5.0\-pro / flash |`transparent`, `opaque` |`opaque` |
+|Seedream\-5.0\-lite / 4.5 / 4.0 |Not configurable |— |
 
 > **Tip**
 
 * > When `background` is `transparent`, `output_format` must be `png`; `jpeg` returns an error.
 
-* > Dola\-Seedream\-5.5 supports text\-to\-image RGBA generation and RGBA generation from up to 10 ordinary reference images. Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash support only one transparent PNG reference image.
+* > Dola\-Seedream\-5.5 supports text\-to\-image RGBA generation and RGBA generation from up to 10 ordinary reference images. Seedream\-5.0\-pro / flash support only one transparent PNG reference image.
 
 * > Layer decomposition automatically generates transparent PNG layers. Do not pass `background` in this scenario; doing so returns an error.
 
@@ -1979,7 +1979,7 @@ Input image constraints vary by scenario, as shown in the following table:
 |Width and height (px) |Greater than 14 |— |
 |Aspect ratio (width/height) |[1/16, 16] |[1/16, 16] |
 |Size |Up to 30 MB |Up to 30 MB |
-|Number of input images |Dola\-Seedream\-5.5, Dola\-Seedream\-5.0\-pro, and Dola\-Seedream\-5.0\-flash support up to 10 images. Dola\-Seedream\-5.0\-lite, ByteDance\-Seedream\-4.5, and ByteDance\-Seedream\-4.0 support up to 14 images. |Only one image is supported. |
+|Number of input images |Dola\-Seedream\-5.5, Seedream\-5.0\-pro, and Seedream\-5.0\-flash support up to 10 images. Seedream\-5.0\-lite, Seedream\-4.5, and Seedream\-4.0 support up to 14 images. |Only one image is supported. |
 
 > **Note**
 
@@ -1995,6 +1995,6 @@ We recommend configuring [BytePlus TOS data subscription](https://docs.byteplus.
 
 * IPM rate limit: The maximum number of images that can be generated per minute by a specific version of a model under an account. If the limit is exceeded, an error will occur.
 
-   * In layer decomposition scenarios, Dola\-Seedream\-5.5 pre\-deducts IPM based on `layer_decomposition_options.max_images` (default: 30); Dola\-Seedream\-5.0\-pro / Dola\-Seedream\-5.0\-flash pre\-deduct 17 IPM for each request. After all images are generated, excess quota is returned based on the actual number of generated images.
+   * In layer decomposition scenarios, Dola\-Seedream\-5.5 pre\-deducts IPM based on `layer_decomposition_options.max_images` (default: 30); Seedream\-5.0\-pro / flash pre\-deduct 17 IPM for each request. After all images are generated, excess quota is returned based on the actual number of generated images.
 
 * The limit values vary by model. For more details, see [Image generation](model-list.md#image-generation).

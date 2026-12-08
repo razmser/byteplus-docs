@@ -130,7 +130,7 @@ For models supporting multimodal embedding, see [Embedding](model-list.md#embedd
 
 **Note**: `skylark-embedding-vision-251215` and the subsequent versions support the `instructions` field.
 
-> **Note**
+> **tip**
 
 > The configuration of the `instructions` field directly determines model inference performance. **Do not use the system default value directly**. Customize the instructions to improve the precision of vector representations.
 
@@ -222,7 +222,7 @@ Target_modality: {}.\nInstruction:{}\nQuery:
       |Samples include three modalities: text, images, and videos |text/image/video |
       |Samples include three modalities: text, videos, and text and video |text/video/text and video |
 
-   > **Note**
+   > **tip**
 
    > Incorrect entry of `Target_modality` will directly lead to reduced retrieval accuracy. Please strictly match the modality of the Corpus library or dataset.
 
@@ -343,7 +343,7 @@ The dimensionality of a vector refers to the number of dimensions that the vecto
 
 In multimodal vectorization scenarios, each dimension corresponds to a feature of the text or to visual features such as the pixels, colors, and so on of the image.
 
-> **Note**
+> **tip**
 
 * > Currently, only setting the dimension for dense vectors is supported. Sparse vectors (fixed dimension) are not supported.
 
@@ -401,7 +401,7 @@ min(image width * image height / 784, single image token limit)
 
 Supported image formats are displayed in the following table. Make sure that the image file extension specified in the image URL or the format declared in the Base64\-encoded content is consistent with the actual image information.
 
-|**Image Format** |**File Extension** |**Content Type**<br><br><br>> * [Upload image to object storage settings](https://docs.byteplus.com/en/docs/tos/docs-managing-file-metadata).<br><br>> * When passing in image Base64 encoding: [Pass Base64 string](image-understanding.md#477e51ce). |
+|**Image Format** |**File Extension** |Content Type |
 |---|---|---|
 |JPEG |.jpg or .jpeg |`image/jpeg` |
 |PNG |.apng or .png |`image/png` |
@@ -427,7 +427,7 @@ Extract frames from the video at fixed intervals and send the extracted frames t
 
 ### Supported video format
 
-|**Video Format** |**File Extension** |**Content Type**<br><br><br>> * Set when uploading videos to object storage.<br><br>> * When passing in Base64 encoding: [Pass Base64 string](image-understanding.md#477e51ce).<br><br>> * Video formats must be in lowercase. |
+|**Video Format** |**File Extension** |Content Type |
 |---|---|---|
 |MP4 |.mp4 |`video/mp4` |
 |AVI |.avi |`video/avi` |
@@ -467,7 +467,7 @@ ModelArk compresses frame images (referring to the frame images input to the mod
 
 If the video/image you need to input is stored locally, you can convert them into Base64 encoded strings to provide to the model. See the example code in Python below for details.
 
-> **Note**
+> **tip**
 
 > When passing in the Base64 encoding format, please follow the following rules:
 

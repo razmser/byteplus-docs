@@ -1,6 +1,6 @@
 # Dreamina Seedance 2.0 series tutorial
 
-Dreamina\-Seedance\-2.0 series models support multimodal input such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. They can restore item details, timbres, effects, styles, camera movements, and more with high accuracy, maintain consistent character features, and give users enterprise\-grade control. This topic introduces the exclusive capabilities of the Dreamina\-Seedance\-2.0 series models to help you get started quickly.
+Dreamina\-Seedance\-2.0 series (hereinafter referred to as Seedance\-2.0 series) models support multimodal input such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. They can restore item details, timbres, effects, styles, camera movements, and more with high accuracy, maintain consistent character features, and give users enterprise\-grade control. This topic introduces the exclusive capabilities of the Seedance\-2.0 series models to help you get started quickly.
 
 > **Model activation**
 
@@ -16,7 +16,7 @@ Dreamina\-Seedance\-2.0 series models support multimodal input such as images, v
 
 # Getting started
 
-This getting started tutorial is designed specifically for **users new to API**, to help you set up a Python development environment, create virtual environments, and install the ModelArk SDK with one click. With the provided out\-of\-the\-box Dreamina\-Seedance\-2.0 series code samples, you only need to replace the input assets to start your video creation.
+This getting started tutorial is designed specifically for **users new to API**, to help you set up a Python development environment, create virtual environments, and install the ModelArk SDK with one click. With the provided out\-of\-the\-box Seedance\-2.0 series code samples, you only need to replace the input assets to start your video creation.
 
 ## **1. Prerequisites**
 
@@ -26,7 +26,7 @@ Before you start, make sure you have completed the following preparations:
 
 2. **Get API Key**: Visit the [API keys](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page, click **Create API Key**, then copy and save your API Key. Make sure to keep your API Key safe and do not disclose it to others.
 
-3. [Activate the models](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement): Make sure your BytePlus account balance is greater than USD 30, or purchase a [prepaid resource pack](https://console.byteplus.com/common-buy/ModelArk%7C%7Cd7d6aanpgiftptb9ajcg) in advance. Otherwise, you cannot activate Dreamina\-Seedance\-2.0 series models.
+3. [Activate the models](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement): Make sure your BytePlus account balance is greater than USD 30, or purchase a [prepaid resource pack](https://console.byteplus.com/common-buy/ModelArk%7C%7Cd7d6aanpgiftptb9ajcg) in advance. Otherwise, you cannot activate Seedance\-2.0 series models.
 
 4. **Download and unzip the file**: Click [here](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/f85a5be8202b45c1bb226669214af8c6~tplv-goo7wpa0wc-image.image) to download the attachment, and unzip it to your local directory (such as the desktop or "Downloads" folder).
 
@@ -96,36 +96,36 @@ After you successfully run this sample, you can try to modify `python/demo_stand
 
 # Model capabilities
 
-The Dreamina\-Seedance\-2.0 series models currently include Dreamina\-Seedance\-2.0, Dreamina\-Seedance\-2.0\-fast and Dreamina\-Seedance\-2.0\-mini. The three models support largely the same features, with the primary differences being the trade\-off between generation quality and cost:
+The Seedance\-2.0 series models currently include Dreamina\-Seedance\-2.0 (hereinafter referred to as Seedance\-2.0), Dreamina\-Seedance\-2.0\-fast (hereinafter referred to as Seedance\-2.0\-fast) and Dreamina\-Seedance\-2.0\-mini (hereinafter referred to as Seedance\-2.0\-mini). The three models support largely the same features, with the primary differences being the trade\-off between generation quality and cost:
 
-* For the highest generation quality, use Dreamina\-Seedance\-2.0.
+* For the highest generation quality, use Seedance\-2.0.
 
-* For a balance of cost and generation speed when top\-tier quality is not required, use Dreamina\-Seedance\-2.0\-fast.
+* For a balance of cost and generation speed when top\-tier quality is not required, use Seedance\-2.0\-fast.
 
-* For the best cost performance, use Dreamina\-Seedance\-2.0\-mini.
+* For the best cost performance, use Seedance\-2.0\-mini.
 
-|Model Name | |[Dreamina-Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Dreamina-Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Dreamina-Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
+|Model Name | |[Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
 |---|---|---|---|---|
 |Model ID | |dreamina\-seedance\-2\-0\-260128 |dreamina\-seedance\-2\-0\-fast\-260128 |dreamina\-seedance\-2\-0\-mini\-260615 |
-|[Text to video](video-generation-tutorial.md#4e74bcee) | |● |● |● |
-|[Image to video (first frame)](video-generation-tutorial.md#979b2d28) | |● |● |● |
-|[Image to video (first and last frames)](video-generation-tutorial.md#0d55ca07) | |● |● |● |
-|[Omni reference](seedance-2-0.md#50e1b4ea) [New] |Image reference |● |● |● |
-||Video reference |● |● |● |
-||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |● |● |● |
-|[Edit video](seedance-2-0.md#75a28782) [New] | |● |● |● |
-|[Extend video](seedance-2-0.md#46d77653) [New] | |● |● |● |
-|[Generate videos with audio](video-generation-tutorial.md#979b2d28)<br><br>> "generate_audio": "true" | |● |● |● |
-|[Draft mode](video-generation-tutorial.md#5acd28c8) | |\- |\- |\- |
-|[Return the last frame of the generated video](video-generation-tutorial.md#141cf7fa)<br><br>> "return_last_frame": "true" | |● |● |● |
+|[Text to video](video-generation-tutorial.md#4e74bcee) | |⬤ |⬤ |⬤ |
+|[Image to video (first frame)](video-generation-tutorial.md#979b2d28) | |⬤ |⬤ |⬤ |
+|[Image to video (first and last frames)](video-generation-tutorial.md#0d55ca07) | |⬤ |⬤ |⬤ |
+|[Omni reference](seedance-2-0.md#50e1b4ea) [New] |Image reference |⬤ |⬤ |⬤ |
+||Video reference |⬤ |⬤ |⬤ |
+||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |⬤ |⬤ |⬤ |
+|[Edit video](seedance-2-0.md#75a28782) [New] | |⬤ |⬤ |⬤ |
+|[Extend video](seedance-2-0.md#46d77653) [New] | |⬤ |⬤ |⬤ |
+|[Generate videos with audio](video-generation-tutorial.md#979b2d28)<br><br>> "generate_audio": "true" | |⬤ |⬤ |⬤ |
+|[Draft mode](video-generation-tutorial.md#5acd28c8) | |— |— |— |
+|[Return the last frame of the generated video](video-generation-tutorial.md#141cf7fa)<br><br>> "return_last_frame": "true" | |⬤ |⬤ |⬤ |
 |[Output video specifications](video-generation-tutorial.md#9fe4cce0) |Resolution<br><br>> "resolution": "720p" |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth)<br><br>* 1080p (8\-bit color depth)<br><br>* 4k (10\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |
 ||Aspect ratio<br><br>> "ratio":"16:9" |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |
 ||Duration<br><br>> "duration": 5 |4–15 seconds |4–15 seconds |4–15 seconds |
 ||Video format |mp4 |mp4 |mp4 |
-|[Offline inference](video-generation-tutorial.md#a0badaae)<br><br>> "service_tier": "flex" | |\- |\- |\- |
+|[Offline inference](video-generation-tutorial.md#a0badaae)<br><br>> "service_tier": "flex" | |— |— |— |
 |Online inference rate limits |Max. RPM |**Non\-4K**:<br><br><br>* Enterprise users: 600<br><br>* Individual users: 180<br><br>   **4K**:<br><br>* Enterprise users: 15<br><br>* Individual users: 15 |* Enterprise users: 600<br><br>* Individual users: 180 |* Enterprise users: 600<br><br>* Individual users: 180 |
 ||Max. concurrency |**Non\-4K**:<br><br><br>* Enterprise users: 10<br><br>* Individual users: 3<br><br>   **4K**:<br><br>* Enterprise users: 1<br><br>* Individual users: 1 |* Enterprise users: 10<br><br>* Individual users: 3 |* Enterprise users: 10<br><br>* Individual users: 3 |
-|Offline inference rate limits |Max. TPD |\- |\- |\- |
+|Offline inference rate limits |Max. TPD |— |— |— |
 
 # Basic usage
 
@@ -1210,18 +1210,18 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 ## Output 4K videos
 
-> Supported only by Dreamina\-Seedance\-2.0
+> Supported only by Seedance\-2.0
 
-Dreamina\-Seedance\-2.0 supports 4K video output and uses 10\-bit encoding, preserving rich color layers and smooth gradient transitions. It meets the requirements of professional film production and HDR video content.
+Seedance\-2.0 supports 4K video output and uses 10\-bit encoding, preserving rich color layers and smooth gradient transitions. It meets the requirements of professional film production and HDR video content.
 
-> **Note**
+> **tip**
 
 > 4K videos are output in H.265/HEVC encoding format. Some players or browsers may not support direct playback. For details, see [Playback compatibility for videos with 10\-bit color depth and H.265/HEVC encoding](https://docs.byteplus.com/en/docs/178/121389#4k_player).
 
 |Preview 1 |Preview 2 |
 |---|---|
 |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/seedance-4k-makeup-music.mov)<br> |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/seedance-4k-motorcycle-music.mov)<br> |
-|Note: The preview videos are stitched from multiple shots generated by Dreamina\-Seedance\-2.0, and are not directly generated by the following sample code. | |
+|Note: The preview videos are stitched from multiple shots generated by Seedance\-2.0, and are not directly generated by the following sample code. | |
 
 **Python**
 
@@ -1535,15 +1535,15 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 ## More capabilities
 
-Dreamina\-Seedance\-2.0 series models also support common basic capabilities such as text\-to\-video, first\-frame image\-to\-video, first\-and\-last\-frame image\-to\-video, and video output specification configuration. For details, see [Video generation tutorial](video-generation-tutorial.md).
+Seedance\-2.0 series models also support common basic capabilities such as text\-to\-video, first\-frame image\-to\-video, first\-and\-last\-frame image\-to\-video, and video output specification configuration. For details, see [Video generation tutorial](video-generation-tutorial.md).
 
 # Create portrait videos
 
-Dreamina\-Seedance\-2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides the following solutions to help you create videos with portrait assets. For detailed instructions, see [Create portrait videos with Dreamina-Seedance models](seedance-portrait-asset-guide.md).
+Seedance\-2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides the following solutions to help you create videos with portrait assets. For detailed instructions, see [Create portrait videos with Dreamina-Seedance models](seedance-portrait-asset-guide.md).
 
 |Solution |Overview |
 |---|---|
-|[Use trusted model outputs as input assets](seedance-portrait-asset-guide.md#trust-model-output) |Original face\-containing outputs generated by some models under your account can be used as input assets of Dreamina\-Seedance\-2.0 series models without being intercepted by input moderation. |
+|[Use trusted model outputs as input assets](seedance-portrait-asset-guide.md#trust-model-output) |Original face\-containing outputs generated by some models under your account can be used as input assets of Seedance\-2.0 series models without being intercepted by input moderation. |
 |[Use preset digital characters](seedance-portrait-asset-guide.md#preset-avatar) |ModelArk has a pre\-built digital character library that provides creatives with free, compliant, and diverse portrait assets. It is suitable for scenarios that require realistic but not specific human faces, and pursue zero compliance risk and fast creation. |
 |[Use authorized real-person assets](seedance-portrait-asset-guide.md#authorized-real-person) |Supports video generation using authorized real portrait assets. |
 
@@ -1555,7 +1555,7 @@ The following section describes typical prompt formulas for omni reference, vide
 
 > **Tip**
 
-> ModelArk provides the **Dreamina\-Seedance\-2.0 prompt optimization skill** to help you tune your prompts.
+> ModelArk provides the **Seedance\-2.0 prompt optimization skill** to help you tune your prompts.
 
 * > How to install: Run the following command in your local project to install `sd2-pe` from the ModelArk documentation Skills catalog:
 
@@ -1635,7 +1635,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <Tabs>
-<Tab zoneid="cBq7soQePe" title="Browser">
+<Tab zoneid="QeAkAP9wTE" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1649,7 +1649,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="UsY6cnc9om" title="Player">
+<Tab zoneid="JSTsABhZAL" title="Player">
 <TabTitle>Player</TabTitle>
 
 
@@ -1676,7 +1676,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <Tabs>
-<Tab zoneid="vihatevBbS" title="Browser">
+<Tab zoneid="R3FNLd3ZGs" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1691,7 +1691,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="nSv6Ruv6fY" title="Player">
+<Tab zoneid="nu5U8l6UFm" title="Player">
 <TabTitle>Player</TabTitle>
 
 
@@ -1727,8 +1727,8 @@ The resolution width and height of the input image and output video are inconsis
 **Solution**
 
 
-1. Crop the input image: Refer to the table of supported width and height pixel values for the Dreamina\-Seedance\-2.0 series models (see the **ratio** field in [Create Video Generation Task API](create-video-generation-task-api.md)), and crop the input image to the target width and height pixel values.
+1. Crop the input image: Refer to the table of supported width and height pixel values for the Seedance\-2.0 series models (see the **ratio** field in [Create Video Generation Task API](create-video-generation-task-api.md)), and crop the input image to the target width and height pixel values.
 
 2. Set the **ratio** field to `adaptive`.
 
-3. Use the Dreamina\-Seedance\-2.0 series model to initiate the first\-frame/first\-and\-last\-frame image\-to\-video task again.
+3. Use the Seedance\-2.0 series model to initiate the first\-frame/first\-and\-last\-frame image\-to\-video task again.

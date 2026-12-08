@@ -20,12 +20,12 @@ Compared with Chat API, Responses API has advantages in multiple capabilities.
 
 |Capability ||Chat API |Responses API |
 |---|---|---|---|
-|Text generation ||● |● |
-|Visual understanding ||● |● |
-|Structured output ||○ (beta phase) |○ (beta phase) |
-|Tool calling |Function calling |● |● |
-| |Cloud\-deployed MCP |\- |● |
-|Context caching ||\- |●<br><br>> Model versions after 250615 are supported. |
+|Text generation ||⬤ |⬤ |
+|Visual understanding ||⬤ |⬤ |
+|Structured output ||◯ (beta phase) |◯ (beta phase) |
+|Tool calling |Function calling |⬤ |⬤ |
+| |Cloud\-deployed MCP |— |⬤ |
+|Context caching ||— |⬤<br><br>> Model versions after 250615 are supported. |
 
 > **Tip**
 

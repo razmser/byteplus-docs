@@ -192,7 +192,7 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 
 ## Image generation
 
-Tutorials: [Image generation tutorial](image-generation-tutorial.md) | [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash tutorial](seedream-5-0-pro.md)
+Tutorials: [Image generation tutorial](image-generation-tutorial.md) | [Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
 
 API documentation: [Generate images](image-generation-api.md)
 
@@ -220,7 +220,7 @@ API documentation: [Generate images](image-generation-api.md)
 
 ## Audio generation
 
-Tutorials: [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md) | [Dola-Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
+Tutorials: [Seed-Audio-1.5 tutorial](seed-audio-1-5.md) | [Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md)
 
 API documentation: [Audio generation API](generate-audio-api.md)
 

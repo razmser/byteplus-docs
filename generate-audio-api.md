@@ -133,7 +133,7 @@ Supports reference audio URLs and voice IDs in the following formats:
 
 * **speaker ID**: A premium preset voice provided by the platform. Use the format `speaker://<SPEAKER_ID>`.
 
-* **file ID**: A custom voice registered through the Files API. For registration instructions, see [Dola-Seed-Audio-1.5 tutorial](seed-audio-1-5.md). Use the format `file://<FILE_ID>`, such as `file://file-v-20260825114827-6zgrb`.
+* **file ID**: A custom voice registered through the Files API. For registration instructions, see [Seed-Audio-1.5 tutorial](seed-audio-1-5.md). Use the format `file://<FILE_ID>`, such as `file://file-v-20260825114827-6zgrb`.
 
 > **Single audio requirements**
 

@@ -1,207 +1,171 @@
 # List 3D generation tasks
 
-`GET https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks?page_num={page_num}&page_size={page_size}&filter.status={filter.status}&filter.task_ids={filter.task_ids}&filter.model={filter.model}`
+`GET https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks`
 
-You can specify the filter parameters to retrieve a list of tasks.
+Queries Hitem3d generation tasks that match the filter parameters.
 
-> **Tip**
+> **Note**
 
-> Instructions
+> Only historical data from the past 7 days can be queried. Time is calculated using UTC timestamps. The 7\-day range is based on the time when you actually submit the batch query request, to the second. The timestamp interval is `[T-7 days, T)`.
 
-> Only the historical data from the past **7 days** can be queried. Time calculation is based on UTC timestamps. The 7\-day range is determined using the exact moment (to the second) when the batch query request is made, with the time window defined as **[T − 7 days, T)**.
+## Authentication
 
-**Quick start**
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
 
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_b9c82890e851fc10cc31f48f9065abc6.png) [Model Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/vision?projectName=default)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_2abecd05ca2779567c6d32f0ddc7874d.png) [Model List](model-list.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_a5fdd3028d35cc512a10bd71b982b6eb.png) [Model Billing](model-pricing.md#video-generation-models)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_afbcf38bdec05c05089d5de5c3fd8fc8.png) [API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D)
-
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_57d0bca8e0d122ab1191b40101b5df75.png) [API Call Guide](video-generation-tutorial.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_f45b5cd5863d1eed3bc3c81b9af54407.png) [API Reference](shumei-get-3d-generation-task-list-api.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_1609c71a747f84df24be1e6421ce58f0.png) [FAQs](modelark-faq.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_bef4bc3de3535ee19d0c5d6c37b0ffdd.png) [Model Activation](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision)
-
-**Authentication**
-
-This interface only supports API Key authentication. Obtain a long\-term API Key on the [API Key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D) page.
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
 
 ---
 
 ## Request parameters
 
-> See [Response parameters](https://docs.byteplus.com/en/docs/178/121452#fEKuoEzq)
-
-> **Tip**
-
-> These parameters are Path Parameter. You need to replace the placeholder in the URL with the ID of the 3D generation task to be queried.
-
 ### Query parameters
 
----
+> Passed as URL query string.
 
-**page_num** `integer / null`
+**filter** `object`  |  Filters
 
-The page number of the returned results.
+Parameters used to filter results.
 
-* Valid values: [1, 500]
+**model** `string`  |  Inference endpoint ID filter
 
----
+`filter.model`
 
-**page_size** `integer / null`
+Inference endpoint ID used by the task, matched exactly. Copy the inference endpoint ID (a string starting with `ep-`) from the console's Online inference \> Model inference access point page, or obtain it through the Create inference endpoint API.
 
-The number of entries per page.
+**status** `string`  |  Task status filter
 
-* Valid values: [1, 500]
+`filter.status`
 
----
+Filter tasks by status. Supported statuses and related information:
 
-**filter** `object`
+* `queued`: Task is queued.
 
-Filter parameters.
+* `running`: Task is running.
 
-Attributes
+* `cancelled`: Task has been canceled. Canceled task records are automatically deleted after 24 hours. Only tasks in the `queued` state can be canceled.
 
----
+* `succeeded`: Task succeeded.
 
-filter.**status** `string`
+* `failed`: Task failed.
 
-The status of the task. Valid values:
+**task_ids** `string[]`  |  Task ID filter
 
-* `queued`
+`filter.task_ids`
 
-* `running`
+The Hitem3d generation task ID for exact matching. Multiple task IDs can be searched at the same time. Pass them by repeating the parameter name, for example, `filter.task_ids=id1&filter.task_ids=id2`.
 
-* `cancelled` (Only tasks in the queued state can be canceled)
+**page_num** `integer` `Default 1`  |  Page number
 
-* `succeeded`
+Page number of the returned results.
 
-* `failed`
+**Min**: `1`
 
----
+**page_size** `integer` `Default 20`  |  Results per page
 
-filter.**task_ids** `string[]`
+The number of results displayed per page.
 
-Search for specific 3D generation tasks using the task ID. Multiple IDs can be passed, separated with `&`.
-
-Example: Query multiple tasks in one request using IDs.
-
-```Bash
-curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks?filter.task_ids=id1&filter.task_ids=id2 \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $ARK_API_KEY"
-```
-
----
-
-filter.**model** `string`
-
-The ID of the used inference endpoint for the exact search, which differs from the model parameter in the response.
-
----
+**Range**: `[1, 500]`
 
 ## Response parameters
 
-> See [Request parameters](https://docs.byteplus.com/en/docs/178/121452#zTSwER9F)
+**items** `object[]`  |  Task list
 
----
+The list of Hitem3d generation tasks found.
 
-**items** `object[]`
+**id** `string`  |  Task ID
 
-The retrieved 3D generation tasks.
+`items.id`
 
-Attributes
+The Hitem3d generation task ID.
 
----
+**model** `string`  |  Model name and version
 
-items.**id** `string`
+`items.model`
 
-The ID of the 3D generation task.
+Model name and version used for this task in the format of `model name-version`.
 
----
+**status** `string`  |  Task status
 
-items.**model** `string`
+`items.status`
 
-The name and version of the model used by the task (`Model name-Version`).
+Task status and related information:
 
----
+* `queued`: Task is queued.
 
-items.**status** `string`
+* `running`: Task is running.
 
-The state of the task. Valid values:
+* `cancelled`: Task has been canceled. Canceled task records are automatically deleted after 24 hours. Only tasks in the `queued` state can be canceled.
 
-* `queued`
+* `succeeded`: Task succeeded.
 
-* `running`
+* `failed`: Task failed.
 
-* `cancelled` (The task has been canceled. Only tasks in the queued state can be canceled.)
+**content** `object`  |  Output content
 
-* `succeeded`
+`items.content`
 
-* `failed`
+The output content returned when the Hitem3d generation task completes, including the URL for downloading the generated file.
 
----
+**file_url** `string`  |  File URL
 
-items.**error** `object / null`
+`items.content.file_url`
 
-The error information. If the task succeeds, `null` is returned. If the task fails, the error information is returned. For more information, refer to [Error codes](error-codes.md).
+The URL of the generated 3D file. For information security, the generated 3D file is removed after 24 hours. Transfer it to your own storage promptly.
 
-Attributes
+> **Note**
 
----
+* > The model automatically packages the generated 3D file as a .zip file for download. The files in the archive use the format specified when you created the task.
 
-error.**code** `string`
+* > We recommend configuring the data subscription feature provided by BytePlus TOS to automatically transfer model inference outputs to your own TOS bucket for long\-term backup or further processing. For details, see [TOS data subscription](https://docs.byteplus.com/en/docs/tos/data_subscription_overview).
 
-The error code.
+**created_at** `integer`  |  Creation time
 
----
+`items.created_at`
 
-error.**message** `string`
+Unix timestamp (in seconds) of the task creation time.
 
-The error message.
+**error** `object`  |  Error information
 
----
+`items.error`
 
-items.**created_at** `integer`
+The error information. If the task succeeds, `null` is returned. If the task fails, error data is returned. For details, see [Error handling](error-codes.md).
 
-The time when the task was created. The value is a UNIX timestamp in seconds.
+**code** `string`  |  Error code
 
----
+`items.error.code`
 
-items.**updated_at** `integer`
+Error code.
 
-The time when the task was last updated. The value is a UNIX timestamp in seconds.
+**message** `string`  |  Error message
 
----
+`items.error.message`
 
-items.**content** `object`
+Error message.
 
-The output of the 3D generation task. It contains the download URL of the output 3D.
+**updated_at** `integer`  |  Update time
 
-Attributes
+`items.updated_at`
 
----
+Unix timestamp (in seconds) of the last update time of the task's current status.
 
-content.**file_url** `string`
+**usage** `object`  |  Token usage
 
-The URL of the output 3D. For security purposes, the output 3D is cleared after 24 hours. Save it in time.
+`items.usage`
 
----
+Token usage of this request.
 
-items.**usage** `object`
+**completion_tokens** `integer`  |  Tokens consumed to generate 3D content
 
-The token usage for the request.
+`items.usage.completion_tokens`
 
-Attributes
+The number of tokens consumed by the model to generate 3D content. This can be used for billing reconciliation.
 
----
+**total_tokens** `integer`  |  Total tokens
 
-usage.**completion_tokens** `integer`
+`items.usage.total_tokens`
 
-The number of tokens consumed for the 3D output by the model.
+The total number of tokens consumed by this request. 3D generation models do not count input tokens, so input tokens are 0 and `total_tokens` = `completion_tokens`.
 
----
+**total** `integer`  |  Total tasks
 
-usage.**total_tokens**`integer`
-
-Total tokens for this request. For 3D models, input tokens are always 0, therefore **total_tokens = completion_tokens**.
-
----
-
-**total** `integer`
-
-The number of tasks that match the filtering conditions.
+Number of tasks that meet the filter conditions.

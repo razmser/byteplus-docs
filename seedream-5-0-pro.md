@@ -4,7 +4,7 @@ Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash support text\-to\-image 
 
 # Featured capabilities
 
-Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash support the following featured capabilities:
+Seedream\-5.0\-pro and Seedream\-5.0\-flash support the following featured capabilities:
 
 |Featured capability |Description |Preview |
 |---|---|---|
@@ -14,20 +14,20 @@ Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash support the following fe
 
 # Capability overview
 
-Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash both support precise image editing by specifying edit locations with coordinates, bounding boxes, arrows, and other markers; decomposing a single image into one base image and up to 16 independent layers; and native multilingual generation. The models differ as follows:
+Seedream\-5.0\-pro and Seedream\-5.0\-flash both support precise image editing by specifying edit locations with coordinates, bounding boxes, arrows, and other markers; decomposing a single image into one base image and up to 16 independent layers; and native multilingual generation. The models differ as follows:
 
-* **Dola\-Seedream\-5.0\-pro**: Provides higher image quality and is suitable for scenarios where image quality is the priority.
+* **Seedream\-5.0\-pro**: Provides higher image quality and is suitable for scenarios where image quality is the priority.
 
-* **Dola\-Seedream\-5.0\-flash**: Generates images faster and costs less, making it suitable for latency\- and cost\-sensitive scenarios.
+* **Seedream\-5.0\-flash**: Generates images faster and costs less, making it suitable for latency\- and cost\-sensitive scenarios.
 
-|Model name ||[Dola-Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Dola-Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
+|Model name ||[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 |---|---|---|---|
 |Model ID ||dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
-|[Text-to-image](image-generation-tutorial.md#9695d195) ||● |● |
-|[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||● |● |
-|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||● |● |
-|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||● |● |
-|Native multilingual generation ||● |● |
+|[Text-to-image](image-generation-tutorial.md#9695d195) ||⬤ |⬤ |
+|[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||⬤ |⬤ |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||⬤ |⬤ |
+|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||⬤ |⬤ |
+|Native multilingual generation ||⬤ |⬤ |
 |Model parameters |Resolution |1K, 1.5K, 2K |1K, 1.5K, 2K |
 ||Output format |png, jpeg |png, jpeg |
 ||Prompt optimization mode |Standard mode, fast mode |Standard mode |
@@ -36,11 +36,11 @@ Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash both support precise ima
 
 # Basic usage
 
-The basic usage of Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash, including text\-to\-image, image\-to\-image, and multi\-image blending, is the same as other Seedream models. Set the `model` parameter to the corresponding Model ID:
+The basic usage of Seedream\-5.0\-pro and Seedream\-5.0\-flash, including text\-to\-image, image\-to\-image, and multi\-image blending, is the same as other Seedream models. Set the `model` parameter to the corresponding Model ID:
 
-* Dola\-Seedream\-5.0\-pro: `dola-seedream-5-0-pro-260628`
+* Seedream\-5.0\-pro: `dola-seedream-5-0-pro-260628`
 
-* Dola\-Seedream\-5.0\-flash: `dola-seedream-5-0-flash-260915`
+* Seedream\-5.0\-flash: `dola-seedream-5-0-flash-260915`
 
 For detailed code examples and instructions, see:
 
@@ -52,7 +52,7 @@ For detailed code examples and instructions, see:
 
 # Interactive editing
 
-Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash support specifying edit positions by using **bounding boxes, points, arrows, annotation boxes, coordinates**, and other methods to precisely generate or modify local areas. For detailed instructions, see [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
+Seedream\-5.0\-pro and Seedream\-5.0\-flash support specifying edit positions by using **bounding boxes, points, arrows, annotation boxes, coordinates**, and other methods to precisely generate or modify local areas. For detailed instructions, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
 > **Note**
 
@@ -228,7 +228,7 @@ print(imagesResponse.data[0].url)
 
 ## Example: Coordinate positioning
 
-Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a cross\-image edit area and position the subject. For complete steps and parameter descriptions, see [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
+Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a cross\-image edit area and position the subject. For complete steps and parameter descriptions, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
 |Prompt |Input image |Output |
 |---|---|---|
@@ -240,13 +240,13 @@ Interactive editing requires the following inputs: **the image to edit** and a *
 
 |Form 1: Free\-form marker + natural\-language location |Form 2: Precise coordinate location |
 |---|---|
-|Mark the edit area on the image to edit by using hand\-drawn sketches, doodles, circles, or other methods, and then describe the marker position and editing intent in natural language in the prompt.<br><br>```JSON```<br>```{```<br>```    "prompt": "Add a TV inside the blue box"```<br>```}```<br> |Use a tool to frame the coordinates of the content to edit. For information about how to obtain coordinates, see [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash interactive editing guide](seedream-5-0-pro-editing-guide.md). In the prompt, use `<point>` or `<bbox>` coordinate tags to precisely specify the position.<br><br>```JSON```<br>```{```<br>```    "prompt": "Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>"```<br>```}```<br> |
+|Mark the edit area on the image to edit by using hand\-drawn sketches, doodles, circles, or other methods, and then describe the marker position and editing intent in natural language in the prompt.<br><br>```JSON```<br>```{```<br>```    "prompt": "Add a TV inside the blue box"```<br>```}```<br> |Use a tool to frame the coordinates of the content to edit. For information about how to obtain coordinates, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md). In the prompt, use `<point>` or `<bbox>` coordinate tags to precisely specify the position.<br><br>```JSON```<br>```{```<br>```    "prompt": "Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>"```<br>```}```<br> |
 
 After preparing the inputs, pass **the image to edit** and the **prompt** to the API to generate the image editing result.
 
 # Layer decomposition
 
-Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash can automatically decompose subjects, backgrounds, text, decorative elements, and other content in one input image into one base image and up to 16 independently editable layers. Each layer is a PNG image with an alpha channel. The model also returns the position, stacking order, and content description of each layer, allowing you to move, scale, replace, recolor, and recompose the layers in design tools or frontend canvases.
+Seedream\-5.0\-pro and Seedream\-5.0\-flash can automatically decompose subjects, backgrounds, text, decorative elements, and other content in one input image into one base image and up to 16 independently editable layers. Each layer is a PNG image with an alpha channel. The model also returns the position, stacking order, and content description of each layer, allowing you to move, scale, replace, recolor, and recompose the layers in design tools or frontend canvases.
 
 ## Workflow
 
@@ -266,7 +266,7 @@ The following prompt methods are recommended:
 |---|---|
 |Automatically decompose the main elements |With cURL, Java, or Go, omit `prompt`. The model identifies the main subjects, text, background, decorative elements, and other content, and then decomposes them into independent layers. The Python and OpenAI SDKs require `prompt`; use a general instruction to decompose the main visual elements. |
 |Specify elements to decompose |Describe the elements in natural language, for example, "Decompose the person, title text, and decorative icon in the lower\-right corner." You can also mark the elements in the input image with doodles or selections to help the model locate them. |
-|Specify exact regions |Use normalized `<bbox>` coordinate tags in `prompt` to specify the regions to decompose. For details about obtaining coordinates, see [Dola-Seedream-5.0-pro / Dola-Seedream-5.0-flash interactive editing guide](seedream-5-0-pro-editing-guide.md#key-steps). |
+|Specify exact regions |Use normalized `<bbox>` coordinate tags in `prompt` to specify the regions to decompose. For details about obtaining coordinates, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md#key-steps). |
 
 ### Example: Automatically decompose all main elements
 
@@ -741,7 +741,7 @@ For the complete definition of `bounding_box` and coordinate examples, see [Imag
 
 Layers returned by layer decomposition are PNG images with alpha channels. You can use an output layer as the input image in another Seedream request to edit it independently, for example, to recolor it, change its style, or add details.
 
-> **Note**
+> **tip**
 
 > To preserve the transparent background in the edited layer, set `background` to `transparent` and `output_format` to `png`. For restrictions, see [Transparent background](https://docs.byteplus.com/en/docs/178/121396#transparent-background).
 
@@ -883,11 +883,11 @@ public class ImageGenerationsExample {
 
 # Configure faster image generation
 
-To increase image generation speed, set `optimize_prompt_options.mode` to select a faster prompt optimization mode. **For latency\-sensitive applications, use Dola\-Seedream\-5.0\-pro in ** **`fast`** ** mode or use Dola\-Seedream\-5.0\-flash for faster image generation.**
+To increase image generation speed, set `optimize_prompt_options.mode` to select a faster prompt optimization mode. **For latency\-sensitive applications, use Seedream\-5.0\-pro in ** **`fast`** ** mode or use Seedream\-5.0\-flash for faster image generation.**
 
 * `standard` (default): Standard mode. This mode produces higher\-quality content but takes longer.
 
-* `fast`: Fast mode. This mode takes less time to generate content. **Only Dola\-Seedream\-5.0\-pro supports this mode.**
+* `fast`: Fast mode. This mode takes less time to generate content. **Only Seedream\-5.0\-pro supports this mode.**
 
 ```JSON
 {
@@ -1032,7 +1032,7 @@ Set `output_format` to specify the generated image file format:
 }
 ```
 
-> **Note**
+> **tip**
 
 > In layer decomposition, `output_format` controls only the base image format. Layers are always returned in `png` format.
 
@@ -1050,7 +1050,7 @@ Set `background` to control whether the generated image has an alpha channel:
 }
 ```
 
-> **Usage restrictions**
+> **tip**
 
 * > This parameter is supported only for image\-to\-image generation with exactly one input image that has an alpha channel.
 

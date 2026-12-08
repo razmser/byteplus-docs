@@ -1,38 +1,28 @@
 # Cancel or delete a video generation task
 
-`DELETE https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/{id}` [Try](https://api.byteplus.com/api-explorer/?action=DeleteContentsGenerationsTasks&groupName=Video%20Generation%20API&serviceCode=ark&version=2024-01-01)
+`DELETE https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/{id}`
 
 Cancels a queued video generation task, or deletes a video generation task record.
 
-**Try**
+## Authentication
 
-[去调试](https://api.byteplus.com/api-explorer/?action=DeleteContentsGenerationsTasks&groupName=Video%20Generation%20API&serviceCode=ark&version=2024-01-01)
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
 
-**Authentication**
-
-This API supports only API Key authentication. Obtain a long\-term API Key on the [API Key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D) page.
-
-**Quick start**
-
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_b9c82890e851fc10cc31f48f9065abc6.png) [Experience Center](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?projectName=default)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_2abecd05ca2779567c6d32f0ddc7874d.png) [Model List](model-list.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_a5fdd3028d35cc512a10bd71b982b6eb.png) [Model Billing](model-pricing.md#video-generation-models)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_afbcf38bdec05c05089d5de5c3fd8fc8.png) [API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D)
-
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_57d0bca8e0d122ab1191b40101b5df75.png) [API Call Guide](video-generation-tutorial.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_f45b5cd5863d1eed3bc3c81b9af54407.png) [API Reference](cancel-or-delete-video-generation-tasks-api.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_1609c71a747f84df24be1e6421ce58f0.png) [FAQs](modelark-faq.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_bef4bc3de3535ee19d0c5d6c37b0ffdd.png) [Model Activation](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision)
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
 
 ---
 
 ## Request parameters
 
-> See [Response parameters](https://docs.byteplus.com/en/docs/178/121596#7mi8G8RI)
-
 ### Path parameters
 
-**id** `string` `Required`
+**id** `string` `Required`  |  Task ID
 
 The ID of the video generation task to be canceled or deleted.
 
 Operation performed by the `DELETE` API varies depending on the status of the video generation task:
 
-|**Task status** |**Can it be deleted?**  |**Operation description** |**Post\-DELETE task status** |
+|**Task status** |**Supports DELETE** |**Operation description** |**Post\-DELETE task status** |
 |---|---|---|---|
 |`queued` |Yes |The task is removed from the queue and its status is updated to `cancelled`. |`cancelled` |
 |`running` |No |\- |\- |
@@ -41,10 +31,6 @@ Operation performed by the `DELETE` API varies depending on the status of the vi
 |`cancelled` |Yes |The video generation task record is deleted and will no longer be queryable. |\- |
 |`expired` |Yes |The video generation task record is deleted and will no longer be queryable. |\- |
 
----
-
 ## Response parameters
 
-> See [Request parameters](https://docs.byteplus.com/en/docs/178/121596#RxN8G2nH)
-
-This API operation has no response parameters.
+This API has no response\-specific parameters. On success the HTTP status is `200` and the response `Result` is an empty object `{}`.

@@ -10,82 +10,82 @@ Go to [Seedance series resource packs](https://console.byteplus.com/common-buy/M
 
 2. > If all resource packs expire or their quotas are fully used, any excess consumption will automatically be billed on a pay\-as\-you\-go basis. Estimate the required resource pack quota before purchase.
 
-3. > Some resource packs have a minimum purchase quantity. For example, the 1\-million\-token Dreamina\-Seedance\-2.0 resource pack requires a minimum purchase of seven packs. The 7\-million\-token Dreamina\-Seedance\-2.5\-flash resource pack has no purchase quantity limit. For a higher quota, combine resource packs of different specifications.
+3. > Some resource packs have a minimum purchase quantity. For example, the 1\-million\-token Seedance\-2.0 resource pack requires a minimum purchase of seven packs. The 7\-million\-token Seedance\-2.5\-flash resource pack has no purchase quantity limit. For a higher quota, combine resource packs of different specifications.
 
 # Specifications
 
 |Model |Resource pack specification |List price (USD) |Purchase quantity |Expires after |Deduction scope |
 |---|---|---|---|---|---|
-|Dreamina\-Seedance\-2.5 |5\-million\-token |32 |No limit |90 days since purchase |Offsets tokens consumed by online model inference |
+|Seedance\-2.5 |5\-million\-token |32 |No limit |90 days since purchase |Offsets tokens consumed by online model inference |
 ||10\-million\-token |64 |No limit |||
 ||100\-million\-token |640 |No limit |||
-|Dreamina\-Seedance\-2.5\-flash |7\-million\-token |30.1 |No limit |||
+|Seedance\-2.5\-flash |7\-million\-token |30.1 |No limit |||
 ||10\-million\-token |43 |No limit |||
 ||100\-million\-token |430 |No limit |||
-|Dreamina\-Seedance\-2.0 |1\-million\-token |4.3 |A minimum of 7 resource packs is required. |||
+|Seedance\-2.0 |1\-million\-token |4.3 |A minimum of 7 resource packs is required. |||
 ||10\-million\-token |43 |No limit |||
 ||100\-million\-token |430 |No limit |||
-|Dreamina\-Seedance\-2.0\-fast |1\-million\-token |3.3 |A minimum of 9 resource packs is required. |||
+|Seedance\-2.0\-fast |1\-million\-token |3.3 |A minimum of 9 resource packs is required. |||
 ||10\-million\-token |33 |No limit |||
 ||100\-million\-token |330 |No limit |||
-|Dreamina\-Seedance\-2.0\-mini |14\-million\-token |29.4 |No limit |||
+|Seedance\-2.0\-mini |14\-million\-token |29.4 |No limit |||
 ||10\-million\-token |21 |A minimum of 2 resource packs is required. |||
 ||100\-million\-token |210 |No limit |||
 
 # Token deduction rules
 
-Resource packs directly offset model token consumption. Because Dreamina\-Seedance\-2.5 and Dreamina\-Seedance\-2.0 have different unit prices depending on whether the input includes video, the corresponding deduction ratios also differ.
+Resource packs directly offset model token consumption. Because Seedance\-2.5 and Seedance\-2.0 have different unit prices depending on whether the input includes video, the corresponding deduction ratios also differ.
 
 For video input, 1 resource pack token is deducted for every token consumed at a 1:1 ratio. For non\-video input, more than 1 resource pack token is deducted for every token consumed according to the specified ratio because the unit price is higher.
 
 |Model |Input type |Video resolution |Token unit price (USD/K tokens) |Deduction ratio |Deduction rule |
 |---|---|---|---|---|---|
-|Dreamina\-Seedance\-2.5 |Video input included |480p / 720p |0.0064 |1:1 |1 token consumed = 1 resource pack token deducted |
+|Seedance\-2.5 |Video input included |480p / 720p |0.0064 |1:1 |1 token consumed = 1 resource pack token deducted |
 ||Video input not included |480p / 720p |0.0107 |1:1.671875 |1 token consumed ≈ 1.671875 resource pack tokens deducted |
 ||Video input included |1080p |0.0070 |1:1.09375 |1 token consumed = 1.09375 resource pack tokens deducted |
 ||Video input not included |1080p |0.0117 |1:1.828125 |1 token consumed ≈ 1.828125 resource pack tokens deducted |
-|Dreamina\-Seedance\-2.5\-flash |Video input included |480p / 720p |0.0043 |1:1 |1 token consumed = 1 resource pack token deducted |
+|Seedance\-2.5\-flash |Video input included |480p / 720p |0.0043 |1:1 |1 token consumed = 1 resource pack token deducted |
 ||Video input not included |480p / 720p |0.0070 |1:1.6279 |1 token consumed ≈ 1.6279 resource pack tokens deducted |
-|Dreamina\-Seedance\-2.0 |Video input included |480p / 720p |0.0043 |1:1 |1 token consumed = 1 resource pack token deducted |
+|Seedance\-2.0 |Video input included |480p / 720p |0.0043 |1:1 |1 token consumed = 1 resource pack token deducted |
 ||Video input not included |480p / 720p |0.0070 |1:1.6279 |1 token consumed ≈ 1.6279 resource pack tokens deducted |
 ||Video input included |1080p |0.0047 |1:1.0930 |1 token consumed ≈ 1.0930 resource pack tokens deducted |
 ||Video input not included |1080p |0.0077 |1:1.7907 |1 token consumed ≈ 1.7907 resource pack tokens deducted |
 ||Video input included |4K |0.0024 |1:0.5581 |1 token consumed ≈ 0.5581 resource pack tokens deducted |
 ||Video input not included |4K |0.0040 |1:0.9302 |1 token consumed ≈ 0.9302 resource pack tokens deducted |
-|Dreamina\-Seedance\-2.0\-fast |Video input included |480p / 720p |0.0033 |1:1 |1 token consumed = 1 resource pack token deducted |
+|Seedance\-2.0\-fast |Video input included |480p / 720p |0.0033 |1:1 |1 token consumed = 1 resource pack token deducted |
 ||Video input not included |480p / 720p |0.0056 |1:1.6970 |1 token consumed ≈ 1.6970 resource pack tokens deducted |
-|Dreamina\-Seedance\-2.0\-mini |Video input included |480p / 720p |0.0021 |1:1 |1 token consumed = 1 resource pack token deducted |
+|Seedance\-2.0\-mini |Video input included |480p / 720p |0.0021 |1:1 |1 token consumed = 1 resource pack token deducted |
 ||Video input not included |480p / 720p |0.0035 |1:1.6667 |1 token consumed ≈ 1.6667 resource pack tokens deducted |
 
 # Relationship between model activation, usage, and resource pack purchase
 
-## Activation of Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models
+## Activation of Seedance\-2.5 series and Seedance\-2.0 series models
 
-Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models can be activated if any of the following conditions are met:
+Seedance\-2.5 series and Seedance\-2.0 series models can be activated if any of the following conditions are met:
 
 1. If you are verified to use Pay by Credits, your available balance for placing orders is at least **USD 30**. For details about Credits, see [Billing account](https://docs.byteplus.com/en/docs/byteplus-platform/billing_account).
 
 2. You have purchased a dedicated decreasing AI Savings Plan of **USD 30** or more and have a remaining balance.
 
-3. You have purchased a resource pack of **USD 30** or more for any Dreamina\-Seedance\-2.0 or 2.5 series model and have remaining quota.
+3. You have purchased a resource pack of **USD 30** or more for any Seedance\-2.0 or 2.5 series model and have remaining quota.
 
 For detailed activation thresholds and applicable scopes, see [Activate, use, and cancel Dreamina-Seedance models](seedance-model-activation-usage-and-refund.md).
 
 After activation, pay\-as\-you\-go usage is enabled for these models.
 
-## Usage of Dreamina\-Seedance\-2.5 and Dreamina\-Seedance\-2.0 series models
+## Usage of Seedance\-2.5 and Seedance\-2.0 series models
 
-After activation, each call is billed according to the model used. A resource pack can offset consumption only for the corresponding individual model version. For example, a Dreamina\-Seedance\-2.0\-fast resource pack cannot offset consumption from Dreamina\-Seedance\-2.0, Dreamina\-Seedance\-2.5, or Dreamina\-Seedance\-2.5\-flash.
+After activation, each call is billed according to the model used. A resource pack can offset consumption only for the corresponding individual model version. For example, a Seedance\-2.0\-fast resource pack cannot offset consumption from Seedance\-2.0, Seedance\-2.5, or Seedance\-2.5\-flash.
 
 Charges are deducted in order from the corresponding model resource pack, the dedicated decreasing AI Savings Plan, and then the account balance:
 
 |Model |Available billing sources |
 |---|---|
-|Dreamina\-Seedance\-2.5 |Dreamina\-Seedance\-2.5 resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
-|Dreamina\-Seedance\-2.5\-flash |Dreamina\-Seedance\-2.5\-flash resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
-|Dreamina\-Seedance\-2.0 |Dreamina\-Seedance\-2.0 resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
-|Dreamina\-Seedance\-2.0\-fast |Dreamina\-Seedance\-2.0\-fast resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
-|Dreamina\-Seedance\-2.0\-mini |Dreamina\-Seedance\-2.0\-mini resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
+|Seedance\-2.5 |Seedance\-2.5 resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
+|Seedance\-2.5\-flash |Seedance\-2.5\-flash resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
+|Seedance\-2.0 |Seedance\-2.0 resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
+|Seedance\-2.0\-fast |Seedance\-2.0\-fast resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
+|Seedance\-2.0\-mini |Seedance\-2.0\-mini resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
 
 # Instructions
 
@@ -127,13 +127,13 @@ For more details on model usage, see the following documents:
 
 * [Create a video generation task](create-video-generation-task-api.md): Learn how to integrate and use the API.
 
-* [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md): Learn about Dreamina\-Seedance\-2.5 series capabilities and usage.
+* [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md): Learn about Seedance\-2.5 series capabilities and usage.
 
-* [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts for Dreamina\-Seedance\-2.5 series models.
+* [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts for Seedance\-2.5 series models.
 
-* [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md): Learn about Dreamina\-Seedance\-2.0 series capabilities and usage.
+* [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md): Learn about Seedance\-2.0 series capabilities and usage.
 
-* [Dreamina-Seedance-2.0 series prompt guide](seedance-2-0-prompt-guide.md): Learn how to write prompts for Dreamina\-Seedance\-2.0 series models.
+* [Dreamina-Seedance-2.0 series prompt guide](seedance-2-0-prompt-guide.md): Learn how to write prompts for Seedance\-2.0 series models.
 
 * [Video generation tutorial](video-generation-tutorial.md): Learn about capabilities and usage common to video generation models.
 

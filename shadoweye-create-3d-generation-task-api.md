@@ -2,183 +2,147 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks`
 
-Create a Hyper3D generation task. The model will generate 3D content based on the input image information. Upon completion, you can query the task by conditions and retrieve the generated 3D model.
+This topic describes the input and output parameters of the API for creating Hyper3D generation tasks, including field descriptions for your reference. The model generates 3D content based on the input images. After generation is complete, you can query tasks by conditions and retrieve the generated 3D files.
 
-> **Tip**
+> **Billing notes**
 
-> This API charges for output tokens at 0.0133 USD/1K Tokens. Each generated 3D model consumes a fixed 30,000 tokens, equivalent to $0.399 per model. See [Pricing](model-pricing.md#3d-generation-models) for details.
+> This API charges for output tokens at USD 0.0133/1K tokens. Each generated 3D model consumes a fixed 30,000 tokens, equivalent to USD 0.399 per model. Resource packs are also available. For details, see [Model pricing](model-pricing.md).
 
 **Model capabilities**
 
-**Hyper3D\-Gen2**
+* **Hyper3d\-Gen2**
 
-* **Text\-to\-3D**: Generates a 3D model file based on your input text prompt + parameters (optional).
+   * Text\-to\-3D: Generates a 3D model file based on your input text prompt + parameters (optional).
 
-* **Image\-to\-3D**: Generates a 3D model file based on your input images (1–5 images) + text prompt (optional) + parameters (optional).
+   * Image\-to\-3D: Generates a 3D model file based on your input images (1\-5 images) + text prompt (optional) + parameters (optional).
 
-**Supported Countries & Regions**
+## Authentication
 
-Australia (AU), Cambodia (KH), Cayman Islands (KY), Egypt (EG), Fiji (FJ), Ghana (GH), Hong Kong, China (HK), India (IN), Indonesia (ID), Japan (JP), Kuwait (KW), Laos (LA), Macao, China (MO), Malaysia (MY), Morocco (MA), New Zealand (NZ), Pakistan (PK), Philippines (PH), Qatar (QA), Saudi Arabia (SA), Singapore (SG), Solomon Islands (SB), South Africa (ZA), South Korea (KR), Tanzania (TZ), Thailand (TH), Turkey (TR), Taiwan, China (TW), Vietnam (VN), Zambia (ZM)
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
 
----
-
-**Quick start**
-
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_b9c82890e851fc10cc31f48f9065abc6.png) [Model Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/vision?projectName=default)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_2abecd05ca2779567c6d32f0ddc7874d.png) [Model List](model-list.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_a5fdd3028d35cc512a10bd71b982b6eb.png) [Model Billing](model-pricing.md#video-generation-models)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_afbcf38bdec05c05089d5de5c3fd8fc8.png) [API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D)
-
-![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_57d0bca8e0d122ab1191b40101b5df75.png) [API Call Guide](video-generation-tutorial.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_f45b5cd5863d1eed3bc3c81b9af54407.png) [API Reference](shadoweye-create-3d-generation-task-api.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_1609c71a747f84df24be1e6421ce58f0.png) [FAQs](modelark-faq.md)![图片](https://portal.volccdn.com/obj/volcfe/cloud-universal-doc/upload_bef4bc3de3535ee19d0c5d6c37b0ffdd.png) [Model Activation](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision)
-
-**Authentication**
-
-This interface only supports API Key authentication. Obtain a long\-term API Key on the [API Key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D) page.
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
 
 ---
 
 ## Request parameters
 
-> See [Response parameters](https://docs.byteplus.com/en/docs/178/121602#EAVvaaIM)
+### Body parameters
 
----
+**model** `string` `Required`  |  Model ID
 
-### Request body
+ID of the model you need to call. You can [activate a model service](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false) and [query the model ID](model-list.md).
 
-**model** `string` `Required`
+You can also use an endpoint ID to call a model and access advanced capabilities such as rate limiting, billing methods (prepaid or postpaid), runtime status queries, monitoring, and security. For more information, refer to [Obtaining an endpoint ID](online-inference-standard.md).
 
-The ID of the model to call. [Activate a model service](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&tab=ComputerVision) and [query the model ID](model-list.md).
+**content** `object[]` `Required`  |  Input content list
 
-You can choose to use an inference endpoint ID to call a model. Inference endpoints provide an easy way to query rate limits, billing method (prepaid or postpaid), and service status. Advanced capabilities such as monitoring and security are provided. For more information, see [Obtaining an endpoint ID](online-inference-standard.md).
+The information provided to the model for 3D generation, supporting text, images, and other types of elements.
 
----
+The following combinations are supported:
 
-**content** `object[]` `Required`
+**Text\-to\-3D**
 
-The references provided to the model for 3D generation, supporting text and image input. The following combinations are supported:
+* Text only
 
-**Text to 3D：**
+* Text + parameters (optional)
 
-* Text
-
-* Text + Parameter (optional)
-
-   **Image to 3D：**
+**Image\-to\-3D**
 
 * Image
 
-* Image + Text (optional)
+* Image + text (optional)
 
-* Image + Parameter (optional)
+* Image + parameters (optional)
 
-* Image + Text (optional) + Parameter (optional)
+* Image + text (optional) + parameters (optional)
 
-Information type
+Text `object`
 
-**Image** `object` `Required`
+The text portion used as a prompt for content generation.
 
-Information of the image provided to the model to generate a 3D content.
+**type** `string` `Required`  |  Content type
 
-Attributes
-
----
-
-content.**type** `string` `Required`
-
-The type of the input content. In this case, set the value to `image_url`.
-
-Supports image URL or image Base64 encoding.
-
----
-
-content.**image_url** `object` `Required`
-
-The input image object.
-
-Attributes
-
----
-
-content.image_url.**url** `string` `Required`
-
-Accepts image URL, Base64\-encoded image.
-
-* URL: Enter the public accessible URL of the image.
-
-* Base64 encoding: Convert the local file to a Base64\-encoded string, and then submit to the model. Format: `data:image/<image format>;base64,<Base64 encoding>`.
-
-> **Tip**
-
-> Image input requirements
-
-* > Format: jpg, jpeg, png
-
-* > Total pixels: Single image must be less than 4096×4096 px
-
-* > Size: Single image must be less than 30 MB
-
-* > Number of images: 1~5
-
----
-
-**Text** `object`
-
-The text provided to the model to generate a 3D.
-
-Attributes
-
----
-
-content.**type** `string` `Required`
+`content.type`
 
 The type of the input content. In this case, set the value to `text`.
 
----
+**text** `string` `Required`  |  Text prompt
 
-content.**text** `string` `Required`
+`content.text`
 
-The text provided to the model, which describes the 3D content to be generated. Input should include:
+The text content provided to the model, including:
 
-* **Text prompt (required)** : Only English is supported, with a maximum length of 400 characters; long inputs will be truncated.
+* **Text prompt**: Only English is supported. The maximum length is 400 characters. Longer prompts are truncated.
 
-* **Parameters (optional)** : You can append `--[parameters]` after the text prompt to manage the specifications of the output 3D. For more information, refer to **Text commands for models (optional)** .
+* **Parameters (optional)** : Use \-\-[parameters] to control the specifications of the output 3D file. For details, see Model text commands (optional).
 
----
+Image `object`
 
-**seed** `integer`
+Image information provided to the model.
 
-An integer that controls the randomness of the output content. Valid values: integers within the range of `[0, 65535]`.
+**type** `string` `Required`  |  Content type
+
+`content.type`
+
+The type of the input content. In this case, set the value to `image_url`. Supports image URL or image Base64 encoding.
+
+**image_url** `object` `Required`  |  Image object
+
+`content.image_url`
+
+The input image object for the model.
+
+**url** `string` `Required`  |  Image source
+
+`content.image_url.url`
+
+An image URL or a Base64\-encoded image.
+
+* **Image URL**: Make sure the image URL is accessible.
+
+* **Base64 encoding**: Use the format `data:image/<image format>;base64,<Base64 encoding>`. Note that `<image format>` must be lowercase, for example, `data:image/png;base64,{base64_image}`.
+
+> **Input image requirements**
+
+* > **Formats**: `jpg`, `jpeg`, `png`
+
+* > **Total pixels**: Less than `4096 × 4096` px
+
+* > **Size**: Each image must not exceed 30 MB.
+
+* > **Number of images**: Up to 5
+
+**seed** `integer`  |  Random seed
+
+An integer seed used to control the randomness of the generated content.
+
+**Range**: `[0, 65535]`
 
 > **Note**
 
-> warning
+* > For the same request, different `seed` values produce different results.
 
-* > You can change the seed value to receive different outputs using the same request.
+* > For the same request, identical `seed` values produce similar results, but identical results are not guaranteed.
 
-* > Using the same seed value doesn't guarantee identical outputs.
+**callback_url** `string`  |  Callback URL
 
----
+The callback notification URL for the results of this generation task. When the status of the 3D generation task changes, ModelArk sends a POST request to this URL. The request body has the same structure as the response body of [Retrieve a 3D generation task](shadoweye-get-3d-generation-task-api.md).
 
-**callback_url** `string`
+The status returned in the callback can be:
 
-Fills in the callback address to receive the result the generation task. When a status change happens in the 3D generation task, Ark will send a callback request containing the latest task status to this address.
-
-The structure of the callback request is consistent with the response body of [Retrieve a 3D generation task](shadoweye-get-3d-generation-task-api.md).
-
-The status returned by the callback includes the following states:
-
-* queued: The task is in queue.
+* queued: The task is queued.
 
 * running: The task is running.
 
-* succeeded: The task is successful. (If the sending fails, i.e., the information of successful sending is not received within 5 seconds, the callback will be made three times)
+* succeeded: The task succeeded. If delivery fails, that is, no confirmation of successful delivery is received within 5 seconds, the callback is sent three times.
 
-* failed: The task fails. (If the sending fails, i.e., the information of successful sending is not received within 5 seconds, the callback will be made three times)
+* failed: The task failed. If delivery fails, that is, no confirmation of successful delivery is received within 5 seconds, the callback is sent three times.
 
----
+### Model text command parameters (optional)
 
-### **Parameters (optional)**
+Pass the following parameters through `content.text` in the format `--<parameter name> <parameter value>`.
 
-Manages the output specifications of the 3D model file.
-
-Example
+**Example of passing parameters**
 
 ```JSON
 {
@@ -191,117 +155,97 @@ Example
 }
 ```
 
----
+**material** `string` `Default: PBR`  |  Material type
 
-**material** `string` `default PBR`
+Controls the material type of the 3D model. Valid values:
 
-Controls the material type of the 3D model. Optional values:
+* `PBR`: Physically based materials, including base color, metallic, normal, and roughness textures. These provide high realism and physical accuracy under dynamic lighting.
 
-* `PBR`: Physically based rendering material, including base color texture, metallic texture, normal texture, and roughness texture, providing high realism and physical accuracy under dynamic lighting.
+* `Shaded`: Stylized materials, including base color textures and baked lighting.
 
-* `Shaded`: Stylized material, including base color texture and baked lighting.
+* `All`: Generates both PBR and Shaded materials.
 
-* `All`: Generate both PBR and Shaded materials.
+* `None`: No textures. Generates an untextured model.
 
-* `None`: No texture, i.e., generates a white mesh model.
+**mesh_mode** `string` `Default: Quad`  |  Mesh shape
 
----
+Controls the mesh shape of the generated model. Valid values:
 
-**mesh_mode** `string` `default Quad`
+* `Raw`: Generates a model with triangular faces.
 
-Controls the mesh shape of the generated model. Optional values:
+* `Quad`: Generates a model with quadrilateral faces.
 
-* `Raw`: Generates a triangle mesh model.
+**quality_override** `number`  |  Polygon face count
 
-* `Quad`: Generates a quad mesh model.
+Customizes the number of polygon faces in the 3D model. The values differ by mesh shape:
 
----
+* When `mesh_mode=Raw`: The value range is `[500, 1000000]`, and the default is `500000`.
 
-**quality_override** `number`
+* When `mesh_mode=Quad`: The value range is `[1000, 200000]`, and the default is `18000`.
 
-Customizes the polygon count (number of faces) of the 3D model.
+> **Note**
 
-* When **mesh_mode** is `Raw`: range [500, 1000000], default: `500000`
+* > If both `quality_override` and `subdivisionlevel` are set, `subdivisionlevel` has no effect.
 
-* When **mesh_mode** is `Quad`: range [1000, 200000], default: `18000`
+* > A value ≥150000 is recommended.
 
-   > **Tip**
+**addons** `string`  |  Texture enhancement
 
-   * > When both **quality_override**and**subdivisionlevel** are provided, **subdivisionlevel** will be ignored.
+Enhances the resolution of texture maps. Valid values:
 
-   * > It is recommended to specify a face count ≥ 150,000.
+* `HighPack`: Provides texture maps at 4K resolution.
 
----
+> **Note**
 
-**addons** `string`
+> If this parameter is not set, texture maps at 2K resolution are generated by default.
 
-Enhances the resolution of texture maps. Optional value:
+**use_original_alpha** `boolean` `Default: false`  |  Transparent area handling
 
-* `HighPack`: Provides 4K resolution texture maps.
+Whether to preserve transparent areas in the input image.
 
-   > **Tip**
+* `true`: Preserves transparent areas. The generated 3D model or texture follows the transparent outline of the original image.
 
-   > If this parameter is not specified, texture maps will default to 2K resolution.
+* `false`: Automatically fills transparent areas, which may cause the original transparency effect to be lost.
 
----
+**bbox_condition** `integer[]`  |  Model bounds
 
-**use_original_alpha** `boolean` `default false`
+Specifies the width, height, and length of the model bounds, for example, `[100, 100, 100]`.
 
-Controls transparency of the 3D model.
+> **Note**
 
-* `true`: The transparent parts of the uploaded image are preserved.
+> Unless you have specific requirements, leave this parameter unset and let the model determine the bounds automatically.
 
-* `false`: The transparent parts are automatically filled, which may lose the original transparency effect.
+**TAPose** `boolean` `Default: false`  |  Standard rigging pose
 
----
+Whether to force a standard T\-Pose or A\-Pose rigging pose when generating humanoid models.
 
-**bbox_condition** `integer[]`
+* `true`: Forces a standard rigging pose. The model determines whether to use T\-Pose or A\-Pose.
 
-An array specifying the bounding box dimensions and scaling factor. The array contains three elements: width (x\-axis), height (y\-axis), and length (z\-axis). Example: [100,100,100]
+* `false`: Does not force a standard rigging pose. The model decides the pose.
 
-> **Tip**
+**subdivisionlevel** `string` `Alias: sl`  |  Polygon face count level
 
-> tip
+Controls the number of polygon faces in the 3D model. The values differ by mesh shape:
 
-> It is recommended not to specify this parameter unless you have a specific requirement; the model will determine the bounding box automatically.
+* When `mesh_mode=Raw`, valid values:
 
----
+   * `high` (default): 500K
 
-**TAPose** `boolean` `default false`
+   * `medium`: 150K
 
-Controls whether the result is in T/A Pose when generating humanoid models.
+   * `low`: 20K
 
-* `false`: T/A Pose is not enforced; the model decides the pose.
+* When `mesh_mode=Quad`, valid values:
 
-* `true`: Enforces a standard binding pose, and the model determines whether it is a T\-Pose or A\-Pose.
+   * `high`: 50K
 
----
+   * `medium` (default): 18K
 
-**subdivisionlevel** `string` `sl`
+   * `low`: 8K
 
-Controls the polygon count of the 3D model. Optional values:
+**fileformat** `string` `Default: glb` `Alias: ff`  |  File format
 
-When **mesh_mode** is `Raw`, default value is `high`.
-
-* `high`: 500k
-
-* `medium`: 150k
-
-* `low`: 20k
-
-   When **mesh_mode** is `Quad`, default value is `medium`.
-
-* `high`: 50k
-
-* `medium`: 18k
-
-* `low`: 8k
-
----
-
-**fileformat** `string` `default glb` `ff`
-
-The format of the generated textured 3D model file. Optional values:
+The format of the generated textured 3D model file. Valid values:
 
 * `glb`
 
@@ -313,26 +257,18 @@ The format of the generated textured 3D model file. Optional values:
 
 * `stl`
 
----
+**hd_texture** `boolean` `Default: false`  |  HD textures
 
-**hd_texture** `boolean` `default false`
+Whether to enable HD textures.
 
-Whether to enable HD texture.
+* `true`: Enables HD textures.
 
-* `true`: HD texture enabled.
-
-* `false`: HD texture disabled.
-
----
+* `false`: Does not enable HD textures.
 
 ## Response parameters
 
-> See [Request parameters](https://docs.byteplus.com/en/docs/178/121602#IzMcuGUn)
+**id** `string`  |  Task ID
 
-**id** `string`
+The 3D generation task ID. It is retained for only 7 days, measured from the `created_at` timestamp, and is automatically removed after this period.
 
-The ID of the 3D generation task. Only retained for 7 days (calculated from the created timestamp) and will be automatically deleted upon expiration.
-
-Creating a 3D generation task is an asynchronous interface. After obtaining the ID, you need to query the status of the 3D generation task through [Retrieve a 3D generation task](shadoweye-get-3d-generation-task-api.md). When the task is successful, the `file_url` of the generated 3D will be output.
-
----
+Creating a 3D generation task is an asynchronous operation. After obtaining the ID, use [Retrieve a 3D generation task](shadoweye-get-3d-generation-task-api.md) to query the task status. When the task succeeds, the query API returns the URL of the generated 3D file in `file_url`.

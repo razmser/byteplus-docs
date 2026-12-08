@@ -255,10 +255,6 @@ If `timeout` is not specified, the default is 300 seconds.
 
 ## FAQs
 
-### Is billing charged while paused?
-
-During pause, the disk is still retained and billed, but compute resources are no longer charged. After the instance is paused, `connect` automatically resumes it and starts billing.
-
 ### Common error codes
 
 HTTP error codes and handling methods for the E2B\-compatible entry point:

@@ -1,6 +1,6 @@
 # Seed Audio 1.5 prompt guide
 
-This guide explains how to write prompts for Dola\-Seed\-Audio\-1.5 (referred to as Seed\-Audio\-1.5) audio generation and audio track separation.
+This guide explains how to write prompts for Seed\-Audio\-1.5 audio generation and audio track separation.
 
 * For audio generation, describe the desired audio directly, write an audio script that sequences and coordinates sounds, or add a timeline when exact timing matters.
 

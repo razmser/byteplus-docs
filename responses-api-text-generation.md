@@ -1333,7 +1333,7 @@ In the **input** list, set the **role** of the last message to `assistant` and s
 ]
 ```
 
-> **Note**
+> **tip**
 
 > When using prefill\-based response, note the following:
 
