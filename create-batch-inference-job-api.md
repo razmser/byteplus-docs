@@ -1,80 +1,129 @@
 # CreateBatchInferenceJob
 
-Creates a batch inference task.
+`POST https://ark.ap-southeast-1.byteplusapi.com/?Action=CreateBatchInferenceJob&Version=2024-01-01`
 
-## Debugging
+Creates a batch inference task. To avoid extra inference and charges if a task is accidentally submitted more than once, ModelArk applies idempotency checks when creating tasks. If the user, project name, bucket, and input file name (object key) are all identical, ModelArk keeps only one task active (running or queued). A duplicate submission fails, and the error message includes the existing queued or running task ID for lookup.
+
+> **Note**
+
+> The following constraints apply to batch inference tasks:
+
+* > The input file must be in JSONL format with one request per line. The output contains the model inference results.
+
+* > The input and output buckets must be in the same region and belong to the same account as the task. A supported region is `ap-southeast-1`.
+
+* > For the same user, project, bucket, and input file, the platform keeps only one active task (running or queued). Duplicate submissions return an error that includes the existing task ID.
+
+## Authentication
+
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
+
+* Access Key authentication. Go to the [Access Key management](https://console.byteplus.com/iam/keymanage) page. Obtain an Access Key. This API supports only Access Key authentication.
+
+---
 
 ## Request parameters
 
-The following table describes only the request parameters specific to this API and some common parameters. For more information, see [Common parameters](https://docs.byteplus.com/en/docs/byteplus-platform/reference-common-parameters).
+### Body parameters
 
-|Parameter |Type |Required |Example Value |Description |
-|---|---|---|---|---|
-|Action |String |Yes |CreateBatchInferenceJob |The operation to be performed. Value: CreateBatchInferenceJob. |
-|Version |String |Yes |2024 \- 01 \- 01 |The version of the API. Value: 2024 \- 01 \- 01. |
-|ProjectName |String |No |my \- project |Project name |
-|Name |String |Yes |my \- batch \- Inference \- job |Name of the batch inference task |
-|Description |String |No |my \- batch \- Inference \- job |Description of the batch inference task |
-|ModelReference |Object |Yes |\- |The model selected for the batch inference task. One of the two parameters, CustomModelId (customized model) or FoundationModel (foundation model), needs to be specified. |
-|InputFileTosLocation |Object |Yes |\- |File for batch inference input |
-|OutputDirTosLocation |Object |Yes |\- |Folder for the output results of the batch inference task |
-|CompletionWindow |String |No |\- |Maximum waiting time for the batch inference task |
-|Tags |Array of Object |No |\- |Tags bound to the batch inference task |
-|DryRun |Boolean |No |true |Whether to perform only a pre \- check for this request.<br><br>Values:<br><br>\* true: Send a check request.<br><br>\* false (default): Send a normal request. |
+**InputFileTosLocation** `object` `Required`  |  Input file
+
+TOS location of the batch inference input file. The file must be in JSONL format. A supported bucket region is `ap-southeast-1`.
+
+**BucketName** `string` `Required`  |  TOS bucket name
+
+`InputFileTosLocation.BucketName`
+
+TOS bucket name. In ModelArk on BytePlus, `ap-southeast-1` is a supported TOS bucket region.
+
+**ObjectKey** `string` `Required`  |  Object path
+
+`InputFileTosLocation.ObjectKey`
+
+TOS object path. For input, specify the full object key of the JSONL file. For the output folder, we recommend ending the path with `/`.
+
+**ModelReference** `object` `Required`  |  Model reference
+
+Model selected for the batch inference task. You must specify exactly one of *CustomModelId* (a custom model) and *FoundationModel* (a foundation model).
+
+**CustomModelId** `string`  |  Custom model ID
+
+`ModelReference.CustomModelId`
+
+Custom model ID. Specify exactly one of this field and *FoundationModel*.
+
+**FoundationModel** `object`  |  Foundation model reference
+
+`ModelReference.FoundationModel`
+
+Foundation model reference object. Specify exactly one of this field and *CustomModelId*.
+
+**ModelVersion** `string` `Required`  |  Model version
+
+`ModelReference.FoundationModel.ModelVersion`
+
+Foundation model version, such as `240615`.
+
+**Name** `string` `Required`  |  Model name
+
+`ModelReference.FoundationModel.Name`
+
+Foundation model name, such as `seed-2-0-lite-260428`.
+
+**Name** `string` `Required`  |  Task name
+
+Name that identifies the batch inference task in the console and in query APIs.
+
+**OutputDirTosLocation** `object` `Required`  |  Output folder
+
+TOS folder path for the batch inference results. The output bucket must be in the same region as the input bucket.
+
+**BucketName** `string` `Required`  |  TOS bucket name
+
+`OutputDirTosLocation.BucketName`
+
+TOS bucket name. In ModelArk on BytePlus, `ap-southeast-1` is a supported TOS bucket region.
+
+**ObjectKey** `string` `Required`  |  Object path
+
+`OutputDirTosLocation.ObjectKey`
+
+TOS object path. For input, specify the full object key of the JSONL file. For the output folder, we recommend ending the path with `/`.
+
+**CompletionWindow** `string`  |  Maximum wait time
+
+Maximum time to wait for the batch inference task to finish. If the task has not finished when this time elapses, it terminates automatically. A common value is `1d` (1 day).
+
+**Description** `string`  |  Task description
+
+Description of the batch inference task, which you can use to record its purpose.
+
+**DryRun** `boolean` `Default false`  |  Dry run
+
+Whether to perform only a dry run. `true` checks parameter validity and permissions without creating the task. `false` sends a normal request and creates the task.
+
+**ProjectName** `string` `Default default`  |  Project name
+
+Name of the project that owns the resource. If the resource is outside the default project, specify the correct project name. See [how to find the project name](modelark-faq.md).
+
+**Tags** `object[]`  |  Task tags
+
+Tags attached to the batch inference task. You can use them to group resources and allocate costs.
+
+**Key** `string` `Required`  |  Tag key
+
+`Tags.Key`
+
+Tag key.
+
+**Value** `string` `Required`  |  Tag value
+
+`Tags.Value`
+
+Tag value.
 
 ## Response parameters
 
-The following table describes only the response parameters specific to this API. For more information, see [Return Structure](create-batch-inference-job-api.md).
+**Id** `string`  |  Task ID
 
-|Parameter |Type |Example Value |Description |
-|---|---|---|---|
-|Id |String |bi\-20240918\-r2\*\*\* |The Id of the batch inference task |
-
-## Sample request
-
-```text
-POST /?Action=CreateBatchInferenceJob&Version=2024-01-01 HTTP/1.1
-Host: ark.ap-southeast-1.byteplusapi.com
-Content-Type: application/json; charset=UTF-8
-X-Date: 20240514T132743Z
-X-Content-Sha256: 287e874e******d653b44d21e
-Authorization: HMAC-SHA256 Credential=Adfks******wekfwe/20240514/ap-southeast/ark/request, SignedHeaders=host;x-content-sha256;x-date, Signature=47a7d934ff7b37c03938******cd7b8278a40a1057690c401e92246a0e41085f
-
-{
- "Name": "Batch Inference Task",
- "Description": "This is a batch inference task",
- "ModelReference": {
- "FoundationModel": {
- "Name": "doubao-pro-32k",
- "ModelVersion": "240615"
- }
- },
- "InputFileTosLocation": {
- "BucketName": "my-bucket-name",
- "ObjectKey": "batch-inference-job/dataset/my-job.jsonl"
- },
- "OutputDirTosLocation": {
- "ObjectKey": "batch-inference-job/output/",
- "BucketName": "my-bucket-name"
- },
- "ProjectName": "default",
- "CompletionWindow": "1d",
- "Tags": [
- {
- "Key": "test_key",
- "Value": "test_value"
- }
- ]
-}
-```
-
-## Sample response
-
-```Plain Text
-{ "ResponseMetadata": { "RequestId": "20240918194640ECB302768CB287CEDAC6", "Action": "CreateBatchInferenceJob", "Version": "2024-01-01", "Service": "ark", "Region": "ap-southeast" }, "Result": { "Id": "bi-2024091****-****" }
-}
-```
-
-## Error codes
-
-For a list of error codes, see [Common Error Codes](error-codes.md).
+ID of the batch inference task returned after successful creation. Use it with an API such as *GetBatchInferenceJob* to check the task status.

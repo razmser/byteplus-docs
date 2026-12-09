@@ -1,44 +1,41 @@
 # UpdateBatchInferenceJob
 
-Updates a batch inference task.
+`POST https://ark.ap-southeast-1.byteplusapi.com/?Action=UpdateBatchInferenceJob&Version=2024-01-01`
 
-## Debugging
+Updates the name or description of a batch inference task.
+
+> **Note**
+
+> This API updates only *Name* and *Description*. You cannot change key settings such as the model reference, input and output locations, or maximum wait time after task creation.
+
+## Authentication
+
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
+
+* Access Key authentication. Go to the [Access Key management](https://console.byteplus.com/iam/keymanage) page. Obtain an Access Key. This API supports only Access Key authentication.
+
+---
 
 ## Request parameters
 
-The following table describes only the request parameters specific to this API and some common parameters. For more information, see [Common parameters](https://docs.byteplus.com/en/docs/byteplus-platform/reference-common-parameters).
+### Body parameters
 
-|Parameter |Type |Required |Example Value |Description |
-|---|---|---|---|---|
-|Action |String |Yes |UpdateBatchInferenceJob |The operation to be performed, value: UpdateBatchInferenceJob. |
-|Version |String |Yes |2024\-01\-01 |The version of the API, value: 2024\-01\-01. |
-|Name |String |No |\- |Batch inference task name |
-|Description |String |No |\- |Batch task description |
-|DryRun |Boolean |No |true |Whether to only perform a pre\-check for this request. Values: \- true: Send a check request. \- false (default): Send a normal request |
-|Id |String |Yes |\- |The ID of the batch inference task. |
+**Id** `string` `Required`  |  Task ID
+
+ID of the batch inference task to update.
+
+**Description** `string`  |  Task description
+
+Description of the batch inference task.
+
+**DryRun** `boolean` `Default false`  |  Dry run
+
+Whether to perform only a dry run. `true` sends a validation request. `false` sends a normal request and updates the task.
+
+**Name** `string`  |  Task name
+
+Batch inference task name.
 
 ## Response parameters
 
-This API has no specific response parameters. For more information, see [Return Structure](update-batch-inference-job-api.md).
-
-## Sample request
-
-```json
-{
-    "Id": "jTcq2HdZCY",
-    "Name": "2izb27TqbM",
-    "Description": "lup3fM4Mu5",
-    "DryRun": true
-}
-```
-
-## Sample response
-
-```Plain Text
-{  "ResponseMetadata": {    "RequestId": "20241101204820216194191074D4638D",    "Action": "UpdateBatchInferenceJob",    "Version": "2024-01-01",    "Service": "ark",    "Region": "ap-southeast"  },  "Result": {}
-}
-```
-
-## Error codes
-
-For a list of error codes, see [Common Error Codes](error-codes.md).
+This API has no response\-specific parameters. On success the HTTP status is `200` and the response `Result` is an empty object `{}`.

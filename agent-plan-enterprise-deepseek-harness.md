@@ -93,11 +93,9 @@ After configuration, DeepSeek Harness automatically recognizes the configured mo
 
          ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
-      * **Base URL**: `https://ark.ap-southeast.bytepluses.com/api/plan/v3`
+      * **Base URL**: `https://ark.ap-southeast.bytepluses.com/api/plan`
 
       * **Add model**: Add a **text generation model** supported by the plan as needed. For the model list, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
-
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/deepseek-model-config.png)
 
    * Method two: Add a custom provider
 

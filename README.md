@@ -2,7 +2,7 @@
 
 Markdown mirror of [BytePlus ModelArk's documentation](https://docs.byteplus.com/en/docs/ModelArk/).
 
-Contains **468 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
+Contains **469 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -384,6 +384,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Tool use (Responses API)](responses-api-tool-calling.md)
 - [Restore an instance from a sandbox snapshot](restore-sandbox-snapshot-api.md)
 - [Resume a sandbox instance](resume-sandbox-instance-api.md)
+- [ResumeBatchInferenceJob - restart batch inference task](resumebatchinferencejob.md)
 - [Skylark role creation guide](roleplay-prompt-guide.md)
 - [RollbackEndpointRolling - Roll back inference endpoint rolling upgrade](rollback-endpoint-rolling-api.md)
 - [Run deployment](run-deployment-api.md)

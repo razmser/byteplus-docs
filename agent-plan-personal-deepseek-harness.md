@@ -87,11 +87,9 @@ After configuration, DeepSeek Harness automatically recognizes the configured mo
 
       * **API key**: Enter [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan).
 
-      * **Base URL**: `https://ark.ap-southeast.bytepluses.com/api/plan/v3`
+      * **Base URL**: `https://ark.ap-southeast.bytepluses.com/api/plan`
 
       * **Add model**: Add a **text generation model** supported by the plan as needed. For the model list, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
-
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/deepseek-model-config.png)
 
    * Method two: Add a custom provider
 

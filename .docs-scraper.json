@@ -374,6 +374,7 @@
     "responses-api-tool-calling.md": "https://docs.byteplus.com/docs/en/modelark/responses-api-tool-calling.md",
     "restore-sandbox-snapshot-api.md": "https://docs.byteplus.com/docs/en/modelark/restore-sandbox-snapshot-api.md",
     "resume-sandbox-instance-api.md": "https://docs.byteplus.com/docs/en/modelark/resume-sandbox-instance-api.md",
+    "resumebatchinferencejob.md": "https://docs.byteplus.com/docs/en/modelark/resumebatchinferencejob.md",
     "roleplay-prompt-guide.md": "https://docs.byteplus.com/docs/en/modelark/roleplay-prompt-guide.md",
     "rollback-endpoint-rolling-api.md": "https://docs.byteplus.com/docs/en/modelark/rollback-endpoint-rolling-api.md",
     "run-deployment-api.md": "https://docs.byteplus.com/docs/en/modelark/run-deployment-api.md",

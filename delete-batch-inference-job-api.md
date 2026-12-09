@@ -1,48 +1,33 @@
 # DeleteBatchInferenceJob
 
-Deletes a batch inference task.
+`POST https://ark.ap-southeast-1.byteplusapi.com/?Action=DeleteBatchInferenceJob&Version=2024-01-01`
 
-## Debugging
+Deletes the specified batch inference task. You cannot recover the task or its status information after deletion. Proceed with caution.
+
+> **Note**
+
+> Deletion is irreversible. You cannot recover the task or its status information. Confirm that you want to delete the task before proceeding. We recommend that you first use `DryRun` to check the request.
+
+## Authentication
+
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
+
+* Access Key authentication. Go to the [Access Key management](https://console.byteplus.com/iam/keymanage) page. Obtain an Access Key. This API supports only Access Key authentication.
+
+---
 
 ## Request parameters
 
-The following table describes only the request parameters specific to this API and some common parameters. For more information, see [Common parameters](https://docs.byteplus.com/en/docs/byteplus-platform/reference-common-parameters).
+### Body parameters
 
-|Parameter |Type |Required |Example Value |Description |
-|---|---|---|---|---|
-|Action |String |Yes |DeleteBatchInferenceJob |The operation to be performed, value: DeleteBatchInferenceJob. |
-|Version |String |Yes |2024\-01\-01 |The version of the API, value: 2024\-01\-01. |
-|DryRun |Boolean |No |true |Whether to only perform a pre\-check for this request. Values: \- true: Send a check request. \- false (default): Send a normal request |
-|Id |String |Yes |\- |The ID of the batch inference task. |
+**Id** `string` `Required`  |  Task ID
+
+ID of the batch inference task to delete.
+
+**DryRun** `boolean` `Default false`  |  Dry run
+
+Whether to perform only a dry run. `true` sends a validation request. `false` sends a normal request and deletes the task.
 
 ## Response parameters
 
-This API has no specific response parameters. For more information, see [Return Structure](delete-batch-inference-job-api.md).
-
-## Sample request
-
-```json
-{
-    "Id": "IS4VOHMRBj",
-    "DryRun": false
-}
-```
-
-## Sample response
-
-```Plain Text
- {
-  "ResponseMetadata": {
-    "RequestId": "202411012044302531090851016F6034",
-    "Action": "DeleteBatchInferenceJob",
-    "Version": "2024-01-01",
-    "Service": "ark",
-    "Region": "ap-southeast"
-  },
-  "Result": {}
-}
-```
-
-## Error codes
-
-For a list of error codes, see [Common Error Codes](error-codes.md).
+This API has no response\-specific parameters. On success the HTTP status is `200` and the response `Result` is an empty object `{}`.

@@ -1,45 +1,33 @@
 # StopBatchInferenceJob
 
-Stops a batch inference task.
+`POST https://ark.ap-southeast-1.byteplusapi.com/?Action=StopBatchInferenceJob&Version=2024-01-01`
 
-## Debugging
+Stops a running (Running) or queued (Queued) batch inference task before it finishes.
+
+> **Note**
+
+> You can stop only tasks in `Running` or `Queued` status. After you stop a task, it transitions from `Terminating` to `Terminated`. Results for completed requests remain in *OutputDirTosLocation*. Use *ResumeBatchInferenceJob* to restart the task and process the remaining requests.
+
+## Authentication
+
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
+
+* Access Key authentication. Go to the [Access Key management](https://console.byteplus.com/iam/keymanage) page. Obtain an Access Key. This API supports only Access Key authentication.
+
+---
 
 ## Request parameters
 
-The following table describes only the request parameters specific to this API and some common parameters. For more information, see [Common parameters](https://docs.byteplus.com/en/docs/byteplus-platform/reference-common-parameters).
+### Body parameters
 
-|Parameter |Type |Required |Example Value |Description |
-|---|---|---|---|---|
-|Action |String |Yes |StopBatchInferenceJob |The operation to be performed, value: StopBatchInferenceJob. |
-|Version |String |Yes |2024\-01\-01 |The version of the API, value: 2024\-01\-01. |
-|Id |String |Yes |bi\-202409181\-r2\*\*\* |The ID of the batch inference task. |
-|DryRun |Boolean |No |false |Whether to only perform a pre\-check for this request.<br><br>Values:<br><br>\* true: Send a check request.<br><br>\* false (default): Send a normal request. |
+**Id** `string` `Required`  |  Task ID
+
+ID of the batch inference task to stop. Get this ID when you create a task with *CreateBatchInferenceJob*, or look it up with *ListBatchInferenceJobs*.
+
+**DryRun** `boolean` `Default false`  |  Dry run
+
+Whether to perform only a dry run. `true` checks parameter validity and permissions without stopping the task. `false` sends a normal request and stops the task.
 
 ## Response parameters
 
-This API has no specific response parameters. For more information, see [Return Structure](stop-batch-inference-job-api.md).
-
-## Sample request
-
-```text
-POST /?Action=StopBatchInferenceJob&Version=2024-01-01 HTTP/1.1
-Host: ark.ap-southeast-1.byteplusapi.com
-Content-Type: application/json; charset=UTF-8
-X-Date: 20241101T132518Z
-X-Content-Sha256: 287e874e******d653b44d21e
-Authorization: HMAC-SHA256 Credential=Adfks******wekfwe/20241101/ap-southeast/ark/request, SignedHeaders=host;x-content-sha256;x-date, Signature=47a7d934ff7b37c03938******cd7b8278a40a1057690c401e92246a0e41085f
-{
-  "Id": "WT8B0KFw"
-}
-```
-
-## Sample response
-
-```Plain Text
-{  "ResponseMetadata": {    "RequestId": "202411012125322342121442116F88A9",    "Action": "StopBatchInferenceJob",    "Version": "2024-01-01",    "Service": "ark",    "Region": "ap-southeast"  },  "Result": {}
-}
-```
-
-## Error codes
-
-For a list of error codes, see [Common Error Codes](error-codes.md).
+This API has no response\-specific parameters. On success the HTTP status is `200` and the response `Result` is an empty object `{}`.
