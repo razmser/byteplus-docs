@@ -368,4 +368,4 @@ In multi\-subject scenarios, you can use the following approaches to specify the
 
 * [Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
 
-* [Image generation API](image-generation-api.md)
+* [Image generation](image-generation-api.md)

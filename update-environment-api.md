@@ -32,7 +32,7 @@ Specifies the environment runtime configuration to update.
 
 * > If the entire `config` is omitted or set to `null`, the runtime configuration of the environment is not changed.
 
-* > Only cloud\-hosted environments support updating environment templates, resource specifications, dependency packages, prebuild scripts, environment variables, startup scripts, and artifact storage. Self\-hosted environments do not support runtime configuration changes.
+* > Only cloud\-hosted environments support updating environment templates, resource specifications, dependency packages, prebuild scripts, environment variables, and artifact storage. Self\-hosted environments do not support runtime configuration changes.
 
 * > The server validates the merged complete configuration. If the current limit is exceeded, HTTP 400 `InvalidParameter` is returned, and the error message includes the maximum allowed number of bytes.
 
@@ -167,16 +167,6 @@ Python packages installed through pip during the environment prebuild phase.
 The type identifier of the dependency package configuration.
 
 Value is fixed to `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`config.setup_script`
-
-An initialization script that runs during the startup phase of each session sandbox. It is used to prepare directories, short\-lived data, or runtime configuration required for this run. Initialization logic that needs to read environment variables, session files, or other runtime resources should be placed in this script.
-
-> **Tip**
-
-> If omitted or set to `null`, the original startup script is retained; if a string is passed in, the original value is replaced, and if an empty string `""` is passed in, it is cleared.
 
 **spec** `string`  |  Resource specification
 
@@ -415,12 +405,6 @@ Python packages installed through pip during the environment prebuild phase.
 The type identifier of the dependency package configuration.
 
 Value is fixed to `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`config.setup_script`
-
-The startup script configured for the environment. It runs when each session sandbox starts.
 
 **spec** `string`  |  Resource specification
 

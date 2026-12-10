@@ -965,7 +965,7 @@ for item in response.data:
 
 The model returns OCR results for the current text layer in `data[].text_recognition`, including full plain text and position, text, and style information organized by text lines and style runs.
 
-> For complete field definitions, coordinate rules, and response structures, see [Image generation API](image-generation-api.md).
+> For complete field definitions, coordinate rules, and response structures, see [Image generation](image-generation-api.md).
 
 |Response level |Field |Description |
 |---|---|---|

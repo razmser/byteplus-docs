@@ -1,6 +1,6 @@
 # Receive webhook events
 
-If you need to integrate agent run results into audit, alerting, or internal orchestration systems, you do not need to continuously poll the status of each resource. After you configure a Managed Agents webhook, ModelArk proactively calls back to your server when resources such as agents, environments, sessions, memory stores, and vaults change. This guide starts with creating an endpoint and walks through the receiving service, signature verification and deduplication, test events, failure recovery, secret rotation, and resource cleanup.
+If you need to integrate agent run results into audit, alerting, or internal orchestration systems, you do not need to continuously poll the status of each resource. After you configure a Managed Agents webhook, ModelArk proactively calls back to your server when resources such as agents, environments, sessions, memory stores, vaults and outputs change. This guide starts with creating an endpoint and walks through the receiving service, signature verification and deduplication, test events, failure recovery, secret rotation, and resource cleanup.
 
 ## Choose a receiving method
 
@@ -12,17 +12,18 @@ Webhooks, SSE, and polling solve different problems. Use webhooks when you need 
 |Connection method |The platform sends an HTTP POST request to a public callback URL |The client maintains a persistent connection |The client sends query requests as needed |
 |Success criteria |The receiver returns HTTP 2xx |The client continuously reads the event stream |The query API returns a successful response |
 |Reliability handling |Verify signatures, deduplicate, retry, and recover from deactivation |Reconnect after disconnection, and perform lookups based on API capabilities |Control query frequency to avoid high\-frequency polling |
-|Recommended scenarios |Auditing, alerting, and asynchronous task orchestration |Real\-time conversations and run progress display |Reconciliation, recovery, and low\-frequency status checks |
+|Recommended scenarios |Audit, alerting, asynchronous task orchestration, and detecting artifact creation, updates, and deletion |Real\-time conversations and run progress display |Reconciliation, recovery, and low\-frequency status checks |
 
 Webhooks support subscribing to the business events in the following table. For details about the event body structure, see [Webhook event schema reference](webhook-events-reference.md).
 
-|Resource domain |Event type |
-|---|---|
-|Sessions and threads |`session.status_run_started`, `session.status_idled`, `session.status_terminated`, `span.outcome_evaluation_end`, `session.error`, `session.thread_status_running`, `session.thread_status_idle`, `session.thread_status_terminated`, `session.updated`, `session.deleted` |
-|Agent |`agent.created`, `agent.updated`, `agent.deleted` |
-|Environment |`environment.created`, `environment.updated`, `environment.deleted` |
-|Memory Store |`memory_store.created`, `memory_store.deleted` |
-|Vaults and credentials |`vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed` |
+|Resource domain |Event type |Common use cases |
+|---|---|---|
+|Sessions and threads |`session.status_run_started`, `session.status_idled`, `session.status_terminated`, `span.outcome_evaluation_end`, `session.error`, `session.thread_status_running`, `session.thread_status_idle`, `session.thread_status_terminated`, `session.updated`, `session.deleted` |Monitor task run status and execution results |
+|Agent |`agent.created`, `agent.updated`, `agent.deleted` |Detect agent configuration changes |
+|Environment |`environment.created`, `environment.updated`, `environment.deleted` |Detect environment configuration changes |
+|Memory Store |`memory_store.created`, `memory_store.deleted` |Detect memory store changes |
+|Vaults and credentials |`vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed` |Detect credential changes and refresh failures |
+|Output files |`output_file.created`, `output_file.updated`, `output_file.deleted` |Detect artifact creation, updates, and deletion |
 
 > **Note**
 
@@ -90,7 +91,7 @@ curl -sS --fail-with-body "https://ark.ap-southeast.bytepluses.com/api/v3/webhoo
   }'
 ```
 
-After creation succeeds, the `id` in the response starts with `wep-`, and `signing_secret` starts with `whsec_`.`signing_secret` is returned only once in this creation response.
+After creation succeeds, the `id` in the response starts with `wep-`, and `signing_secret` starts with `whsec_`. `signing_secret` is returned only once in this creation response.
 
 Immediately save both values to the server configuration:
 
@@ -321,7 +322,7 @@ Confirm that the `whe-` ID in the logs is the same as the `id` in the test API r
 
 Each callback includes the following signature request headers:
 
-|Request headers |Note |
+|Request headers |Description |
 |---|---|
 |`Content-Type` |Fixed as `application/json`; the body uses UTF\-8 encoding. |
 |`User-Agent` |Fixed as `ArkManagedAgents-Webhook/1.0` |
@@ -336,7 +337,7 @@ signed_content = webhook-id + "." + webhook-timestamp + "." + raw_body
 signature = Base64(HMAC-SHA256(Base64Decode(signing_secret after removing the whsec_ prefix), signed_content))
 ```
 
-Here, `webhook-id` and `webhook-timestamp` are encoded in UTF\-8.`raw_body` must be the original bytes received over the network.
+Here, `webhook-id` and `webhook-timestamp` are encoded in UTF\-8. `raw_body` must be the original bytes received over the network.
 
 Process the request in the following order:
 

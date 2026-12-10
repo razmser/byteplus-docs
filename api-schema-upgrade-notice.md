@@ -2,9 +2,9 @@
 
 To reduce integration costs and improve protocol compatibility, ModelArk has been rolling out upgrades to the input/output parameter structures and compatibility behavior of some APIs since **September 9, 2026**.
 
-## Change notice
+## Response ID format change (in progress)
 
-Starting in mid\-December 2026, the response ID (`id`) prefix returned by Responses API is expected to change from `resp_02` to `resp_03`. If your client relies on this prefix for validation or processing, adjust the related logic in advance to avoid normal calls being affected by the prefix change.
+Responses API is gradually updating the format of response IDs (`id`), and the switch is expected to be completed by the end of December 2026. During the transition period, the response ID returned by the API may be in the old format `resp_02****` or the new format `resp_03****`. If the client relies on a fixed format to validate or parse response IDs, adjust the relevant logic and use the complete `id` returned by the API directly.
 
 ## Upgrade overview
 

@@ -2,11 +2,11 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots`
 
-Lists standalone snapshots under the current account and project. Supports filtering by status, environment, or sandbox instance, sorted by creation time in descending order.
+Lists standalone snapshots under the current account and project. Supports filtering by status, environment configuration, or sandbox instance, sorted by creation time in descending order.
 
 > **Tip**
 
-* > `environment_id` and `sandbox_instance_id` can be used to filter by template build source or instance source, respectively.
+* > `environment_id` and `sandbox_instance_id` can be used to filter by environment configuration source or instance source, respectively.
 
 * > Pagination uses the `next_page` cursor returned by the server. Keep the same filters for subsequent pages.
 
@@ -28,7 +28,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 **environment_id** `string`  |  Environment ID
 
-Filter by the environment ID of the template build source or the published template ID.
+Filter by environment configuration source.
 
 **limit** `integer` `Default 20`  |  Items per page
 
@@ -198,12 +198,6 @@ List of Python packages installed through pip. Specify versions according to pac
 
 Fixed as `packages`, indicating dependency package configuration.
 
-**setup_script** `string`  |  Startup script
-
-`data.config_snapshot.setup_script`
-
-The initialization script executed during the sandbox startup phase. If left empty or omitted, it is not executed.
-
 **spec** `string`  |  Runtime specification
 
 `data.config_snapshot.spec`
@@ -238,13 +232,13 @@ Object prefix, up to 512 characters long. Artifacts are written to `{prefix}outp
 
 `data.created_at`
 
-The time when the snapshot was created, in UTC using RFC 3339 format.
+The time when the snapshot was created in UTC using RFC 3339 format.
 
 **expires_at** `string`  |  Expiration time
 
 `data.expires_at`
 
-The snapshot expiration time, in UTC using RFC 3339 format. Retained for 180 days from creation by default.
+The snapshot expiration time in UTC using RFC 3339 format. Retained for 180 days from creation by default.
 
 **id** `string`  |  Snapshot ID
 
@@ -256,7 +250,7 @@ The snapshot ID is a string that starts with `sbs-`. You can obtain it from the 
 
 `data.name`
 
-The snapshot name, specified when the snapshot is created, used to identify the snapshot.
+The snapshot name specified when the snapshot is created. It is used to identify the snapshot.
 
 **status** `string`  |  Snapshot status
 
@@ -268,19 +262,19 @@ Snapshot status. Valid values: `creating`, `ready`, `failed`, `deleting`, `expir
 
 `data.type`
 
-Resource type, fixed as `sandbox_snapshot`.
+Resource type fixed as `sandbox_snapshot`.
 
 **updated_at** `string`  |  Update time
 
 `data.updated_at`
 
-The time when the snapshot was last updated, in UTC using RFC 3339 format.
+The time when the snapshot was last updated in UTC using RFC 3339 format.
 
-**environment_id** `string`  |  Template source
+**environment_id** `string`  |  Environment configuration source
 
 `data.environment_id`
 
-The environment ID of the template build source (starting with `env-`), or the published template ID (starting with `env_preset_`). Mutually exclusive with `sandbox_instance_id`.
+The environment configuration source: a custom environment ID (starting with `env-`) or a preset environment ID (starting with `env_preset_`). Mutually exclusive with `sandbox_instance_id`.
 
 **error** `object`  |  Error information
 

@@ -1,6 +1,6 @@
 # Seed Audio 1.5 tutorial
 
-Seed\-Audio\-1.5 is a professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotion, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic drama. This tutorial explains how to use Seed\-Audio\-1.5 through the [Audio generation API](generate-audio-api.md).
+Seed\-Audio\-1.5 is a professional\-grade multimodal audio generation model for content creators. From natural\-language prompts, reference audio, reference video, or images, it can generate complete audio containing dialogue, emotion, ambience, sound effects, and background music. It supports text\-to\-audio, reference\-audio\-to\-audio, reference\-video\-to\-audio, reference\-audio\-and\-video\-to\-audio, audio track separation, and video translation and dubbing for scenarios such as audio dramas, audiobooks, podcasts, branded audio, short\-form dramas, and comic drama. This tutorial explains how to use Seed\-Audio\-1.5 through the [Audio generation](generate-audio-api.md).
 
 > **tip**
 
@@ -199,13 +199,11 @@ The following table summarizes the determination rules and input/output for the 
 
 ### Text\-to\-audio
 
+Describe what you want in a prompt to generate an audio clip with speech, background music, sound effects, and ambient sound. Use this for projects such as narration, ads, and radio dramas. You can also generate instrumental music or ambient sound effects on their own.
+
 > **warning**
 
-* > Standalone instrumental music generation is not currently supported. Include the exact dialogue in the prompt; otherwise, the request returns an error.
-
-* > The model generates speech only from the dialogue specified in the prompt. It does not automatically add or complete dialogue.
-
-Describe the target content through a prompt to generate a complete audio clip containing voice, background music, sound effects, and ambient sound. Suitable for from\-scratch creation scenarios such as narration, advertisements, and radio dramas.
+> You do not need to provide dialogue when generating instrumental music or ambient sound effects. To generate dialogue, include the exact lines in the prompt. The model does not add dialogue on its own.
 
 * Prompts support multiple languages. For the complete list, see [Multilingual support](seed-audio-1-5.md#language-support).
 
@@ -248,9 +246,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
 
 > **warning**
 
-* > Standalone instrumental music generation is not currently supported. Include the exact dialogue in the prompt; otherwise, the request returns an error.
-
-* > The model generates speech only from the dialogue specified in the prompt. It does not automatically add or complete dialogue.
+> You do not need to provide dialogue when generating instrumental music or ambient sound effects. To generate dialogue, include the exact lines in the prompt. The model does not add dialogue on its own.
 
 Add images, videos, or audio as reference assets so the generated audio follows their voice, visual content, or rhythm. The supported asset combinations define the following 4 subtasks:
 
@@ -777,9 +773,7 @@ Chinese `zh`, English `en`, Japanese `ja`, Korean `ko`, German `de`, French `fr`
 
 > **warning**
 
-* > Standalone instrumental music generation is not currently supported. Include the exact dialogue in the prompt; otherwise, the request returns an error.
-
-* > The model generates speech only from the dialogue specified in the prompt. It does not automatically add or complete dialogue.
+> You do not need to provide dialogue when generating instrumental music or ambient sound effects. To generate dialogue, include the exact lines in the prompt. The model does not add dialogue on its own.
 
 **Audio requirements**
 

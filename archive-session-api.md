@@ -1172,12 +1172,6 @@ List of Python packages preinstalled through pip when the session environment st
 
 Dependency package configuration type, fixed as `packages`.
 
-**setup_script** `string`  |  Startup script
-
-`environment.config.setup_script`
-
-Initialization script executed when the session runtime environment starts; leave it empty or unset to execute no script.
-
 **spec** `string` `Default 1x`  |  Runtime specification
 
 `environment.config.spec`
@@ -1235,6 +1229,18 @@ The business scene associated with the environment snapshot.
 * `default`: Default scene.
 
 * `dreams`: A scene for memory organization tasks.
+
+**tag** `string`  |  Resource source
+
+`environment.tag`
+
+The source type of the session environment snapshot.`template` indicates that the session uses a platform preset template, and `environment` indicates that it uses an environment created under the account.
+
+**template_version** `string`  |  Template version
+
+`environment.template_version`
+
+The template version number corresponding to the session environment snapshot; returned when a preset template is used, and not returned when a regular environment is used.
 
 **environment_id** `string`  |  Environment ID
 

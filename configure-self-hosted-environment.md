@@ -109,7 +109,7 @@ printf 'Environment ID: %s\n' "$ENVIRONMENT_ID"
 
 > **Tip**
 
-> The `type` of the `config` of a self\-hosted environment must be set to `self_hosted`. Dependencies (`packages`), environment variables (`env`), startup scripts (`setup_script`), and network policies (`networking`) are managed by the enterprise and are not defined in the environment configuration.
+> The `type` of the `config` of a self\-hosted environment must be set to `self_hosted`. Dependencies (`packages`), environment variables (`env`), and network policies (`networking`) are managed by the enterprise and are not defined in the environment configuration.
 
 Response example:
 

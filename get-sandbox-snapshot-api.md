@@ -170,12 +170,6 @@ List of Python packages installed through pip. Specify versions according to pac
 
 Fixed as `packages`, indicating dependency package configuration.
 
-**setup_script** `string`  |  Startup script
-
-`config_snapshot.setup_script`
-
-The initialization script executed during the sandbox startup phase. If left empty or omitted, it is not executed.
-
 **spec** `string`  |  Runtime specification
 
 `config_snapshot.spec`
@@ -208,11 +202,11 @@ Object prefix, up to 512 characters long. Artifacts are written to `{prefix}outp
 
 **created_at** `string`  |  Creation time
 
-The time when the snapshot was created, in UTC using RFC 3339 format.
+The time when the snapshot was created in UTC using RFC 3339 format.
 
 **expires_at** `string`  |  Expiration time
 
-The snapshot expiration time, in UTC using RFC 3339 format. Retained for 180 days from creation by default.
+The snapshot expiration time in UTC using RFC 3339 format. Retained for 180 days from creation by default.
 
 **id** `string`  |  Snapshot ID
 
@@ -220,7 +214,7 @@ The snapshot ID is a string that starts with `sbs-`. You can obtain it from the 
 
 **name** `string`  |  Snapshot name
 
-The snapshot name, specified when the snapshot is created, used to identify the snapshot.
+The snapshot name specified when the snapshot is created. It is used to identify the snapshot.
 
 **status** `string`  |  Snapshot status
 
@@ -228,15 +222,15 @@ Snapshot status. Valid values: `creating`, `ready`, `failed`, `deleting`, `expir
 
 **type** `string`  |  Resource type.
 
-Resource type, fixed as `sandbox_snapshot`.
+Resource type fixed as `sandbox_snapshot`.
 
 **updated_at** `string`  |  Update time
 
-The time when the snapshot was last updated, in UTC using RFC 3339 format.
+The time when the snapshot was last updated in UTC using RFC 3339 format.
 
-**environment_id** `string`  |  Template source
+**environment_id** `string`  |  Environment configuration source
 
-The environment ID of the template build source (starting with `env-`), or the published template ID (starting with `env_preset_`). Mutually exclusive with `sandbox_instance_id`.
+The environment configuration source: a custom environment ID (starting with `env-`) or a preset environment ID (starting with `env_preset_`). Mutually exclusive with `sandbox_instance_id`.
 
 **error** `object`  |  Error information
 

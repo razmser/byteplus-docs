@@ -10,7 +10,7 @@ The lifecycle of a standalone sandbox instance is controlled by `ttl_seconds` an
 
 * > When creating an instance, you must provide either `environment_id` or `template_id`. They are mutually exclusive, and you must provide exactly one of them.
 
-* > For new integrations, we recommend using `environment_id`. You can view the IDs of platform built\-in environments in the console.
+* > For new integrations, we recommend using `environment_id`. You can view the preset environment ID on the Environment \> Preset environments tab of the Environments page in the console.
 
 * > You can use `config_overrides` to override the source environment's environment variables, network policy, runtime specifications, and mount configuration during creation.
 
@@ -134,7 +134,7 @@ Description of the instance purpose.
 
 **environment_id** `string`  |  Environment ID
 
-The source environment ID. It can be a user\-created environment (starting with `env-`) or a platform built\-in environment (starting with `env_preset_`). Mutually exclusive with `template_id`. You must provide exactly one of them.
+The source environment ID. It can be a custom environment (starting with `env-`) or a preset environment (for example, starting with `env_preset_`). Mutually exclusive with `template_id`. You must provide exactly one of them.
 
 **expiration_policy** `string` `Default pause`  |  Expiration policy
 
@@ -306,12 +306,6 @@ List of Python packages installed through pip. Specify versions according to pac
 
 Fixed as `packages`, indicating dependency package configuration.
 
-**setup_script** `string`  |  Startup script
-
-`config_snapshot.setup_script`
-
-The initialization script executed during the sandbox startup phase. If left empty or omitted, it is not executed.
-
 **spec** `string`  |  Runtime specification
 
 `config_snapshot.spec`
@@ -440,8 +434,8 @@ The sandbox runtime type.`loop` is the default runtime; this parameter may not b
 
 **template_id** `string`  |  Template ID
 
-The source template ID. When created with `template_id`, the corresponding ID is returned; when creating a built\-in environment with `environment_id`, the internally frozen source template ID may be returned.
+The source template ID. When the instance is created with `template_id`, the corresponding ID is returned; when the instance is created by referencing a preset environment with `environment_id`, the internally frozen source template ID may be returned.
 
 **template_version** `string`  |  Template version
 
-The frozen template version number. When a built\-in environment is created with `environment_id`, the internally frozen version is returned.
+The frozen template version number. When the instance is created by referencing a preset environment with `environment_id`, the internally frozen version is returned.

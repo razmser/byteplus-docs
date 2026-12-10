@@ -1,6 +1,8 @@
 # Start session
 
-A session is one instance of a managed agent running an agent in an environment. A session maintains conversation history across multiple interactions and preserves sandbox state, allowing the agent to remember what it did in previous turns.
+A session is a task instance of a managed agent. The agent executes tasks in a sandbox. The session maintains the conversation history and preserves the sandbox state across multiple interactions, allowing the agent to remember what it did in previous turns.
+
+A session's sandbox can come from two sources: You can specify an environment configuration (`environment_id`) when creating the session, and the platform starts a built\-in sandbox based on that environment, which is automatically created and reclaimed with the session; or you can bind an existing standalone sandbox instance (`sandbox.sandbox_id`) and manage the instance lifecycle yourself.
 
 There are two ways to start a session:
 
@@ -8,7 +10,7 @@ There are two ways to start a session:
 
 2. **Send initial events during creation**: Pass `initial_events` in the create request. After creation is complete, the server delivers the events in order and starts the agent, so you do not need to call the send event API again.
 
-When creating a session, both the agent and environment can reference existing resources, reference and override them, or be created inline (zero\-resource creation). The input methods for the agent and environment are independent of each other.
+When creating a session, the agent and environment can each reference existing resources, reference and override them, or be created inline (zero\-resource creation).
 
 ## Prerequisites
 
@@ -36,7 +38,7 @@ When creating a session, you can choose from the following input methods for the
 
 An agent can reference the agent ID created by [Define an agent](define-agent.md), such as `agent-20260701120000-xxxxx`. You can specify the runtime environment in either of the following ways:
 
-* **Environment ID**: Pass the environment ID created after [configuring a cloud environment](configure-cloud-environment.md), such as `env-20260701120000-xxxxx`; or pass a platform built\-in environment ID, such as `env_preset_code-runner`, which you can view in the console. Both are passed through `environment_id` in the request body. When a user environment ID is passed, the corresponding environment is used. When a platform built\-in environment ID is passed, it is resolved as a built\-in environment, and the actual version and configuration are frozen.
+* **Environment ID**: You can pass a custom environment ID created by [configuring a cloud environment](configure-cloud-environment.md), in a format such as `env-20260701120000-xxxxx`. You can also pass a preset environment ID, in a format such as `env_preset_code-runner`, which you can view on the **Preset environments** tab in the console. Both are passed through `environment_id` in the request body. When you pass a custom environment ID, the corresponding environment configuration is used. When you pass a preset environment ID, it is resolved according to the platform preset configuration, and the actual version and configuration are frozen.
 
 * **Standalone sandbox instance ID**: If you need to bind an existing standalone sandbox instance, pass it through `sandbox.sandbox_id` in the request body. In this case, you cannot also pass `environment_id` or `environment`. `resources` cannot contain the TOS type. TOS mounts are configured through `config_overrides.mounts` when you create an instance; `file` and `memory_store` resources can still be used. For details, see [Bind to a session](sandbox-instance-overview.md#bind-to-session) and [Configure instance-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
 
@@ -306,7 +308,7 @@ Agent overrides follow these rules:
 
 ## Override environment configuration (optional)
 
-Most sessions directly pass `environment_id` and use the environment's full runtime configuration. Only when the current task needs different dependency packages, environment variables, initialization scripts, or output storage locations should you use the `environment` object instead.
+Most sessions directly pass `environment_id` and use the environment's full runtime configuration. Only when the current task needs different dependency packages, environment variables, or output storage locations should you use the `environment` object instead.
 
 Environment overrides follow these rules:
 
@@ -318,9 +320,9 @@ Environment overrides follow these rules:
 
 * Omitted `config` sub\-parameters use the base environment's configuration. The provided sub\-parameters are written only to the environment snapshot of the current session. They do not modify the original environment or affect other sessions created later.
 
-### Override dependency packages, environment variables, and initialization scripts
+### Override dependencies and environment variables
 
-When you need to add dependencies, inject task\-specific variables, or run initialization commands for a single session, override `config.packages`, `config.env`, and `config.setup_script`:
+When you need to add dependencies or inject task\-specific variables for a single session, override `config.packages` and `config.env`:
 
 **Curl**
 
@@ -342,8 +344,7 @@ session=$(
       },
       "env": {
         "SESSION_PROFILE": "document-analysis"
-      },
-      "setup_script": "mkdir -p /workspace/bootstrap && echo ready > /workspace/bootstrap/status.txt"
+      }
     }
   },
   "title": "Session with runtime configuration overrides"
@@ -359,15 +360,9 @@ echo "Session ID: $SESSION_ID"
 
 * **`config.env`**: configures environment variables for the current session as string key\-value pairs. Passing an object replaces the environment variables of the base environment as a whole; passing an empty object `{}` clears all environment variables.
 
-* **`config.setup_script`**: configures the Bash initialization script to run when the current session starts. Passing a non\-empty string replaces the script of the base environment; passing an empty string `""` clears it. The script runs in the `/workspace` directory, and its content cannot exceed 256 KiB (262144 bytes).
-
-   > **Note**
-
-   > If `setup_script` exceeds the size limit, it is not executed. If the script exits with a non\-zero status code, operations completed before the exit are not rolled back. In both cases, the session may still be created successfully and continue running. Have the script write a checkable marker file, and verify that dependencies, directories, or files are ready before sending the task.
-
 > **Tip**
 
-> These parameters are used to override the managed runtime environment of a `cloud` environment. The dependencies, environment variables, and initialization process of a `self_hosted` environment are managed by enterprise workers.
+> These parameters are used to override the managed runtime environment of a `cloud` environment. Dependencies and environment variables for a `self_hosted` environment are managed by the enterprise worker.
 
 After creation succeeds, `environment.type` in the response is `environment_with_overrides`, and `environment.overridden_fields` lists the `config` sub\-parameters actually overridden this time. If no override object is used, `environment.type` is `environment`, and the response does not return `overridden_fields`.
 

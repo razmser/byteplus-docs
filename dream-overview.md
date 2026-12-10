@@ -79,7 +79,7 @@ export SESSION_ID_2="<SESSION_ID_2>"
 
 ### 2. Create dream
 
-Use the instructions in the example to create a Dream. If you need to adjust the organization rules, see [Best practices for writing instructions](dream-overview.md#instructions).
+Use the instructions in the example to create a Dream. If you need to adjust the organization rules, see [Best practices for writing instructions](https://docs.byteplus.com/en/docs/178/126443#instructions).
 
 ```bash
 dream=$(
@@ -125,7 +125,7 @@ The script records `DREAM_ID` and `OUTPUT_MEMORY_STORE_ID` from the response. Su
 
 > **Note**
 
-> The creation response returns `OUTPUT_MEMORY_STORE_ID`, which only means that the server has allocated an output memory store for this task. When Dream is in the `pending` or `running` state, this store cannot be read, modified, or mounted. After the task finishes, follow the instructions of [Verify the output](dream-overview.md#verify-output).
+> The creation response returns `OUTPUT_MEMORY_STORE_ID`, which only means that the server has allocated an output memory store for this task. When Dream is in the `pending` or `running` state, this store cannot be read, modified, or mounted. After the task finishes, follow the instructions of [Verify the output](https://docs.byteplus.com/en/docs/178/126443#verify-output).
 
 ### 3. Track the task
 

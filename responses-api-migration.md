@@ -1,8 +1,6 @@
 # Migrate to Responses API
 
-Responses API is the latest API launched by ModelArk. It natively supports efficient context management, simpler input and output formats, and more convenient tool calling. It not only continues the ease of use of Chat API, but also combines stronger AI agent capabilities.
-
-As large model technologies continue to advance, Responses API provides a more flexible foundation for developing applications that take real\-world actions. It also supports multiple extended capabilities through tool calling, making it well suited for scenarios such as building AI assistants and automation tools.
+Responses API natively supports efficient context management, provides simpler input and output formats and a more convenient tool calling method, and is suitable for building intelligent assistants and automation tools. This topic describes how to migrate from Chat API to Responses API, including adjusting request parameters, parsing responses, and using context caching and tool calling.
 
 ## Core advantages of the Responses API
 
@@ -12,7 +10,7 @@ Compared with Chat API, Responses API has advantages in multiple capabilities.
 
 * Efficient context management: Storage is enabled by default. In multi\-turn conversation mode, it can automatically manage context, avoiding the tedious process of manually maintaining context and improving the intelligent interaction experience.
 
-* Low\-cost context caching: By caching commonly used context information, it reduces the overhead of repeatedly processing and loading the same content for each request, lowering costs.
+* Explicit cache: Supports continuing from the previous turn's cache in multi\-turn conversations and creating a fixed prefix cache that can be reused by multiple requests.
 
 * Convenient tool calling: Supports multiple tool calling methods, such as cloud\-deployed MCP, improving development and integration efficiency.
 
@@ -22,10 +20,12 @@ Compared with Chat API, Responses API has advantages in multiple capabilities.
 |---|---|---|---|
 |Text generation ||⬤ |⬤ |
 |Visual understanding ||⬤ |⬤ |
+|Audio understanding ||⬤ |⬤ |
 |Structured output ||◯ (beta phase) |◯ (beta phase) |
 |Tool calling |Function calling |⬤ |⬤ |
-| |Cloud\-deployed MCP |— |⬤ |
-|Context caching ||— |⬤<br><br>> Model versions after 250615 are supported. |
+||Cloud\-deployed MCP |— |⬤ |
+|Context caching |Implicit cache |⬤ |⬤ |
+||Explicit cache |— |⬤ |
 
 > **Tip**
 
@@ -37,7 +37,7 @@ Compared with Chat API, Responses API has advantages in multiple capabilities.
 
 ## Supported models
 
-For large language models of version 250615 and later, the Responses API is supported by default unless otherwise specified. For more information, see [Text and code generation](model-list.md#text-and-code).
+See [text and code generation](model-list.md#text-and-code).
 
 ## Basic differences
 
@@ -92,13 +92,9 @@ Methods for defining structured output:
 
 ### Use context caching
 
-Context API supports context caching, while Responses API is more flexible in cache operations and supports ID\-level usage and changes. For the two usage methods, see [Context cache](context-cache.md).
+The Chat API and Responses API both support implicit cache and require no additional configuration. After migration, to view the number of tokens that hit the cache, change the response parameter you read from `usage.prompt_tokens_details.cached_tokens` to `usage.input_tokens_details.cached_tokens`.
 
-Replace `<YOUR_ENDPOINT_ID>` with your inference endpoint ID.
-
-|Context API |Responses API |
-|---|---|
-|```Python```<br>```import datetime```<br>```import os```<br>```from arkruntime import Ark```<br>``````<br>```client = Ark(```<br>```    base_url='https://ark.ap-southeast.bytepluses.com/api/v3',```<br>```    api_key=os.environ.get("ARK_API_KEY"),```<br>```)```<br>``````<br>```response = client.context.create(```<br>```    model="<YOUR_ENDPOINT_ID>",```<br>```    mode="session",```<br>```    messages=[```<br>``````<br>```        {"role": "system", "content": "You are Li Lei."},```<br>```    ],```<br>```    ttl=datetime.timedelta(minutes=60),```<br>```)```<br>```print(response)```<br>``````<br>```print("----- chat round 1 -----")```<br>```first_response = client.context.completions.create(```<br>```    context_id=response.id,```<br>```    model="<YOUR_ENDPOINT_ID>",```<br>```    messages=[```<br>``````<br>```        {"role": "user", "content": "I am FangFang."},```<br>```    ]```<br>```)```<br>```print(first_response.choices[0].message.content)```<br>``````<br>```print("----- chat round 2  -----")```<br>```second_response = client.context.completions.create(```<br>```    context_id=response.id,```<br>```    model="<YOUR_ENDPOINT_ID>",```<br>```    messages=[```<br>``````<br>```        {"role": "user", "content": "Who are you, and who am I?"},```<br>```    ]```<br>```)```<br>```print(second_response.choices[0].message.content)```<br> |```Python```<br>```import os```<br>```from arkruntime import Ark```<br>``````<br>```client = Ark(```<br>```    base_url='https://ark.ap-southeast.bytepluses.com/api/v3',```<br>```    api_key=os.getenv('ARK_API_KEY'),```<br>```)```<br>``````<br>```response = client.responses.create(```<br>```    model="dola-seed-2-1-turbo-260628",```<br>```    input=[```<br>``````<br>```        {"role": "system", "content": "You are Li Lei."},```<br>```    ],```<br>```    caching={"type": "enabled"},```<br>```    thinking={"type": "disabled"},```<br>```)```<br>```print(response.output[0].content[0].text)```<br>```print("----- chat round 1 -----")```<br>```first_response = client.responses.create(```<br>```    model="dola-seed-2-1-turbo-260628",```<br>```    previous_response_id=response.id,```<br>``````<br>```    input=[{"role": "user", "content": "I am FangFang."}],```<br>```    caching={"type": "enabled"},```<br>```    thinking={"type": "disabled"},```<br>```)```<br>```print(first_response.output[0].content[0].text)```<br>```print("----- chat round 2 -----")```<br>```second_response = client.responses.create(```<br>```    model="dola-seed-2-1-turbo-260628",```<br>```    previous_response_id=first_response.id,```<br>``````<br>```    input=[{"role": "user", "content": "Who are you, and who am I?"}],```<br>```    caching={"type": "enabled"},```<br>```    thinking={"type": "disabled"},```<br>```)```<br>```print(second_response.output[0].content[0].text)```<br> |
+To continue the cache across multi\-turn conversations or reuse a fixed prefix across multiple requests, use the Responses API's explicit cache. For configuration methods and call examples, see [context cache](context-cache.md).
 
 ### Use tool calls
 

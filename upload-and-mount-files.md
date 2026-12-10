@@ -192,7 +192,9 @@ curl -sS --fail-with-body \
 
 > **Tip**
 
-> `scope_id` only filters output artifacts that have been registered as `purpose=agent` under the current session. It does not include input file copies mounted to `/mnt/session/uploads/` through `resources`, nor does it perform a directory scan on user TOS objects in `/mnt/session/storage/`. To query mounted input files, call [List session resources](list-resources-api.md).
+* > To be notified promptly when artifacts are added, updated, or deleted without continuously polling the Files API, subscribe to the `output_file.created`, `output_file.updated`, and `output_file.deleted` webhook events. The event includes the associated session, file path, and change type. For how to subscribe to and receive events, see [Use webhooks to receive event notifications](receive-webhook-events.md). For the event body structure, see [Webhook event structure reference](webhook-events-reference.md).
+
+* > `scope_id` only filters output artifacts that have been registered as `purpose=agent` under the current session. It does not include input file copies mounted to `/mnt/session/uploads/` through `resources`, nor does it perform a directory scan on user TOS objects in `/mnt/session/storage/`. To query mounted input files, call [List session resources](list-resources-api.md).
 
 The `download_url` in the list response is a presigned download URL issued by the server and is time\-limited.
 

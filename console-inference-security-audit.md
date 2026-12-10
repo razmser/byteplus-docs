@@ -4,21 +4,17 @@ The Inference Security Audit page provides users with comprehensive security sta
 
 Note:
 
-
 * Only endpoints in a healthy state support security audits.
 
-* The scope of models supporting security audits: Only applicable to BytePlus's Skylark series models (see [Model releases - 2025](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/ModelArk/2172655)), not to models from other companies.
-
+* The scope of models supporting security audits: Only applicable to BytePlus's Skylark series models (see [Model releases - 2025](model-release-announcement-2025.md)), not to models from other companies.
 
 On the Inference Endpoint Details page, click the "Security Audit" tab to view the security audit page for the corresponding endpoint.
 
-<span>![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/840a1ae861c04f97a183a810ef40b7d9~tplv-goo7wpa0wc-image.image) </span>
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/840a1ae861c04f97a183a810ef40b7d9~tplv-goo7wpa0wc-image.image)
 
-<span id="81ec7df7"></span>
 # Security Monitoring Dashboard
 
 The Security Monitoring Dashboard allows you to view "Risk Monitoring" and "Security Protection Measures" for the current endpoint.
-
 
 |Metric Name |Description |
 |---|---|
@@ -29,33 +25,31 @@ The Security Monitoring Dashboard allows you to view "Risk Monitoring" and "Secu
 |Application layer session encryption |Shows whether application layer session encryption is enabled in the last 7 days, and the specific percentage of inference traffic that is encrypted after it is enabled. |
 |Network Layer Transport Encryption |Shows the status of network layer transport encryption. |
 
-
 The "Risk monitoring in progress" dashboard at the top displays security risk information for the current endpoint, including the number of sandbox abnormal connections, sandbox abnormal logins, and sandbox container escapes, providing a visual overview of the security risk status. A value of 0 indicates that no such risks occurred within the last 180 days.
 
 The "All\-round security protection" dashboard below displays the platform's security protection capabilities and their activation status.
 
-<span>![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/069f38079aec41f7a004b1eef28811d1~tplv-goo7wpa0wc-image.image) </span>
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/069f38079aec41f7a004b1eef28811d1~tplv-goo7wpa0wc-image.image)
 
 Hovering over the "i" icon next to a risk or security capability name on the dashboard provides a detailed explanation to help you better understand the corresponding risk or security capability.
 
-<span>![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/72461f3981b44918a4ec7cf7ed68231b~tplv-goo7wpa0wc-image.image) </span>
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/72461f3981b44918a4ec7cf7ed68231b~tplv-goo7wpa0wc-image.image)
 
 The data update time is displayed below the dashboard. If data cannot be retrieved, you can click the refresh button to retrieve the data again.
 
-<span>![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/6a6dc8c343ce47f09f895109a6a79583~tplv-goo7wpa0wc-image.image) </span>
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/6a6dc8c343ce47f09f895109a6a79583~tplv-goo7wpa0wc-image.image)
 
 By clicking the button next to the number of risks or "Intercepted Risks," you can view the corresponding audit log information on the right. Hovering over a log entry provides more detailed information.
 
 To view more audit logs, click "View API Documentation" below to understand the interface call instructions for the audit log API.
 
-<span>![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4e88d5a9473c47ddb1327116178695e1~tplv-goo7wpa0wc-image.image) </span>
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4e88d5a9473c47ddb1327116178695e1~tplv-goo7wpa0wc-image.image)
 
-<span id="f51e834b"></span>
 # Inference Security Visualization
 
 The Security Audit page supports two security visualizations: "Model Security" and "Session Data Security," which can be switched via the toggle in the top right corner of the page.
 
-<span>![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/b0f16a21c87c46fe84b8fc35080a380f~tplv-goo7wpa0wc-image.image) </span>
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/b0f16a21c87c46fe84b8fc35080a380f~tplv-goo7wpa0wc-image.image)
 
 The "Model Security View" visually simulates the security technologies actually applied during the inference process to enhance user understanding. This includes network full\-link encryption, trusted security sandbox, and KMS encryption. You can also view the IPs that logged into the endpoint and their corresponding login counts (limited to the top three), as well as the time of the last KMS key request for the current inference endpoint. "No data" indicates no corresponding records within the last 180 days.
 
@@ -64,7 +58,6 @@ Clicking the "Details" button for endpoint logins allows you to view all IPs tha
 Clicking the "Details" button for KMS access allows you to view detailed KMS access logs, including the accessing username, key ring, key name, encryption/decryption object, and encryption/decryption action.
 
 Key technologies involved in the visualization are as follows:
-
 
 * **Network Full\-link Encryption**: Establishes an end\-to\-end encrypted communication channel between the user and the secure sandbox, preventing user data from being intercepted during transmission.
 

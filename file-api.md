@@ -34,7 +34,7 @@ The file storage location is determined by the `tos` parameter in the request. F
 
 > The target BytePlus TOS bucket can be used only after authorization is completed in the console. For details, see [User TOS authorization](project-configuration.md#4eb1b277).
 
-> **tip**
+> **Tip**
 
 > Voice registration files do not support specifying TOS storage through the `tos` parameter. They can only be stored in the default storage space managed by ModelArk.
 

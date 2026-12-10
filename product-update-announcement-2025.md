@@ -18,7 +18,7 @@ Key feature updates of the ModelArk platform in 2025.
 |---|---|---|
 |Foundation Models |* Optimize the typesetting and layout of Foundation Models to display more comprehensive model fields. |[Foundation Models Introduction](foundation-models.md) |
 |Playground |* Completed consistency optimization for the experience of LLMs and vision models, while focusing on upgrading features such as model selection switching and model information display, to improve the efficiency of understanding and experiencing models. |[Playground](experience-center-overview.md) |
-|Monitoring |* Supports viewing usage and call counts by model, endpoint, and API Key; also supports viewing overall usage and that of each sub\-module. |[Monitoring](1159199.md) |
+|Monitoring |* Supports viewing usage and call counts by model, endpoint, and API Key; also supports viewing overall usage and that of each sub\-module. |[Monitoring](usage-statistics.md) |
 
 # Release note \- 202509
 
@@ -26,16 +26,16 @@ Key feature updates of the ModelArk platform in 2025.
 |---|---|---|
 |Foundation Models |* Optimized Smart Assistant's response quality and performance; added shortcut key support for screenshot\-based queries<br><br>* Optimized Seedance\-1.0\-lite model details page; added information on reference image model capabilities |[Foundation Models](foundation-models.md) |
 |Playground |\* Experience SeedEdit 3.0L image\-to\-image model |[Playground](experience-center-overview.md) |
-|Monitoring |\* Split and display usage by billing items |[Monitoring](1159199.md) |
-|Model Activation |\* Optimized One\-Click Model Experience Activation: Added Select All/Unselect All toggle, Worry\-Free Experience, Error Alerts, and other enhancements. |[Model Activation](1159200.md) |
-|API |* Seedance\-1.0\-lite model adds a reference image parameter, supporting video generation with multi\-image reference.<br><br>* Responses API SDK now supports Python SDK |[Chat API](chat-api.md) |
+|Monitoring |\* Split and display usage by billing items |[Monitoring](usage-statistics.md) |
+|Model Activation |\* Optimized One\-Click Model Experience Activation: Added Select All/Unselect All toggle, Worry\-Free Experience, Error Alerts, and other enhancements. |[Model Activation](activation-management.md) |
+|API |* Seedance\-1.0\-lite model adds a reference image parameter, supporting video generation with multi\-image reference.<br><br>* Responses API SDK now supports Python SDK |[Chat Completions](chat-api.md) |
 
 # Release note \- 202508
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
 |APIs |* The API return value for querying information about a video generation task in the video generation model has added new parameters: seed, resolution, duration, ratio, and framespersecond<br><br>* Release the Response API  **【Beta Testing】**  |[Retrieve a video generation task](get-video-generation-task-api.md) |
-|Model Activation |* Support for self\-service cache shutdown<br><br>* Support for one\-click activation of all model services |[Model Activation](1159200.md) |
+|Model Activation |* Support for self\-service cache shutdown<br><br>* Support for one\-click activation of all model services |[Model Activation](activation-management.md) |
 |AI App Lab |* Support for creating and duplicating high\-code applications<br><br>* Open\-source interactive bilingual video generation application |[AI App Lab](https://ai.byteplus.com/ark/region:ap-southeast-1/application) |
 
 # Release note \- 202507
@@ -45,7 +45,7 @@ Key feature updates of the ModelArk platform in 2025.
 |Foundation Models |* Optimize the Foundation Models and the model details page |[Foundation Models Introduction](foundation-models.md) |
 |Playground |* Support the experience of the text\-to\-image model Bytedance\-Seedream\-3.0\-t2i.<br><br>* Support the experience of video generation models Bytedance\-Seedance\-1.0\-lite\-i2v, Bytedance\-Seedance\-1.0\-lite\-t2v, and ByteDance\-Seedance\-1.0\-pro |[Playground](experience-center-overview.md) |
 |Billing |\* Model Billing Upgrade |[Pricing](model-pricing.md) |
-|Model Activation |\* Support self\-service De\-activate the model service |[Model Activation](1159200.md) |
+|Model Activation |\* Support self\-service De\-activate the model service |[Model Activation](activation-management.md) |
 |API |* The content of all roles in the chat API Message supports the list type.<br><br>* The video generation API has added a `seed` parameter to control the randomness of the generated content. For the same request, if the same random seed is used, similar video generation results will be produced.<br><br>* A new option 21: 9 has been added to the ratio parameter of the video generation API.<br><br>* The visual understanding model supports uploading video files. |[Retrieve a video generation task](get-video-generation-task-api.md) |
 
 # Release note \- 202506

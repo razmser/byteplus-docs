@@ -2,11 +2,11 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/environments/{environmentId}/builds`
 
-Asynchronously build a snapshot based on the current environment or published base template configuration.`environmentId` can be an environment ID, such as one starting with `env-`, or a base template ID, such as one starting with `env_preset_`. When a base template ID is passed, the build uses the template's latest published configuration; the build source does not affect subsequent instance creation or environment updates.
+Asynchronously build a snapshot based on the current custom environment or preset environment configuration.`environmentId` can be an environment ID starting with `env-` or a preset environment ID starting with `env_preset_`. When a preset environment ID is passed, the build uses the preset environment's latest published configuration; the build source does not affect subsequent instance creation or environment updates.
 
 > **Tip**
 
-* > When `environmentId` is a template ID, the build uses the latest published configuration of the template.
+* > When `environmentId` is a preset environment ID, the build uses the preset environment's latest published configuration.
 
 * > `Idempotency-Key` ensures idempotency: The same idempotency key returns the original record, and a new key accepts an independent build.
 
@@ -30,7 +30,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 **environmentId** `string` `Required`  |  Environment or template ID
 
-An environment ID starting with `env-` or a base template ID starting with `env_preset_`. When a base template ID is passed, the build is created based on the template configuration.
+A custom environment ID starting with `env-` or a preset environment ID starting with `env_preset_`. When a preset environment ID is passed, the build uses the preset environment configuration.
 
 ### Header parameters
 
@@ -52,7 +52,7 @@ Build creation time, in RFC 3339 UTC format.
 
 **environment_id** `string`  |  Source ID
 
-Build source ID, which can be an environment ID or a base template ID.
+Build source ID, which can be a custom environment ID or a preset environment ID.
 
 **id** `string`  |  Build ID
 

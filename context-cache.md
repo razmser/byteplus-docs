@@ -222,11 +222,11 @@ Implicit cache does not require any setup steps. You can send a standard request
 
 The input is written to the cache only after it reaches the minimum number of tokens for the corresponding model. Subsequent requests with the same prefix may then hit the cache. If the input is below the threshold, the capability remains enabled, but nothing is written for that request. The thresholds for different models are as follows:
 
+* **Default threshold**: At least 1024 tokens.
+
 * **128 tokens**: `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `glm-5-4-261123`.
 
 * **256 tokens**: `deepseek-v4-1-flash-260910`.
-
-* **Default threshold**: At least 1024 tokens.
 
 * **2048 tokens**: `dola-seed-2-1-turbo-260628`, `glm-5-2-260617`, `deepseek-v4-pro-ga-260813`, `deepseek-v4-flash-ga-260731`, `deepseek-v4-pro-260425`, and `deepseek-v4-flash-260425`.
 

@@ -68,13 +68,13 @@ Override type. Fixed to `agent_with_overrides`.
 
 `agent.model`
 
-Model configuration that takes effect only for the fork session. If subparameters are omitted, the corresponding configuration from the source session is used.
+Model configuration that takes effect only for the forked session. If subparameters are omitted, the corresponding configuration from the source session is used.
 
 **id** `string`  |  Model ID override
 
 `agent.model.id`
 
-Model ID used for the fork session. If omitted, the model from the source session is used; if specified, it affects only the forked session and does not modify the source session or the base agent.
+Model ID used for the forked session. If omitted, the model from the source session is used; if specified, it affects only the forked session and does not modify the source session or the base agent.
 
 The model must be activated in the current project and support agentic use. If the model ID is invalid or does not support agentic use, HTTP 400 is returned; if the model is not activated, HTTP 403 `ModelNotOpen` is returned.
 
@@ -223,22 +223,6 @@ pip dependencies.
 `environment.config.packages.type`
 
 Fixed as `packages`.
-
-**setup_script** `string`  |  Initialization script
-
-`environment.config.setup_script`
-
-Initialization script executed when this session starts.
-
-> **Tip**
-
-> If *setup_script* is omitted, the initialization script of the base environment is used; if a non\-empty string is passed, it replaces the original value; if an empty string `""` is passed, it is cleared.
-
-> **Note**
-
-* > The script runs as Bash in the `/workspace` directory, and its content cannot exceed 256 KiB (262144 bytes). If the limit is exceeded, the script is not executed, but the session may still continue running.
-
-* > If the script exits with a non\-zero status code, operations completed before exit, such as file writes, are not automatically rolled back, and the session may still continue running. After creation, check the dependencies, directories, or marker files prepared by the script. Do not determine whether initialization succeeded based only on the session status.
 
 **spec** `string`  |  Runtime specification
 
@@ -1533,12 +1517,6 @@ List of Python packages preinstalled through pip when the session environment st
 `environment.config.packages.type`
 
 Dependency package configuration type, fixed as `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`environment.config.setup_script`
-
-Initialization script executed when the session runtime environment starts; leave it empty or unset to execute no script.
 
 **spec** `string` `Default 1x`  |  Runtime specification
 

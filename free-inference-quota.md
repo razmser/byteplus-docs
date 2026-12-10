@@ -47,11 +47,11 @@ You can query the free quotas of various models through the following channels.
 
 * [Model catalog](model-list.md): There is no need to log in to query the free quotas of various models.
 
-* [Model Activation](1159200.md): Log in to the main account to query the deduction of the free quota under the account in real time on the console.
+* [Model Activation](activation-management.md): Log in to the main account to query the deduction of the free quota under the account in real time on the console.
 
 ## Consumed quota
 
-The free quota has been exhausted, and the call will fail. To continue using it, you need to manually activate the corresponding model inference service. For the activation method, please refer to [Model Activation](1159200.md).
+The free quota has been exhausted, and the call will fail. To continue using it, you need to manually activate the corresponding model inference service. For the activation method, please refer to [Model Activation](activation-management.md).
 
 ## Free Tokens Only mode
 

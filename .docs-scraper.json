@@ -1,7 +1,5 @@
 {
   "pages": {
-    "1159199.md": "https://docs.byteplus.com/docs/en/modelark/1159199.md",
-    "1159200.md": "https://docs.byteplus.com/docs/en/modelark/1159200.md",
     "1928265.md": "https://docs.byteplus.com/docs/en/modelark/1928265.md",
     "2191792.md": "https://docs.byteplus.com/docs/en/modelark/2191792.md",
     "2229122.md": "https://docs.byteplus.com/docs/en/modelark/2229122.md",
@@ -14,6 +12,7 @@
     "Terms_and_Conditions.md": "https://docs.byteplus.com/docs/en/modelark/Terms_and_Conditions.md",
     "acknowledge-work-api.md": "https://docs.byteplus.com/docs/en/modelark/acknowledge-work-api.md",
     "activate-models-api.md": "https://docs.byteplus.com/docs/en/modelark/activate-models-api.md",
+    "activation-management.md": "https://docs.byteplus.com/docs/en/modelark/activation-management.md",
     "add-resource-api.md": "https://docs.byteplus.com/docs/en/modelark/add-resource-api.md",
     "agent-model-invocation-practice.md": "https://docs.byteplus.com/docs/en/modelark/agent-model-invocation-practice.md",
     "agent-plan-enterprise-afp-credits-billing-rules.md": "https://docs.byteplus.com/docs/en/modelark/agent-plan-enterprise-afp-credits-billing-rules.md",
@@ -461,6 +460,7 @@
     "upload-real-person-portrait-assets.md": "https://docs.byteplus.com/docs/en/modelark/upload-real-person-portrait-assets.md",
     "usage-and-diagnostics.md": "https://docs.byteplus.com/docs/en/modelark/usage-and-diagnostics.md",
     "usage-csv-charge-value-list-best-practice.md": "https://docs.byteplus.com/docs/en/modelark/usage-csv-charge-value-list-best-practice.md",
+    "usage-statistics.md": "https://docs.byteplus.com/docs/en/modelark/usage-statistics.md",
     "use-iam-to-manage-permissions.md": "https://docs.byteplus.com/docs/en/modelark/use-iam-to-manage-permissions.md",
     "use-vaults-authentication.md": "https://docs.byteplus.com/docs/en/modelark/use-vaults-authentication.md",
     "vectorization.md": "https://docs.byteplus.com/docs/en/modelark/vectorization.md",

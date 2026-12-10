@@ -595,7 +595,7 @@ public class ChatCompletionsExample {
 
 [Chat API](chat-api.md) lets you control the model's response length by setting the **max_tokens** parameter. When the response length reaches the configured value, the model stops reasoning.
 
-> **tip**
+> **Tip**
 
 > `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
 

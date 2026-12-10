@@ -1268,12 +1268,6 @@ List of Python packages preinstalled through pip when the session environment st
 
 Dependency package configuration type, fixed as `packages`.
 
-**setup_script** `string`  |  Startup script
-
-`data.environment.config.setup_script`
-
-Initialization script executed when the session runtime environment starts; leave it empty or unset to execute no script.
-
 **spec** `string` `Default 1x`  |  Runtime specification
 
 `data.environment.config.spec`

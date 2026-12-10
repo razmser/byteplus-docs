@@ -1,29 +1,23 @@
 # Knowledge base billing
 
-<span id="294ba249"></span>
 # Billing instructions
 
 This document outlines the billing instructions for the Knowledge Base product, including **billing methods**, **billing cycles**, and **billing items**.
 
-<span id="1eb9d22f"></span>
 ## Billing methods
 
 Pay\-as\-you\-go (Post\-payment): You use the service first and pay later. Fees are included in the bill, and you can settle the payment after the bill is issued.
 
-<span id="d310b057"></span>
 ## Billing cycles
 
 Pay\-as\-you\-go
 
 The Knowledge Base calculates the usage of all billing items and generates bills on an **hourly** basis.
 
-
 * After creating a Knowledge Base, uploading documents will trigger the allocation and reservation of computing resources for the Knowledge Base, and hourly billing will start continuously.
 
 * Deleting documents does not affect the occupation of computing resources. If you no longer need to use the Knowledge Base, please delete it proactively.
 
-
-<span id="db31c807"></span>
 ## Billing items
 
 Pay\-as\-you\-go
@@ -31,7 +25,6 @@ Pay\-as\-you\-go
 To meet the different capacity needs of individual developers and enterprise customers, the Knowledge Base currently offers two specifications (**Standard Version** and **Pro Version**) under the pay\-as\-you\-go model. The detailed comparison is as follows:
 
 The bill composition for the pay\-as\-you\-go Knowledge Base includes three parts:
-
 
 1. **Hourly resource billing**: For computing. After documents are uploaded, data is vectorized and written to the index in a streaming manner, which requires continuous occupation of storage and computing resources. The fee for each hour is calculated based on the actual usage during that hour.
 
@@ -45,9 +38,7 @@ The bill composition for the pay\-as\-you\-go Knowledge Base includes three part
 
 3. **Parse billing based on document pages**: For unstructured documents, a parsing service is required to fully understand and split information such as text, tables, images, and headings within the content. This process is billed based on the actual number of pages processed.
 
-
 The detailed explanation of billing items is as follows:
-
 
 |Billing Item |Definition |Measurement Method |Unit Price |
 |---|---|---|---|

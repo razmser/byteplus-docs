@@ -4,24 +4,27 @@ The built\-in session sandbox is prepared automatically when a session is create
 
 An **independent sandbox instance** solves this problem: You create the sandbox instance and manage its lifecycle yourself; you control creating, pausing, resuming, and destroying it.
 
-We recommend using an independent sandbox instance in the following scenarios:
+Recommended methods for different scenarios are as follows:
 
-|Your scenario |Recommended method |Why |
+|Scenario |Recommended method |Why |
 |---|---|---|
-|Agent run ends with nothing to retain |Built\-in session sandbox |No management required; the platform automatically reclaims it. |
-|Dependencies need to be installed at each session startup, causing long waits. |Build the [environment](configure-cloud-environment.md#environment-builds) first, then create a sandbox instance. |Build once, then start in seconds. |
-|Multiple sessions need to share the same environment and files. |Independent sandbox instance |Multiple sessions bound to the same instance |
-|Quickly try an idea without configuring an environment first |Independent sandbox instance |Direct creation from a platform built\-in environment |
-|Keep a configured environment across tasks |Independent sandbox instance |Pause to retain disk files, then resume next time |
-|Check whether CPU, memory, and disk resources are sufficient |Independent sandbox instance |Query resource metrics |
+|Tasks discarded after completion with no need to retain the environment |Built\-in session sandbox |No management required; the platform automatically reclaims it. |
+|Faster startups are desired over time\-consuming dependency installation. |Build the [environment](configure-cloud-environment.md#environment-builds) first, then create a sandbox instance. |Build once, then start in seconds. |
+|Multiple sessions sharing the instance file system and runtime state or retaining the environment between tasks |Independent sandbox instance |Multiple sessions can bind to the same instance; pausing preserves the disk, and resuming lets you continue using it. |
+|Need to view CPU, memory, and disk usage |Independent sandbox instance |Query resource metrics |
 
 ## Core concepts
 
-### Sandbox instance source: environment
+### Sandbox instance source: environments
 
-Specify the source with `environment_id` when creating a sandbox instance. It can be an environment created by the user or a platform built\-in environment, such as `env_preset_code-runner`. You can view the IDs of platform built\-in environments in the console.
+Sandbox instances are created from **environments**, with the source specified by `environment_id` during creation. Environments come in two types: **custom environments** (created by you, with IDs starting with `env-`) and **preset environments** (provided by the platform, read\-only, with IDs starting with `env_preset_`).
 
-When you use an environment you created, it is suitable for scenarios where the specifications, network, dependencies, and storage have already been configured. You must first [configure a cloud environment](configure-cloud-environment.md).
+|Source |Description |
+|---|---|
+|Custom environment |This is an environment that you create. You can edit all settings. When creating an instance, you can override environment variables, outbound network policies, sandbox specifications, and TOS mounts (`config_overrides`). |
+|Preset environment |This is a read\-only environment provided by the platform, with fixed images and dependencies. `config_overrides` is also supported when creating an instance. In the console, only options for sandbox specifications, lifecycle, and TOS mounts are provided. |
+
+When you use a custom environment, it is suitable for scenarios where the specifications, network, dependencies, and storage have already been configured. You must first [configure a cloud environment](configure-cloud-environment.md). To get started quickly when you do not need custom dependencies, create an instance directly from a preset environment.
 
 You can also pass `template_id` when creating an instance for compatibility with existing integrations. For new integrations, use `environment_id` consistently.
 
@@ -63,7 +66,7 @@ To configure skills, see [Skills](skills.md). To configure vaults, see [Use Vaul
 
 The following examples store the API key in `$ARK_API_KEY`, and `https://ark.ap-southeast.bytepluses.com/api/v3` is the service endpoint.
 
-You can view the IDs of platform built\-in environments in the console. The following example creates a sandbox instance directly from a built\-in environment:
+A built\-in environment ID is in the format `env_preset_code-runner` and can be viewed on the **Preset environments** tab in the console. The following example creates a sandbox instance directly from a preset environment:
 
 ```Bash
 SANDBOX=$(curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances" \
@@ -87,7 +90,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SAND
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
-To create it from an environment you created:
+To create the instance with a custom environment:
 
 ```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances" \
@@ -157,8 +160,8 @@ TOS has three different uses in Managed Agents. Choose one based on your use cas
 |Capability |Configuration location |Purpose |
 |---|---|---|
 |Artifact storage |Environment `config.tos` |When agent artifacts are registered with the Files API, they are written to the user's own TOS bucket. |
-|Session TOS resource |Session `resources[type=tos]` |A session that is not bound to a standalone instance mounts a TOS directory at `/mnt/session/storage/`. |
-|Instance\-level TOS mount |Instance `config_overrides.mounts` |A standalone instance mounts a TOS directory, which can be accessed by all sessions bound to the instance. |
+|Session TOS resource |Session `resources[type=tos]` |A session that is not bound to a standalone sandbox instance mounts a TOS directory at `/mnt/session/storage/`. |
+|Instance\-level TOS mount |Instance `config_overrides.mounts` |A standalone sandbox instance mounts a TOS directory, which can be accessed by all sessions bound to the instance. |
 
 For the differences between artifact storage and TOS mounts, see [Configure artifact storage](configure-cloud-environment.md#configure-output-storage).
 

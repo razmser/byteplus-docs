@@ -42,7 +42,7 @@ Filters results by the business scene that the environment belongs to. Options: 
 
 **tag** `string`  |  Source filter
 
-Filter by environment source type.`template` returns platform\-provided environments, `environment` returns custom environments, and when the value is an empty string or omitted, platform\-provided environments are prioritized with unified pagination. Options: `template` / `environment` / ``.
+Filter by environment source type.`template` returns preset environments, and `environment` returns custom environments. If this parameter is an empty string or omitted, preset environments are returned first with unified pagination. Options: `template` / `environment` / ``.
 
 ## Response parameters
 
@@ -204,12 +204,6 @@ The type identifier of the dependency package configuration.
 
 Value is fixed to `packages`.
 
-**setup_script** `string`  |  Startup script
-
-`data.config.setup_script`
-
-The startup script configured for the environment. It runs when each session sandbox starts.
-
 **spec** `string`  |  Resource specification
 
 `data.config.spec`
@@ -268,13 +262,13 @@ The business scene that the environment belongs to. Options: `default`, `dreams`
 
 `data.tag`
 
-The source type of the environment.`template` means a platform preset template, and `environment` means an environment created under the account.
+The source type of the environment.`template` indicates a preset environment, and `environment` indicates a custom environment.
 
 **template_version** `string`  |  Template version
 
 `data.template_version`
 
-The template version number when the environment source is a template; this parameter is not returned for regular environments.
+The template version number of the preset environment; this parameter is not returned for custom environments.
 
 **next_page** `string`  |  Next page identifier
 

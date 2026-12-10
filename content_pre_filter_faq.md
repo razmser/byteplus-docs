@@ -1,8 +1,6 @@
 # ModelArk Content Pre-filter FAQ
 
-<span id="dac51bbc"></span>
 # Introduction
-
 
 * ModelArk's content filter includes a deep learning based feature offered in conjunction with ModelArk's generative AI services that enables customers to block the generation of images and voices that resemble public figures across a number of categories, such as politics, sports, business, entertainment, and media. This feature helps prevent fraud and deepfakes.
 
@@ -12,10 +10,7 @@
 
 * If a public figure wishes to be removed from or added to this feature, they can send a request to us by contacting [privacy@byteplus.com](mailto:privacy@byteplus.com) and we will process the request following appropriate confirmation.
 
-
-<span id="ed90f51e"></span>
 # Data privacy
-
 
 * This feature may store and use image, audio and video outputs processed by ModelArk's generative AI services.
 

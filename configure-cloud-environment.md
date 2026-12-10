@@ -1,22 +1,51 @@
 # Configure cloud environments
 
-This topic describes how to create and manage cloud sandbox environments for ModelArk Managed Agents, including image categories, preset scene templates, sandbox specifications, outbound network policies, build scripts, environment variables, startup scripts, and artifact storage.
+The agent executes tasks in the sandbox. The runtime language and software preinstalled in the sandbox, whether it can access the internet, and where artifacts are stored are all determined by the environment configuration. When you create a session, specify an environment configuration, and the platform starts the session's built\-in sandbox based on it. You can also create an independent sandbox instance directly and then bind it to the session.
 
-**Environment** describes the sandbox template used by the agent at runtime. An environment can be reused by multiple sessions, but each session starts an independent sandbox instance, and their file system states are isolated from each other.
+Managed Agents supports two deployment modes: cloud\-hosted and self\-hosted. This topic describes only cloud\-hosted environments. In cloud\-hosted environments, environment configurations are further divided by source into custom environments and preset environments. If you need to execute tools or access internal network resources in enterprise infrastructure, choose a self\-hosted environment. For details, see [Self-hosted environment overview](self-hosted-environment-overview.md).
 
-Managed Agents supports both cloud environments and self\-hosted environments. This topic only describes cloud environments where sandboxes are managed by ModelArk. If you need to execute tools or access internal network resources in enterprise infrastructure, choose a self\-hosted environment. For details, see [Self-hosted environment overview](self-hosted-environment-overview.md).
+## Core concepts
 
-## Create environment
+**Environment** is a reusable template for the agent runtime environment. It defines the image category, dependency packages, networking policy, and artifact storage. There are two sources: custom environments (starting with `env-`, fully editable) and preset environments (starting with `env_preset_`, read\-only, and maintained by the platform).
 
-You can create an environment on the [Environments](https://ai.byteplus.com/ark/region:ap-southeast-1/managed-agents/environments?projectName=default) page in the console, or use the API.
+**Sandbox instance** is the actual runtime resource created from an environment configuration. It determines the CPU, memory, disk, and file system actually used. There are two forms: A session built\-in sandbox is automatically created and reclaimed with the session; an independent sandbox instance (`sbi-`) has a lifecycle that you manage, and can share files across multiple sessions or be restored from a snapshot.
 
-In the console, click **Create environment** and configure the following items as needed:
+**A session** is the runtime container for agent tasks. It maintains conversation history and preserves sandbox state across multiple interactions, allowing the agent to remember what it did in previous turns.
 
-* **Run mode**: Select a cloud\-hosted environment.
+![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/environment-concepts-v4.svg)
 
-* **Preset scene template** (optional): Select a scene template to quickly populate the configuration. The preset templates currently available in ModelArk are listed in the following table and can be viewed in the console.
+### Relationship between environments and sessions
 
-|Template ID |Purpose |Description |
+* Multiple sessions can reference the same environment, but each session starts an independent built\-in sandbox, and their file system states are isolated from each other.
+
+* Updates to a custom environment take effect in place and are not versioned. If you update it frequently, we recommend recording changes on the business side so you can trace which version of the configuration a session used. Preset environments have version numbers. When creating a sandbox instance, you can specify `template_version` to pin a version.
+
+* After a custom environment is updated or archived, existing sessions continue to use the configuration saved when they were created. After the environment is archived, it can no longer be used to create new sessions.
+
+* Before deleting a custom environment, you must delete all associated sessions, including terminated and archived sessions.
+
+## Two sources of environments
+
+Environments have two sources: custom environments and preset environments.
+
+|Source |Identifier |Configuration flexibility |
+|---|---|---|
+|Custom environment |Starts with `env-` |Fully editable: image category, sandbox specification, dependency packages, networking policy, and artifact storage |
+|Preset environment |Starts with `env_preset_` |Read\-only: environment configurations such as the image, dependencies, and network cannot be edited |
+
+Use cases:
+
+* The task fits one of the platform's preset scenarios: running and debugging code, web access and automation, audio, video, and image processing, data analysis and visualization, and Lark document generation. Select the corresponding preset environment. See [Use preset environments](https://docs.byteplus.com/en/docs/178/121443#use-preset-environment).
+
+* Preset environments do not meet your requirements, such as when you need to pin dependency versions, customize a network outbound allowlist, or operate desktop software: Create a custom environment, and configure the image, dependencies, network, and storage as needed.
+
+## Use preset environments
+
+When you do not need custom configuration, use the preset environment ID directly as `environment_id`. The platform starts the sandbox based on the preset environment, and you do not need to create an environment configuration first. You can view the preset environment ID on the **Environment \> Preset environments** tab of the **Environments** page in the console.
+
+The read\-only property of a preset environment means that the environment configuration itself cannot be edited. For override methods when creating an instance or session, see [Use environment configurations](https://docs.byteplus.com/en/docs/178/121443#use-environment).
+
+|Preset environment ID |Purpose |Description |
 |---|---|---|
 |`env_preset_code-runner` |Code execution |Preinstalled with Python, Node.js, Go, and other runtimes, suitable for command execution, script running, and code debugging |
 |`env_preset_browser-ops` |Browser operations |Preinstalled with Chromium and browser automation dependencies, suitable for web page access, page parsing, and automation tasks. |
@@ -24,19 +53,25 @@ In the console, click **Create environment** and configure the following items a
 |`env_preset_data-analysis` |Data analysis |Preinstalled with data science libraries such as pandas, numpy, and matplotlib, suitable for data processing and visualization. |
 |`env_preset_feishu-office` |General office work (Lark) |Preinstalled with dependencies related to Lark document processing, suitable for document generation and office automation. |
 
-A preset scene template is a complete configuration catalog. Each template includes fields such as the image category (`config.template_id` is `base` or `browser`), specifications, preinstalled packages, and networking. After you select a template, these configurations become the initial configuration of the current environment. After you save it, it becomes your own environment configuration. `config.template_id` is still only `base` or `browser`, and does not use a template ID that starts with `env_preset_`. Template versions are read\-only. When creating an instance, you can specify `template_version` to pin a version. If you omit it, the current latest version is frozen.
+Each preset environment includes a complete runtime configuration: image category (`config.template_id` is `base` or `browser`), specification, preinstalled packages, network, and more. When creating a sandbox instance, you can specify `template_version` to pin a version. If omitted, the current latest version is frozen.
 
-* **Sandbox specification**: Select the CPU and memory specification for the cloud sandbox. If no option is selected, `1x` is used by default.
+## Create a custom environment
+
+You can create a custom environment in the console or by using the [Create environment API](create-environment-api.md). Configure the following items as needed when creating it:
+
+* **Runtime type**: Select a managed environment.
+
+* **Image type**: Select `base` (code execution) or `browser` (browser use).
+
+* **Sandbox size**: Select the CPU and memory specification for the cloud sandbox. If no option is selected, `1x` is used by default.
 
 * **Preinstalled packages**: Configure the system packages and language dependencies installed during the prebuild phase.
 
-* **Build script**: Configure the script to run after dependencies are installed.
+* **Build script**: Configure a script that runs after dependencies are installed to download dependencies in advance, compile the project, or generate caches.
 
 * **Environment variables**: Configure non\-sensitive key\-value pairs to inject into the sandbox process.
 
-* **Startup script**: Set the commands to run when each session starts, such as creating directories or pulling data required for the current task.
-
-* **Product storage**: Optional. When you need to retain agent artifacts long\-term, select your own TOS directory. If you do not select one, ModelArk public TOS bucket is used.
+* **Output storage**: Optional. When you need to retain agent artifacts long\-term, select your own TOS directory. If you do not select one, ModelArk public TOS bucket is used.
 
 > **Tip**
 
@@ -69,8 +104,7 @@ environment=$(
     "env": {
       "MY_KEY_0": "value_0",
       "MY_KEY_1": "value_1"
-    },
-    "setup_script": "mkdir -p /workspace/bootstrap && echo ready > /workspace/bootstrap/status.txt"
+    }
   }
 }
 EOF
@@ -80,8 +114,6 @@ ENVIRONMENT_ID=$(jq -er '.id' <<<"$environment")
 
 echo "Environment ID: $ENVIRONMENT_ID"
 ```
-
-If you do not need a custom configuration, you can directly use the ID of a platform built\-in environment as `environment_id` without creating an environment first. You can view the IDs of platform built\-in environments in the console.
 
 The main configuration items for creating an environment are as follows:
 
@@ -110,37 +142,34 @@ The main configuration items for creating an environment are as follows:
 
 * **`config.env`**: Environment variables injected into the sandbox process. Configure this when the agent needs to read non\-sensitive business parameters, such as a time zone or service address.
 
-* **`config.build_script`**: Executes after `config.packages` is installed, and is used to download dependencies in advance, compile projects, or generate files that can be reused by subsequent sessions.
-
-* **`config.setup_script`**: The startup script executed during the sandbox startup phase in each session. Configure this when you need to prepare directories for the current session, pull runtime data, or read environment variables and session files.
+* **`config.build_script`**: Use this first. It runs after `config.packages` installation is complete and is used to download dependencies in advance, compile projects, or generate files that later sessions can reuse. The script is included when the sandbox snapshot is prewarmed.
 
 * **`config.tos`**: The TOS storage location for the agent's final artifacts. Configure this when you need to retain reports, files, or code generated by the agent long\-term. If this is not configured, artifacts use ModelArk public TOS.
 
 > **Note**
 
-> `config.networking`, `config.template_id`, `config.spec`, `config.packages`, `config.build_script`, `config.env`, `config.setup_script`, and `config.tos` apply only to `cloud` environments. When creating or updating a self\-hosted environment, pass only `config.type: self_hosted`.
+> `config.networking`, `config.template_id`, `config.spec`, `config.packages`, `config.build_script`, `config.env`, and `config.tos` apply only to `cloud` environments. When creating or updating a self\-hosted environment, pass only `config.type: self_hosted`.
 
 > **Tip**
 
 > The server validates the size of the complete `config`. If the configuration after creation or update exceeds the current limit, the API returns HTTP 400 `InvalidParameter`, and the error message includes the maximum allowed number of bytes. The update API validates the complete merged configuration.
 
-### Prepare dependencies and initialization content for sessions
+### Prepare dependencies and build content for sessions
 
-When creating an environment, you can prepare dependencies and files that multiple sessions will use in advance, or configure separate initialization logic for each session.
+When you create an environment, you can prepare dependencies and build artifacts in advance for use by multiple sessions.
 
-Choose `config.packages`, `config.build_script`, or `config.setup_script` based on whether the content needs to be reused across multiple sessions.
+Choose `config.packages` or `config.build_script` based on whether the content needs to be reused across multiple sessions.
 
 |Your requirement |Recommended configuration |Result |
 |---|---|---|
 |Each session needs direct access to the same set of system packages, language dependencies, or fixed\-version tools. |`config.packages` |Sessions created with this environment can use these dependencies directly without running installation commands again. |
 |Compile the project, download base model files, or generate caches so that later sessions can reuse the content. |`config.build_script` |The script runs after dependency installation is complete. The generated files, caches, and build artifacts can be used by later sessions. |
-|Prepare directories, pull short\-term data, or read environment variables and session files for the current task. |`config.setup_script` |It runs once when each session starts and prepares runtime content only for the current session. |
 
 > **Tip**
 
-> Do not install dependencies that multiple sessions need to use in `config.setup_script`; otherwise, they are installed repeatedly each time a session starts. Put fixed dependencies in `config.packages`; put post\-install compilation, downloads, and cache generation in `config.build_script`.
+> Use `config.packages` and `config.build_script` first for dependency installation, compilation, downloads, and cache generation to avoid repeated installation or builds each time a session starts.
 
-## Configure outbound network policy
+### Configure outbound network policy
 
 Cloud environments support two outbound network policies. When selecting a policy, first determine whether the agent's tool execution needs to access arbitrary public internet targets or only a small number of fixed domain names.
 
@@ -192,13 +221,13 @@ The limited outbound access policy includes the following configuration items:
 
    > `limited` is a fail\-closed policy. If `allowed_hosts` is omitted and `allow_package_managers` is not enabled, the sandbox does not allow access to additional external domain names. After you update an environment, only sessions created or upgraded later use the new policy. Existing sessions continue to use the configuration frozen at creation time.
 
-## Configure artifact storage
+### Configure artifact storage
 
 When you need to store artifacts long\-term in your own TOS bucket, configure `config.tos` for the environment. To continue using ModelArk public TOS, omit this parameter. `config.tos` controls the persistent location used when the platform registers output artifacts with the Files API. It is not the same as the sandbox mount directory with `type: tos` in `resources`.
 
 > **Tip**
 
-> `config.tos` only determines the artifact storage location. When you need to read from or write to a TOS directory in the sandbox, sessions that are not bound to a dedicated instance use `resources[type=tos]`; sessions bound to a dedicated instance are mounted through `config_overrides.mounts` when the instance is created. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
+> `config.tos` only determines the artifact storage location. When you need to read from or write to a TOS directory in the sandbox, sessions that are not bound to a dedicated sandbox instance use `resources[type=tos]`; sessions bound to a dedicated sandbox instance are mounted through `config_overrides.mounts` when the instance is created. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
 
 |Your configuration |Artifact location |What you need to do |
 |---|---|---|
@@ -277,9 +306,39 @@ jq '{id, tos: .config.tos}' <<<"$updated_environment"
 
 > Update the environment first, and then create sessions that need to use the new storage configuration. Existing sessions continue to use the storage configuration from when they were created and do not automatically switch to the new bucket or `prefix`.
 
-## Use an environment in a session
+## Environment build
 
-After creating an environment, pass `environment_id` when creating a session to reuse the runtime configuration and artifact storage configuration of that environment.
+The dependency packages configured in `config.packages` and the build script in `config.build_script` are processed during the prebuild phase to generate a sandbox **snapshot**. Subsequent sandbox instances start directly from the snapshot (warm start), avoiding repeated dependency installation on each startup.
+
+> A snapshot is a prebuilt sandbox image used to accelerate sandbox instance startup. The platform automatically determines the snapshot validity period based on the stability of the snapshot contents:
+
+* **Static snapshot**: Contains only fixed\-version dependencies (such as `pandas==2.2.0`) and does not have `config.build_script` configured. Such snapshots have stable contents and are valid for **120 hours after their last use**.
+
+* **Dynamic snapshot**: Contains `latest` version dependencies or has `config.build_script` configured. Such snapshots **automatically expire 24 hours after creation**. After expiration, the first creation of the next instance is a cold start, and the platform automatically generates a new snapshot.
+
+When you run an asynchronous build, pass a custom environment ID or a preset environment ID:
+
+```Bash
+curl -sS -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Idempotency-Key: $(uuidgen)"
+```
+
+After the request is accepted, track the progress through [query build history](list-environment-builds-api.md) until the status changes to `succeeded` or `failed`. A failure does not roll back previously successful build results.
+
+After the build succeeds, pass the same `environment_id` when creating subsequent instances, and the platform automatically uses the built image.
+
+> **Note**
+
+> If the outbound network policy is `limited`, the build may fail: External domains required by `config.packages` and `config.build_script` must be added to `allowed_hosts`, or `allow_package_managers` must be enabled; otherwise, dependencies cannot be fetched. If prebuilding is not supported in a restricted network environment, 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported` is returned.
+
+## Use an environment
+
+After an environment is created, you can use it in two ways: start a built\-in sandbox based on the environment when creating a session, or create a standalone sandbox instance and bind it to a session.
+
+### Use in a session
+
+When creating a session, pass `environment_id` to use the runtime configuration and artifact storage configuration from that environment. The built\-in sandbox for a session is automatically created and reclaimed with the session.
 
 ```bash
 session=$(
@@ -300,23 +359,29 @@ SESSION_ID=$(jq -er '.id' <<<"$session")
 echo "Session ID: $SESSION_ID"
 ```
 
-If only a specific task needs to use a different artifact storage location, you can use an environment override when creating a session instead of modifying the reusable environment. For details, see [Override output storage](start-session.md#override-output-storage).
+If only a specific task needs to use a different runtime configuration, you can use environment overrides when creating the session to override dependency packages, environment variables, output storage, and more, without modifying the reusable environment configuration. For details, see [Override environment configuration (optional)](start-session.md#override-environment-config).
 
-## Understand the relationship between environments and sessions
+### Create a standalone sandbox instance
 
-* Multiple sessions can reference the same environment, but each session gets an independent sandbox instance.
+Create a standalone sandbox instance when you need to manage the sandbox lifecycle yourself, share files across multiple sessions, or restore from a snapshot. Pass the environment configuration ID (custom environment or preset environment) to `environment_id`:
 
-* File system state is not shared between sessions.
+```bash
+curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{
+    "name": "analysis-workspace",
+    "environment_id": "env_preset_code-runner",
+    "ttl_seconds": 3600
+  }'
+```
 
-* The environment itself is not versioned. If you frequently update environment configurations, we recommend recording changes on the business side so that you can trace which version of the configuration a session used.
-
-* After an environment is archived, existing sessions continue to use the environment configuration saved at creation time. You can no longer update the environment or use it to create new sessions.
-
-* Before deleting an environment, you must delete all associated sessions. Sessions whose `status` is `terminated` or whose `archived_at` has a value still retain the association and must also be deleted first.
+Standalone sandbox instances support `config_overrides` (environment variables, outbound network policy, runtime specifications, and TOS mounts) and instance\-level parameters such as `ttl_seconds` and `expiration_policy`. For the complete process for creating and binding sessions and managing the lifecycle, see [Configure sandbox instances](sandbox-instance-overview.md).
 
 ## Manage environments
 
-You can list, view, update, archive, or delete environments.
+Preset environments are read\-only and cannot be updated, archived, or deleted. The list, view, update, archive, and delete operations in this section apply to custom environments.
 
 ```bash
 # List environments
@@ -373,32 +438,6 @@ Archiving only changes the availability of the environment configuration. It doe
 
 Cloud sandboxes include common language runtimes, databases, and tools by default. To confirm the specific built\-in versions, directory purposes, or full list, see [Cloud sandbox reference](cloud-sandbox-reference.md).
 
-## Environment build
-
-The dependency packages configured in `config.packages` and the build script in `config.build_script` are processed during the prebuild phase to generate a sandbox **snapshot**. Subsequent sandbox instances start directly from the snapshot (warm start), avoiding repeated dependency installation on each startup.
-
-> A snapshot is a prebuilt sandbox image used to accelerate sandbox instance startup. The platform automatically determines the snapshot validity period based on the stability of the snapshot contents:
-
-* **Static snapshot**: Contains only fixed\-version dependencies (such as `pandas==2.2.0`) and does not have `config.build_script` configured. Such snapshots have stable contents and are valid for **120 hours after their last use**.
-
-* **Dynamic snapshot**: Contains `latest` version dependencies or has `config.build_script` configured. Such snapshots **automatically expire 24 hours after creation**. After expiration, the first creation of the next instance is a cold start, and the platform automatically generates a new snapshot.
-
-When you run an asynchronous build, pass in an environment ID or a published template ID:
-
-```Bash
-curl -sS -X POST "https://ark.ap-southeast.bytepluses.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
-  -H "Authorization: Bearer $ARK_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
-```
-
-After the request is accepted, track the progress through [query build history](list-environment-builds-api.md) until the status changes to `succeeded` or `failed`. A failure does not roll back previously successful build results.
-
-After the build succeeds, pass the same `environment_id` when creating subsequent instances, and the platform automatically uses the built image.
-
-> **Note**
-
-> If the outbound network policy is `limited`, the build may fail. External domains required by `config.packages` and `config.build_script` must be added to `allowed_hosts`, or `allow_package_managers` must be enabled; otherwise, dependencies cannot be fetched. If prebuilding is not supported in a restricted network environment, 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported` is returned.
-
 ## Next step
 
-After you configure the environment, you can create a sandbox instance to run code. For details, see [Configure sandbox instances](sandbox-instance-overview.md).
+After the environment is configured, pass `environment_id` when creating a session to run the agent (see [Start session](start-session.md)). If you need to manage the sandbox lifecycle yourself, share files across multiple sessions, or restore from a snapshot, create a standalone sandbox instance. For details, see [Configure sandbox instances](sandbox-instance-overview.md).

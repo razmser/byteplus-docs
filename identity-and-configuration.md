@@ -166,7 +166,7 @@ arkcli profile create
 
 |Flag |Type |Description |
 |---|---|---|
-|`--name` |string |Profile name (default: {type} *{region}* ) |
+|`--name` |string |Profile name (default: {type} *{region}* {project}) |
 |`--type` |string |Profile type: platform \| agent\-plan \| agent\-plan\-team \| coding\-plan \| coding\-plan\-team \| agent\-plan\-team\-shared\-pool (full Agent Plan support since arkcli v1.0.66; agent\-plan\-team\-shared\-pool added in arkcli v1.0.64: Agent Plan Team shared package, must be paired with \-\-default\-api\-key carrying the admin\-distributed pool API key) |
 |`--region` |string |Region (fixed: ap\-southeast\-1) |
 |`--project` |string |Project name (default: default) |

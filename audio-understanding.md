@@ -501,7 +501,7 @@ public class Main {
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for audios smaller than 25 MB and shorter than 120 minutes. (Supported by both Responses API and Chat API.)
 
-> **tip**
+> **Tip**
 
 > When you pass audios via Base64 strings, you need to process the data format according to different API types:
 
@@ -1501,7 +1501,7 @@ response = client.responses.create(
 print(response)
 ```
 
-> **tip**
+> **Tip**
 
 > Replace the model ID as needed. To process audio information embedded in a video, use a model that supports audio understanding. For details, see [Model list](model-list.md#audio-understanding).
 

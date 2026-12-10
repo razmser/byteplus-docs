@@ -63,7 +63,7 @@ This section describes the changes in billing and usage for Seed\-Audio\-1.5 and
 
 ### Field mapping
 
-The following tables list request and response fields that changed, were added, or were removed between Seed\-Audio\-1.0 and Seed\-Audio\-1.5. For complete field descriptions, see the [Seed-Audio-1.0 API documentation](https://docs.byteplus.com/en/docs/byteplusvoice/seedaudio-01) and [Audio generation API](generate-audio-api.md).
+The following tables list request and response fields that changed, were added, or were removed between Seed\-Audio\-1.0 and Seed\-Audio\-1.5. For complete field descriptions, see the [Seed-Audio-1.0 API documentation](https://docs.byteplus.com/en/docs/byteplusvoice/seedaudio-01) and [Audio generation](generate-audio-api.md).
 
 **Request fields**
 
@@ -118,7 +118,7 @@ Before migrating, complete the prerequisites, implementation changes, and valida
 
 3. Confirm that the target account's invocation quota, concurrency, timeout, and retry policies can support the expected traffic after migration.
 
-4. Complete capability mapping and update request construction, response parsing, result storage, usage statistics, log monitoring, and error handling. Explicitly set the correct `content[].role` for each input asset. For field differences, see [Field mapping](migrate-from-seed-audio-1-0.md#migration-mapping). For complete field descriptions, see [Audio generation API](generate-audio-api.md). For more examples, see [Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
+4. Complete capability mapping and update request construction, response parsing, result storage, usage statistics, log monitoring, and error handling. Explicitly set the correct `content[].role` for each input asset. For field differences, see [Field mapping](migrate-from-seed-audio-1-0.md#migration-mapping). For complete field descriptions, see [Audio generation](generate-audio-api.md). For more examples, see [Seed-Audio-1.5 tutorial](seed-audio-1-5.md).
 
 5. Run migration regression tests with real workloads. Confirm that the primary workflow, key input combinations, additional artifacts, result downloads, and error handling meet your requirements.
 

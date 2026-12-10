@@ -6,9 +6,7 @@ We recommend first installing the latest stable version in an isolated test envi
 
 You can keep both the new and legacy SDKs during the migration. APIs not yet covered by the new SDK can continue to be used from the legacy SDK or the corresponding REST API. The two SDKs use different package names and import paths. Initialize their clients separately, and do not mix request or response types.
 
-<span id="sdk-migration-packages"></span>
 ## Install the new SDK
-
 
 * **Python**: Run `python -m pip install --upgrade arkruntime`. Official sources: [GitHub](https://github.com/volcengine/ark-runtime-python) and [PyPI](https://pypi.org/project/arkruntime/).
 
@@ -16,14 +14,11 @@ You can keep both the new and legacy SDKs during the migration. APIs not yet cov
 
 * **Java**: Use the latest stable version from Maven Central in your build file. Official sources: [GitHub](https://github.com/volcengine/ark-runtime-java) and [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime).
 
-
-<span id="python"></span>
 ### Python
 
 ```bash
 python -m pip install --upgrade arkruntime
 ```
-
 
 ```python
 import os
@@ -36,14 +31,11 @@ client = Ark(
 )
 ```
 
-
-<span id="go"></span>
 ### Go
 
 ```bash
 go get github.com/volcengine/ark-runtime-go@latest
 ```
-
 
 ```go
 import (
@@ -58,8 +50,6 @@ client := arkruntime.NewClientWithApiKey(
 )
 ```
 
-
-<span id="java"></span>
 ### Java
 
 Maven and Gradle production dependencies must use a specific version. Check the latest stable version on [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime), set `ark-runtime.version` to that version, and commit the locked value after validation succeeds.
@@ -74,7 +64,6 @@ Do not use `LATEST` or open version ranges in production builds.
 </dependency>
 ```
 
-
 ```java
 import com.volcengine.ark.runtime.service.ArkService;
 
@@ -84,10 +73,7 @@ ArkService service = ArkService.builder()
     .build();
 ```
 
-
-<span id="sdk-migration-changes"></span>
 ## Migration key points
-
 
 * **Python**: Replace `byteplus-python-sdk-v2[ark]` and `byteplussdkarkruntime` with `arkruntime`.
 
@@ -95,9 +81,7 @@ ArkService service = ArkService.builder()
 
 * **Java**: Replace `com.byteplus:byteplus-java-sdk-v2-ark-runtime` and `com.byteplus.ark.runtime.model.*` with `com.volcengine:ark-runtime` and `com.volcengine.ark.runtime.models.*`.
 
-
 After replacing the dependencies, adjust your code as follows:
-
 
 1. Use the client initialization method shown above and explicitly pass in the base URL provided in the documentation.
 
@@ -113,15 +97,11 @@ After replacing the dependencies, adjust your code as follows:
 
 7. Update parameters based on the type definitions and API documentation of the current SDK. Do not directly reuse generated types from the legacy SDK.
 
-
-<span id="sdk-migration-gaps"></span>
 ## Use the legacy SDK for compatibility
 
 The APIs supported by the SDK will be updated as versions change. Before migration, check API coverage in the repository README files for [Python](https://github.com/volcengine/ark-runtime-python), [Go](https://github.com/volcengine/ark-runtime-go), and [Java](https://github.com/volcengine/ark-runtime-java). If the current version does not yet provide the target API or required parameters, continue using the legacy SDK or the corresponding REST API, and migrate after the new SDK supports them.
 
-<span id="sdk-migration-checklist"></span>
 ## Migration checklist
-
 
 1. Install the latest stable version in an isolated environment.
 

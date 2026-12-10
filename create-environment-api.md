@@ -24,9 +24,9 @@ Defines the runtime mode and startup configuration of the environment.
 
 * > When creating a `cloud` environment, you must provide `config.networking` and select `unrestricted` or `limited` in `config.networking.type`.
 
-* > When creating a `cloud` environment, you can configure the environment template, resource specification, dependency packages, prebuild script, environment variables, startup script, and artifact storage.
+* > When creating a `cloud` environment, you can configure the environment template, resource specification, dependency packages, prebuild script, environment variables, and artifact storage.
 
-* > When creating a `self_hosted` environment, provide only `type` in `config`. Do not configure cloud sandbox parameters such as `networking`, `template_id`, `spec`, `packages`, `build_script`, `env`, `setup_script`, or `tos`.
+* > When creating a `self_hosted` environment, provide only `type` in `config`. Do not configure cloud sandbox parameters such as `networking`, `template_id`, `spec`, `packages`, `build_script`, `env`, or `tos`.
 
 * > The server validates the size of the complete `config`. If the current limit is exceeded, HTTP 400 `InvalidParameter` is returned, and the error message includes the maximum allowed number of bytes.
 
@@ -155,12 +155,6 @@ Python packages installed through pip during the environment prebuild phase.
 The type identifier of the dependency package configuration.
 
 Value is fixed to `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`config.setup_script`
-
-An initialization script that runs during the startup phase of each session sandbox. It is used to prepare directories, short\-lived data, or runtime configuration required for this run. Initialization logic that needs to read environment variables, session files, or other runtime resources should be placed in this script.
 
 **spec** `string` `Default 1x`  |  Resource specification
 
@@ -377,12 +371,6 @@ Python packages installed through pip during the environment prebuild phase.
 The type identifier of the dependency package configuration.
 
 Value is fixed to `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`config.setup_script`
-
-The startup script configured for the environment. It runs when each session sandbox starts.
 
 **spec** `string`  |  Resource specification
 

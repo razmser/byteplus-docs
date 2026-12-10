@@ -202,12 +202,6 @@ List of Python packages installed through pip. Specify versions according to pac
 
 Fixed as `packages`, indicating dependency package configuration.
 
-**setup_script** `string`  |  Startup script
-
-`config_snapshot.setup_script`
-
-The initialization script executed during the sandbox startup phase. If left empty or omitted, it is not executed.
-
 **spec** `string`  |  Runtime specification
 
 `config_snapshot.spec`

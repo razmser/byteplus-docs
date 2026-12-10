@@ -1042,7 +1042,7 @@ The vault ID that the credential belongs to. Delete events retain the ownership 
 
 ### output_file.created
 
-> Triggered when a non\-empty artifact under outputs is successfully registered for the first time. Registration checks go directly to the primary database to ensure the latest state; 0\-byte files, files in the uploads directory, internal runtime files, and duplicate ETags do not generate events. Artifacts successfully registered after checkpoint recovery are also reported through this event.
+> Triggered when an agent first writes a new non\-empty artifact under `/mnt/session/outputs/`. Empty files and files in the uploads directory do not generate events; artifacts successfully registered after checkpoint recovery are also reported with this event.
 
 **type** `string`  |  Object type
 
@@ -1102,7 +1102,7 @@ The instance ID of the shared sandbox instance file, mutually exclusive with `se
 
 ### output_file.updated
 
-> Triggered when the ETag of a registered artifact under outputs changes and registration of the new content and replacement of the mapping succeed. An overwrite changes the File API ID; if a file is deleted and then recreated, it is reported as a creation event.
+> Triggered when the content of a registered artifact under `/mnt/session/outputs/` in the sandbox is replaced (overwritten with the same name). An overwrite changes the File ID; if a file is deleted and then recreated, it is reported as a `output_file.created` event.
 
 **type** `string`  |  Object type
 
@@ -1162,7 +1162,7 @@ The instance ID of the shared sandbox instance file, mutually exclusive with `se
 
 ### output_file.deleted
 
-> Triggered when a soft delete of the mapping for a registered non\-empty artifact succeeds. When an entire session is deleted or a TOS lifecycle expiration is propagated back, a deletion notification is sent if a registered mapping still exists; if the mapping no longer exists, it is skipped. This does not proactively delete files from the File API.
+> Triggered when a registered artifact under `/mnt/session/outputs/` in the sandbox is deleted, including deletion caused by deleting a session or artifact storage expiration. No event is generated if the artifact no longer exists.
 
 **type** `string`  |  Object type
 

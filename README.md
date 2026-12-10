@@ -10,8 +10,6 @@ Generated files are replaced by the next successful sync. Original content belon
 
 ## Pages
 
-- [Monitoring](1159199.md)
-- [Model Activation Management](1159200.md)
 - [Exclusive offer for new users](1928265.md)
 - [\[Announcement\] Temporary sign-in requirement for certain pages](2191792.md)
 - [ArkClaw Service Rules](2229122.md)
@@ -24,6 +22,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Terms and Conditions](Terms_and_Conditions.md)
 - [Acknowledge work](acknowledge-work-api.md)
 - [ActivateModels - Batch activation of foundation models](activate-models-api.md)
+- [Model Activation Management](activation-management.md)
 - [Add session resource](add-resource-api.md)
 - [Best practices of model calling for agents](agent-model-invocation-practice.md)
 - [AFP credit deduction rules](agent-plan-enterprise-afp-credits-billing-rules.md)
@@ -471,6 +470,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Add real-human assets to asset library](upload-real-person-portrait-assets.md)
 - [Usage & Diagnostics](usage-and-diagnostics.md)
 - [Usage detail CSV parsing best practices](usage-csv-charge-value-list-best-practice.md)
+- [Monitoring](usage-statistics.md)
 - [Access control using IAM](use-iam-to-manage-permissions.md)
 - [Use Vaults authentication](use-vaults-authentication.md)
 - [Multimodal embedding](vectorization.md)

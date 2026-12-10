@@ -1,6 +1,6 @@
 # BytePlus Copyright and Portrait Feature Usage Rules
 
-**Your use of the Copyright and Portrait feature on the BytePlus ModelArk Platform (the “ModelArk Platform”) is subject to the following rules:** 
+**Your use of the Copyright and Portrait feature on the BytePlus ModelArk Platform (the “ModelArk Platform”) is subject to the following rules:**
 
 **1. “Copyright and Portrait Materials”**  means licensed elements, materials, and similar assets made available on the ModelArk Platform through cooperation with rights holders, as well as templates, effects, and other derivative assets created by the ModelArk Platform based on such Licensed Materials. Copyright and Portrait Materials may include real\-person portraits and voices, character images, game footage, film and television clips, animation elements, music, sound effects, dubbing, and similar content, and may be provided in the form of text, images, video, audio, or other media.
 
@@ -10,9 +10,9 @@
 
  **(1)**  Copyright and Portrait Materials are protected by intellectual property, publicity, and other legal rights. BytePlus may impose restrictions on your use of such materials and modify them from time to time. BytePlus makes no representations or warranties regarding the availability of such materials. You are solely responsible for any liabilities or losses arising from your use of such materials or any Generated Content.
 
- **(2) ** Your use of voice materials as part of the Copyright and Portrait Materials must comply with applicable laws. Without authorization from the relevant rights holder, you must not use voice materials to train speech synthesis models. You must not use voice materials to create deepfakes or otherwise generate misleading content involving public figures.
+ **(2)**  Your use of voice materials as part of the Copyright and Portrait Materials must comply with applicable laws. Without authorization from the relevant rights holder, you must not use voice materials to train speech synthesis models. You must not use voice materials to create deepfakes or otherwise generate misleading content involving public figures.
 
- **(3) ** Your use of the Copyright and Portrait Materials, including use of the Generated Content, must not, without authorization from the relevant rights holder, imply their endorsement of or association with your goods or services. You must not use such Generated Content in political, sensitive, or reputation\-damaging contexts.
+ **(3)**  Your use of the Copyright and Portrait Materials, including use of the Generated Content, must not, without authorization from the relevant rights holder, imply their endorsement of or association with your goods or services. You must not use such Generated Content in political, sensitive, or reputation\-damaging contexts.
 
  **(4)**  Access to Copyright and Portrait Materials may vary by account, subject to applicable rights holder restrictions and the terms of your order.
 
@@ -36,6 +36,6 @@
 
  **(14)**  BytePlus will not be liable if the Copyright and Portrait Materials feature becomes unavailable as a result of your violation of these Rules or any applicable rights holder restrictions. You are solely responsible for any losses, claims, damages, costs, or expenses arising from any such violation. If your violation results in any third\-party claim against BytePlus or the platform, BytePlus may recover its resulting losses from you and take appropriate action, including suspension or termination of your account and removal of violating content. Any such recovery will not exceed ten times the fees you paid for the disputed materials and, in all cases, will be limited to the amount actually paid by BytePlus to the relevant third party.
 
-**4.Supplementary Provisions**
+**4. Supplementary Provisions**
 
 BytePlus may revise these Rules from time to time. Any revisions will become effective upon publication on the ModelArk Platform. Please review these Rules periodically.

@@ -162,12 +162,6 @@ The type identifier of the dependency package configuration.
 
 Value is fixed to `packages`.
 
-**setup_script** `string`  |  Startup script
-
-`config.setup_script`
-
-The startup script configured for the environment. It runs when each session sandbox starts.
-
 **spec** `string`  |  Resource specification
 
 `config.spec`

@@ -428,7 +428,7 @@ Fixed as `environment_with_upgrades`.
 
 `environment.config`
 
-Configuration changes for the session runtime environment. Cloud environments support replacing egress policies, appending dependency packages, merging environment variables, and replacing initialization scripts; self\-hosted environments do not accept these runtime parameters.
+Configuration changes for the session runtime environment. Cloud environments support replacing egress policies, appending dependency packages, and merging environment variables; self\-hosted environments do not accept these runtime parameters.
 
 **env** `object`  |  Environment variable
 
@@ -529,12 +529,6 @@ pip dependencies.
 `environment.config.packages.type`
 
 Fixed as `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`environment.config.setup_script`
-
-Initialization script used after the upgrade. If omitted, the current value is retained; if an empty string is passed, it is cleared.
 
 **type** `string`  |  Runtime environment type
 
@@ -1695,12 +1689,6 @@ List of Python packages preinstalled through pip when the session environment st
 `environment.config.packages.type`
 
 Dependency package configuration type, fixed as `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`environment.config.setup_script`
-
-Initialization script executed when the session runtime environment starts.
 
 **spec** `string` `Default 1x`  |  Runtime specification
 

@@ -2,22 +2,17 @@
 
 Last Updated: 21 April 2026
 
-<span id="4df74794"></span>
 ## Service Scope
-
 
 * "BytePlus Model Service" refers to the model services which are marked as provided by BytePlus or its affiliates.
 
 * "Restricted Models" refers to the models with "Restricted Model" tag in the model card description and such other models as may be updated by BytePlus from time to time.
 
-
 Due to regional regulatory variations, the versions of BytePlus Model Service available under the same Model Card may differ for customers in different countries/regions. The final version will be subject to what BytePlus actually provides.
 
-<span id="f940d013"></span>
 ## Countries and Regions
 
 This BytePlus Model Service, **with the exception of Restricted Models**, is currently available in the following countries and regions:
-
 
 * Afghanistan
 
@@ -389,27 +384,21 @@ This BytePlus Model Service, **with the exception of Restricted Models**, is cur
 
 * Zimbabwe
 
+*Disclaimer: All information provided is for reference purposes. The availability of BytePlus Model Service in any given country/region shall be determined at the point of purchase.*
 
-*Disclaimer: All information provided is for reference purposes. The availability of BytePlus Model Service in any given country/region shall be determined at the point of purchase.* 
-
-<span id="ef176083"></span>
 ## Languages
 
-**Documentation (support articles):** 
+**Documentation (support articles)** :
 
 English
 
-**Support:** 
+**Support**:
 
 Chinese (Simplified), Chinese (Traditional), English
 
-
 ---
 
-
-
-**Previous version(s):** 
-
+**Previous version(s)** :
 
 1. [International Availability for BytePlus Model Service (March 9, 2026)](availability.md)
 

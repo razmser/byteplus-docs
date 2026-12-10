@@ -22,7 +22,7 @@ export E2B_DOMAIN="e2b.ark.ap-southeast-1.volces.com"
 
 ## Step 1: Create or connect to an instance
 
-The `template` parameter accepts a ModelArk environment ID. It can be a user\-created environment, which starts with `env-`, or a platform built\-in environment, which starts with `env_preset_` and can be viewed in the console.
+The `template` parameter accepts a ModelArk environment ID. It can be a custom environment (starting with `env-`) or a preset environment (starting with `env_preset_`, which you can view on the **Preset environments** tab in the console).
 
 For how to obtain an environment, see [Template](https://docs.byteplus.com/en/docs/178/128334#template).
 
@@ -205,7 +205,7 @@ All `sandbox.git` methods are supported (Git must be installed in the sandbox im
 
 The `template` parameter accepts an environment ID or snapshot ID:
 
-* **Environment ID**: A user\-created environment (starts with `env-`) or a platform built\-in environment (starts with `env_preset_`). You can view it in the console. Only environments with `type` set to `cloud` can be used to create sandbox instances.
+* **Environment ID**: A custom environment (starting with `env-`) or a preset environment (starting with `env_preset_`). Only environments with `type` set to `cloud` can be used to create sandbox instances.
 
 * **Snapshot ID** (starting with `sbs-`): Get it from the snapshot list and use it to restore a new instance from a snapshot.
 

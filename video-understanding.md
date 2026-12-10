@@ -777,7 +777,7 @@ print(completion.choices[0].message.content)
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for videos smaller than 50 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
 
-> **tip**
+> **Tip**
 
 > Convert the video file to a Base64 encoded string, concatenate it in the format `data:{mime_type};base64,{base64_data}`, and pass it to the model.
 

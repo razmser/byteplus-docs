@@ -2,7 +2,7 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/environments/{environmentId}/builds`
 
-Query the build history of an environment or base template under the current account and project, sorted by build time in descending order. Pass the source ID (environment ID or template ID) as is to `environmentId`. When you pass a template ID, the build history of that template is returned.
+Query the build history of a custom environment or preset environment under the current account and project, sorted by build time in descending order. Pass a custom environment ID or preset environment ID to `environmentId`. When you pass a preset environment ID, the build history of that preset environment is returned.
 
 > **Tip**
 
@@ -26,7 +26,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 **environmentId** `string` `Required`  |  Environment or template ID
 
-An environment ID starting with `env-` or a base template ID starting with `env_preset_`. When you pass a template ID, the build history of that template is returned.
+A custom environment ID starting with `env-` or a preset environment ID starting with `env_preset_`. When you pass a preset environment ID, the build history of that preset environment is returned.
 
 ### Query parameters
 
@@ -64,7 +64,7 @@ Build creation time, in RFC 3339 UTC format.
 
 `items.environment_id`
 
-Build source ID, which can be an environment ID or a base template ID.
+Build source ID, which can be a custom environment ID or a preset environment ID.
 
 **id** `string`  |  Build ID
 

@@ -8,7 +8,7 @@ The cloud sandbox runs in an isolated Linux container provided by ModelArk. Runt
 
 ## Environment template
 
-When you create a cloud environment, you can use `config.template_id` to select an image category (`base` or `browser`). If it is not configured, `base` is used by default. The value here is an image category, not a preset scenario template ID. For how to select a preset scenario template, see [Configure a cloud environment](configure-cloud-environment.md#create-environment).
+When you create a cloud environment, you can use `config.template_id` to select an image category (`base` or `browser`). If it is not configured, `base` is used by default. The value here is an image category, not a preset environment ID. To select a preset environment, see [Use a preset environment](configure-cloud-environment.md#use-preset-environment).
 
 |Use case |Recommended template |Template description |
 |---|---|---|
@@ -197,6 +197,6 @@ When reading and writing files in the sandbox, the agent should follow these rul
 
 ## Next step
 
-* **Preset templates**: For preset templates that can be used directly to create sandbox instances, see the preset template list in [Configure cloud environment](configure-cloud-environment.md).
+* **Preset environments**: For preset environments that can be used directly to create sandbox instances, see the preset environment list in [Use preset environments](configure-cloud-environment.md#use-preset-environment).
 
 * **Sandbox instance usage**: To create and manage sandbox instances, see [Configure sandbox instances](sandbox-instance-overview.md).

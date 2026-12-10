@@ -144,18 +144,18 @@ For details about how to create vaults, credential types such as `mcp_oauth` / `
 
 ## Related documents
 
-[Agent](define-agent.md)
+**Agent**
 
 An agent is a configuration template that contains basic information, system prompt, and extended capabilities.
 
-[Skills](skills.md)
+**Skills**
 
 Skills are used to add domain knowledge, operation processes, and best practices to an agent.
 
-[Tools](tools.md)
+**Tools**
 
 Tools determine which execution capabilities an agent can call in a session.
 
-[Tool permission policies](tool-permission-policy.md)
+**Tool permission policies**
 
 Tool permission policies are used to control whether tool calls initiated by an agent are executed automatically or paused for confirmation from business applications.

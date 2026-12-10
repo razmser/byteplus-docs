@@ -8,4 +8,4 @@ Legacy SDKs will gradually stop receiving updates. The specific timeline will be
 
 You do not need to remove the legacy SDK in one step. Prefer the new SDK, and keep using the legacy SDK or the corresponding REST API when the current release does not yet cover a required API. Migrate those calls after support becomes available.
 
-For installation commands, dependency replacement, code updates, the migration checklist, and compatibility guidance, see [Migrate to the official Ark SDK](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/ModelArk/2663772).
+For installation commands, dependency replacement, code updates, the migration checklist, and compatibility guidance, see [Migrate to the official Ark SDK](migrate-ark-runtime-sdk.md).

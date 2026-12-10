@@ -928,15 +928,15 @@ Base agent version number. If omitted, the latest version is used; if a version 
 
 **environment_id** `string`  |  Environment ID
 
-When you run a session by directly using a created environment or a preset scenario template, enter the ID from the unified catalog: you can pass an environment ID (for example, starting with `env-`) or a preset scenario template ID (for example, starting with `env_preset_`). When you pass an environment ID, the corresponding environment is used. When you pass a preset scenario template ID, it is resolved as a shared preset template, and the actual version and configuration are frozen. To temporarily adjust the available runtime configuration for this session, use `environment` instead.
+When you run a session directly with an existing custom environment or preset environment, enter the ID from the unified catalog: You can pass a custom environment ID (starting with `env-`) or a preset environment ID (starting with `env_preset_`). When you pass a custom environment ID, the corresponding environment configuration is used. When you pass a preset environment ID, it is resolved as a preset environment, and the actual version and configuration are frozen. To temporarily adjust the available runtime configuration for this session, use `environment` instead.
 
 **environment** `object`  |  Environment overrides
 
 Environment used for this session. Choose a parameter passing method based on the resource source:
 
-* **Reference an existing environment**: Pass an existing environment ID or preset scenario template ID through `environment_id`. This applies to regular creation with an existing reusable environment.
+* **Reference an existing environment**: Pass an existing custom environment ID or preset environment ID through `environment_id`. This applies to regular creation with an existing reusable environment.
 
-* **Reference and override an existing environment**: Pass an `environment_with_overrides` object to temporarily adjust the runtime configuration for this session. This applies when a one\-off task requires different dependency packages, environment variables, initialization scripts, or artifact storage, but you do not want to modify the original environment. Overrides apply only to this session.
+* **Reference and override an existing environment**: Pass an `environment_with_overrides` object to temporarily adjust the runtime configuration for this session. This applies when a one\-off task requires different dependency packages, environment variables, or artifact storage, but you do not want to modify the original environment. Overrides apply only to this session.
 
 * **Create an environment inline**: Pass a creation object that contains `name` and `config`. This applies when the account does not yet have a reusable environment, or when you need to create a standard environment with the session for long\-term reuse.
 
@@ -1045,22 +1045,6 @@ pip dependencies.
 `environment.config.packages.type`
 
 Fixed as `packages`.
-
-**setup_script** `string`  |  Initialization script
-
-`environment.config.setup_script`
-
-Initialization script executed when this session starts.
-
-> **Tip**
-
-> If *setup_script* is omitted, the initialization script of the base environment is used; if a non\-empty string is passed, it replaces the original value; if an empty string `""` is passed, it is cleared.
-
-> **Note**
-
-* > The script runs as Bash in the `/workspace` directory, and its content cannot exceed 256 KiB (262144 bytes). If the limit is exceeded, the script is not executed, but the session may still continue running.
-
-* > If the script exits with a non\-zero status code, operations completed before exit, such as file writes, are not automatically rolled back, and the session may still continue running. After creation, check the dependencies, directories, or marker files prepared by the script. Do not determine whether initialization succeeded based only on the session status.
 
 **spec** `string`  |  Runtime specification
 
@@ -2583,12 +2567,6 @@ List of Python packages preinstalled through pip when the session environment st
 `environment.config.packages.type`
 
 Dependency package configuration type, fixed as `packages`.
-
-**setup_script** `string`  |  Startup script
-
-`environment.config.setup_script`
-
-Initialization script executed when the session runtime environment starts; leave it empty or unset to execute no script.
 
 **spec** `string` `Default 1x`  |  Runtime specification
 
