@@ -78,7 +78,17 @@ Indicates whether this heartbeat extended the work item lease.`true` indicates t
 
 **state** `string`  |  Current state
 
-The current state of the work item. Options: `queued`, `active`, `stopping`, `stopped`.
+The current state of the work item.
+
+Valid values:
+
+* `queued`
+
+* `active`
+
+* `stopping`
+
+* `stopped`
 
 > **Tip**
 

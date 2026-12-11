@@ -60,7 +60,11 @@ Policy type, fixed as `compaction`.
 
 `context_management.compact_threshold`
 
-The user\-configured trigger threshold for automatic compaction, measured in tokens. If omitted or set to `null`, no custom threshold is saved and the runtime uses the default behavior.
+Automatic compaction trigger threshold, measured in tokens.
+
+> **Tip**
+
+> If omitted or passed as `null`, the platform default policy is used. An explicit threshold must not exceed 80% of the model context window. If it exceeds the upper limit, the request returns 400 `InvalidParameter`.
 
 **Min**: `50000`
 
@@ -68,7 +72,11 @@ The user\-configured trigger threshold for automatic compaction, measured in tok
 
 `context_management.instructions`
 
-Custom instructions used when generating compaction summaries. If omitted, set to `null`, or set to an empty string, no custom instructions are saved; a non\-empty value cannot contain only whitespace characters.
+Custom instructions used when generating compaction summaries.
+
+> **Tip**
+
+> If omitted, passed as `null`, or passed as an empty string, no custom instructions are saved. A non\-empty value must not consist only of whitespace characters and can contain up to 100K characters. If it exceeds this limit, 400 `InvalidParameter` is returned.
 
 **description** `string`  |  Agent description
 
@@ -100,7 +108,11 @@ Value is fixed to `url`.
 
 `mcp_servers.url`
 
-The access address of the MCP service. Duplicate MCP service addresses cannot be configured within the same agent.
+The access address of the MCP service. Duplicate addresses cannot be configured within the same agent.
+
+> **Tip**
+
+> The address must be a complete `https://` URL (for example, `https://mcp.example.com/mcp`), must be no more than 512 bytes long, must not contain whitespace or invisible characters such as spaces or line breaks, must not contain a username or password, must not contain `#` or any fragment after it, and must not be localhost, 127.0.0.1, an internal network address, `0.0.0.0`, or any other local or reserved address.
 
 **name** `string`  |  MCP service name.
 
@@ -152,25 +164,53 @@ The model ID or inference endpoint ID called by the agent. For example, model ID
 
 `model.reasoning_effort`
 
-The reasoning effort tier used by the model during deep reasoning. Options: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
+The reasoning effort tier used by the model during deep reasoning.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `model.service_tier`
 
-The inference service tier used for model calls. Options: `auto`, `default`, `fast`.
+The inference service tier used for model calls.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed tier
 
 `model.speed`
 
-The inference speed tier used by the model. Options: `standard`, `fast`.
+The inference speed tier used by the model.
+
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
 
 **thinking** `string`  |  Deep reasoning
 
 `model.thinking`
 
-The model's deep reasoning mode.`auto` indicates that the model decides whether to enable deep reasoning. Options: `enabled` / `disabled` / `auto`.
+The model's deep reasoning mode.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable deep reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -218,7 +258,11 @@ The ID of the referenced agent. When `type` is `agent`, this parameter is used t
 
 `multiagent.agents.version`
 
-The version number of the referenced agent. If omitted, the latest version is used.
+The version number of the referenced agent.
+
+> **Tip**
+
+> If omitted, the sub\-agent version from the time of creation is used and remains fixed; later upgrades to the sub\-agent do not take effect automatically.
 
 **subagents** `object`  |  Subagent configuration
 
@@ -242,7 +286,13 @@ Runtime inline agent configuration. If omitted, the current value is retained. W
 
 `multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -274,7 +324,11 @@ The ID of the referenced agent. When `type` is `agent`, this parameter is used t
 
 `multiagent.subagents.predefined_agents.version`
 
-The version number of the referenced agent. If omitted, the latest version is used.
+The version number of the referenced agent.
+
+> **Tip**
+
+> If omitted, the sub\-agent version from the time of creation is used and remains fixed; later upgrades to the sub\-agent do not take effect automatically.
 
 **name** `string`  |  Agent name
 
@@ -360,13 +414,13 @@ Tool configuration list. Up to 128 tools are supported.
 
 Tool type.
 
+Valid values:
+
 * `agent_toolset_20260916`: Use ModelArk's built\-in tools, including `bash`, `edit`, `read`, `write`, `glob`, `grep`, `web_fetch`, and `web_search`.
 
 * `mcp_toolset`: Use tools provided by the specified MCP service.
 
 * `custom`: Use a custom tool executed by the client.
-
-   Options: `agent_toolset_20260401`, `agent_toolset_20260701`, `agent_toolset_20260916`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration list
 
@@ -516,7 +570,7 @@ The name of the custom tool.
 
 **created_at** `string`  |  Creation time
 
-Agent creation time.
+The time when the agent was created, in RFC 3339 UTC format.
 
 **id** `string`  |  Agent ID
 
@@ -534,7 +588,7 @@ Value is fixed to `agent`.
 
 **updated_at** `string`  |  Update time
 
-Latest update time of the agent.
+The time when the agent was last updated, in RFC 3339 UTC format.
 
 **version** `integer`  |  Version number
 
@@ -548,7 +602,9 @@ Time when the agent was first archived, in UTC in RFC 3339 format. This paramete
 
 Base agent type specified when creating an agent. This parameter cannot be modified through the update API.
 
-Options: `ark_agent_preview`.
+Valid values:
+
+* `ark_agent_preview`: a general agent.
 
 **context_management** `object[]`  |  Context management
 
@@ -624,25 +680,53 @@ The model ID or inference endpoint ID called by the agent. For example, model ID
 
 `model.reasoning_effort`
 
-The reasoning effort tier used by the model during deep reasoning. Options: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
+The reasoning effort tier used by the model during deep reasoning.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `model.service_tier`
 
-The inference service tier used for model calls. Options: `auto`, `default`, `fast`.
+The inference service tier used for model calls.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed tier
 
 `model.speed`
 
-The inference speed tier used by the model. Options: `standard`, `fast`.
+The inference speed tier used by the model.
+
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
 
 **thinking** `string`  |  Deep reasoning
 
 `model.thinking`
 
-The model's deep reasoning mode.`auto` indicates that the model decides whether to enable deep reasoning. Options: `enabled` / `disabled` / `auto`.
+The model's deep reasoning mode.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable deep reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -698,7 +782,13 @@ When `type` is `multiagent_20261001`, the subagent configuration is returned.
 
 `multiagent.subagents.type`
 
-Whether the current agent is allowed to create subagents. Options: `enabled`, `disabled`.
+Whether the current agent is allowed to create subagents.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **inline_agents** `object`  |  Inline agent configuration
 
@@ -710,7 +800,13 @@ Runtime inline agent configuration.
 
 `multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -812,13 +908,13 @@ The tool list you configured for the agent.
 
 Tool type.
 
+Valid values:
+
 * `agent_toolset_20260916`: Use ModelArk's built\-in tools, including `bash`, `edit`, `read`, `write`, `glob`, `grep`, `web_fetch`, and `web_search`.
 
 * `mcp_toolset`: Use tools provided by the specified MCP service.
 
 * `custom`: Use a custom tool executed by the client.
-
-   Options: `agent_toolset_20260401`, `agent_toolset_20260701`, `agent_toolset_20260916`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration list
 

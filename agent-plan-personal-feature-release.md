@@ -1,5 +1,11 @@
 # Feature releases
 
+# 202612
+
+|Release date |Feature description |Documentation |
+|---|---|---|
+|12.11 |New model: Agent Plan now supports `glm-5.4` with text, image, and video input. |[Supported models](agent-plan-personal-plan-overview.md#supported-models-harness) |
+
 # 202611
 
 |Release date |Feature description |Documentation |

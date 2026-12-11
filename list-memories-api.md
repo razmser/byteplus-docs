@@ -52,15 +52,15 @@ The number of memory entries returned on a single page.
 
 **order_by** `string` `Default path`  |  Sort parameter
 
-Specifies how the list is sorted. Options: `path`, `updated_at`, `created_at`.
+Specifies how the list is sorted.
 
-> **Tip**
+Valid values:
 
-* > `path`: sorted in lexicographic order by path.
+* `path`: sorted in lexicographic order by path.
 
-* > `updated_at`: sorted in descending order by update time.
+* `updated_at`: sorted in descending order by update time.
 
-* > `created_at`: sorted in descending order by creation time.
+* `created_at`: sorted in descending order by creation time.
 
 **page** `string`  |  Next page identifier
 

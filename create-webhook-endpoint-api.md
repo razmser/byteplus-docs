@@ -24,7 +24,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 **events** `string[]` `Required`  |  Subscribed events
 
-The list of subscribed business event types. Specify at least one event. Wildcards or resource ID filters are not supported. Options: `session.status_run_started`, `session.status_idled`, `session.status_terminated`, `span.outcome_evaluation_end`, `session.error`, `session.thread_status_running`, `session.thread_status_idle`, `session.thread_status_terminated`, `session.updated`, `session.deleted`, `agent.created`, `agent.updated`, `agent.deleted`, `environment.created`, `environment.updated`, `environment.deleted`, `memory_store.created`, `memory_store.deleted`, `vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed`.
+The list of subscribed business event types. Specify at least one event. Wildcards or resource ID filters are not supported. Options: `session.status_run_started`, `session.status_idled`, `session.status_terminated`, `span.outcome_evaluation_end`, `session.error`, `session.thread_status_running`, `session.thread_status_idle`, `session.thread_status_terminated`, `session.updated`, `session.deleted`, `output_file.created`, `output_file.updated`, `output_file.deleted`, `agent.created`, `agent.updated`, `agent.deleted`, `environment.created`, `environment.updated`, `environment.deleted`, `memory_store.created`, `memory_store.deleted`, `vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed`.
 
 **url** `string` `Required`  |  Callback URL
 
@@ -70,7 +70,7 @@ The current disabled reason for the webhook endpoint. Returns `null` when the en
 
 **events** `string[]`  |  Subscribed events
 
-The list of business event types subscribed to by this endpoint. The platform delivers only the events in the list to this endpoint. Options: `session.status_run_started`, `session.status_idled`, `session.status_terminated`, `span.outcome_evaluation_end`, `session.error`, `session.thread_status_running`, `session.thread_status_idle`, `session.thread_status_terminated`, `session.updated`, `session.deleted`, `agent.created`, `agent.updated`, `agent.deleted`, `environment.created`, `environment.updated`, `environment.deleted`, `memory_store.created`, `memory_store.deleted`, `vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed`.
+The list of business event types subscribed to by this endpoint. The platform delivers only the events in the list to this endpoint. Options: `session.status_run_started`, `session.status_idled`, `session.status_terminated`, `span.outcome_evaluation_end`, `session.error`, `session.thread_status_running`, `session.thread_status_idle`, `session.thread_status_terminated`, `session.updated`, `session.deleted`, `output_file.created`, `output_file.updated`, `output_file.deleted`, `agent.created`, `agent.updated`, `agent.deleted`, `environment.created`, `environment.updated`, `environment.deleted`, `memory_store.created`, `memory_store.deleted`, `vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed`.
 
 **id** `string`  |  Endpoint ID
 
@@ -98,7 +98,7 @@ The error category for the most recent final business event delivery failure. Re
 
 **last_failure_at** `string / null`  |  Last failure time
 
-The time when final delivery of the most recent business event failed. Returns `null` if there has been no final failure; test events do not update this parameter.
+The time of the most recent final business event delivery failure, in RFC 3339 UTC format. Returns `null` if there has been no final failure; test events do not update this parameter.
 
 **last_http_status** `integer / null`  |  Last failure status code
 
@@ -108,7 +108,7 @@ The HTTP status code received when final delivery of the most recent business ev
 
 **last_success_at** `string / null`  |  Last success time
 
-The time when the most recent business event was delivered successfully. Returns `null` if no delivery has succeeded; test events do not update this parameter.
+The time of the most recent successful business event delivery, in RFC 3339 UTC format. Returns `null` if no delivery has succeeded; test events do not update this parameter.
 
 **signing_secret** `string`  |  Signing secret
 

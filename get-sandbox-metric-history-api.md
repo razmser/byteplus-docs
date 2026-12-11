@@ -8,7 +8,11 @@ Retrieves the resource sampling time series for a single standalone sandbox inst
 
 * > `start` and `end` are Unix timestamps in seconds, consistent with `timestamp_unix` in the response.
 
-* > If the time range is omitted, samples from the server's default window are returned.
+* > Metrics are returned by minute; data for the current minute has not been generated yet, so samples may be unavailable for the most recent 1 minute.
+
+* > If the time range is omitted, samples from the instance creation time to the current time are returned.
+
+* > `start` must be less than `end`; otherwise, 400 `InvalidParameter` is returned.
 
 * > If no samples are available, an empty array is returned.
 

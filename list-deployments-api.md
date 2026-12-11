@@ -52,7 +52,13 @@ When you pass a complete deployment ID, it matches exactly by ID. Other values a
 
 **status** `string`  |  Run status
 
-Filter by run status. Only `active` and `paused` are supported. Passing any other value returns a 400 error. Whether archived items are included in the results is controlled separately by `include_archived`.
+Filter by run status. Passing any other value returns a 400 error. Whether archived items are included in the results is controlled separately by `include_archived`.
+
+Valid values:
+
+* `active`: Scheduled normally.
+
+* `paused`: Paused. Scheduled triggers are not accepted, but manual runs are still allowed.
 
 ## Response parameters
 
@@ -194,7 +200,13 @@ When *type* is `tos`, this indicates the ID of the region where the source bucke
 
 `data.status`
 
-Scheduling status of the deployment.`paused` does not accept scheduled triggers, but still allows manual runs. When `archived_at` has a value, the deployment is archived and no longer accepts any triggers, regardless of this parameter's value. Options: `active` / `paused`.
+Scheduling status of the deployment. When `archived_at` has a value, it indicates that the deployment is archived and no longer accepts any triggers, regardless of the value of `status`.
+
+Valid values:
+
+* `active`: Scheduled normally.
+
+* `paused`: Paused. Scheduled triggers are not accepted, but manual runs are still allowed.
 
 **tags** `object[]`  |  Tag
 
@@ -272,7 +284,25 @@ Human\-readable information used to locate the cause of the failure.
 
 `data.paused_reason.error.type`
 
-Error category.
+Error category. Valid values:
+
+* `executor_unavailable`: The executor dependency is unavailable, so the run cannot start.
+
+* `agent_error`: Agent materialization or version resolution failed.
+
+* `model_resource_error`: Model resource authorization scope resolution failed.
+
+* `credential_error`: Failed to obtain temporary credentials.
+
+* `session_input_error`: Failed to construct the session creation input.
+
+* `session_create_error`: Failed to create the session.
+
+* `initial_event_error`: Failed to construct, send, or acknowledge the initial event.
+
+* `persistence_error`: Failed to persist the final run state.
+
+* `execution_interrupted`: Execution was interrupted before completion, for example, due to an instance restart.
 
 **schedule** `object`  |  Schedule
 

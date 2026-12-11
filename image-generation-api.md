@@ -206,7 +206,7 @@ Controls whether to additionally return rich\-text OCR results for regular text 
 
 > **Note**
 
-* > For the supported font range, see [Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
+* > For the supported font range, see [Dola\-Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
 
 * > OCR results are not returned for non\-text layers or for irregular text layers such as artistic text and handwriting.
 
@@ -967,7 +967,9 @@ The normalized coordinates of the layer bounding box in the coordinate system of
 
 `data.text_recognition`
 
-The rich\-text OCR result for the current regular text layer, including the complete text, line\-by\-line positions, and visual styles for each text run.
+Rich\-text OCR results for the current regular text layer, including the complete text, text\-line geometry, and the content and styles of each text segment.
+
+Use this information to read text content and lay out or further edit the text in an application or design tool. For details, see [Reconstruct text layers using OCR results](seedream-5-5.md#ocr-text-positioning).
 
 > **Return conditions**
 
@@ -995,49 +997,121 @@ The complete plain text of the current text layer, ordered from top to bottom an
 
 `data.text_recognition.lines`
 
-An array of text lines in order.
+An array of text lines in visual order from top to bottom and left to right, with each element corresponding to one text line.
 
 > **Note**
 
-* > If the current text layer contains multiple lines, `lines[]` contains multiple elements, one for each line.
+* > `bounding_box` describes the line's coverage in the base image.
 
-* > Each element includes the line's position in the base image (`bounding_box`) and a list of style runs (`runs[]`).
+* > `unrotated_bounding_box` and `rotation_angle` describe the line's layout position, size, and rotation angle.
 
-**bounding_box** `object`  |  Text\-line bounding box
+* > `runs[]` provides text segments grouped by style within the line. The line object does not return a separate `text` field. Concatenate each `runs[].text` in order to obtain the line text.
+
+> **Text\-line coordinate and size conversion**
+
+* > The coordinate format and conversion rules are the same as the corresponding fields in `data.bounding_box`.
+
+* > Absolute bounding box coordinates (`absolute`), font size (`font_size`), and additional letter spacing (`letter_spacing`) all use the returned base image's dimensions as their reference, regardless of the pixel dimensions of an individual output layer image.
+
+* > When laying out text again, scale absolute bounding box coordinates and dimensions, font size, and additional letter spacing proportionally to the target image's size relative to the returned base image. The target image can be a proportionally scaled version of the returned base image or the original input image.
+
+**bounding_box** `object`  |  Text\-line bounding box (axis\-aligned)
 
 `data.text_recognition.lines.bounding_box`
 
-Bounding box information for the current text line in the output base\-image coordinate system, including absolute and normalized coordinates. The coordinate format and conversion rules are the same as the corresponding fields in `data.bounding_box`.
+The axis\-aligned bounding box of the current text line in the returned base image, used to locate the line's coverage.
+
+Each edge is parallel to a coordinate axis of the base image. When the text line is tilted, the bounding box covers the rotated text.
 
 **absolute** `array`  |  Absolute coordinates
 
 `data.text_recognition.lines.bounding_box.absolute`
 
-The absolute pixel coordinates of the text\-line bounding box in the output base\-image coordinate system. The top\-left coordinate of the output base image is `(0, 0)`. The format is an array of four integers: `[left, top, right, bottom]`.
+The absolute pixel coordinates of the text\-line bounding box (axis\-aligned) in the returned base\-image coordinate system, in pixels (px). The top\-left coordinate of the returned base image is `(0, 0)`.
 
-* `left`: The horizontal distance from the text line's left edge to the output base image's left edge.
+The format is an array of four integers: `[left, top, right, bottom]`.
 
-* `top`: The vertical distance from the text line's top edge to the output base image's top edge.
+* `left`: The horizontal distance from the bounding box's left edge to the returned base image's left edge.
 
-* `right`: The horizontal distance from the text line's right edge to the output base image's left edge.
+* `top`: The vertical distance from the bounding box's top edge to the returned base image's top edge.
 
-* `bottom`: The vertical distance from the text line's bottom edge to the output base image's top edge.
+* `right`: The horizontal distance from the bounding box's right edge to the returned base image's left edge.
+
+* `bottom`: The vertical distance from the bounding box's bottom edge to the returned base image's top edge.
 
 **normalized** `array`  |  Normalized coordinates
 
 `data.text_recognition.lines.bounding_box.normalized`
 
-The normalized coordinates of the text\-line bounding box in the output base\-image coordinate system. They are converted from absolute coordinates to the discrete integer range `[0, 1000]` using the output base image's width and height. The format is an array of four integers: `[left, top, right, bottom]`.
+The coordinates of the text\-line bounding box (axis\-aligned), quantized in thousandths. They are converted from absolute coordinates to the discrete integer range `[0, 1000]` using the returned base image's width and height.
+
+The format is an array of four integers: `[left, top, right, bottom]`.
 
 * `left` and `right`: The relative positions of the text line's left and right edges along the base image's width. `0` is the left edge, and `1000` is the right edge.
 
 * `top` and `bottom`: The relative positions of the text line's top and bottom edges along the base image's height. `0` is the top edge, and `1000` is the bottom edge.
 
-**runs** `object[]`  |  Style runs
+**unrotated_bounding_boxnew** `object`  |  Unrotated text\-line bounding box
+
+`data.text_recognition.lines.unrotated_bounding_box`
+
+The bounding box of the current text line before rotation, used to determine its layout position, size, and rotation center.
+
+> **Usage notes**
+
+* > When laying out text again, use the center of `unrotated_bounding_box` as the rotation center and rotate the text line by `rotation_angle` to approximately restore its orientation.
+
+* > Calculate the rotation center from `unrotated_bounding_box.absolute`: `[(left + right) / 2, (top + bottom) / 2]`.
+
+* > When the model cannot identify valid text\-layout geometry, `unrotated_bounding_box` and `rotation_angle` are not returned.
+
+**absolute** `array`  |  Absolute coordinates
+
+`data.text_recognition.lines.unrotated_bounding_box.absolute`
+
+The absolute pixel coordinates of the unrotated text\-line bounding box in the returned base\-image coordinate system, in pixels (px). The top\-left coordinate of the returned base image is `(0, 0)`.
+
+The format is an array of four integers: `[left, top, right, bottom]`.
+
+* `left`: The horizontal distance from the unrotated bounding box's left edge to the returned base image's left edge.
+
+* `top`: The vertical distance from the unrotated bounding box's top edge to the returned base image's top edge.
+
+* `right`: The horizontal distance from the unrotated bounding box's right edge to the returned base image's left edge.
+
+* `bottom`: The vertical distance from the unrotated bounding box's bottom edge to the returned base image's top edge.
+
+**normalized** `array`  |  Normalized coordinates
+
+`data.text_recognition.lines.unrotated_bounding_box.normalized`
+
+The coordinates of the unrotated text\-line bounding box, quantized in thousandths. They are converted from absolute coordinates to the discrete integer range `[0, 1000]` using the returned base image's width and height.
+
+The format is an array of four integers: `[left, top, right, bottom]`.
+
+* `left` and `right`: The relative positions of the unrotated bounding box's left and right edges along the base image's width. `0` is the left edge, and `1000` is the right edge.
+
+* `top` and `bottom`: The relative positions of the unrotated bounding box's top and bottom edges along the base image's height. `0` is the top edge, and `1000` is the bottom edge.
+
+**rotation_anglenew** `number`  |  Text\-line rotation angle
+
+`data.text_recognition.lines.rotation_angle`
+
+The estimated rotation angle of the current text line relative to the returned base image's horizontal axis, in degrees (°).
+
+**Value range**: `[-90, 90]`. Clockwise rotation is positive, counterclockwise rotation is negative, and `0` means the text line is parallel to the returned base image's horizontal axis. Up to one decimal place is retained.
+
+> **Note**
+
+* > This parameter describes the rotation angle of the entire text line. It does not describe the slant of italic glyphs and is not used to determine whether text is upright or upside down.
+
+* > When the model cannot identify valid text\-layout geometry, this field and `unrotated_bounding_box` are not returned.
+
+**runs** `object[]`  |  Text runs
 
 `data.text_recognition.lines.runs`
 
-An array of style runs for the current text line.
+An array of text segments grouped by style within the current text line, arranged in text order.
 
 > **Note**
 
@@ -1049,13 +1123,17 @@ An array of style runs for the current text line.
 
 `data.text_recognition.lines.runs.text`
 
-The text segment corresponding to the current element, excluding line breaks.
+The content of the current text segment, excluding line breaks.
 
 **style** `object`  |  Visual style
 
 `data.text_recognition.lines.runs.style`
 
-The approximate visual style of the current text segment, including the similar font, text color, bold, italic, underline, strikethrough, shadow, and translucency.
+The approximate visual style and layout parameters of the current text segment.
+
+* Font and layout: Similar font, font size for text reconstruction, and additional letter spacing.
+
+* Visual styles: Text color, bold, italic, underline, strikethrough, shadow, and translucency.
 
 > **Note**
 
@@ -1073,7 +1151,41 @@ The name of the most similar font matched by the model based on the text's appea
 
 * > Returns `unknown` when the font cannot be recognized or confidence is insufficient.
 
-* > For the supported font range, see [Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
+* > For the supported font range, see [Dola\-Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
+
+**font_sizenew** `number`  |  Font size for text reconstruction
+
+`data.text_recognition.lines.runs.style.font_size`
+
+The estimated font size of the current text segment, in pixels (px), referenced to the returned base image's dimensions.
+
+The value is greater than `0`, with up to one decimal place.
+
+> **Note**
+
+* > The model estimates this font size using the matched similar font (`similar_font_family`) and the text line's dimensions. Use it together with that font.
+
+* > The value does not represent the text's actual displayed height and is not guaranteed to match the font size used in the original design.
+
+* > When the model cannot estimate the font size for text reconstruction, `font_size` is not returned.
+
+**letter_spacingnew** `number`  |  Additional letter spacing
+
+`data.text_recognition.lines.runs.style.letter_spacing`
+
+The extra spacing added between adjacent characters in the current text segment, on top of the font's normal character spacing. The unit is pixels (px), referenced to the returned base image's dimensions.
+
+The value is greater than or equal to `0`, with up to one decimal place.
+
+> **Note**
+
+* > `0`: No extra spacing is added, and the font's normal character spacing is retained. This does not mean the spacing between characters is zero.
+
+* > **Positive values**: Add spacing to the font's normal character spacing. For example, `2` adds an extra `2 px`; it does not mean the total spacing between characters is `2 px`.
+
+* > **Negative values are not returned**. If the model estimates that the font's normal character spacing should be reduced, this field returns `0`.
+
+* > When the model cannot estimate the additional letter spacing, `letter_spacing` is not returned.
 
 **foreground_color** `string`  |  Text color
 

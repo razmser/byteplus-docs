@@ -42,7 +42,11 @@ Idempotency key, which ensures repeated requests do not create multiple instance
 
 **name** `string` `Required`  |  Instance name
 
-The new instance name. The length must be 1 to 64 characters.
+The new instance name.
+
+> **Tip**
+
+> It must be 3 to 64 characters long, start with a lowercase letter or digit, and contain only lowercase letters, digits, `-`, `_`, and `.`.
 
 **description** `string`  |  Instance description
 
@@ -54,7 +58,7 @@ Custom key\-value pairs for the new instance. Values must be strings.
 
 **ttl_seconds** `integer` `Default 86400`  |  Idle timeout
 
-The number of consecutive seconds that the new instance can remain idle when it has no active sessions. The range is 60 to 604800. If omitted.
+The number of consecutive seconds that the new instance can remain idle when it has no active sessions.
 
 **Range**: `[60, 604800]`
 
@@ -110,13 +114,13 @@ The mount ID is used to identify the mount configuration within an instance and 
 
 `config_snapshot.mounts.mount_path`
 
-Mount path inside the container. It must be a normalized absolute directory, for example, `/mnt/data`. It cannot contain `..`, `//`, or control characters.
+The mount path inside the container. It must be a standard absolute directory path, for example, `/mnt/data`. It cannot contain `..`, `//`, or invisible characters such as line breaks.
 
 **prefix** `string`  |  Prefix
 
 `config_snapshot.mounts.prefix`
 
-The mount object prefix. It must be a relative directory and cannot contain backslashes, control characters, empty path segments, or `.` or `..` path segments. If it does not end with `/`, the server automatically appends it.
+The mount object prefix. It must be a relative directory and cannot contain backslashes, invisible characters such as line breaks, empty path segments, or `.` or `..` path segments. If it does not end with `/`, the server automatically appends it.
 
 **region** `string`  |  Region
 
@@ -142,6 +146,12 @@ Outbound network policy configuration.
 
 Outbound network access mode.`unrestricted` allows access to all external networks; `limited` allows access only to the domain names required for platform operation, the domain names in `allowed_hosts`, and the software repository domain names added after `allow_package_managers` is enabled.
 
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
+
 **allow_package_managers** `boolean`  |  Allow package managers
 
 `config_snapshot.networking.allow_package_managers`
@@ -152,7 +162,11 @@ Whether access to package manager repositories (pip, npm, apt and so on) is allo
 
 `config_snapshot.networking.allowed_hosts`
 
-In limited outbound mode, the list of external domain names that the sandbox can access directly. Each item is a domain name or IP address without a protocol prefix.
+The list of external domain names that the sandbox is allowed to directly access in limited outbound mode.
+
+> **Tip**
+
+> Each item must be a domain name and may include a leftmost wildcard (for example, `*.example.com`). Do not enter a protocol prefix, port, or path, and do not enter an IP address directly (for example, `192.0.2.1`).
 
 **packages** `object`  |  Dependency packages
 
@@ -208,6 +222,10 @@ Fixed as `packages`, indicating dependency package configuration.
 
 Frozen runtime specifications, such as `1x`, `2x`, `4x`, and `8x`.
 
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
+
 **template_id** `string`  |  Template ID
 
 `config_snapshot.template_id`
@@ -254,7 +272,7 @@ The latest time to which the instance can be extended in UTC using RFC 3339 form
 
 **name** `string`  |  Instance name
 
-The instance name specified during creation and unique within the account.
+The instance name specified at creation. It must be unique among non\-deleted instances under the same account and project; after deletion, the name can be reused.
 
 **runtime_status** `string`  |  Run status
 
@@ -298,7 +316,7 @@ The purpose of the instance.
 
 **error** `object`  |  Error information
 
-The reason for failures during asynchronous instance creation, running, or cleanup. Returned only when the instance enters the `error` state.
+The reason for failures during asynchronous instance creation, running, or cleanup.`null` is returned when there is no error.
 
 **code** `string`  |  Error code
 
@@ -314,7 +332,13 @@ Error details.
 
 **expiration_policy** `string`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files.
+The action to take after the business TTL expires.
+
+Valid values:
+
+* `pause`: Pauses the instance and preserves the disk.
+
+* `delete`: Deletes the instance and files.
 
 **metadata** `object`  |  Custom metadata
 

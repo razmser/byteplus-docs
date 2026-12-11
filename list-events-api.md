@@ -74,6 +74,12 @@ Number of events returned per page.
 
 Sort order. `asc` sorts by event generation time in ascending order (oldest to newest), and `desc` sorts in descending order.
 
+Valid values:
+
+* `Asc`: ascending.
+
+* `Desc`: descending.
+
 **page** `string`  |  Next page identifier
 
 Next page identifier. Pass the `next_page` returned from the previous page as is; if omitted, pagination starts from the first page.

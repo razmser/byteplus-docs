@@ -240,7 +240,7 @@ Specifies whether to enable intelligent routing.
 
 **Moderation** `object`  |  Content safety guardrail
 
-The content guardrail configuration. *Strategy* is required. Specify *CustomizedModerationInfos* only when *Strategy* is `Customized`.
+The content guardrail configuration. *Strategy* is required.
 
 **Strategy** `string` `Required`  |  Content safety guardrail configuration
 
@@ -250,35 +250,7 @@ The content safety guardrail configuration. Valid values:
 
 * `Default` (default): Provides lower latency and broad coverage for common content safety requirements.
 
-* `Basic`: The basic option (in public beta). Supports returning matched risk categories in the API response. Currently, only two risk categories are included: severe violations and extreme behavior.
-
 * `Skip`: Skips content moderation.
-
-* `Customized`: Uses custom content moderation.
-
-> **warning**
-
-> Using `Basic` for streaming calls is not recommended because it may increase response latency.
-
-**CustomizedModerationInfos** `object[]`  |  Custom moderation configuration
-
-`Moderation.CustomizedModerationInfos`
-
-**AppID** `integer` `Required`  |  Application ID
-
-`Moderation.CustomizedModerationInfos.AppID`
-
-**BizType** `string` `Required`  |  Business type
-
-`Moderation.CustomizedModerationInfos.BizType`
-
-**RiskType** `string` `Required`  |  Risk type
-
-`Moderation.CustomizedModerationInfos.RiskType`
-
-**Scene** `string` `Required`  |  Moderation scenario
-
-`Moderation.CustomizedModerationInfos.Scene`
 
 **NeedWatermark** `boolean`  |  Enable watermarking
 

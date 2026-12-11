@@ -2,7 +2,7 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/sessions/{session_id}/resources`
 
-Query the mounted resource list of the specified session with pagination. Omit `after` in the first request. When the response returns `next_page`, pass that value unchanged to `after` in the next request. When `has_more` is `false`, the last page has been reached.
+List resources mounted to the specified session with pagination. Results are sorted by creation time in ascending order. Omit `after` in the first request. When the response returns `next_page`, pass that value unchanged to `after` in the next request. When `has_more` is `false`, the last page has been reached.
 
 ## Authentication
 
@@ -168,7 +168,13 @@ The time when the session resource information was last updated, in RFC 3339 for
 
 `data.access`
 
-The session's access permissions for the TOS directory. Options: `read_only`, `read_write`.
+The session's access permissions for the TOS directory.
+
+Valid values:
+
+* `read_only`: Read\-only.
+
+* `read_write`: Read/write.
 
 **mount_path** `string`  |  Mount path
 

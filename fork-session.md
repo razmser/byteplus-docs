@@ -176,4 +176,4 @@ Core parameters:
 
 * **`agent`**: The agent snapshot that applies to the session.
 
-* **`forked_from`**: Indicates the source of the fork, including the source session ID and fork position. This is an internal parameter and is not returned in public responses.
+* **`forked_from`**: The fork source, including the source session ID and fork position.

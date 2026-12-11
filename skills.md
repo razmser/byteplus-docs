@@ -75,7 +75,7 @@ After the upload succeeds, the API returns a skill record. Pay attention to `id`
 
 ```json
 {
-  "id": "skill-20260926143025-a1b2c",
+  "id": "skill-yyyyMMddHHmmss-a1b2****2c",
   "object": "skill",
   "created_at": 1790433025,
   "description": "Perform basic arithmetic operations.",
@@ -140,7 +140,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/agents \
 
 Note the following:
 
-* `skill-20260812080348-****` indicates the custom skill ID returned by [Create skill](create-skill-api.md).
+* `skill-yyyyMMddHHmmss-a1b2****e5` indicates the custom skill ID returned by [Create skill](create-skill-api.md).
 
 ## Usage tips
 

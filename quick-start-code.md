@@ -76,7 +76,7 @@ An environment defines the sandbox environment used when an agent runs code and 
 
 This example uses a cloud\-managed environment with `config.type=cloud`. ModelArk starts the sandbox on demand and automatically hibernates it, so you do not need to maintain hosts yourself.
 
-> `name` must be unique within the current project; if it duplicates the name of an existing environment, the creation request fails.
+> `name` must be unique within the current project; if it duplicates the name of an existing environment, the creation request returns HTTP 409 `ResourceConflict`.
 
 ```Bash
 environment=$(
@@ -124,7 +124,7 @@ echo "Session ID: $SESSION_ID"
 
 ## 4. Send messages and stream responses
 
-After you obtain `session_id`, first establish an SSE connection through `SessionEvents_streamEvents` and wait for the server to return `: ready`, then send a `user.message` event through `SessionEvents_send`. The client receives the agent status, tool calls, and response content through the established connection.
+After you obtain `session_id`, first establish an SSE connection through [Stream session events](stream-events-api.md) and wait for the server to return `: ready`, then send a `user.message` event through [Send session event](send-event-api.md). The client receives the agent status, tool calls, and response content through the established connection.
 
 > **Note**
 
@@ -251,15 +251,16 @@ set -euo pipefail
 
 export ARK_API_KEY="${ARK_API_KEY:? Please export ARK_API_KEY first}"
 ARK_BASE_URL="https://ark.ap-southeast.bytepluses.com/api/v3"
+RESOURCE_SUFFIX="$(date +%Y%m%d%H%M%S)-$RANDOM"
 
 # Step 1: Create Agent
 agent=$(
   curl -sS --fail-with-body "$ARK_BASE_URL/agents" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
-    -d @- <<'EOF'
+    -d @- <<EOF
 {
-  "name": "Quick Start Agent",
+  "name": "quick-start-agent-$RESOURCE_SUFFIX",
   "model": {"id": "dola-seed-2-1-turbo-260628"},
   "system": "You are an efficient programming assistant skilled at writing code and troubleshooting issues.",
   "tools": [
@@ -276,9 +277,9 @@ environment=$(
   curl -sS --fail-with-body "$ARK_BASE_URL/environments" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
-    -d @- <<'EOF'
+    -d @- <<EOF
 {
-  "name": "demo-env",
+  "name": "quick-start-env-$RESOURCE_SUFFIX",
   "config": {
     "type": "cloud",
     "networking": {"type": "unrestricted"}
@@ -462,8 +463,8 @@ try:
             if not line.startswith("data:"):
                 continue
             data = line.removeprefix("data:").strip()
-            if data == "[DONE]":
-                break
+            if not data:
+                continue
             event = json.loads(data)
             print(event)
             if event["type"] in {
@@ -625,7 +626,7 @@ public class ManagedAgentsQuickStart {
                 CreateAgentRequest.builder()
                         .name("quick-start-agent-" + suffix)
                         .model(ModelConfig.builder().id("dola-seed-2-1-turbo-260628").build())
-                        .system("You are an efficient programming assistant.")
+.system("You are an efficient programming assistant.")
                         .tools(Arrays.asList(ToolItem.builder().type("agent_toolset_20260916").build()))
                         .build());
         Environment environment = service.createEnvironment(
@@ -647,7 +648,7 @@ public class ManagedAgentsQuickStart {
 
         try {
             ManagedAgentsTextBlock text = ManagedAgentsTextBlock.builder()
-                    .text("Use Python to output the first 20 Fibonacci numbers.")
+.text("Use Python to output the first 20 Fibonacci numbers.")
                     .build();
             ManagedAgentsUserMessageEventParams event =
                     ManagedAgentsUserMessageEventParams.builder()
@@ -661,13 +662,27 @@ public class ManagedAgentsQuickStart {
             }
             try (ResponseBody body = response.body()) {
                 BufferedSource source = body.source();
+
+                // SSE only delivers events produced after the connection is established: wait for : ready before sending the message
+                String line;
+                boolean streamReady = false;
+                while ((line = source.readUtf8Line()) != null) {
+                    if (": ready".equals(line)) {
+                        streamReady = true;
+                        break;
+                    }
+                }
+                if (!streamReady) {
+                    throw new IllegalStateException(
+                            "SSE stream closed before it was ready.");
+                }
+
                 service.sendSessionEvents(
                         session.getId(),
                         SendSessionEventsRequest.builder()
                                 .events(Arrays.asList(event))
                                 .build());
 
-                String line;
                 boolean agentFinished = false;
                 while ((line = source.readUtf8Line()) != null) {
                     if (line.startsWith("data:")) {
@@ -712,9 +727,9 @@ When you send a user event, the ModelArk\-managed agent will:
 
 When configuring an agent and a session, distinguish long\-term capabilities from one\-off tasks based on the configuration lifecycle:
 
-* **Write long\-term capabilities into the agent definition**: Configure the system prompt, skills, tools, and MCP server through `Agents_create` or `Agents_update` so they can be reused across multiple sessions.
+* **Write long\-term capabilities into the agent definition**: Configure the system prompt, skills, tools, and MCP server through [Create agent](create-agent-api.md) or [Update agent](update-agent-api.md) so they can be reused across multiple sessions.
 
-* **Pass one\-off tasks through session events**: Send a `user.message` event through `SessionEvents_send`. Do not write the current task into the agent's `system` parameter.
+* **Pass one\-off tasks through session events**: Send a `user.message` event through [Send session event](send-event-api.md). Do not write the current task into the agent's `system` parameter.
 
 Writing one\-off tasks into `system` reduces the reusability of the agent definition; putting long\-term rules into session events requires repeated transmission and can also cause configuration inconsistencies across sessions.
 

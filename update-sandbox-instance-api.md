@@ -8,6 +8,12 @@ Update the mutable parameters of a specified standalone sandbox instance. Omitte
 
 * > `ttl_seconds` and `expires_at` are mutually exclusive. You can provide only one.
 
+* > The request body must provide at least one updatable parameter. An empty object or empty request body returns 400 `InvalidParameter`.
+
+* > `expires_at` must be in the future and no more than 23.5 hours after the current time.
+
+* > Passing `metadata` fully overwrites existing metadata. The key\-value pairs you pass replace the existing metadata, and passing `{}` clears all metadata.
+
 * > Adjusting the expiration policy or TTL does not resume a paused instance.
 
 * > Updating the network policy does not recreate running processes; for a paused instance, the policy is saved and the instance is not resumed.
@@ -38,7 +44,13 @@ Description of the instance purpose.
 
 **expiration_policy** `string`  |  Expiration policy
 
-Update the business expiration policy. If omitted, the current value is retained, the idle timer is not reset, and paused instances are not resumed. An instance whose deletion has started cannot be modified. Options: `pause`, `delete`.
+Update the business expiration policy. If omitted, the current value is retained, the idle timer is not reset, and paused instances are not resumed. An instance whose deletion has started cannot be modified.
+
+Valid values:
+
+* `pause`: Pauses the instance and preserves the disk.
+
+* `delete`: Deletes the instance and files.
 
 **expires_at** `string`  |  Expiration time
 
@@ -46,7 +58,7 @@ The instance expiration time, in UTC using RFC 3339 format. Mutually exclusive w
 
 **metadata** `object`  |  Custom metadata
 
-Custom metadata returned as string key\-value pairs.
+Custom metadata passed as string key\-value pairs. When provided, it overwrites the entire existing `metadata`; if omitted, it remains unchanged; if you pass an empty object `{}`, all key\-value pairs are cleared.
 
 **name** `string`  |  Instance name
 
@@ -62,6 +74,12 @@ Update the instance network policy without recreating running processes. For a p
 
 Outbound network access mode.`unrestricted` allows access to all external networks; `limited` allows access only to the domain names required for platform operation, the domain names in `allowed_hosts`, and the software repository domain names added after `allow_package_managers` is enabled.
 
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
+
 **allow_package_managers** `boolean`  |  Allow package managers
 
 `networking.allow_package_managers`
@@ -72,7 +90,11 @@ Whether access to package manager repositories (pip, npm, apt and so on) is allo
 
 `networking.allowed_hosts`
 
-In limited outbound mode, the list of external domain names that the sandbox can access directly. Each item is a domain name or IP address without a protocol prefix.
+The list of external domain names that the sandbox is allowed to directly access in limited outbound mode.
+
+> **Tip**
+
+> Each item must be a domain name and may include a leftmost wildcard (for example, `*.example.com`). Do not enter a protocol prefix, port, or path, and do not enter an IP address directly (for example, `192.0.2.1`).
 
 **ttl_seconds** `integer`  |  Idle timeout
 
@@ -132,13 +154,13 @@ The mount ID is used to identify the mount configuration within an instance and 
 
 `config_snapshot.mounts.mount_path`
 
-Mount path inside the container. It must be a normalized absolute directory, for example, `/mnt/data`. It cannot contain `..`, `//`, or control characters.
+The mount path inside the container. It must be a standard absolute directory path, for example, `/mnt/data`. It cannot contain `..`, `//`, or invisible characters such as line breaks.
 
 **prefix** `string`  |  Prefix
 
 `config_snapshot.mounts.prefix`
 
-The mount object prefix. It must be a relative directory and cannot contain backslashes, control characters, empty path segments, or `.` or `..` path segments. If it does not end with `/`, the server automatically appends it.
+The mount object prefix. It must be a relative directory and cannot contain backslashes, invisible characters such as line breaks, empty path segments, or `.` or `..` path segments. If it does not end with `/`, the server automatically appends it.
 
 **region** `string`  |  Region
 
@@ -164,6 +186,12 @@ Outbound network policy configuration.
 
 Outbound network access mode.`unrestricted` allows access to all external networks; `limited` allows access only to the domain names required for platform operation, the domain names in `allowed_hosts`, and the software repository domain names added after `allow_package_managers` is enabled.
 
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
+
 **allow_package_managers** `boolean`  |  Allow package managers
 
 `config_snapshot.networking.allow_package_managers`
@@ -174,7 +202,11 @@ Whether access to package manager repositories (pip, npm, apt and so on) is allo
 
 `config_snapshot.networking.allowed_hosts`
 
-In limited outbound mode, the list of external domain names that the sandbox can access directly. Each item is a domain name or IP address without a protocol prefix.
+The list of external domain names that the sandbox is allowed to directly access in limited outbound mode.
+
+> **Tip**
+
+> Each item must be a domain name and may include a leftmost wildcard (for example, `*.example.com`). Do not enter a protocol prefix, port, or path, and do not enter an IP address directly (for example, `192.0.2.1`).
 
 **packages** `object`  |  Dependency packages
 
@@ -230,6 +262,10 @@ Fixed as `packages`, indicating dependency package configuration.
 
 Frozen runtime specifications, such as `1x`, `2x`, `4x`, and `8x`.
 
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
+
 **template_id** `string`  |  Template ID
 
 `config_snapshot.template_id`
@@ -276,7 +312,7 @@ The latest time to which the instance can be extended in UTC using RFC 3339 form
 
 **name** `string`  |  Instance name
 
-The instance name specified during creation and unique within the account.
+The instance name specified at creation. It must be unique among non\-deleted instances under the same account and project; after deletion, the name can be reused.
 
 **runtime_status** `string`  |  Run status
 
@@ -320,7 +356,7 @@ The purpose of the instance.
 
 **error** `object`  |  Error information
 
-The reason for failures during asynchronous instance creation, running, or cleanup. Returned only when the instance enters the `error` state.
+The reason for failures during asynchronous instance creation, running, or cleanup.`null` is returned when there is no error.
 
 **code** `string`  |  Error code
 
@@ -336,7 +372,13 @@ Error details.
 
 **expiration_policy** `string`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files.
+The action to take after the business TTL expires.
+
+Valid values:
+
+* `pause`: Pauses the instance and preserves the disk.
+
+* `delete`: Deletes the instance and files.
 
 **metadata** `object`  |  Custom metadata
 

@@ -62,6 +62,10 @@ Statuses in which processing can continue:
 
 * `idle`: The current work is paused or finished, and you can continue dispatching tasks to this thread.
 
+Waiting for approval:
+
+* `pending_approval`: The thread is waiting for tool approval; it continues running after the request is approved or rejected.
+
 Retry or terminal states:
 
 * `rescheduling`: Automatically recovering from a temporary error.

@@ -66,7 +66,9 @@ Time when the agent was first archived, in UTC in RFC 3339 format. This paramete
 
 Base agent type specified when creating an agent.
 
-Options: `ark_agent_preview`.
+Valid values:
+
+* `ark_agent_preview`: a general agent.
 
 **context_management** `object[]`  |  Context management
 
@@ -142,25 +144,53 @@ The model ID or inference endpoint ID called by the agent. For example, model ID
 
 `model.reasoning_effort`
 
-The reasoning effort tier used by the model during deep reasoning. Options: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
+The reasoning effort tier used by the model during deep reasoning.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `model.service_tier`
 
-The inference service tier used for model calls. Options: `auto`, `default`, `fast`.
+The inference service tier used for model calls.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed tier
 
 `model.speed`
 
-The inference speed tier used by the model. Options: `standard`, `fast`.
+The inference speed tier used by the model.
+
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
 
 **thinking** `string`  |  Deep reasoning
 
 `model.thinking`
 
-The model's deep reasoning mode.`auto` indicates that the model decides whether to enable deep reasoning. Options: `enabled` / `disabled` / `auto`.
+The model's deep reasoning mode.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable deep reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -216,7 +246,13 @@ When `type` is `multiagent_20261001`, the subagent configuration is returned.
 
 `multiagent.subagents.type`
 
-Whether the current agent is allowed to create subagents. Options: `enabled`, `disabled`.
+Whether the current agent is allowed to create subagents.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **inline_agents** `object`  |  Inline agent configuration
 
@@ -228,7 +264,13 @@ Runtime inline agent configuration.
 
 `multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -330,13 +372,13 @@ The tool list you configured for the agent.
 
 Tool type.
 
+Valid values:
+
 * `agent_toolset_20260916`: Use ModelArk's built\-in tools, including `bash`, `edit`, `read`, `write`, `glob`, `grep`, `web_fetch`, and `web_search`.
 
 * `mcp_toolset`: Use tools provided by the specified MCP service.
 
 * `custom`: Use a custom tool executed by the client.
-
-   Options: `agent_toolset_20260401`, `agent_toolset_20260701`, `agent_toolset_20260916`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration list
 

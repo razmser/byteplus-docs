@@ -88,11 +88,27 @@ Use this parameter to list sessions in the context of a sandbox instance. If it 
 
 Filter by session scene tag. If omitted or an empty value is passed, no filtering is applied.
 
-Common values are `default` and `dreams`. Passing other values does not cause an error, but returns an empty list.
+Passing other values does not cause an error, but returns an empty list.
 
 **status** `string[]`  |  Session status
 
-Filter by the session status. You can pass this parameter multiple times; the server returns sessions that match any of the statuses. Options: `idle`, `running`, `terminated`, `rescheduling`, `initializing`, `failed`, `upgrading`.
+Filter by the session status. You can pass this parameter multiple times; the server returns sessions that match any of the statuses.
+
+Valid values:
+
+* `idle`: The session is waiting for input.
+
+* `running`: The session is executing tasks.
+
+* `terminated`: The session has been terminated and no longer accepts new events.
+
+* `rescheduling`: The session is being rescheduled after a temporary error.
+
+* `initializing`: The session is initializing the runtime environment or restoring resources.
+
+* `failed`: The session failed to initialize or run.
+
+* `upgrading`: The session is upgrading the agent or environment runtime configuration.
 
 **tags** `object[]`  |  Filter by tags
 
@@ -250,25 +266,53 @@ The model ID or inference endpoint ID called by the agent. For example, model ID
 
 `data.agent.model.reasoning_effort`
 
-The reasoning effort level currently used by the session.
+The reasoning effort level currently used by the session. Different models support different tiers.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `data.agent.model.service_tier`
 
-The reasoning service tier currently used by the session.
+The reasoning service tier currently used by the session. Different models support different tiers.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string` `Default standard`  |  Inference speed
 
 `data.agent.model.speed`
 
-Inference speed mode. Options: `standard`, `fast`.
+Inference speed mode.
+
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
 
 **thinking** `string`  |  Thinking mode
 
 `data.agent.model.thinking`
 
-Thinking mode currently used by the session.
+Thinking mode currently used by the session. Supported values may vary by model.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -382,13 +426,27 @@ The model ID or inference endpoint ID used by the member agent.
 
 `data.agent.multiagent.agents.model.reasoning_effort`
 
-The reasoning effort level currently used by the member agent.
+The reasoning effort level currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `data.agent.multiagent.agents.model.service_tier`
 
-The inference service tier currently used by the member agent.
+The inference service tier currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed
 
@@ -396,11 +454,25 @@ The inference service tier currently used by the member agent.
 
 The model inference speed tier used by the member agent.
 
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
+
 **thinking** `string`  |  Thinking mode
 
 `data.agent.multiagent.agents.model.thinking`
 
-The thinking mode currently used by the member agent.
+The thinking mode currently used by the member agent. Supported values may vary by model.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **name** `string`  |  Agent name
 
@@ -466,13 +538,13 @@ The member agent tool configuration list snapshot created when the session was c
 
 Tool type:
 
+Valid values:
+
 * `agent_toolset_20260916`: the current version of the ModelArk built\-in toolset.
 
 * `mcp_toolset`: A toolset provided by the specified MCP service.
 
 * `custom`: A custom tool executed by the client.
-
-   Options: `agent_toolset_20260916`, `agent_toolset_20260701`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration
 
@@ -586,7 +658,13 @@ When `type` is `multiagent_20261001`, the subagent configuration recorded when t
 
 `data.agent.multiagent.subagents.type`
 
-Whether the current agent is allowed to create subagents. Options: `enabled`, `disabled`.
+Whether the current agent is allowed to create subagents.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **inline_agents** `object`  |  Inline agent configuration
 
@@ -598,7 +676,13 @@ Runtime inline agent configuration.
 
 `data.agent.multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -704,13 +788,27 @@ The model ID or inference endpoint ID used by the member agent.
 
 `data.agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-The reasoning effort level currently used by the member agent.
+The reasoning effort level currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `data.agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-The inference service tier currently used by the member agent.
+The inference service tier currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed
 
@@ -718,11 +816,25 @@ The inference service tier currently used by the member agent.
 
 The model inference speed tier used by the member agent.
 
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
+
 **thinking** `string`  |  Thinking mode
 
 `data.agent.multiagent.subagents.predefined_agents.model.thinking`
 
-The thinking mode currently used by the member agent.
+The thinking mode currently used by the member agent. Supported values may vary by model.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **name** `string`  |  Agent name
 
@@ -788,13 +900,13 @@ The member agent tool configuration list snapshot created when the session was c
 
 Tool type:
 
+Valid values:
+
 * `agent_toolset_20260916`: the current version of the ModelArk built\-in toolset.
 
 * `mcp_toolset`: A toolset provided by the specified MCP service.
 
 * `custom`: A custom tool executed by the client.
-
-   Options: `agent_toolset_20260916`, `agent_toolset_20260701`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration
 
@@ -966,13 +1078,13 @@ List of configured tools.
 
 Tool type:
 
+Valid values:
+
 * `agent_toolset_20260916`: the current version of the ModelArk built\-in toolset.
 
 * `mcp_toolset`: A toolset provided by the specified MCP service.
 
 * `custom`: A custom tool executed by the client.
-
-   Options: `agent_toolset_20260916`, `agent_toolset_20260701`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration
 
@@ -1106,7 +1218,23 @@ The total duration from session creation to the current query time, in seconds. 
 
 `data.status`
 
-The running status of the session. Options: `idle`, `running`, `terminated`, `rescheduling`, `initializing`, `failed`, `upgrading`.
+The running status of the session.
+
+Valid values:
+
+* `idle`: The session is waiting for input.
+
+* `running`: The session is executing tasks.
+
+* `terminated`: The session has been terminated and no longer accepts new events.
+
+* `rescheduling`: The session is being rescheduled after a temporary error.
+
+* `initializing`: The session is initializing the runtime environment or restoring resources.
+
+* `failed`: The session failed to initialize or run.
+
+* `upgrading`: The session is upgrading the agent or environment runtime configuration.
 
 **type** `string`  |  Object type
 
@@ -1206,7 +1334,13 @@ Container outbound network policy configuration.
 
 `data.environment.config.networking.type`
 
-The outbound network policy currently used by the session. Options: `unrestricted`, `limited`.
+The outbound network policy currently used by the session.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 **allow_package_managers** `boolean`  |  Allow package managers
 
@@ -1272,7 +1406,11 @@ Dependency package configuration type, fixed as `packages`.
 
 `data.environment.config.spec`
 
-The runtime specification used by the session, which controls the sandbox CPU and memory configuration. Options: `1x`, `2x`, `4x`, `8x`.
+The runtime specification used by the session, which controls the sandbox CPU and memory configuration.
+
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
 
 **template_id** `string`  |  Template ID
 
@@ -1343,6 +1481,30 @@ The template version number corresponding to the session environment snapshot; r
 `data.environment_id`
 
 The environment ID actually used by the session. This parameter is not returned in standalone sandbox mode.
+
+**forked_from** `object`  |  Fork source
+
+`data.forked_from`
+
+The fork source of this session, including the source session ID and fork position. This parameter is returned only for sessions created by forking.
+
+**after_turn_id** `string`  |  The turn before the fork point
+
+`data.forked_from.after_turn_id`
+
+The last turn ID before the fork point. Mutually exclusive with `before_turn_id`.
+
+**before_turn_id** `string`  |  The turn after the fork point
+
+`data.forked_from.before_turn_id`
+
+The first turn ID after the fork point. Mutually exclusive with `after_turn_id`.
+
+**session_id** `string`  |  Source session ID
+
+`data.forked_from.session_id`
+
+The session ID of the fork source.
 
 **resources** `object[]`  |  Resource list
 
@@ -1478,7 +1640,13 @@ The time when the session resource information was last updated, in RFC 3339 for
 
 `data.resources.access`
 
-The session's access permissions for the TOS directory. Options: `read_only`, `read_write`.
+The session's access permissions for the TOS directory.
+
+Valid values:
+
+* `read_only`: Read\-only.
+
+* `read_write`: Read/write.
 
 **mount_path** `string`  |  Mount path
 

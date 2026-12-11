@@ -6,9 +6,11 @@ Create a memory store to centrally store an agent's long\-term memory. After cre
 
 > **Tip**
 
+* > You can create up to 2000 memory stores under each account and project.
+
 * > The `memory_count`, `storage_bytes`, and `session_count` of a newly created memory store are all 0.
 
-* > **Common causes of failures**: the name is empty or exceeds 64 characters, the description exceeds 2048 bytes after UTF\-8 encoding, the metadata does not meet the limits, or the current account and project have reached 300 memory stores.
+* > **Common causes of failures**: the name is empty or exceeds 64 characters, the description exceeds 2048 bytes after UTF\-8 encoding, the metadata does not meet the limits, or the current account and project have reached 2000 memory stores.
 
 ## Authentication
 
@@ -110,7 +112,19 @@ Returned only for dream output memory stores. Indicates the dream ID that create
 
 **dream_status** `string`  |  Dream task status
 
-Returned only for dream output memory stores. Indicates the status of the dream that created the output memory store. This parameter is not returned for regular memory stores. Options: `pending`, `running`, `completed`, `failed`, `canceled`.
+Returned only for dream output memory stores. Indicates the status of the dream that created the output memory store. This parameter is not returned for regular memory stores.
+
+Valid values:
+
+* `pending`
+
+* `running`
+
+* `completed`
+
+* `failed`
+
+* `canceled`
 
 **mountable** `boolean`  |  Whether mountable
 

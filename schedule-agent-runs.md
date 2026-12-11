@@ -134,18 +134,18 @@ The API waits until the session is created and the initial events are accepted, 
 ```json
 {
   "type": "deployment_run",
-  "id": "drun-20261027000103-8k2mq",
-  "deployment_id": "depl-20261027000103-4rt6u",
+  "id": "drun-yyyyMMddHHmmss-8k2m****mq",
+  "deployment_id": "depl-yyyyMMddHHmmss-4rt6****6u",
   "agent": {
     "type": "agent",
-    "id": "agent-20261027000103-2c7v9",
+    "id": "agent-yyyyMMddHHmmss-2c7v****v9",
     "version": 3
   },
   "created_at": "2026-10-27T01:00:03Z",
   "trigger_context": {
     "type": "manual"
   },
-  "session_id": "sesn-20261027000104-7v5n1"
+  "session_id": "sesn-yyyyMMddHHmmss-7v5n****n1"
 }
 ```
 
@@ -186,14 +186,14 @@ A successfully started run returns `session_id`:
 ```json
 {
   "type": "deployment_run",
-  "id": "drun-20261027000103-8k2mq",
-  "deployment_id": "depl-20261027000103-4rt6u",
+  "id": "drun-yyyyMMddHHmmss-8k2m****mq",
+  "deployment_id": "depl-yyyyMMddHHmmss-4rt6****6u",
   "created_at": "2026-10-27T01:00:03Z",
   "trigger_context": {
     "type": "schedule",
     "scheduled_at": "2026-10-27T01:00:00Z"
   },
-  "session_id": "sesn-20261027000104-7v5n1"
+  "session_id": "sesn-yyyyMMddHHmmss-7v5n****n1"
 }
 ```
 
@@ -202,19 +202,21 @@ If startup fails, the run returns `error`:
 ```json
 {
   "type": "deployment_run",
-  "id": "drun-20261027000105-3m5n8",
-  "deployment_id": "depl-20261027000103-4rt6u",
+  "id": "drun-yyyyMMddHHmmss-3m5n****n8",
+  "deployment_id": "depl-yyyyMMddHHmmss-4rt6****6u",
   "created_at": "2026-10-27T01:00:03Z",
   "trigger_context": {
     "type": "schedule",
     "scheduled_at": "2026-10-27T01:00:00Z"
   },
   "error": {
-    "type": "InvalidFile.NotFound",
-    "message": "file_id file-xxx not found or not accessible"
+    "type": "session_create_error",
+    "message": "deployment run drun-yyyyMMddHHmmss-3m5n****n8 failed during session_create_error"
   }
 }
 ```
+
+`error.type` indicates the failure stage. Valid values are `executor_unavailable`, `agent_error`, `model_resource_error`, `credential_error`, `session_input_error`, `session_create_error`, or `initial_event_error`. `error.message` contains the run ID. If the failure occurs after session creation, it also contains the session ID.
 
 During troubleshooting, determine the status based on the following parameter combinations:
 

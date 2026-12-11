@@ -123,6 +123,12 @@ Create and edit `~/.pi/agent/models.json`. Configure the following:
              "maxTokens": 384000
            },
            {
+             "contextWindow": 1024000,
+             "id": "glm-5.4",
+             "input": ["text", "image"],
+             "maxTokens": 128000
+           },
+           {
              "contextWindow": 256000,
              "id": "dola-seed-2.1-turbo",
              "input": ["text", "image"],

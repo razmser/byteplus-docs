@@ -94,7 +94,7 @@ Delivery information for this event for the current endpoint. This parameter is 
 
 `delivery.status`
 
-Delivery status.`RUNNING` indicates that the delivery has not completed; `SUCCEEDED` indicates that the delivery succeeded; `FAILED` indicates that the delivery ultimately failed; `CANCELED` indicates that deliveries that had not started or were waiting to be retried were canceled because the endpoint was disabled or a subscribed event type was removed; `EXPIRED` indicates that the delivery did not complete within the 24\-hour delivery window.
+Delivery status.`PENDING` means waiting for delivery, including waiting for the first delivery attempt or a retry; `RUNNING` means delivery is in progress; `SUCCEEDED` means delivery succeeded; `FAILED` means delivery failed eventually; `CANCELED` means delivery that has not started or is waiting for retry is canceled when the endpoint is disabled or the subscribed event type is removed; `EXPIRED` means delivery did not complete within the 24\-hour delivery window.
 
 **attempt_count** `integer`  |  Attempt count
 
@@ -112,10 +112,36 @@ Time when the delivery record was created, in RFC 3339 format.
 
 `delivery.finished_at`
 
-Time when the delivery completed (succeeded, ultimately failed, was canceled, or expired), in RFC 3339 format. This parameter is omitted if the delivery has not completed.
+Time when the delivery completed (succeeded, ultimately failed, was canceled, or expired), in RFC 3339 format. `null` is returned if the delivery has not completed.
 
 **last_error_code** `string`  |  Latest failure error code
 
 `delivery.last_error_code`
 
-Error code of the most recent delivery failure.
+Error code for the most recent delivery failure; returns `null` if the delivery succeeded or has not failed yet.
+
+Valid values:
+
+* `unsafe_url`: The callback URL is unsafe and is rejected by the server.
+
+* `invalid_url`: The callback URL is invalid.
+
+* `redirect`: The callback URL returns a redirect.
+
+* `http_retryable`: A retryable HTTP error.
+
+* `http_rejected`: The callback URL rejects the delivery.
+
+* `invalid_certificate`: TLS certificate validation failed.
+
+* `network_error`: A network error.
+
+* `attempt_result_unknown`: The delivery result still cannot be confirmed after multiple retries.
+
+* `endpoint_not_found`: The endpoint does not exist.
+
+* `delivery_scope_mismatch`: The event does not match the endpoint scope.
+
+* `signing_unavailable`: The signing key is unavailable.
+
+* `expired`: The delivery window was exceeded.

@@ -46,7 +46,11 @@ Authentication information used to update the credential.
 
 * > If the returned content does not comply with the MCP protocol, HTTP 424 `MCPInvalidResponse` is returned.
 
-* > If the MCP service returns 5xx or a connection exception occurs, HTTP 424 `UpstreamUnavailable` is returned.
+* > If the MCP service returns a 5xx response, HTTP 424 `UpstreamUnavailable` is returned.
+
+* > If the MCP service returns 400, 401, or 403, or explicitly rejects the credential, HTTP 401 `MCPInvalidCredential` is returned.
+
+* > If a connection cannot be established (for example, because DNS fails, the connection times out, or the network is unreachable), HTTP 400 `InvalidParameter` is returned.
 
 * > If validation fails, the credential is not updated.
 
@@ -190,7 +194,15 @@ Custom request header name or query parameter name. You do not need to provide i
 
 `auth.injection_type`
 
-The injection method for the static key. You do not need to provide it when updating; if provided, it must match the current value, otherwise HTTP 409 `Conflict` is returned. Options: `bearer` / `header` / `query`.
+The injection method for the static key. You do not need to provide it when updating; if provided, it must match the current value, otherwise HTTP 409 `Conflict` is returned.
+
+Valid values:
+
+* `bearer`: Injected through the `Authorization: Bearer <token>` request header.
+
+* `header`: Injected through a custom request header.
+
+* `query`: Injected through a URL query parameter.
 
 **mcp_server_url** `string`  |  MCP service URL
 
@@ -396,7 +408,7 @@ The display name of the credential, used to identify the credential in the crede
 
 **metadata** `object`  |  Custom metadata
 
-String key\-value pairs used to categorize or associate business information. The pairs are added or overwritten by key; keys that do not appear are retained, and empty strings are saved as regular values. After the update, there can be at most 16 pairs; keys must be 1 to 64 characters long, and values can be up to 512 characters long.
+String key\-value pairs used to categorize or associate business information. Adds or overwrites entries by key. Keys that are not included are retained. Empty strings are saved as normal values. This API does not support deleting metadata keys. After the update, metadata can contain at most 16 pairs; keys must be 1 to 64 characters long, and values can be up to 512 characters long.
 
 ## Response parameters
 

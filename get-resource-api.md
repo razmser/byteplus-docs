@@ -36,7 +36,15 @@ Session resource ID.
 
 **type** `string`  |  Resource type.
 
-Resource type, used to determine which type\-specific parameters are returned. Options: `file`, `memory_store`, `tos`.
+Resource type, used to determine which type\-specific parameters are returned.
+
+Valid values:
+
+* `file`: A file uploaded through the Files API and mounted to the session.
+
+* `memory_store`: A memory store mounted to the session.
+
+* `tos`: A TOS object directory mounted to the session.
 
 **updated_at** `string`  |  Update time
 
@@ -44,7 +52,13 @@ The time when the session resource information was last updated, in RFC 3339 for
 
 **access** `string`  |  Access permissions
 
-Resource access permissions. For `file`, this is fixed as `read_only`; for other resources, the corresponding mount configuration is returned. Options: `read_only` / `read_write`.
+Resource access permissions. For `file`, this is fixed as `read_only`; for other resources, the corresponding mount configuration is returned.
+
+Valid values:
+
+* `read_only`: Read\-only.
+
+* `read_write`: Read/write.
 
 **file_id** `string`  |  File ID
 

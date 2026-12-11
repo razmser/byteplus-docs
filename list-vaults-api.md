@@ -36,9 +36,9 @@ Filter by vault metadata by passing a JSON object string. Multiple key\-value pa
 
 * Example: `metadata={"env":"prod","team":"agent-infra"}`.
 
-* Values must be strings; a 400 error is returned if invalid JSON or a non\-string value is passed.
+> **Tip**
 
-* If omitted or an empty value is passed, no filtering is applied.
+> The value must be a string; passing invalid JSON, a non\-string value, or an empty string (such as `?metadata=`) returns 400. If omitted, no filtering is applied.
 
 **page** `string`  |  Next page identifier
 

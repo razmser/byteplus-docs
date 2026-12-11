@@ -18,14 +18,14 @@ Compared with Chat API, Responses API has advantages in multiple capabilities.
 
 |Capability ||Chat API |Responses API |
 |---|---|---|---|
-|Text generation ||⬤ |⬤ |
-|Visual understanding ||⬤ |⬤ |
-|Audio understanding ||⬤ |⬤ |
-|Structured output ||◯ (beta phase) |◯ (beta phase) |
-|Tool calling |Function calling |⬤ |⬤ |
-||Cloud\-deployed MCP |— |⬤ |
-|Context caching |Implicit cache |⬤ |⬤ |
-||Explicit cache |— |⬤ |
+|Text generation ||◉ |◉ |
+|Visual understanding ||◉ |◉ |
+|Audio understanding ||◉ |◉ |
+|Structured output ||◐ (beta phase) |◐ (beta phase) |
+|Tool calling |Function calling |◉ |◉ |
+||Cloud\-deployed MCP |◯ |◉ |
+|Context caching |Implicit cache |◉ |◉ |
+||Explicit cache |◯ |◉ |
 
 > **Tip**
 

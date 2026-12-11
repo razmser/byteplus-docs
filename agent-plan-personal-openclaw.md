@@ -161,6 +161,16 @@ The following is a configuration example for the Responses API.
             ]
           },
           {
+            "id": "glm-5.4",
+            "name": "glm-5.4",
+            "contextWindow": 1024000,
+            "maxTokens": 65536,
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          {
             "id": "dola-seed-2.1-turbo",
             "name": "dola-seed-2.1-turbo",
             "contextWindow": 256000,
@@ -211,6 +221,7 @@ The following is a configuration example for the Responses API.
         "byteplus-agent-plan/ark-code-latest": {},
         "byteplus-agent-plan/seed-2.0-mini": {},
         "byteplus-agent-plan/seed-2.0-lite": {},
+        "byteplus-agent-plan/glm-5.4": {},
         "byteplus-agent-plan/dola-seed-2.1-turbo": {},
         "byteplus-agent-plan/deepseek-v4-flash": {},
         "byteplus-agent-plan/deepseek-v4-pro": {},
@@ -284,6 +295,16 @@ The following is a configuration example for the Responses API.
             ]
           },
           {
+            "id": "glm-5.4",
+            "name": "glm-5.4",
+            "contextWindow": 1024000,
+            "maxTokens": 65536,
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          {
             "id": "dola-seed-2.1-turbo",
             "name": "dola-seed-2.1-turbo",
             "contextWindow": 256000,
@@ -334,6 +355,7 @@ The following is a configuration example for the Responses API.
         "byteplus-agent-plan/ark-code-latest": {},
         "byteplus-agent-plan/seed-2.0-mini": {},
         "byteplus-agent-plan/seed-2.0-lite": {},
+        "byteplus-agent-plan/glm-5.4": {},
         "byteplus-agent-plan/dola-seed-2.1-turbo": {},
         "byteplus-agent-plan/deepseek-v4-flash": {},
         "byteplus-agent-plan/deepseek-v4-pro": {},

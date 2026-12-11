@@ -140,7 +140,19 @@ Returned only for dream output memory stores. Indicates the dream ID that create
 
 `data.dream_status`
 
-Returned only for dream output memory stores. Indicates the status of the dream that created the output memory store. This parameter is not returned for regular memory stores. Options: `pending`, `running`, `completed`, `failed`, `canceled`.
+Returned only for dream output memory stores. Indicates the status of the dream that created the output memory store. This parameter is not returned for regular memory stores.
+
+Valid values:
+
+* `pending`
+
+* `running`
+
+* `completed`
+
+* `failed`
+
+* `canceled`
 
 **mountable** `boolean`  |  Whether mountable
 

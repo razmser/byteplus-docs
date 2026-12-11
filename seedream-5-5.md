@@ -21,14 +21,14 @@ Seedream\-5.5 builds on the image\-generation and layer\-decomposition capabilit
 |Model ||[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 |---|---|---|---|---|
 |Model ID ||dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
-|[Text-to-image](image-generation-tutorial.md#9695d195) ||⬤ |⬤ |⬤ |
-|[Single-image-to-image](image-generation-tutorial.md#8bc49063) ||⬤ |⬤ |⬤ |
-|[Multi-reference-to-image](image-generation-tutorial.md#4a35e28f) ||⬤, up to 10 images |⬤, up to 10 images |⬤, up to 10 images |
+|[Text-to-image](image-generation-tutorial.md#9695d195) ||◉ |◉ |◉ |
+|[Single-image-to-image](image-generation-tutorial.md#8bc49063) ||◉ |◉ |◉ |
+|[Multi-reference-to-image](image-generation-tutorial.md#4a35e28f) ||◉, up to 10 images |◉, up to 10 images |◉, up to 10 images |
 |Layer decomposition ||1 base image + up to 99 layers |1 base image + up to 16 layers |1 base image + up to 16 layers |
-|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |Text\-to\-image |⬤ |— |— |
-||Image\-to\-image |⬤, up to 10 reference images; no alpha channel required for inputs |⬤, one PNG reference image with an alpha channel |⬤, one PNG reference image with an alpha channel |
-|Maximum output count for layer decomposition ||⬤, 2\-100 images including the base image and layers |— |— |
-|[Rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) ||⬤ |— |— |
+|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |Text\-to\-image |◉ |◯ |◯ |
+||Image\-to\-image |◉, up to 10 reference images; no alpha channel required for inputs |◉, one PNG reference image with an alpha channel |◉, one PNG reference image with an alpha channel |
+|Maximum output count for layer decomposition ||◉, 2\-100 images including the base image and layers |◯ |◯ |
+|[Rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) ||◉ |◯ |◯ |
 |Model parameters |Resolution<br><br>> Image generation<br><br><br> |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
 ||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |
 ||Output format |png (default), jpeg |png, jpeg (default) |png, jpeg (default) |
@@ -790,57 +790,100 @@ for item in response.data:
 
 ## Extract text\-layer content and styles (rich\-text OCR)
 
-During layer decomposition, Seedream\-5.5 can return rich\-text OCR results for regular text layers. The results include text content, line\-by\-line positions, and approximate visual styles. Design tools and applications can combine this data with decomposed layers to modify text, localize content, and reuse templates. Text editing and layer composition are performed by your tool or application.
+During layer decomposition, Seedream\-5.5 can return rich\-text OCR results for regular text layers, including text content, position, text\-line rotation angles, similar fonts, font sizes for text reconstruction, and additional letter spacing. Design tools and applications can combine these results with the decomposed layers to modify text, localize content, and reuse templates.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview.svg)
+![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview-en-v1.svg)
 
 ### Example output
 
-This example decomposes a poster and obtains OCR results for text layers. The request sets `max_images: 15` and returns 13 images: one base image and 12 layers. Nine text layers return OCR results.
+The following example decomposes a poster containing tilted text into separate layers and obtains OCR results for its text layers. The request sets `max_images: 15` and returns 13 images: one base image and 12 layers. Nine text layers return OCR results.
 
-> **Try text\-layer editing**
+For example, the `SO MUCH!` text layer (`z_index: 5`) returns the text content, text\-line bounding box (axis\-aligned), unrotated text\-line bounding box, text\-line rotation angle, similar font, font size for text reconstruction, and additional letter spacing.
 
-> Download the [full example package (ZIP, approximately 6.7 MB)](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/image-generation/seedream-5-5-ocr-interactive-example-20261104-v4.zip). It includes the input poster, base image, all layers, OCR data, and an interactive page.
-
-* > Open `seedream-55-ocr-preview.html` in a browser after extracting the package, preserving its directory structure.
-
-* > Select a text layer to inspect line text, coordinates, and styles; modify text, colors, and bold styling to preview results in real time.
-
-* > Select or clear layers to inspect how they compose over the poster.
-
-> Edits are performed in the browser. Fonts and font sizes are approximations, and edits are not retained after refreshing or closing the page.
-
-|Input |Text layer |OCR result |
+|Input image |Text layer |OCR results |
 |---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test2.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-regular-text-layer-20261103.png) |**Text**:<br><br><br>* Line 1: `Presented By :`<br><br>* Line 2: `Anna Katrina Marchesi`<br><br><br>**Position (absolute pixel coordinates)** :<br><br><br>* Line 1: `[1196, 629, 1358, 658]`<br><br>* Line 2: `[1195, 651, 1427, 681]`<br><br><br>**Similar font**: Helvetica Neue for both lines<br><br>**Color**:<br><br><br>* Line 1: `#193366`<br><br>* Line 2: `#46597E`<br><br><br>**Bold**:<br><br><br>* Line 1: `true`<br><br>* Line 2: `false` |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |**Text**: `SO MUCH!`<br><br>**Text\-line bounding box (axis\-aligned)** : `[138, 688, 783, 883]`<br><br>**Unrotated text\-line bounding box**: `[149, 719, 771, 826]`<br><br>**Text\-line rotation angle**: `-6.5°` (counterclockwise)<br><br>**Similar font**: Barlow<br><br>**Font size for text reconstruction**: `142.9 px`<br><br>**Additional letter spacing**: `0 px`<br><br>**Text color**: `#1B3B8F`<br><br>**Bold / italic**: `true / false` |
 
-**View complete decomposition results**
+**Text\-layer response example**
 
-**Base image**
+The following example corresponds to the `SO MUCH!` text layer (`z_index: 5`) above and shows its complete `data[]` element.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-base-20261103.png)
+```json
+{
+  "url": "<IMAGE_URL>",
+  "size": "1517x691",
+  "output_format": "png",
+  "z_index": 5,
+  "bounding_box": {
+    "absolute": [28, 580, 897, 976],
+    "normalized": [14, 504, 438, 848]
+  },
+  "name": "Large dark blue bold text “SO MUCH!”",
+  "description": "Large dark blue bold text “SO MUCH!”",
+  "text_recognition": {
+    "text": "SO MUCH!",
+    "lines": [
+      {
+        "bounding_box": {
+          "absolute": [138, 688, 783, 883],
+          "normalized": [67, 598, 382, 767]
+        },
+        "unrotated_bounding_box": {
+          "absolute": [149, 719, 771, 826],
+          "normalized": [73, 625, 376, 718]
+        },
+        "rotation_angle": -6.5,
+        "runs": [
+          {
+            "text": "SO MUCH!",
+            "style": {
+              "similar_font_family": "Barlow",
+              "font_size": 142.9,
+              "letter_spacing": 0,
+              "foreground_color": "#1B3B8F",
+              "bold": true,
+              "italic": false,
+              "underline": false,
+              "strikethrough": false,
+              "shadow": false,
+              "translucent": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "background": "transparent"
+}
+```
+
+**View the complete decomposition results**
+
+The numbers below correspond to `z_index` in this response.
+
+**Output base image**
+
+![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-base-20261202.png)
 
 **Layers with OCR results**
 
-The following numbers match the response `z_index` values.
-
-|Layer 2: Date |Layer 3: Heading "THANK YOU" |Layer 5: Heading "SO MUCH!" |
+|Layer 2: Date |Layer 4: Title text “THANK YOU” |Layer 5: Title text “SO MUCH!” |
 |---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-date-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-thank-you-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-so-much-layer-20261103.png) |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-date-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-thank-you-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |
 
-|Layer 6: Presenter |Layer 8: Recipient |Layer 9: Email address |
+|Layer 6: Presented by |Layer 7: Presented to |Layer 9: Email |
 |---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-regular-text-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-presented-to-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-email-layer-20261103.png) |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-by-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-to-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-email-20261202.png) |
 
 |Layer 10: Social media |Layer 11: Phone number |Layer 12: Website |
 |---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-social-media-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-phone-number-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-website-layer-20261103.png) |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-social-media-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-phone-number-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-website-20261202.png) |
 
 **Layers without OCR results**
 
-|Layer 1: Brand mark |Layer 4: Main building |Layer 7: Arrow |
+|Layer 1: Brand logo |Layer 3: Building |Layer 8: Arrow |
 |---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-brand-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-big-ben-layer-20261103.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-arrow-layer-20261103.png) |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-brand-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-big-ben-20261202.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-arrow-20261202.png) |
 
 ### Enable OCR recognition
 
@@ -859,7 +902,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Decompose the elements in the image into independent layers.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test2.png",
+    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png",
     "layer_decomposition": true,
     "layer_decomposition_options": {
       "max_images": 15,
@@ -870,6 +913,91 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "response_format": "url",
     "watermark": true
   }'
+```
+
+**Python**
+
+```Python
+import os
+
+# Install SDK: python -m pip install --upgrade arkruntime
+from arkruntime import Ark
+
+client = Ark(
+    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
+    api_key=os.getenv("ARK_API_KEY"),
+)
+
+response = client.images.generate(
+    model="dola-seedream-5-5-261028",
+    prompt="Decompose the elements in the image into independent layers.",
+    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+    layer_decomposition=True,
+    layer_decomposition_options={
+        "max_images": 15,
+        "text_recognition": True,
+    },
+    size="auto",
+    output_format="png",
+    response_format="url",
+    watermark=True,
+)
+
+for item in response.data:
+    print(item)
+    if item.text_recognition is not None:
+        print(item.text_recognition.model_dump_json(indent=2))
+```
+
+**Java**
+
+```Java
+package com.ark.sample;
+
+import com.volcengine.ark.runtime.models.images.*;
+import com.volcengine.ark.runtime.service.ArkService;
+import okhttp3.ConnectionPool;
+import okhttp3.Dispatcher;
+
+import java.util.concurrent.TimeUnit;
+
+public class ImageGenerationsExample {
+    public static void main(String[] args) {
+        ArkService service = ArkService.builder()
+                .baseUrl("https://ark.ap-southeast.bytepluses.com/api/v3")
+                .dispatcher(new Dispatcher())
+                .connectionPool(new ConnectionPool(5, 1, TimeUnit.SECONDS))
+                .apiKey(System.getenv("ARK_API_KEY"))
+                .build();
+
+        CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
+                .model("dola-seedream-5-5-261028")
+                .prompt("Decompose the elements in the image into independent layers.")
+                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png"))
+                .layerDecomposition(true)
+                .layerDecompositionOptions(LayerDecompositionOptions.builder()
+                        .maxImages(15)
+                        .textRecognition(true)
+                        .build())
+                .size("auto")
+                .outputFormat(OutputFormat.PNG)
+                .responseFormat(ResponseFormat.URL)
+                .watermark(true)
+                .build();
+
+        try {
+            ImageGenerationResponse response = service.generateImages(request);
+            for (ImageDataItem item : response.getData()) {
+                System.out.println(item);
+                if (item.getTextRecognition() != null) {
+                    System.out.println(item.getTextRecognition());
+                }
+            }
+        } finally {
+            service.shutdownExecutor();
+        }
+    }
+}
 ```
 
 **Go**
@@ -895,7 +1023,7 @@ func main() {
     request := &model.CreateImageGenerationRequest{
         Model:              "dola-seedream-5-5-261028",
         Prompt:             model.NewOptString("Decompose the elements in the image into independent layers."),
-        Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test2.png")),
+        Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png")),
         LayerDecomposition: model.NewOptBool(true),
         LayerDecompositionOptions: model.NewOptLayerDecompositionOptions(model.LayerDecompositionOptions{
             MaxImages:       model.NewOptInt32(15),
@@ -944,7 +1072,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test2.png",
+        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png",
         "layer_decomposition": True,
         "layer_decomposition_options": {
             "max_images": 15,
@@ -963,100 +1091,96 @@ for item in response.data:
 
 ### OCR response fields
 
-The model returns OCR results for the current text layer in `data[].text_recognition`, including full plain text and position, text, and style information organized by text lines and style runs.
+The model provides OCR results for the current text layer through `data[].text_recognition`. A text layer contains one or more text lines (`lines[]`), and each line can contain one or more text segments (`runs[]`) grouped by style. The line object does not return a separate `text` field. Concatenate each `runs[].text` in order to obtain the line text.
 
-> For complete field definitions, coordinate rules, and response structures, see [Image generation](image-generation-api.md).
+The layer's `data[].bounding_box` locates the layer image, while `data[].text_recognition.lines[].bounding_box` locates a text line. Choose the information that matches your use case:
 
-|Response level |Field |Description |
+|Use case |Main fields |Usage |
 |---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/cengji.png) |`text_recognition` |Rich\-text OCR result for the current text layer. |
-||`text_recognition.text` |Complete plain text in top\-to\-bottom, left\-to\-right order, with lines separated by `\n`. |
-||`text_recognition.lines[]` |Ordered text lines. Each line contains positions and style runs. |
-||`lines[].bounding_box` |The text\-line bounding box in the output\-base\-image coordinate system, including absolute `absolute` and normalized `normalized` coordinates. Use it to restore text to its bounding\-box area in the base image or target canvas. For coordinate conversion, see [Reconstruct layers](seedream-5-0-pro.md#layer-decomposition). |
-||`bounding_box.absolute` |Absolute pixel coordinates for the text\-line bounding box in the output\-base\-image coordinate system, formatted as `[left, top, right, bottom]`. The top\-left of the output base image is `(0, 0)`. Use these coordinates to restore the text\-line position in the base image. |
-||`bounding_box.normalized` |Normalized integer coordinates for the text\-line bounding box, scaled to `[0, 1000]` from the output base image dimensions and formatted as `[left, top, right, bottom]`. Use these coordinates to calculate the text\-line position in the target canvas. |
-||`lines[].runs[]` |Style runs for the current text line. Each run has consistent style. A line with uniform styling contains one run; a line with changes to font, color, bold styling, or other styles contains multiple runs. |
-||`runs[].text` |Text in the current run, without line breaks. |
-||`runs[].style` |Approximate visual style for the text run. It includes the following eight fields. The model identifies styles automatically, so they can differ from the exact attributes in the original text layer. |
-||`style.similar_font_family` |Closest font name matched from appearance. Returns `unknown` when recognition is unavailable or confidence is insufficient. |
-||`style.foreground_color` |Text color in uppercase `#RRGGBB` format, without an alpha channel. |
-||`style.bold` |Whether the model recognized bold text. |
-||`style.italic` |Whether the model recognized italic text. Returns `true` only when the glyphs themselves slant right; rotation or perspective skew does not count as italic. |
-||`style.underline` |Whether the model recognized an underline. A separate divider, table rule, or decorative line does not count as an underline. |
-||`style.strikethrough` |Whether the model recognized strikethrough text. |
-||`style.shadow` |Whether the model recognized a visible drop shadow, shadow, or glow offset. A regular antialiasing transition does not count as a shadow. |
-||`style.translucent` |Whether the text itself is visibly translucent and reveals background texture or color. Solid light\-gray or light\-blue text does not count as translucent. |
+|Read the complete text |`text_recognition.text` |The complete plain text of the current text layer, with lines separated by `\n`. |
+|Locate and bound the text area |`lines[].bounding_box` |The text\-line bounding box (axis\-aligned), used to locate the text's coverage in the base image. |
+|Determine text layout position and orientation |`lines[].bounding_box`, `lines[].unrotated_bounding_box`, `lines[].rotation_angle` |When the text is parallel to the base image's horizontal axis, use the text\-line bounding box as a position and size reference. When the text is rotated relative to that axis, combine the unrotated text\-line bounding box and text\-line rotation angle to determine position, size, and orientation. |
+|Set text content and styles |`runs[].text`, `runs[].style` |Organize text content by segment and provide the similar font, font size for text reconstruction, additional letter spacing, text color, and styles such as bold. |
 
-**Text\-layer response example**
+**View the field hierarchy and descriptions**
 
-The following example corresponds to the text layer containing `Presented By :` and `Anna Katrina Marchesi` in the preceding example output (`z_index: 6`). It shows selected fields from that layer's `data[]` item. `text_recognition` contains the complete OCR result, which corresponds to the field hierarchy in the preceding table.
+For complete field definitions, coordinate rules, and response structures, see [Image generation](image-generation-api.md).
 
-```json
-{
-  "size": "1166x899",
-  "z_index": 6,
-  "bounding_box": {
-    "absolute": [1142, 528, 1474, 784],
-    "normalized": [643, 529, 830, 786]
-  },
-  "text_recognition": {
-    "text": "Presented By : \nAnna Katrina Marchesi",
-    "lines": [
-      {
-        "bounding_box": {
-          "absolute": [1196, 629, 1358, 658],
-          "normalized": [673, 630, 765, 659]
-        },
-        "runs": [
-          {
-            "text": "Presented By : ",
-            "style": {
-              "similar_font_family": "Helvetica Neue",
-              "foreground_color": "#193366",
-              "bold": true,
-              "italic": false,
-              "underline": false,
-              "strikethrough": false,
-              "shadow": false,
-              "translucent": false
-            }
-          }
-        ]
-      },
-      {
-        "bounding_box": {
-          "absolute": [1195, 651, 1427, 681],
-          "normalized": [673, 652, 803, 682]
-        },
-        "runs": [
-          {
-            "text": "Anna Katrina Marchesi",
-            "style": {
-              "similar_font_family": "Helvetica Neue",
-              "foreground_color": "#46597E",
-              "bold": false,
-              "italic": false,
-              "underline": false,
-              "strikethrough": false,
-              "shadow": false,
-              "translucent": false
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "background": "transparent"
-}
-```
+|Response hierarchy |Field |Meaning |
+|---|---|---|
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-field-hierarchy-v1.svg) |`text_recognition` |Rich\-text OCR results for the current text layer. |
+||`text_recognition.text` |The complete plain text of the current layer, ordered from top to bottom and left to right, with lines separated by `\n`. |
+||`text_recognition.lines[]` |An ordered list of text lines. Each element corresponds to one text line and contains its position and text segments grouped by style. |
+||`lines[].bounding_box` |The text\-line bounding box (axis\-aligned), used to locate the line's coverage in the base image. Contains absolute coordinates `absolute` and normalized coordinates `normalized`. |
+||`lines[].bounding_box.absolute` |Absolute pixel coordinates of the text\-line bounding box (axis\-aligned) in the returned base\-image coordinate system, in `[left, top, right, bottom]` format. The top\-left coordinate of the returned base image is `(0, 0)`. |
+||`lines[].bounding_box.normalized` |Normalized integer coordinates of the text\-line bounding box (axis\-aligned), converted to `[0, 1000]` using the returned base image's width and height, in `[left, top, right, bottom]` format. |
+||`lines[].unrotated_bounding_box` |The unrotated text\-line bounding box, with the same coordinate structure as `lines[].bounding_box`. Use it as a reference for position, size, and rotation center when reconstructing text. |
+||`lines[].rotation_angle` |The text\-line rotation angle. Clockwise rotation is positive, and counterclockwise rotation is negative. |
+||`lines[].runs[]` |A list of text segments grouped by style within the current text line. Each segment has consistent styling. A line with consistent styling contains only one segment; changes in font, color, bold, or other styles produce multiple segments. |
+||`runs[].text` |The content of the current text segment, excluding line breaks. |
+||`runs[].style` |The approximate visual style and text\-reconstruction parameters of the current text segment, containing the following 10 fields. This information is identified automatically by the model and may differ from the exact attributes in the original text layer. |
+||`style.similar_font_family` |The name of the most similar font matched by the model based on the text's appearance. An exact match to the original font is not guaranteed. Returns `unknown` when the font cannot be recognized or confidence is insufficient. |
+||`style.font_size` |The font size for reconstructing the current text segment, in returned base\-image pixels (px). This field is not returned when the model cannot estimate the font size. |
+||`style.letter_spacing` |The additional letter spacing of the current text segment, in returned base\-image pixels (px). `0` means no extra spacing is added. This field is not returned when the model cannot estimate the additional letter spacing. |
+||`style.foreground_color` |The color of the current text segment, in uppercase hexadecimal `#RRGGBB` format without an alpha (transparency) channel. |
+||`style.bold` |Whether the model identifies the current text segment as using bold styling. |
+||`style.italic` |Whether the model identifies the current text segment as using italic styling. Returns `true` only when the glyph itself slants to the right; rotation of the entire layer or slant caused by perspective is not considered italic. |
+||`style.underline` |Whether the model identifies the current text segment as having a text underline. Separate divider lines, table lines, and decorative horizontal lines are not considered underlines. |
+||`style.strikethrough` |Whether the model identifies the current text segment as having strikethrough styling. |
+||`style.shadow` |Whether the model identifies the current text segment as having a distinct drop shadow, shadow, or glow offset. Ordinary antialiasing transitions along text edges are not considered shadows. |
+||`style.translucent` |Whether the text ink itself is visibly translucent, allowing the background texture or color beneath it to show through. Solid light\-colored text, such as light gray or light blue, is not considered translucent. |
+
+### Reconstruct text layers using OCR results
+
+Text reconstruction means using OCR information in an application or design tool to lay out the text in a text layer as editable text. Text\-line geometry and run styles together determine the text's position, orientation, and appearance, allowing the application to render a text effect similar to the original image.
+
+> **Note**
+
+> Absolute coordinates, bounding box dimensions, font sizes for text reconstruction, and additional letter spacing for all text lines use the returned base image as a common scale, regardless of an individual layer's dimensions.
+
+**Reconstruct text\-layer position and orientation**
+
+In an application or design tool, use the appropriate geometry to reconstruct text according to its orientation relative to the returned base image's horizontal axis:
+
+* **When text is parallel to the base image's horizontal axis**: Use `bounding_box` directly as the text line's position and size reference.
+
+* **When text is rotated relative to the base image's horizontal axis**: Combine `unrotated_bounding_box` and `rotation_angle`. Use the unrotated bounding box as the position and size reference, and rotate the entire line by the rotation angle about the box's center.
+
+The diagram below uses the actual OCR results for `SO MUCH!`, which is rotated relative to the base image's horizontal axis, to illustrate the differences between the three geometry parameters and how to use them:
+
+![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-so-much-geometry-en-v1.svg)
+
+* **Left panel**: The dashed box `[138, 688, 783, 883]` is the text coverage marked by `bounding_box`. The tilted solid box shows the unrotated text\-line bounding box after rotation. The two boxes represent different areas.
+
+* **Middle panel**: The solid box `[149, 719, 771, 826]` is the text line's boundary before rotation, marked by `unrotated_bounding_box`. Use it as a position and size reference when reconstructing the line.
+
+* **Right panel**: Use the center `(460, 772.5)` of the middle panel's unrotated text\-line bounding box `[149, 719, 771, 826]` as the rotation center. Rotate the entire line counterclockwise by `rotation_angle: -6.5` to approximately restore its original orientation.
+
+> The rotation center is the center of the unrotated text\-line bounding box, calculated as `((left + right) / 2, (top + bottom) / 2)`.
+
+> **warning**
+
+* > **When reconstructing text on the original input image or a proportionally scaled base image**, scale absolute coordinates and bounding box dimensions according to the target image's size relative to the returned base image. Keep the rotation angle unchanged.
+
+* > **When the model cannot identify valid text\-layout geometry**, `unrotated_bounding_box` and `rotation_angle` are not returned.
+
+**Reconstruct text\-layer styles**
+
+To reconstruct text\-layer styles, an application or design tool can concatenate each `runs[].text` in order to obtain the line text. Use each segment's `runs[].style` information to set the similar font, font size for text reconstruction, additional letter spacing, text color, and styles such as bold, italic, underline, strikethrough, shadow, and translucency.
+
+> **tip**
+
+* > When scaling the target image proportionally, scale font sizes for text reconstruction and additional letter spacing by the same factor as absolute coordinates and bounding box dimensions. Keep similar font names, text colors, and styles such as bold and italic unchanged.
+
+* > For example, when scaling to 50% of the original size, the font size for text reconstruction in this example becomes `71.45 px`, while additional letter spacing remains `0 px`.
 
 ### Limitations
 
-* **Recognition coverage**: Only regular text layers return OCR results. See [Seedream-5.5 OCR supported fonts](ocr-supported-fonts.md) for supported fonts. Base images, non\-text layers, artistic text, and handwritten text do not return `text_recognition`.
+* **Recognition scope**: Only regular text layers return OCR results. For the supported font range, see [Dola-Seedream-5.5 OCR supported fonts](ocr-supported-fonts.md). Base images, non\-text layers, and non\-regular text layers such as artistic lettering and handwriting do not return `text_recognition`.
 
-* **Font recognition**: `similar_font_family` is an approximate match and is not guaranteed to equal the original font. It returns `unknown` when recognition is unavailable or confidence is insufficient.
+* **Font recognition**: The model returns a similar font through `similar_font_family`; an exact match to the original font is not guaranteed. Returns `unknown` when the font cannot be recognized or confidence is insufficient.
 
-* **Style recognition**: Style information is approximate and may differ from the exact attributes in the original text layer. `false` means the model did not recognize the corresponding style.
+* **Layout and style recognition**: Font sizes for text reconstruction, additional letter spacing, and style information are approximate recognition results and may differ from the exact attributes in the original text layer. A boolean field set to `false` means the model did not identify the corresponding style.
 
 ## Customize image output
 

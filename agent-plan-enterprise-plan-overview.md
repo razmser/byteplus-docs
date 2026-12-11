@@ -36,20 +36,21 @@ Models and harness availability for each plan are listed below:
 
 |Category |Domain |Model name |Length limits (tokens) |Input modalities |Small |Medium |Large |Max |
 |---|---|---|---|---|---|---|---|---|
-|Model |Text generation |ark\-code\-latest<br><br>> Corresponds to the Auto model |Depends on the model called |Depends on the model called |⬤ |⬤ |⬤ |⬤ |
-||Text generation (fast) |seed\-2.0\-mini |* Context window: 256K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video<br><br>Audio |⬤ |⬤ |⬤ |⬤ |
-||Text generation (standard) |seed\-2.0\-lite |* Context window: 256K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video<br><br>Audio |⬤ |⬤ |⬤ |⬤ |
-||Text generation (advanced) |dola\-seed\-2.1\-turbo |* Context window: 256K<br><br>* Maximum output: 256K |Text<br><br>Image<br><br>Video |⬤ |⬤ |⬤ |⬤ |
-||Text generation (advanced) |deepseek\-v4.1\-flash\-economy |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |⬤ |⬤ |⬤ |⬤ |
-||Text generation (advanced) |deepseek\-v4.1\-flash |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |⬤ |⬤ |⬤ |⬤ |
-||Text generation (advanced) |deepseek\-v4\-pro |* Context window: 1024K<br><br>* Maximum output: 384K |Text |⬤ |⬤ |⬤ |⬤ |
-||Embedding |skylark\-embedding\-vision |* Context window: 128K |Text<br><br>Image<br><br>Video |⬤ |⬤ |⬤ |⬤ |
-||Image generation |dola\-seedream\-5.5 |— |Text<br><br>Image |⬤ |⬤ |⬤ |⬤ |
-||Image generation |dola\-seedream\-5.0\-flash |— |Text<br><br>Image |⬤ |⬤ |⬤ |⬤ |
-||Image generation |dola\-seedream\-5.0\-pro |— |Text<br><br>Image |⬤ |⬤ |⬤ |⬤ |
-||Video generation |dreamina\-seedance\-2.5\-flash |— |Text<br><br>Image<br><br>Video<br><br>Audio |— |— |⬤ |⬤ |
-||Video generation |dreamina\-seedance\-2.5 |— |Text<br><br>Image<br><br>Video<br><br>Audio |— |— |⬤ |⬤ |
-|Harness |BytePlus Searchinfinity |— |— |— |⬤ |⬤ |⬤ |⬤ |
+|Model |Text generation |ark\-code\-latest<br><br>> Corresponds to the Auto model |Depends on the model called |Depends on the model called |◉ |◉ |◉ |◉ |
+||Text generation (fast) |seed\-2.0\-mini |* Context window: 256K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video<br><br>Audio |◉ |◉ |◉ |◉ |
+||Text generation (standard) |seed\-2.0\-lite |* Context window: 256K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video<br><br>Audio |◉ |◉ |◉ |◉ |
+||Text generation (advanced) |dola\-seed\-2.1\-turbo |* Context window: 256K<br><br>* Maximum output: 256K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
+||Text generation (advanced) |deepseek\-v4.1\-flash\-economy |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
+||Text generation (advanced) |deepseek\-v4.1\-flash |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
+||Text generation (advanced) |deepseek\-v4\-pro |* Context window: 1024K<br><br>* Maximum output: 384K |Text |◉ |◉ |◉ |◉ |
+||Text generation (advanced) |glm\-5.4 |* Context window: 1024K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
+||Embedding |skylark\-embedding\-vision |* Context window: 128K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
+||Image generation |dola\-seedream\-5.5 |◯ |Text<br><br>Image |◉ |◉ |◉ |◉ |
+||Image generation |dola\-seedream\-5.0\-flash |◯ |Text<br><br>Image |◉ |◉ |◉ |◉ |
+||Image generation |dola\-seedream\-5.0\-pro |◯ |Text<br><br>Image |◉ |◉ |◉ |◉ |
+||Video generation |dreamina\-seedance\-2.5\-flash |◯ |Text<br><br>Image<br><br>Video<br><br>Audio |◯ |◯ |◉ |◉ |
+||Video generation |dreamina\-seedance\-2.5 |◯ |Text<br><br>Image<br><br>Video<br><br>Audio |◯ |◯ |◉ |◉ |
+|Harness |BytePlus Searchinfinity |◯ |◯ |◯ |◉ |◉ |◉ |◉ |
 
 ### Usage notes
 

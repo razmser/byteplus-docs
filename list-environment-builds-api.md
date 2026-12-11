@@ -1,8 +1,8 @@
 # Query environment build history
 
-`GET https://ark.ap-southeast.bytepluses.com/api/v3/environments/{environmentId}/builds`
+`GET https://ark.ap-southeast.bytepluses.com/api/v3/environments/{environment_id}/builds`
 
-Query the build history of a custom environment or preset environment under the current account and project, sorted by build time in descending order. Pass a custom environment ID or preset environment ID to `environmentId`. When you pass a preset environment ID, the build history of that preset environment is returned.
+Query the build history of a custom environment or preset environment under the current account and project, sorted by build time in descending order. Pass a custom environment ID or preset environment ID to `environment_id`. When you pass a preset environment ID, the build history of that preset environment is returned.
 
 > **Tip**
 
@@ -24,7 +24,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 ### Path parameters
 
-**environmentId** `string` `Required`  |  Environment or template ID
+**environment_id** `string` `Required`  |  Environment or template ID
 
 A custom environment ID starting with `env-` or a preset environment ID starting with `env_preset_`. When you pass a preset environment ID, the build history of that preset environment is returned.
 
@@ -38,7 +38,7 @@ Pagination cursor. Omit this parameter for the first query. For subsequent queri
 
 **limit** `integer` `Default 20`  |  Items per page
 
-Items per page. The range is 1 to 100. If omitted.
+The number of items returned per page in a paginated query.
 
 **Range**: `[1, 100]`
 
@@ -76,7 +76,7 @@ Build ID.
 
 `items.status`
 
-Build status.`succeeded` indicates that the build succeeded, and `failed` indicates that the build failed.
+Build status.`building` indicates that the build has been accepted and is in progress; `succeeded` indicates that the build succeeded; `failed` indicates that the build failed; `expiring` indicates that the build snapshot is being cleaned up; `expired` indicates that the build snapshot has expired.
 
 **completed_at** `string`  |  Completion time
 
@@ -88,7 +88,7 @@ Build completion time, in RFC 3339 UTC format. Not returned if the build is not 
 
 `items.error_code`
 
-Error code when the build fails.
+Error code when the build fails. A common value is `SNAPSHOT_BUILD_FAILED` (snapshot build failed); the server may also pass through error codes returned by the upstream build. This parameter is not returned when the build succeeds or is in progress.
 
 **error_message** `string`  |  Error information
 

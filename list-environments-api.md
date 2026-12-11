@@ -38,7 +38,13 @@ Pagination cursor. Omit this parameter for the first query. For subsequent queri
 
 **scene** `string`  |  Scene tag
 
-Filters results by the business scene that the environment belongs to. Options: `default`, `dreams`.
+Filters results by the business scene that the environment belongs to.
+
+Valid values:
+
+* `default`: General scene.
+
+* `dreams`: Memory organization task scene using the Dream.
 
 **tag** `string`  |  Source filter
 
@@ -124,7 +130,13 @@ The currently effective outbound network configuration of the environment. For a
 
 `data.config.networking.type`
 
-The outbound network mode of the environment. Options: `unrestricted`, `limited`.
+The outbound network mode of the environment.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 > **Tip**
 
@@ -256,7 +268,13 @@ The custom business attributes of the environment, returned as string key\-value
 
 `data.scene`
 
-The business scene that the environment belongs to. Options: `default`, `dreams`.
+The business scene that the environment belongs to.
+
+Valid values:
+
+* `default`: General scene.
+
+* `dreams`: Memory organization task scene using the Dream.
 
 **tag** `string`  |  Resource source
 

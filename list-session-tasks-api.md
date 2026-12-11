@@ -62,25 +62,25 @@ The session thread ID that initiated the task. After this is passed, only backgr
 
 Filter results by task status. Multiple statuses separated by English commas are supported.
 
+Valid values:
+
+* `queued`
+
+* `running`
+
+* `succeeded`
+
+* `failed`
+
+* `cancelled`
+
+* `unknown`Keep the `task_id` and query again later. The status may return to `running` or change to the actual final status, so do not treat this status as success.
+
 > **Tip**
 
 * > If omitted, results are not filtered by status.
 
 * > If the status value does not match any task, an empty list is returned.
-
-> The following task statuses are supported:
-
-* > `queued`: The task is waiting to run.
-
-* > `running`: The task is running, or artifacts are being saved to the session workspace.
-
-* > `succeeded`: Task succeeded.
-
-* > `failed`: Task failed.
-
-* > `cancelled`: The task has been cancelled.
-
-* > `unknown`: The task status cannot currently be determined. Keep the `task_id` and query again later. The status may return to `running` or change to the actual final status, so do not treat this status as success.
 
 ## Response parameters
 
@@ -112,7 +112,19 @@ The session thread ID that initiated this task.
 
 The current status of the task.
 
-`unknown` means that the task status cannot currently be determined. It is not a stable final status. Keep the `task_id` and query again later. The status may return to `running` or change to the actual final status, so do not treat this status as success. Options: `queued` / `running` / `succeeded` / `failed` / `cancelled` / `unknown`.
+Valid values:
+
+* `queued`
+
+* `running`
+
+* `succeeded`
+
+* `failed`
+
+* `cancelled`
+
+* `unknown`: The task status cannot currently be determined. Keep the `task_id` and query again later. The status may return to `running` or change to the actual final status, so do not treat this status as success.
 
 **task_id** `string`  |  Task ID
 
@@ -148,7 +160,19 @@ The tool call ID generated when the agent initiated this tool call. This paramet
 
 `items.error_code`
 
-The failure type when the task has failed, been cancelled, or has an unknown status, and the server has recorded the failure reason. Options: `upstream`, `timeout`, `fetch`, `killed`, `internal`.
+The failure type when the task has failed, been cancelled, or has an unknown status, and the server has recorded the failure reason.
+
+Valid values:
+
+* `upstream`: The service that the tool depends on failed.
+
+* `timeout`: The task execution timed out.
+
+* `fetch`: Failed to fetch or save the task result.
+
+* `killed`: The task execution was terminated.
+
+* `internal`: An error occurred while the platform was processing the task.
 
 **error_message** `string`  |  Failure information
 

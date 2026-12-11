@@ -8,7 +8,7 @@ Generate coherent and clear text content based on the prompt.
 
 # Quick start
 
-The following example shows how to send a prompt to the model through the Chat API and retrieve the generated text.
+The following example shows how to send a prompt to the model using the Chat API and retrieve the generated text.
 
 |Input |Output preview |
 |---|---|
@@ -165,9 +165,9 @@ Supported APIs:
 
 To implement a multi\-turn conversation, combine the conversation history that includes system messages, assistant messages, and user messages into a list, so that the model can understand the context and continue the previous topic for Q&A.
 
-**Manage context manually**
+**Manual context management**
 
-* Usage examples
+* Example
 
    ```JSON
    ...
@@ -184,7 +184,7 @@ To implement a multi\-turn conversation, combine the conversation history that i
 
 **Manage context by ID**
 
-* Usage examples
+* Example
 
    ```JSON
    ...
@@ -222,7 +222,7 @@ Enable streaming output by setting **stream** to `true`.
 
 To control costs or response time, you can limit the model's response length. When the response is long, such as when translating long text, you can set `max_tokens` to a larger value to avoid truncation.
 
-> **tip**
+> **Tip**
 
 > `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
 
@@ -544,7 +544,7 @@ public class ChatCompletionsExample {
 
 In addition to default network\-layer encryption, ModelArk also provides free application\-layer encryption to offer stronger security protection for your inference session data. You only need to add one line of code to enable it. For the complete code sample, see [Encrypt data](sdk-common-examples.md#23274b89); for more information about how it works, see [Inferential session data application layer encryption scheme](application-layer-encryption-for-inference-session-data.md).
 
-# Instructions
+# Usage instructions
 
 * Key model limits:
 

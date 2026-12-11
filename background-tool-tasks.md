@@ -87,14 +87,14 @@ The list is returned in descending order by creation time. You can use the follo
 {
   "items": [
     {
-      "task_id": "task-20260910173330-54321",
+      "task_id": "task-yyyyMMddHHmmss-5432****21",
       "tool": {
         "name": "video_generate",
         "tool_use_id": "toolu_02",
         "description": "Generate a city night video"
       },
-      "session_id": "sesn-20260910171500-abcde",
-      "session_thread_id": "sthr-20260910171500-abcde",
+      "session_id": "sesn-yyyyMMddHHmmss-abcd****de",
+      "session_thread_id": "sthr-yyyyMMddHHmmss-abcd****de",
       "state": "running",
       "summary": "Generate a city night video",
       "created_at": 1789032810494,

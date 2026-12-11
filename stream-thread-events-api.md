@@ -6,7 +6,7 @@ Subscribe to real\-time events received by the specified thread through the SSE 
 
 > **Tip**
 
-* > This API does not support resuming after disconnection. After the connection is interrupted, you can query events generated during the interruption through [List thread events](list-thread-events-api.md), and then re\-establish the streaming connection.
+* > This API does not support resuming after disconnection. Upon disconnection, re\-establish the streaming connection and wait for `: ready` before using [List thread events](list-thread-events-api.md) to query events generated during the interruption, then deduplicate and merge them by event ID.
 
 * > After the connection is established, `: ready` is received first, followed by `: heartbeat` about every 15 seconds. The service instance may send `: server draining, reconnect` before exiting. Reconnect after receiving it. The client should ignore these SSE comment lines and set the read timeout to at least two heartbeat intervals.
 
@@ -14,9 +14,9 @@ Subscribe to real\-time events received by the specified thread through the SSE 
 
 ## Authentication
 
-This API supports the following authentication methods. For details, see [Base URL and authentication](base-url-and-authentication.md).
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
 
-* API Key authentication. Go to the [API Key management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
 
 ---
 
@@ -38,7 +38,13 @@ The thread ID, starting with `sthr-`.
 
 **event_deltas** `array`  |  Streaming preview event type
 
-Specify the event types to preview through `event_start` and `event_delta`. Currently supports `agent.message` and `agent.thinking`; no preview frames are returned if not provided.
+Specify the event types to preview through `event_start` and `event_delta`. If this parameter is not provided, preview frames are not returned.
+
+Valid values:
+
+* `agent.message`: Incremental preview of agent response messages.
+
+* `agent.thinking`: Incremental preview of agent thinking process.
 
 > **Tip**
 

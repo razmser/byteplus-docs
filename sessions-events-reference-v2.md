@@ -28,7 +28,7 @@ Managed agent sessions use events to implement bidirectional communication betwe
 
       * > `file`: Use the ID of a video file uploaded through the Files API.
 
-* > `event_start` and `event_delta` are returned only after explicit subscription through the `event_deltas` parameter in the streaming API, and are not written to the event history.\- Each preview frame has independent top\-level `id` and `processed_at`. Use `event_start.event.id` or `event_delta.event_id` to associate it with the final complete event.
+* > `event_start` and `event_delta` are returned only after explicit subscription through the `event_deltas` parameter in the streaming API, and are not written to the event history. Preview frames do not include a top\-level `id` or `processed_at`; use `event_start.event.id` or `event_delta.event_id` to associate them with the final complete event.
 
 * > The session event API returns complete events from the main session thread. For sub\-agent threads, only lifecycle events, collaboration messages, custom tool calls, and tool authorization events that require client handling are returned; built\-in tool calls that require host execution in a self\-hosted environment are also returned. Thinking, regular responses, spans, preview frames, and server\-generated tool execution results are not returned; tool results and authorization responses returned by the client are still returned.
 
@@ -96,6 +96,8 @@ Content type, fixed as `text`.
 
 `user.message.content.text`
 
+The text content in the user message.
+
 **Image** `object`
 
 Image content
@@ -110,7 +112,7 @@ Content type, fixed as `image`.
 
 `user.message.content.source`
 
-Supported `type` values and meanings:
+The image content source. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -122,39 +124,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.message.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string` `Required`  |  Data as Base64 string
 
 `user.message.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Image URL
 
 `user.message.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.message.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -180,47 +196,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.message.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string` `Required`  |  Text content
 
 `user.message.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Document URL
 
 `user.message.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.message.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `user.message.content.title`
 
+The document title used to identify the document in the message.
+
 **context** `string`  |  Context description
 
 `user.message.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -248,19 +282,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.message.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string` `Required`  |  Data as Base64 string
 
 `user.message.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -270,9 +308,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Video URL
 
@@ -290,13 +330,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.message.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.message.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -355,6 +399,8 @@ Content type, fixed as `text`.
 **text** `string` `Required`  |  Text content
 
 `system.message.content.text`
+
+The text content in the system message.
 
 ---
 
@@ -524,6 +570,8 @@ Content type, fixed as `text`.
 
 `user.tool_result.content.text`
 
+The text content returned by the tool.
+
 **Image** `object`
 
 Image content
@@ -538,7 +586,7 @@ Content type, fixed as `image`.
 
 `user.tool_result.content.source`
 
-Supported `type` values and meanings:
+The image content source returned by the tool. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -550,39 +598,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.tool_result.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string` `Required`  |  Data as Base64 string
 
 `user.tool_result.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Image URL
 
 `user.tool_result.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.tool_result.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -608,47 +670,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.tool_result.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string` `Required`  |  Text content
 
 `user.tool_result.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Document URL
 
 `user.tool_result.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.tool_result.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `user.tool_result.content.title`
 
+The document title used to identify the document in the result.
+
 **context** `string`  |  Context description
 
 `user.tool_result.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -676,19 +756,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.tool_result.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string` `Required`  |  Data as Base64 string
 
 `user.tool_result.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -698,9 +782,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Video URL
 
@@ -718,13 +804,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.tool_result.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -744,15 +834,19 @@ Content type, fixed as `search_result`.
 
 `user.tool_result.content.source`
 
+Source URL of the search result.
+
 **title** `string` `Required`  |  Result title
 
 `user.tool_result.content.title`
+
+Title of the search result.
 
 **content** `object[]` `Required`  |  Result content
 
 `user.tool_result.content.content`
 
-Search result content snippet
+The body summary or content block of the search result.
 
 **type** `string` `Required`  |  Content type
 
@@ -770,7 +864,7 @@ Search result text snippet
 
 `user.tool_result.content.citations`
 
-Search result citation configuration
+Citation configuration of the search result.
 
 **enabled** `boolean` `Required`  |  Whether citations are enabled
 
@@ -856,6 +950,8 @@ Content type, fixed as `text`.
 
 `user.custom_tool_result.content.text`
 
+The text content returned by the tool.
+
 **Image** `object`
 
 Image content
@@ -870,7 +966,7 @@ Content type, fixed as `image`.
 
 `user.custom_tool_result.content.source`
 
-Supported `type` values and meanings:
+The image content source returned by the tool. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -882,39 +978,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.custom_tool_result.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string` `Required`  |  Data as Base64 string
 
 `user.custom_tool_result.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Image URL
 
 `user.custom_tool_result.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.custom_tool_result.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -940,47 +1050,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.custom_tool_result.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string` `Required`  |  Text content
 
 `user.custom_tool_result.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Document URL
 
 `user.custom_tool_result.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.custom_tool_result.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `user.custom_tool_result.content.title`
 
+The document title used to identify the document in the result.
+
 **context** `string`  |  Context description
 
 `user.custom_tool_result.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -1008,19 +1136,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string` `Required`  |  MIME type
 
 `user.custom_tool_result.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string` `Required`  |  Data as Base64 string
 
 `user.custom_tool_result.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -1030,9 +1162,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string` `Required`  |  Video URL
 
@@ -1050,13 +1184,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string` `Required`  |  Content type
+**type** `string`  |  Source type
 
 `user.custom_tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string` `Required`  |  File ID
 
 `user.custom_tool_result.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -1076,15 +1214,19 @@ Content type, fixed as `search_result`.
 
 `user.custom_tool_result.content.source`
 
+Source URL of the search result.
+
 **title** `string` `Required`  |  Result title
 
 `user.custom_tool_result.content.title`
+
+Title of the search result.
 
 **content** `object[]` `Required`  |  Result content
 
 `user.custom_tool_result.content.content`
 
-Search result content snippet
+The body summary or content block of the search result.
 
 **type** `string` `Required`  |  Content type
 
@@ -1102,7 +1244,7 @@ Search result text snippet
 
 `user.custom_tool_result.content.citations`
 
-Search result citation configuration
+Citation configuration of the search result.
 
 **enabled** `boolean` `Required`  |  Whether citations are enabled
 
@@ -1434,6 +1576,8 @@ Content type, fixed as `text`.
 
 `agent.tool_result.content.text`
 
+The text content returned by the tool.
+
 **Image** `object`
 
 Image content
@@ -1448,7 +1592,7 @@ Content type, fixed as `image`.
 
 `agent.tool_result.content.source`
 
-Supported `type` values and meanings:
+The image content source returned by the tool. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -1460,39 +1604,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.tool_result.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string`  |  Data as Base64 string
 
 `agent.tool_result.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Image URL
 
 `agent.tool_result.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.tool_result.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -1518,47 +1676,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string`  |  MIME type
 
 `agent.tool_result.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string`  |  Text content
 
 `agent.tool_result.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Document URL
 
 `agent.tool_result.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.tool_result.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `agent.tool_result.content.title`
 
+The document title used to identify the document in the result.
+
 **context** `string`  |  Context description
 
 `agent.tool_result.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -1586,19 +1762,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.tool_result.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string`  |  Data as Base64 string
 
 `agent.tool_result.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -1608,9 +1788,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Video URL
 
@@ -1628,13 +1810,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.tool_result.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -1654,15 +1840,19 @@ Content type, fixed as `search_result`.
 
 `agent.tool_result.content.source`
 
+Source URL of the search result.
+
 **title** `string`  |  Result title
 
 `agent.tool_result.content.title`
+
+Title of the search result.
 
 **content** `object[]`  |  Result content
 
 `agent.tool_result.content.content`
 
-Search result content snippet
+The body summary or content block of the search result.
 
 **type** `string`  |  Content type
 
@@ -1680,7 +1870,7 @@ Search result text snippet
 
 `agent.tool_result.content.citations`
 
-Search result citation configuration
+Citation configuration of the search result.
 
 **enabled** `boolean`  |  Whether citations are enabled
 
@@ -1836,6 +2026,8 @@ Content type, fixed as `text`.
 
 `agent.mcp_tool_result.content.text`
 
+The text content returned by the tool.
+
 **Image** `object`
 
 Image content
@@ -1850,7 +2042,7 @@ Content type, fixed as `image`.
 
 `agent.mcp_tool_result.content.source`
 
-Supported `type` values and meanings:
+The image content source returned by the tool. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -1862,39 +2054,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.mcp_tool_result.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string`  |  Data as Base64 string
 
 `agent.mcp_tool_result.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Image URL
 
 `agent.mcp_tool_result.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.mcp_tool_result.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -1920,47 +2126,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string`  |  MIME type
 
 `agent.mcp_tool_result.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string`  |  Text content
 
 `agent.mcp_tool_result.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Document URL
 
 `agent.mcp_tool_result.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.mcp_tool_result.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `agent.mcp_tool_result.content.title`
 
+The document title used to identify the document in the result.
+
 **context** `string`  |  Context description
 
 `agent.mcp_tool_result.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -1988,19 +2212,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.mcp_tool_result.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string`  |  Data as Base64 string
 
 `agent.mcp_tool_result.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -2010,9 +2238,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Video URL
 
@@ -2030,13 +2260,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.mcp_tool_result.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.mcp_tool_result.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -2056,15 +2290,19 @@ Content type, fixed as `search_result`.
 
 `agent.mcp_tool_result.content.source`
 
+Source URL of the search result.
+
 **title** `string`  |  Result title
 
 `agent.mcp_tool_result.content.title`
+
+Title of the search result.
 
 **content** `object[]`  |  Result content
 
 `agent.mcp_tool_result.content.content`
 
-Search result content snippet
+The body summary or content block of the search result.
 
 **type** `string`  |  Content type
 
@@ -2082,7 +2320,7 @@ Search result text snippet
 
 `agent.mcp_tool_result.content.citations`
 
-Search result citation configuration
+Citation configuration of the search result.
 
 **enabled** `boolean`  |  Whether citations are enabled
 
@@ -2202,6 +2440,8 @@ Content type, fixed as `text`.
 
 `agent.thread_message_received.content.text`
 
+The text content in the user message.
+
 **Image** `object`
 
 Image content
@@ -2216,7 +2456,7 @@ Content type, fixed as `image`.
 
 `agent.thread_message_received.content.source`
 
-Supported `type` values and meanings:
+The image content source. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -2228,39 +2468,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.thread_message_received.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string`  |  Data as Base64 string
 
 `agent.thread_message_received.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Image URL
 
 `agent.thread_message_received.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.thread_message_received.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -2286,47 +2540,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string`  |  MIME type
 
 `agent.thread_message_received.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string`  |  Text content
 
 `agent.thread_message_received.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Document URL
 
 `agent.thread_message_received.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.thread_message_received.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `agent.thread_message_received.content.title`
 
+The document title used to identify the document in the message.
+
 **context** `string`  |  Context description
 
 `agent.thread_message_received.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -2354,19 +2626,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.thread_message_received.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string`  |  Data as Base64 string
 
 `agent.thread_message_received.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -2376,9 +2652,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Video URL
 
@@ -2396,13 +2674,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_received.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.thread_message_received.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -2486,6 +2768,8 @@ Content type, fixed as `text`.
 
 `agent.thread_message_sent.content.text`
 
+The text content in the user message.
+
 **Image** `object`
 
 Image content
@@ -2500,7 +2784,7 @@ Content type, fixed as `image`.
 
 `agent.thread_message_sent.content.source`
 
-Supported `type` values and meanings:
+The image content source. Base64, URL, and file ID are supported. Supported `type` values and meanings:
 
 * `base64`: Base64 string of image.
 
@@ -2512,39 +2796,53 @@ Supported `type` values and meanings:
 
 Base64 string of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.thread_message_sent.content.source.media_type`
 
+Image MIME type, such as `image/png` or `image/jpeg`.
+
 **data** `string`  |  Data as Base64 string
 
 `agent.thread_message_sent.content.source.data`
 
+Data of Base64 image.
+
 **Image as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Image URL
 
 `agent.thread_message_sent.content.source.url`
 
+The publicly accessible URL of the image.
+
 **File image** `object`
 
 File ID of image.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.thread_message_sent.content.source.file_id`
+
+ID of the image file uploaded through the Files API.
 
 **Document** `object`
 
@@ -2570,47 +2868,65 @@ Document source. Supported `type` values and meanings:
 
 **Plaintext document** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `text`.
 
 **media_type** `string`  |  MIME type
 
 `agent.thread_message_sent.content.source.media_type`
 
+Document MIME type, fixed as `text/plain`.
+
 **data** `string`  |  Text content
 
 `agent.thread_message_sent.content.source.data`
 
+The document content in plain text.
+
 **Document as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Document URL
 
 `agent.thread_message_sent.content.source.url`
 
+The publicly accessible URL of the document.
+
 **File document** `object`
 
 File ID of document.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.thread_message_sent.content.source.file_id`
 
+ID of the document file uploaded through the Files API.
+
 **title** `string`  |  Document title
 
 `agent.thread_message_sent.content.title`
 
+The document title used to identify the document in the message.
+
 **context** `string`  |  Context description
 
 `agent.thread_message_sent.content.context`
+
+The document context description used to provide additional information about the document's purpose or source.
 
 **Video** `object`
 
@@ -2638,19 +2954,23 @@ Video source. Supported `type` values and meanings:
 
 Base64 string of video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `base64`.
 
 **media_type** `string`  |  MIME type
 
 `agent.thread_message_sent.content.source.media_type`
 
-Values: `video/mp4` / `video/x-msvideo` / `video/quicktime`.
+Video MIME type. `video/mp4`, `video/x-msvideo`, and `video/quicktime` are supported.
 
 **data** `string`  |  Data as Base64 string
 
 `agent.thread_message_sent.content.source.data`
+
+The video data as a Base64 string.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -2660,9 +2980,11 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 **Video as URL** `object`
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `url`.
 
 **url** `string`  |  Video URL
 
@@ -2680,13 +3002,17 @@ Frame sampling frequency, ranging from 0.2 to 5; if omitted, the default policy 
 
 File ID of a video.
 
-**type** `string`  |  Content type
+**type** `string`  |  Source type
 
 `agent.thread_message_sent.content.source.type`
+
+Source type, fixed as `file`.
 
 **file_id** `string`  |  File ID
 
 `agent.thread_message_sent.content.source.file_id`
+
+ID of the video file uploaded through the Files API.
 
 **fps** `number`  |  Frame sampling frequency
 
@@ -2794,6 +3120,8 @@ Error details. Supports polymorphic error types. Supported `type` values and mea
 
 `session.error.error.type`
 
+Error type, fixed as `unknown_error`.
+
 **code** `string`  |  Error code
 
 `session.error.error.code`
@@ -2803,6 +3131,8 @@ The specific error code returned by the server, intended for quickly identifying
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -2852,9 +3182,13 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 
 `session.error.error.type`
 
+Error type, fixed as `model_overloaded_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -2904,9 +3238,13 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 
 `session.error.error.type`
 
+Error type, fixed as `model_rate_limited_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -2958,9 +3296,13 @@ Model request failed
 
 `session.error.error.type`
 
+Error type, fixed as `model_request_failed_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -3010,9 +3352,13 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 
 `session.error.error.type`
 
+Error type, fixed as `mcp_connection_failed_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -3059,6 +3405,8 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 **mcp_server_name** `string`  |  MCP service name
 
 `session.error.error.mcp_server_name`
+
+The name of the MCP service where the error occurred.
 
 **MCP authentication failed** `object`
 
@@ -3066,9 +3414,13 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 
 `session.error.error.type`
 
+Error type, fixed as `mcp_authentication_failed_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -3116,15 +3468,21 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 
 `session.error.error.mcp_server_name`
 
+The name of the MCP service where the error occurred.
+
 **Billing error** `object`
 
 **type** `string`  |  Error type
 
 `session.error.error.type`
 
+Error type, fixed as `billing_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -3176,9 +3534,13 @@ Credential service unreachable
 
 `session.error.error.type`
 
+Error type, fixed as `credential_host_unreachable_error`.
+
 **message** `string`  |  Error information
 
 `session.error.error.message`
+
+The detailed error description.
 
 **retry_status** `object`  |  Retry status.
 
@@ -3226,9 +3588,13 @@ Status type, fixed as `terminal`, indicating that the session will enter a termi
 
 `session.error.error.vault_id`
 
+The ID of the vault to which the credential with the error belongs.
+
 **credential_id** `string`  |  Credential ID
 
 `session.error.error.credential_id`
+
+The ID of the credential where the error occurred.
 
 ---
 
@@ -3442,7 +3808,7 @@ Stop reason. Supports polymorphic types. Supported `type` values and meanings:
 
 * `end_turn`: The current turn ended normally. The client can send the next message.
 
-* `requires_action`: Requires user action
+* `requires_action`: User action is required. The pending tool call event IDs are returned through `event_ids`.
 
 * `retries_exhausted`: The retry attempts for the current turn have been exhausted. Only the current turn ends; after the session returns to the idle state, you can still continue sending input.
 
@@ -3454,13 +3820,17 @@ The current turn ended normally. The client can send the next message.
 
 `session.status_idle.stop_reason.type`
 
+Stop reason type, fixed as `end_turn`.
+
 **Requires action** `object`
 
-Requires user action
+User action is required. The pending tool call event IDs are returned through `event_ids`.
 
 **type** `string`  |  Stop reason type
 
 `session.status_idle.stop_reason.type`
+
+Stop reason type, fixed as `requires_action`.
 
 **event_ids** `string[]`  |  List of pending event IDs
 
@@ -3475,6 +3845,8 @@ The retry attempts for the current turn have been exhausted. Only the current tu
 **type** `string`  |  Stop reason type
 
 `session.status_idle.stop_reason.type`
+
+Stop reason type, fixed as `retries_exhausted`.
 
 ---
 
@@ -3616,7 +3988,7 @@ Stop reason. Supports polymorphic types. Supported `type` values and meanings:
 
 * `end_turn`: The current turn ended normally. The client can send the next message.
 
-* `requires_action`: Requires user action
+* `requires_action`: User action is required. The pending tool call event IDs are returned through `event_ids`.
 
 * `retries_exhausted`: The retry attempts for the current turn have been exhausted. Only the current turn ends; after the session returns to the idle state, you can still continue sending input.
 
@@ -3628,13 +4000,17 @@ The current turn ended normally. The client can send the next message.
 
 `session.thread_status_idle.stop_reason.type`
 
+Stop reason type, fixed as `end_turn`.
+
 **Requires action** `object`
 
-Requires user action
+User action is required. The pending tool call event IDs are returned through `event_ids`.
 
 **type** `string`  |  Stop reason type
 
 `session.thread_status_idle.stop_reason.type`
+
+Stop reason type, fixed as `requires_action`.
 
 **event_ids** `string[]`  |  List of pending event IDs
 
@@ -3649,6 +4025,8 @@ The retry attempts for the current turn have been exhausted. Only the current tu
 **type** `string`  |  Stop reason type
 
 `session.thread_status_idle.stop_reason.type`
+
+Stop reason type, fixed as `retries_exhausted`.
 
 ---
 
@@ -3840,7 +4218,7 @@ The total number of output tokens for this model request
 
 `span.model_request_end.model_usage.speed`
 
-Inference speed tier Values: `standard` / `fast`.
+Inference speed tier.`standard` indicates standard speed; `fast` indicates fast mode.
 
 **is_error** `boolean`  |  Is error
 

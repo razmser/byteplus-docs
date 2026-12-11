@@ -18,7 +18,7 @@ Managed Agents supports two deployment modes: cloud\-hosted and self\-hosted. Th
 
 * Multiple sessions can reference the same environment, but each session starts an independent built\-in sandbox, and their file system states are isolated from each other.
 
-* Updates to a custom environment take effect in place and are not versioned. If you update it frequently, we recommend recording changes on the business side so you can trace which version of the configuration a session used. Preset environments have version numbers. When creating a sandbox instance, you can specify `template_version` to pin a version.
+* Updates to a custom environment take effect in place and are not versioned. If you update it frequently, we recommend recording changes on the business side so you can trace which version of the configuration a session used. Preset environments have version numbers. When creating a sandbox instance, you can pin a version.
 
 * After a custom environment is updated or archived, existing sessions continue to use the configuration saved when they were created. After the environment is archived, it can no longer be used to create new sessions.
 
@@ -53,7 +53,11 @@ The read\-only property of a preset environment means that the environment confi
 |`env_preset_data-analysis` |Data analysis |Preinstalled with data science libraries such as pandas, numpy, and matplotlib, suitable for data processing and visualization. |
 |`env_preset_feishu-office` |General office work (Lark) |Preinstalled with dependencies related to Lark document processing, suitable for document generation and office automation. |
 
-Each preset environment includes a complete runtime configuration: image category (`config.template_id` is `base` or `browser`), specification, preinstalled packages, network, and more. When creating a sandbox instance, you can specify `template_version` to pin a version. If omitted, the current latest version is frozen.
+Each preset environment includes a complete runtime configuration: image category (`config.template_id` is `base` or `browser`), specification, preinstalled packages, network, and more.
+
+> **Tip**
+
+> When you use `template_id` to specify a preset environment template, you can also pass `template_version` to pin the version. When you pass a preset environment ID by using `environment_id`, the latest published configuration is used, and you cannot pass `template_version`.
 
 ## Create a custom environment
 
@@ -330,7 +334,7 @@ After the build succeeds, pass the same `environment_id` when creating subsequen
 
 > **Note**
 
-> If the outbound network policy is `limited`, the build may fail: External domains required by `config.packages` and `config.build_script` must be added to `allowed_hosts`, or `allow_package_managers` must be enabled; otherwise, dependencies cannot be fetched. If prebuilding is not supported in a restricted network environment, 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported` is returned.
+> Environments whose outbound network policy is `limited` or `denied_hosts` do not support prebuilds: Automatic builds are skipped, and manual builds return 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported` (`denied_hosts` returns `DeniedHostsNetworkSnapshotUnsupported`). Adding `allowed_hosts` or enabling `allow_package_managers` does not escape this limitation.
 
 ## Use an environment
 

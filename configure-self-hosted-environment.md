@@ -115,7 +115,7 @@ Response example:
 
 ```Plain Text
 {
-  "id": "env-20260822120000-xxxxx",
+  "id": "env-yyyyMMddHHmmss-a1b2****e5",
   "type": "environment",
   "name": "my-self-hosted-env",
   "config": {
@@ -408,7 +408,7 @@ mvn -q exec:java -Dexec.mainClass=SelfHostedWorkerExample
 Expected log output:
 
 ```Plain Text
-worker starting for environment env-20260822120000-xxxxx
+worker starting for environment env-yyyyMMddHHmmss-a1b2****e5
 polling work queue...
 ```
 
@@ -460,9 +460,9 @@ Response example:
 
 ```Plain Text
 {
-  "id": "sesn-20260822120100-xxxxx",
+  "id": "sesn-yyyyMMddHHmmss-a1b2****e5",
   "status": "idle",
-  "environment_id": "env-20260822120000-xxxxx"
+  "environment_id": "env-yyyyMMddHHmmss-a1b2****e5"
 }
 ```
 
@@ -508,12 +508,12 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sessions/$SESSION_ID/ev
 You should see the following key events in the worker logs:
 
 ```text
-work claimed: work_id=sesn-20260822120100-xxxxx
-session started: session_id=sesn-20260822120100-xxxxx
+work claimed: work_id=sesn-yyyyMMddHHmmss-a1b2****e5
+session started: session_id=sesn-yyyyMMddHHmmss-a1b2****e5
 tool call: bash, command=cat /workspace/input.csv
 tool call: write, path=/workspace/output.md
-session completed: session_id=sesn-20260822120100-xxxxx
-work completed: work_id=sesn-20260822120100-xxxxx
+session completed: session_id=sesn-yyyyMMddHHmmss-a1b2****e5
+work completed: work_id=sesn-yyyyMMddHHmmss-a1b2****e5
 ```
 
 Confirm that `/workspace/output.md` has been generated and that its content meets expectations.

@@ -281,7 +281,7 @@ The `events` parameter in the request body is an event array, and the server pro
 
 ### Continue sending messages while running
 
-When the session is in the `running` state, you can still continue sending `user.message`. The server first receives the event and writes it to the pending queue, then sends the messages in the queue to subsequent model requests after the current agent reaches a scheduling boundary. Common boundaries include the end of the current model request, the return of tool execution results, and the end of the current turn.
+When the session is in the `running` state, you can still continue sending `user.message`. The server first accepts the event, then processes subsequent messages after the current response finishes, the tool call returns, or the current turn ends.
 
 This design is suitable for scenarios such as continuous conversations, appending constraints in real time, and adding supplementary materials during long\-running tasks. The client does not need to poll and wait for `idle` before sending the next message, but it still needs to observe event processing progress through SSE:
 
@@ -356,7 +356,7 @@ Multiple values can be passed in multiple times, such as `?event_deltas=agent.me
 
 * **Preview delta**: The `event_delta` event appends incremental content by `event_id` and content block `index`. The same event can be returned multiple times.
 
-* **Preview frame identifier**: The top\-level `id` and `processed_at` of each preview frame identify the frame itself. Use `event_start.event.id` or `event_delta.event_id` to associate it with the final complete event.
+* **Preview frame identifier**: Preview frames do not include a top\-level `id` or `processed_at`; use `event_start.event.id` or `event_delta.event_id` to associate them with the final complete event.
 
 * **Complete event**: The `agent.message` or `agent.thinking` event returns the final complete content.
 
@@ -374,7 +374,7 @@ When the session is about to enter `idle`, the server returns `session.usage` fi
 |`session.status_idle` |`requires_action` |The current turn has not ended. Return tool confirmations or tool results based on `event_ids`. |
 |`session.status_idle` |`retries_exhausted` |The retry count for the current turn has been exhausted. This turn ends, but you can still send new input. |
 |`session.status_rescheduled` |Not applicable |ModelArk is automatically recovering. Continue listening and do not resend the original event. |
-|`session.status_terminated` |Not applicable |The session has entered a terminal state. Stop sending events. |
+|`session.status_terminated` |Not applicable |The session has entered a terminal state and stops sending events. |
 |`session.deleted` |Not applicable |The session has been deleted. End the event stream, and do not reconnect or send events. |
 
 When `session.error` is received, you also need to check `error.retry_status.type`:
@@ -417,7 +417,7 @@ The SSE API does not support automatic resume from a breakpoint. To backfill eve
 
 When `session.deleted` is received, it indicates that the session has been deleted and is not a recoverable connection interruption. At this point, end the event stream. Do not reconnect or backfill history.
 
-You must establish the new stream before querying history. If you query history before reconnecting, a new listening gap will still remain between the end of the history query and the establishment of the new stream. The [complete example](https://docs.byteplus.com/en/docs/178/121475#complete-example) in this topic implements this order and event deduplication.
+You must establish a new stream before querying history and deduplicate by event ID. The [complete example](https://docs.byteplus.com/en/docs/178/121475#complete-example) in this topic implements this order and event deduplication.
 
 ## Run the complete example
 
@@ -810,7 +810,7 @@ The following `session.usage` example includes the session's cumulative runtime,
 
 ```jsonc
 {
-  "id": "sevt-usg-sevt-20260926143029-e5f6g",
+  "id": "sevt-usg-sevt-yyyyMMddHHmmss-e5f6****6g",
   "type": "session.usage",
   "processed_at": "2026-09-26T14:30:29.220Z",
   "usage": {

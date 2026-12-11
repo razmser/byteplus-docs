@@ -138,25 +138,53 @@ The model ID or inference endpoint ID called by the agent. For example, model ID
 
 `model.reasoning_effort`
 
-The reasoning effort tier used by the model during deep reasoning. Options: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`.
+The reasoning effort tier used by the model during deep reasoning.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `model.service_tier`
 
-The inference service tier used for model calls. Options: `auto`, `default`, `fast`.
+The inference service tier used for model calls.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed tier
 
 `model.speed`
 
-The inference speed tier used by the model. Options: `standard`, `fast`.
+The inference speed tier used by the model.
+
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
 
 **thinking** `string`  |  Deep reasoning
 
 `model.thinking`
 
-The model's deep reasoning mode.`auto` indicates that the model decides whether to enable deep reasoning. Options: `enabled` / `disabled` / `auto`.
+The model's deep reasoning mode.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable deep reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -212,7 +240,13 @@ When `type` is `multiagent_20261001`, returns the subagent configuration, includ
 
 `multiagent.subagents.type`
 
-Whether the current agent can create subagents. Options: `enabled`, `disabled`.
+Whether the current agent can create subagents.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **inline_agents** `object`  |  Inline agent configuration
 
@@ -224,7 +258,13 @@ Rules for the current agent to create inline agents, including whether inline ag
 
 `multiagent.subagents.inline_agents.type`
 
-Whether the current agent can create inline agents by name and system prompt as needed for the task. Options: `enabled`, `disabled`.
+Whether the current agent can create inline agents by name and system prompt as needed for the task.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 

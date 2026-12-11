@@ -34,11 +34,11 @@ Filter by exact webhook event ID. Enter an event ID that starts with `whe-`; if 
 
 **event_type** `string`  |  Event type filter
 
-Filter by exact event type. Supports the business events listed in the webhook event structure reference and the `webhook.test` test event; if omitted, all types are returned. Options: `session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed` / `output_file.created` / `output_file.updated` / `output_file.deleted` / `webhook.test`.
+Filter by exact event type. Supports the business events listed in the webhook event structure reference and the `webhook.test` test event; if omitted, all types are returned. Options: `session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `output_file.created` / `output_file.updated` / `output_file.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed` / `webhook.test`.
 
 **limit** `integer` `Default 20`  |  Events per page
 
-Number of webhook events returned per page. If omitted, 20 events are returned by default.
+Number of webhook events returned per page.
 
 **Range**: `[1, 100]`
 
@@ -128,7 +128,7 @@ Delivery information for this event for the current endpoint. This parameter is 
 
 `data.delivery.status`
 
-Delivery status.`RUNNING` indicates that the delivery has not completed; `SUCCEEDED` indicates that the delivery succeeded; `FAILED` indicates that the delivery ultimately failed; `CANCELED` indicates that deliveries that had not started or were waiting to be retried were canceled because the endpoint was disabled or a subscribed event type was removed; `EXPIRED` indicates that the delivery did not complete within the 24\-hour delivery window.
+Delivery status.`PENDING` means waiting for delivery, including waiting for the first delivery attempt or a retry; `RUNNING` means delivery is in progress; `SUCCEEDED` means delivery succeeded; `FAILED` means delivery failed eventually; `CANCELED` means delivery that has not started or is waiting for retry is canceled when the endpoint is disabled or the subscribed event type is removed; `EXPIRED` means delivery did not complete within the 24\-hour delivery window.
 
 **attempt_count** `integer`  |  Attempt count
 
@@ -146,13 +146,39 @@ Time when the delivery record was created, in RFC 3339 format.
 
 `data.delivery.finished_at`
 
-Time when the delivery completed (succeeded, ultimately failed, was canceled, or expired), in RFC 3339 format. This parameter is omitted if the delivery has not completed.
+Time when the delivery completed (succeeded, ultimately failed, was canceled, or expired), in RFC 3339 format. `null` is returned if the delivery has not completed.
 
 **last_error_code** `string`  |  Latest failure error code
 
 `data.delivery.last_error_code`
 
-Error code of the most recent delivery failure.
+Error code for the most recent delivery failure; returns `null` if the delivery succeeded or has not failed yet.
+
+Valid values:
+
+* `unsafe_url`: The callback URL is unsafe and is rejected by the server.
+
+* `invalid_url`: The callback URL is invalid.
+
+* `redirect`: The callback URL returns a redirect.
+
+* `http_retryable`: A retryable HTTP error.
+
+* `http_rejected`: The callback URL rejects the delivery.
+
+* `invalid_certificate`: TLS certificate validation failed.
+
+* `network_error`: A network error.
+
+* `attempt_result_unknown`: The delivery result still cannot be confirmed after multiple retries.
+
+* `endpoint_not_found`: The endpoint does not exist.
+
+* `delivery_scope_mismatch`: The event does not match the endpoint scope.
+
+* `signing_unavailable`: The signing key is unavailable.
+
+* `expired`: The delivery window was exceeded.
 
 **next_page** `string / null`  |  Next page identifier
 

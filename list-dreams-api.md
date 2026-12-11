@@ -42,7 +42,19 @@ Filter dreams by input memory store. When a full ID is passed in, an exact match
 
 **status** `string[]`  |  Status filter
 
-Filter by dream status. You can pass this query parameter multiple times to match any specified status; if it is omitted, all statuses are returned. Options: `pending`, `running`, `completed`, `failed`, `canceled`.
+Filter by dream status. You can pass this query parameter multiple times to match any specified status; if it is omitted, all statuses are returned.
+
+Valid values:
+
+* `pending`
+
+* `running`
+
+* `completed`
+
+* `failed`
+
+* `canceled`
 
 ## Response parameters
 

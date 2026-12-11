@@ -2,6 +2,12 @@
 
 This document summarizes new model releases for Agent Plan Team and provides links to the corresponding documentation.
 
+## 202612
+
+|Release date |Model |Description |How to use |
+|---|---|---|---|
+|12.11 |glm\-5.4 |Zhipu AI's flagship large language model in the GLM series uses a sparse mixture\-of\-experts (MoE) architecture optimized for long\-horizon agent tasks and complex development across multiple files. It supports very long contexts and sustained reasoning, and excels at code generation and debugging. |[Quick start guide](agent-plan-enterprise-get-started.md) |
+
 ## 202611
 
 |Model |Description |How to use |

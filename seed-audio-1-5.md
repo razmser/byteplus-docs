@@ -163,10 +163,10 @@ For the specific features supported by the Seed\-Audio\-1.5 model, see the table
 |Model name | |Seed\-Audio\-1.5 |
 |---|---|---|
 |Model ID | |dola\-seed\-audio\-1\-5\-261128 |
-|**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |⬤ |
+|**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |◉ |
 ||[Multimodal reference-to-audio](seed-audio-1-5.md#omni-reference-to-audio) |\* Audio reference (**TA2A**): text + audio<br><br>\* Image reference (**TI2A**): text + image<br><br>\* Video reference (**TV2A**): text + video<br><br>\* Audio\-video reference (**TAV2A**): text + audio + video |
-||[Audio track separation](seed-audio-1-5.md#separate-audio) |⬤ |
-||[Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |⬤ |
+||[Audio track separation](seed-audio-1-5.md#separate-audio) |◉ |
+||[Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |◉ |
 |**Languages and voices** |Languages supported for generation |29 languages (including Chinese, English, Japanese, Korean, Thai, and Arabic) |
 ||Languages for video translation and dubbing |30 languages (source languages: Chinese and English) |
 ||Dialects and accents |Supports mainstream accents such as British English / American English / Indian English; pure dialects are not supported |
@@ -177,7 +177,7 @@ For the specific features supported by the Seed\-Audio\-1.5 model, see the table
 |**Output specifications** |Output audio duration |Single request ≤ 6 min<br><br>(audio track separation: a single audio track ≤ 6 min, multiple audio tracks totaling ≤ 36 min) |
 ||[Output audio format](seed-audio-1-5.md#output-config) |wav / mp3 / pcm / ogg_opus |
 ||[Subtitle output](seed-audio-1-5.md#subtitles) |srt / jsonl |
-||[Watermark](seed-audio-1-5.md#watermark) |⬤ |
+||[Watermark](seed-audio-1-5.md#watermark) |◉ |
 |**Maximum number of reference assets** | |Up to 1 image, 1 video clip, and 6 audio clips |
 
 ## Task type quick reference

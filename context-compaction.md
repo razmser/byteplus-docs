@@ -64,7 +64,9 @@ When you update an agent, `context_management` replaces the current configuratio
 
 > Passing `[]` means returning to the platform default compaction policy. It does not disable compaction. When the session history continues to grow and reaches the platform default threshold, which is currently `192000` tokens, the runtime still determines whether to compact earlier context based on the default policy, preventing subsequent model calls from failing because the context is too long. The current API does not provide a configuration option for disabling automatic compaction.
 
-Do not use a threshold higher than the model context window as a switch to disable compaction. The server saves the value, but model calls may fail before the threshold is reached because the input exceeds the model window.
+> **Tip**
+
+> The threshold must not exceed 80% of the model context window. If it exceeds the upper limit, the request returns 400 `InvalidParameter`.
 
 ## Configure context compaction for a session
 

@@ -52,13 +52,13 @@ Define the runtime environment template for the agent, including preset dependen
 
 On the [Environments page](https://ai.byteplus.com/ark/region:ap-southeast-1/managed-agents/environments?projectName=default), click **Create Environment** and follow the UI guide to fill in the following information:
 
-* **Type**: Currently, only **Cloud\-hosted** is supported. The sandbox is started on demand and automatically hibernated by ModelArk.
+* **Runtime type**: Select **Ark managed** (the sandbox is started by ModelArk on demand and automatically hibernates) or **Self\-hosted** (uses an enterprise\-managed worker). For the quick start, we recommend selecting Ark managed.
 
 * **Pre\-packaged**: Add `pip` and `apt` dependencies as needed, such as `numpy` and `pandas`. They will be installed when the sandbox starts for the first time.
 
 * **Environment variables**: Inject key\-value pairs into the sandbox process. They are automatically loaded when the sandbox starts, and can be directly read by code and commands run by the agent. They are commonly used to configure non\-sensitive business parameters, such as setting the time zone to `TZ=Asia/Shanghai`.
 
-* **Product storage**: Optional. If you need to retain the final artifacts that the agent writes to `/mnt/session/outputs/` for the long term, select an authorized TOS directory that you own. If you do not select one, ModelArk managed TOS is used, and you need to download the required files before the platform TTL expires.
+* **Output storage**: Optional. If you need to retain the final artifacts that the agent writes to `/mnt/session/outputs/` for the long term, select an authorized TOS directory that you own. If you do not select one, ModelArk managed TOS is used, and you need to download the required files before the platform TTL expires.
 
 After you save the configuration, you get a permanent `environment_id`.
 

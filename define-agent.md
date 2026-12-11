@@ -56,6 +56,10 @@ A single account can create up to 1000 agents.
 
 The following example creates a trending news agent with a built\-in toolset and a custom skill. The example explicitly configures the enabled state and permission policy for the built\-in tool, and saves the agent ID and current version from the response to environment variables:
 
+> **Tip**
+
+> You must first obtain the `skill_id` for the custom skill like the one mounted in the example. If you have not uploaded a custom skill, first see [Skills guide](skills.md) to upload one, and then write the returned `skill_id` to the agent's `skills` array.
+
 ```Bash
 AGENT_RESPONSE=$(curl -sS --fail-with-body https://ark.ap-southeast.bytepluses.com/api/v3/agents \
   -H "Authorization: Bearer $ARK_API_KEY" \
@@ -94,13 +98,13 @@ export AGENT_ID AGENT_VERSION
 printf 'Agent ID: %s\nAgent version: %s\n' "$AGENT_ID" "$AGENT_VERSION"
 ```
 
-Here, `skill-20260812080348-****` indicates the `skill_id` obtained after you upload a custom skill.
+Here, `skill-yyyyMMddHHmmss-a1b2****e5` indicates the `skill_id` obtained after you upload a custom skill.
 
 Example response:
 
 ```Plain Text
 {
-  "id": "agent-20260812081435-*****",
+  "id": "agent-yyyyMMddHHmmss-a1b2****e5",
   "type": "agent",
   "name": "NewsAgent01",
   "description": "A helper that summarizes trending news into images.",
@@ -124,7 +128,7 @@ Example response:
   "skills": [
     {
       "type": "custom",
-      "skill_id": "skill-20260812080348-****"
+      "skill_id": "skill-yyyyMMddHHmmss-a1b2****e5"
     }
   ],
   "created_at": "2026-08-12T08:14:35Z",
@@ -146,7 +150,7 @@ CURRENT_AGENT=$(curl -sS --fail-with-body \
   -H "Authorization: Bearer $ARK_API_KEY") || exit 1
 AGENT_VERSION=$(jq -er '.version' <<<"$CURRENT_AGENT") || exit 1
 
-UPDATE_RESPONSE=$(curl -sS --fail-with-body -X PUT \
+UPDATE_RESPONSE=$(curl -sS --fail-with-body -X POST \
   "https://ark.ap-southeast.bytepluses.com/api/v3/agents/$AGENT_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -178,7 +182,7 @@ Example response:
 
 ```Plain Text
 {
-  "id": "agent-20260812081435-*****",
+  "id": "agent-yyyyMMddHHmmss-a1b2****e5",
   "type": "agent",
   "name": "NewsAgent01",
   "description": "A helper that summarizes trending news into images.",
@@ -202,11 +206,11 @@ Example response:
   "skills": [
     {
       "type": "custom",
-      "skill_id": "skill-20260812075208-****"
+      "skill_id": "skill-yyyyMMddHHmmss-a1b2****e5"
     },
     {
       "type": "custom",
-      "skill_id": "skill-20260729084811-****"
+      "skill_id": "skill-yyyyMMddHHmmss-a1b2****e5"
     }
   ],
   "created_at": "2026-08-12T08:14:35Z",

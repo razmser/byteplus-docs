@@ -58,7 +58,7 @@ The content limit for a single memory is 100 KiB (102400 bytes), approximately 2
 
 ## Mount a memory store to a session
 
-A memory store must be mounted through the `resources` array when creating a session. Unlike file and code repository resources, memory stores can only be mounted when a session is created, and cannot be added to or removed from a running session.
+A memory store must be mounted through the `resources` array when creating a session. Unlike file resources, memory stores can only be mounted when a session is created, and cannot be added to or removed from a running session.
 
 In the `resources` array, set the resource `type` to `memory_store` and specify the memory store to mount with `memory_store_id`.
 
@@ -135,7 +135,7 @@ memory=$(
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "path": "/path/of/the/memory",
+      "path": "/path/of/the/memory.md",
       "content": "<CONTENT_OF_THE_MEMORY>"
     }'
 )
@@ -148,12 +148,16 @@ MEMORY_SHA=$(jq -r '.content_sha256' <<<"$memory")
 
 The update interface can modify the content, the path, or both. Changing the path can be used for renaming or archiving.
 
+> **Tip**
+
+> If the `path` is modified, a new memory ID is generated, and the old ID immediately becomes invalid; continuing to query with the old ID returns 404 `ResourceNotFound`.
+
 ```Bash
 curl -sS --fail-with-body "https://ark.ap-southeast.bytepluses.com/api/v3/memory_stores/$STORE_ID/memories/$MEMORY_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "path": "/new/path"
+    "path": "/new/path.md"
   }'
 ```
 

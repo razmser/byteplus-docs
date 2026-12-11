@@ -151,6 +151,22 @@ The following example configures `ark-code-latest`.
             "output": ["text"]
           }
         },
+        "glm-5.4": {
+          "name": "glm-5.4",
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
         "dola-seed-2.1-turbo": {
           "name": "dola-seed-2.1-turbo",
           "limit": {
@@ -251,6 +267,22 @@ The following example configures `ark-code-latest`.
           "modalities": {
             "input": ["text", "image"],
             "output": ["text"]
+          }
+        },
+        "glm-5.4": {
+          "name": "glm-5.4",
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           }
         },
         "dola-seed-2.1-turbo": {

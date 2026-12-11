@@ -4,7 +4,7 @@
 
 Create a standalone sandbox instance from an environment. Each instance has an independent runtime environment, file system, and lifecycle, and does not depend on a business session. After creation succeeds, the instance ID is returned. It starts with `sbi-` and can be used to bind a session to the sandbox instance.
 
-The lifecycle of a standalone sandbox instance is controlled by `ttl_seconds` and `expiration_policy`: After the specified duration of continuous inactivity with no active sessions is reached, `pause` pauses the instance and preserves the disk, and `delete` deletes the instance and shared files. You can use [Update session binding](update-session-api.md) to switch an existing session to a standalone sandbox instance.
+The lifecycle of a standalone sandbox instance is controlled by `ttl_seconds` and `expiration_policy`: After the specified duration of continuous inactivity with no active sessions is reached, `pause` pauses the instance and preserves the disk, and `delete` deletes the instance and shared files.
 
 > **Tip**
 
@@ -13,6 +13,8 @@ The lifecycle of a standalone sandbox instance is controlled by `ttl_seconds` an
 * > For new integrations, we recommend using `environment_id`. You can view the preset environment ID on the Environment \> Preset environments tab of the Environments page in the console.
 
 * > You can use `config_overrides` to override the source environment's environment variables, network policy, runtime specifications, and mount configuration during creation.
+
+* > A sandbox binding is fixed when the session is created. Existing sessions cannot switch to another sandbox instance. To bind a sandbox, specify it when creating the session.
 
 * > The `Idempotency-Key` in the create request ensures idempotency. Reusing the same idempotency key returns the instance created by the first request and does not create another one. If you use the same idempotency key but pass different request parameters, the server returns 409 `Conflict`.
 
@@ -78,7 +80,7 @@ The mount ID is used to identify the mount configuration within an instance and 
 
 `config_overrides.mounts.mount_path`
 
-Mount path inside the container. It must be a normalized absolute directory, for example, `/mnt/data`. It cannot contain `..`, `//`, or control characters.
+The mount path inside the container. It must be a standard absolute directory path, for example, `/mnt/data`. It cannot contain `..`, `//`, or invisible characters such as line breaks.
 
 **region** `string` `Required`  |  Region
 
@@ -90,7 +92,7 @@ TOS region, for example, `ap-southeast-1`. It must match the instance access reg
 
 `config_overrides.mounts.prefix`
 
-The mount object prefix. It must be a relative directory and cannot contain backslashes, control characters, empty path segments, or `.` or `..` path segments. If this parameter is omitted, the bucket root directory is mounted. If it does not end with `/`, the server automatically appends it.
+The mount object prefix. It must be a relative directory and cannot contain backslashes, invisible characters such as line breaks, empty path segments, or `.` or `..` path segments. If this parameter is omitted, the bucket root directory is mounted. If it does not end with `/`, the server automatically appends it.
 
 **type** `string`  |  Mount type
 
@@ -110,6 +112,12 @@ Overridden outbound network policy. When provided, it fully replaces the templat
 
 Outbound network access mode.`unrestricted` allows access to all external networks; `limited` allows access only to the domain names required for platform operation, the domain names in `allowed_hosts`, and the software repository domain names added after `allow_package_managers` is enabled.
 
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
+
 **allow_package_managers** `boolean`  |  Allow package managers
 
 `config_overrides.networking.allow_package_managers`
@@ -120,13 +128,21 @@ Whether access to package manager repositories (pip, npm, apt and so on) is allo
 
 `config_overrides.networking.allowed_hosts`
 
-In limited outbound mode, the list of external domain names that the sandbox can access directly. Each item is a domain name or IP address without a protocol prefix.
+The list of external domain names that the sandbox is allowed to directly access in limited outbound mode.
+
+> **Tip**
+
+> Each item must be a domain name and may include a leftmost wildcard (for example, `*.example.com`). Do not enter a protocol prefix, port, or path, and do not enter an IP address directly (for example, `192.0.2.1`).
 
 **spec** `string`  |  Specification override
 
 `config_overrides.spec`
 
 Runtime specification override. Valid values: `1x`, `2x`, `4x`, and `8x`.
+
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
 
 **description** `string`  |  Instance description
 
@@ -138,7 +154,13 @@ The source environment ID. It can be a custom environment (starting with `env-`)
 
 **expiration_policy** `string` `Default pause`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files. Shared sandbox instances created with `template_id` support only `pause`.
+The action to take after the business TTL expires. Shared sandbox instances created with `template_id` support only `pause`.
+
+Valid values:
+
+* `pause` (default): Pauses the instance and preserves the disk.
+
+* `delete`: Deletes the instance and files.
 
 **metadata** `object`  |  Custom metadata
 
@@ -214,7 +236,7 @@ The mount ID is used to identify the mount configuration within an instance and 
 
 `config_snapshot.mounts.mount_path`
 
-Mount path inside the container. It must be a normalized absolute directory, for example, `/mnt/data`. It cannot contain `..`, `//`, or control characters.
+The mount path inside the container. It must be a standard absolute directory path, for example, `/mnt/data`. It cannot contain `..`, `//`, or invisible characters such as line breaks.
 
 **region** `string`  |  Region
 
@@ -226,7 +248,7 @@ TOS region, for example, `ap-southeast-1`. It must match the instance access reg
 
 `config_snapshot.mounts.prefix`
 
-The mount object prefix. It must be a relative directory and cannot contain backslashes, control characters, empty path segments, or `.` or `..` path segments. If this parameter is omitted, the bucket root directory is mounted. If it does not end with `/`, the server automatically appends it.
+The mount object prefix. It must be a relative directory and cannot contain backslashes, invisible characters such as line breaks, empty path segments, or `.` or `..` path segments. If this parameter is omitted, the bucket root directory is mounted. If it does not end with `/`, the server automatically appends it.
 
 **type** `string`  |  Mount type
 
@@ -246,6 +268,12 @@ Outbound network policy configuration.
 
 Outbound network access mode.`unrestricted` allows access to all external networks; `limited` allows access only to the domain names required for platform operation, the domain names in `allowed_hosts`, and the software repository domain names added after `allow_package_managers` is enabled.
 
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
+
 **allow_package_managers** `boolean`  |  Allow package managers
 
 `config_snapshot.networking.allow_package_managers`
@@ -256,7 +284,11 @@ Whether access to package manager repositories (pip, npm, apt and so on) is allo
 
 `config_snapshot.networking.allowed_hosts`
 
-In limited outbound mode, the list of external domain names that the sandbox can access directly. Each item is a domain name or IP address without a protocol prefix.
+The list of external domain names that the sandbox is allowed to directly access in limited outbound mode.
+
+> **Tip**
+
+> Each item must be a domain name and may include a leftmost wildcard (for example, `*.example.com`). Do not enter a protocol prefix, port, or path, and do not enter an IP address directly (for example, `192.0.2.1`).
 
 **packages** `object`  |  Dependency packages
 
@@ -312,6 +344,10 @@ Fixed as `packages`, indicating dependency package configuration.
 
 Frozen runtime specifications, such as `1x`, `2x`, `4x`, and `8x`.
 
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
+
 **template_id** `string`  |  Template ID
 
 `config_snapshot.template_id`
@@ -358,7 +394,7 @@ The latest time to which the instance can be extended in UTC using RFC 3339 form
 
 **name** `string`  |  Instance name
 
-The instance name specified during creation and unique within the account.
+The instance name specified at creation. It must be unique among non\-deleted instances under the same account and project; after deletion, the name can be reused.
 
 **runtime_status** `string`  |  Run status
 
@@ -402,7 +438,7 @@ The purpose of the instance.
 
 **error** `object`  |  Error information
 
-The reason for failures during asynchronous instance creation, running, or cleanup. Returned only when the instance enters the `error` state.
+The reason for failures during asynchronous instance creation, running, or cleanup.`null` is returned when there is no error.
 
 **code** `string`  |  Error code
 
@@ -418,7 +454,13 @@ Error details.
 
 **expiration_policy** `string` `Default pause`  |  Expiration policy
 
-The action to take after the business TTL expires.`pause` (default) pauses the instance and `delete` deletes the instance and shared files.
+The action to take after the business TTL expires.
+
+Valid values:
+
+* `pause` (default): Pauses the instance and preserves the disk.
+
+* `delete`: Deletes the instance and files.
 
 **metadata** `object`  |  Custom metadata
 
@@ -434,8 +476,8 @@ The sandbox runtime type.`loop` is the default runtime; this parameter may not b
 
 **template_id** `string`  |  Template ID
 
-The source template ID. When the instance is created with `template_id`, the corresponding ID is returned; when the instance is created by referencing a preset environment with `environment_id`, the internally frozen source template ID may be returned.
+The source template ID. When the instance is created with `template_id`, the corresponding ID is returned; when the instance is created by referencing a preset environment with `environment_id`, the corresponding source template ID is returned.
 
 **template_version** `string`  |  Template version
 
-The frozen template version number. When the instance is created by referencing a preset environment with `environment_id`, the internally frozen version is returned.
+The template version number. When the instance is created by referencing a preset environment with `environment_id`, the corresponding template version is returned.

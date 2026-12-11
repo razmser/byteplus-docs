@@ -192,7 +192,7 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 
 ## Image generation
 
-Tutorials: [Image generation tutorial](image-generation-tutorial.md) | [Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
+Tutorials: [Image generation tutorial](image-generation-tutorial.md) | [Dola-Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
 
 API documentation: [Generate images](image-generation-api.md)
 

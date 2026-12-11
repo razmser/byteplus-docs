@@ -366,6 +366,6 @@ In multi\-subject scenarios, you can use the following approaches to specify the
 
 # Related documents
 
-* [Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
+* [Dola-Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
 
 * [Image generation](image-generation-api.md)

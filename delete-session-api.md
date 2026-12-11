@@ -10,6 +10,8 @@ Before deleting a session, handle it based on the session status:
 
 * **`status`** ** is ** **`running`**: First send `user.interrupt`, wait until `status` returns to `idle`, and then delete it.
 
+* **`status`** ** is ** **`failed`**: You cannot delete or archive it. To continue the task, create a new session.
+
 * **`status`** ** is any other value**: Wait for the current operation to complete, and then delete it after `status` returns to `idle`.
 
 If you need to interrupt the current task but keep the session, send `user.interrupt` instead of deleting the session.

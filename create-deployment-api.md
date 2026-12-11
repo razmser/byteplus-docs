@@ -6,6 +6,14 @@ Create a reusable agent run configuration (deployment) for scheduled tasks or ma
 
 Creating a deployment only saves the configuration and does not execute it immediately. After a schedule is set, the platform creates an independent session at each scheduled time to execute the task. If no schedule is set, it can only be triggered manually through the run\-now API.
 
+> **Tip**
+
+* > Multiple runs of the same deployment can run concurrently: If the previous run has not finished, a new manual or scheduled trigger still creates an independent session.
+
+* > Each run has an execution timeout of 120 seconds.
+
+* > If the run configuration exceeds 1 MiB, the request returns HTTP 413.
+
 ## Authentication
 
 This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
@@ -64,6 +72,12 @@ Specifies the environment ID used for each run.
 
 Startup event template sent after a new session is created for each run. Supports `user.message` events. For the parameter structure, see [Session event structure reference](sessions-events-reference-v2.md).
 
+> **Tip**
+
+> Provide 1 to 50 events. They are delivered all at once in array order after the session is created. At least one is required. Currently, only `user.message` events are supported.
+
+> If the event structure is invalid, the request returns a 400 `InvalidParameter` error. If delivery fails, this run fails with `initial_event_error`, and the created session is not automatically deleted.
+
 User message `object`
 
 User message event. After a session is created for each run, the platform sends this message to the agent as the first user input that starts the task.
@@ -110,7 +124,7 @@ Schedule type, fixed as `cron`.
 
 **resources** `object[]`  |  Mounted resources
 
-Files, memory stores, or TOS directories mounted when a session is created for each run. You can specify up to 10 memory stores.
+Files, memory stores, or TOS directories mounted when a session is created for each run.
 
 > **Tip**
 
@@ -119,6 +133,8 @@ Files, memory stores, or TOS directories mounted when a session is created for e
 > When creating a deployment, the platform only validates the format of `file_id` and `mount_path`. Whether the file exists and whether the current account can access it are validated when each run starts.
 
 > Omitting this parameter means no resources are mounted. Explicitly passing `null` is rejected.
+
+> The entire list can contain up to 500 items; memory stores are limited to 10.
 
 **type** `string` `Required`  |  Resource type.
 
@@ -170,7 +186,11 @@ When *type* is `tos`, this indicates the ID of the region where the source bucke
 
 **vault_ids** `string[]`  |  Vault ID
 
-List of vault IDs bound when a session is created for each run. If omitted, no vault is bound. Explicitly passing `null` is rejected.
+List of vault IDs bound when a session is created for each run.
+
+> **Tip**
+
+> Up to 50 items are allowed. If omitted, no vault is bound. Explicitly passing `null` is rejected.
 
 **tags** `object[]`  |  Tag
 
@@ -308,7 +328,13 @@ When *type* is `tos`, this indicates the ID of the region where the source bucke
 
 **status** `string`  |  Run status
 
-Scheduling status of the deployment.`paused` does not accept scheduled triggers, but still allows manual runs. When `archived_at` has a value, the deployment is archived and no longer accepts any triggers, regardless of this parameter's value. Options: `active` / `paused`.
+Scheduling status of the deployment. When `archived_at` has a value, it indicates that the deployment is archived and no longer accepts any triggers, regardless of the value of `status`.
+
+Valid values:
+
+* `active`: Scheduled normally.
+
+* `paused`: Paused. Scheduled triggers are not accepted, but manual runs are still allowed.
 
 **tags** `object[]`  |  Tag
 
@@ -372,7 +398,25 @@ Human\-readable information used to locate the cause of the failure.
 
 `paused_reason.error.type`
 
-Error category.
+Error category. Valid values:
+
+* `executor_unavailable`: The executor dependency is unavailable, so the run cannot start.
+
+* `agent_error`: Agent materialization or version resolution failed.
+
+* `model_resource_error`: Model resource authorization scope resolution failed.
+
+* `credential_error`: Failed to obtain temporary credentials.
+
+* `session_input_error`: Failed to construct the session creation input.
+
+* `session_create_error`: Failed to create the session.
+
+* `initial_event_error`: Failed to construct, send, or acknowledge the initial event.
+
+* `persistence_error`: Failed to persist the final run state.
+
+* `execution_interrupted`: Execution was interrupted before completion, for example, due to an instance restart.
 
 **schedule** `object`  |  Schedule
 

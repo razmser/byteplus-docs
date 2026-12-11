@@ -120,35 +120,7 @@ The content safety guardrail configuration. Valid values:
 
 * `Default` (default): Provides lower latency and broad coverage for common content safety requirements.
 
-* `Basic`: The basic option (in public beta). Supports returning matched risk categories in the API response. Currently, only two risk categories are included: severe violations and extreme behavior.
-
 * `Skip`: Skips content moderation.
-
-* `Customized`: Uses custom content moderation.
-
-> **warning**
-
-> Using `Basic` for streaming calls is not recommended because it may increase response latency.
-
-**CustomizedModerationInfos** `object[]`  |  Custom moderation configuration
-
-`Moderation.CustomizedModerationInfos`
-
-**AppID** `integer`  |  Application ID
-
-`Moderation.CustomizedModerationInfos.AppID`
-
-**BizType** `string`  |  Business type
-
-`Moderation.CustomizedModerationInfos.BizType`
-
-**RiskType** `string`  |  Risk type
-
-`Moderation.CustomizedModerationInfos.RiskType`
-
-**Scene** `string`  |  Moderation scenario
-
-`Moderation.CustomizedModerationInfos.Scene`
 
 **Name** `string`  |  Name
 

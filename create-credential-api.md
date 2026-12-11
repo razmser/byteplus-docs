@@ -52,7 +52,11 @@ Used to configure the credential's authentication method. Fill in the correspond
 
 * > If the returned content does not comply with the MCP protocol, HTTP 424 `MCPInvalidResponse` is returned.
 
-* > If the MCP service returns 5xx or a connection exception occurs, HTTP 424 `UpstreamUnavailable` is returned.
+* > If the MCP service returns a 5xx response, HTTP 424 `UpstreamUnavailable` is returned.
+
+* > If the MCP service returns 400, 401, or 403, or explicitly rejects the credential, HTTP 401 `MCPInvalidCredential` is returned.
+
+* > If a connection cannot be established (for example, because DNS fails, the connection times out, or the network is unreachable), HTTP 400 `InvalidParameter` is returned.
 
 * > If validation fails, the credential is not created.
 

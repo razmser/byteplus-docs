@@ -96,6 +96,10 @@ Statuses in which processing can continue:
 
 * `idle`: The current work is paused or finished, and you can continue dispatching tasks to this thread.
 
+Waiting for approval:
+
+* `pending_approval`: The thread is waiting for tool approval; it continues running after the request is approved or rejected.
+
 Retry or terminal states:
 
 * `rescheduling`: Automatically recovering from a temporary error.
@@ -106,7 +110,7 @@ Retry or terminal states:
 
 * `unknown`: There are not enough current events to determine the thread status; use thread events for further troubleshooting.
 
-No public API is provided to archive or delete individual threads; `archived`, `terminated`, or `unknown` threads may still appear in the list.
+Threads do not support archiving or deletion; `archived`, `terminated`, or `unknown` threads may still appear in the list.
 
 **type** `string`  |  Object type
 

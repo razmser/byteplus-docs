@@ -281,11 +281,11 @@ if __name__ == "__main__":
     main()
 ```
 
-Configure the signing secret from the create response, and then start the service:
+Configure the signing secret from the creation response, save the Python example above as a local file (for example, `receive_webhook.py`), and then start the service:
 
 ```Bash
 export WEBHOOK_SIGNING_SECRET="<SIGNING_SECRET>"
-python code/managed-agents/managed-agents-receive-webhook-python.py
+python receive_webhook.py
 ```
 
 After startup succeeds, the terminal displays the following address:
@@ -313,7 +313,7 @@ Each call generates a new test event. Retrying directly after a request times ou
 After the receiver receives the event, it outputs:
 
 ```Plain Text
-Received event whe-20261012080500-f6g7h: webhook.test
+Received event whe-yyyyMMddHHmmss-f6g7****e5: webhook.test
 ```
 
 Confirm that the `whe-` ID in the logs is the same as the `id` in the test API response. The Python example returns HTTP 204 after successful processing.

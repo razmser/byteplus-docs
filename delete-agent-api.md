@@ -8,7 +8,7 @@ Deletes the specified agent. After deletion, the agent and its historical versio
 
 * Agents with a value for `archived_at` (archived) can still be deleted; after deletion, archive query capability is no longer retained.
 
-* If the agent is deleted again, does not exist, or the caller has no access, 404 `InvalidAgent` is returned.
+* If the agent is deleted again, does not exist, or the caller has no access, 404 `InvalidAgent.NotFound` is returned.
 
 ## Authentication
 

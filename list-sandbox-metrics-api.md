@@ -8,9 +8,9 @@ Batch query the latest resource samples for standalone sandbox instances by inst
 
 * > You can query up to 100 instances at a time. IDs must be unique.
 
-* > No metric data is returned for instances with no available samples.
+* > Batch queries return only samples from running instances within the last 5 minutes. The first sample is available about 1 minute after an instance starts.
 
-* > Paused instances might not have the latest samples.
+* > No metric data is returned for instances with no available samples.
 
 ## Authentication
 

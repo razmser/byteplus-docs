@@ -23,11 +23,11 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash both support precise image editing b
 |Model name ||[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 |---|---|---|---|
 |Model ID ||dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
-|[Text-to-image](image-generation-tutorial.md#9695d195) ||⬤ |⬤ |
-|[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||⬤ |⬤ |
-|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||⬤ |⬤ |
-|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||⬤ |⬤ |
-|Native multilingual generation ||⬤ |⬤ |
+|[Text-to-image](image-generation-tutorial.md#9695d195) ||◉ |◉ |
+|[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||◉ |◉ |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||◉ |◉ |
+|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||◉ |◉ |
+|Native multilingual generation ||◉ |◉ |
 |Model parameters |Resolution |1K, 1.5K, 2K |1K, 1.5K, 2K |
 ||Output format |png, jpeg |png, jpeg |
 ||Prompt optimization mode |Standard mode, fast mode |Standard mode |
@@ -52,7 +52,7 @@ For detailed code examples and instructions, see:
 
 # Interactive editing
 
-Seedream\-5.0\-pro and Seedream\-5.0\-flash support specifying edit positions by using **bounding boxes, points, arrows, annotation boxes, coordinates**, and other methods to precisely generate or modify local areas. For detailed instructions, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
+Seedream\-5.0\-pro and Seedream\-5.0\-flash support specifying edit positions by using **bounding boxes, points, arrows, annotation boxes, coordinates**, and other methods to precisely generate or modify local areas. For detailed instructions, see [Dola-Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
 > **Note**
 
@@ -228,7 +228,7 @@ print(imagesResponse.data[0].url)
 
 ## Example: Coordinate positioning
 
-Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a cross\-image edit area and position the subject. For complete steps and parameter descriptions, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
+Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a cross\-image edit area and position the subject. For complete steps and parameter descriptions, see [Dola-Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
 |Prompt |Input image |Output |
 |---|---|---|
@@ -240,7 +240,7 @@ Interactive editing requires the following inputs: **the image to edit** and a *
 
 |Form 1: Free\-form marker + natural\-language location |Form 2: Precise coordinate location |
 |---|---|
-|Mark the edit area on the image to edit by using hand\-drawn sketches, doodles, circles, or other methods, and then describe the marker position and editing intent in natural language in the prompt.<br><br>```JSON```<br>```{```<br>```    "prompt": "Add a TV inside the blue box"```<br>```}```<br> |Use a tool to frame the coordinates of the content to edit. For information about how to obtain coordinates, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md). In the prompt, use `<point>` or `<bbox>` coordinate tags to precisely specify the position.<br><br>```JSON```<br>```{```<br>```    "prompt": "Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>"```<br>```}```<br> |
+|Mark the edit area on the image to edit by using hand\-drawn sketches, doodles, circles, or other methods, and then describe the marker position and editing intent in natural language in the prompt.<br><br>```JSON```<br>```{```<br>```    "prompt": "Add a TV inside the blue box"```<br>```}```<br> |Use a tool to frame the coordinates of the content to edit. For information about how to obtain coordinates, see [Dola-Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md). In the prompt, use `<point>` or `<bbox>` coordinate tags to precisely specify the position.<br><br>```JSON```<br>```{```<br>```    "prompt": "Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>"```<br>```}```<br> |
 
 After preparing the inputs, pass **the image to edit** and the **prompt** to the API to generate the image editing result.
 

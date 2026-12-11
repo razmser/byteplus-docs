@@ -92,7 +92,25 @@ Human\-readable information used to locate the cause of the failure.
 
 `error.type`
 
-Error category.
+Error category. Valid values:
+
+* `executor_unavailable`: The executor dependency is unavailable, so the run cannot start.
+
+* `agent_error`: Agent materialization or version resolution failed.
+
+* `model_resource_error`: Model resource authorization scope resolution failed.
+
+* `credential_error`: Failed to obtain temporary credentials.
+
+* `session_input_error`: Failed to construct the session creation input.
+
+* `session_create_error`: Failed to create the session.
+
+* `initial_event_error`: Failed to construct, send, or acknowledge the initial event.
+
+* `persistence_error`: Failed to persist the final run state.
+
+* `execution_interrupted`: Execution was interrupted before completion, for example, due to an instance restart.
 
 **session_id** `string`  |  Session ID
 

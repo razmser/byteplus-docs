@@ -74,7 +74,13 @@ The outbound network configuration of the environment.
 
 `config.networking.type`
 
-The outbound network mode of the environment. Options: `unrestricted`, `limited`.
+The outbound network mode of the environment.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 > **Tip**
 
@@ -92,9 +98,7 @@ Whether access to package manager repositories is allowed in limited outbound mo
 
 > **Tip**
 
-> When enabled, the platform adds package manager repository domains to the `limited` outbound rules for installing `apt`, `cargo`, `gem`, `go`, `npm`, and `pip` dependencies. When disabled or omitted, dependencies declared in `packages` do not automatically allow access to external package repositories.
-
-> If package manager repository domains are not configured on the platform side, enabling this parameter causes the request to fail.
+> When enabled, package managers such as `apt`, `cargo`, `gem`, `go`, `npm`, and `pip` can access package repositories to install dependencies; when this setting is disabled or omitted, external package repositories are not automatically allowed for dependencies declared in `packages`.
 
 **allowed_hosts** `string[]`  |  Host allowlist
 
@@ -320,7 +324,13 @@ The currently effective outbound network configuration of the environment. For a
 
 `config.networking.type`
 
-The outbound network mode of the environment. Options: `unrestricted`, `limited`.
+The outbound network mode of the environment.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 > **Tip**
 
@@ -338,9 +348,7 @@ Whether access to package manager repositories is allowed in limited outbound mo
 
 > **Tip**
 
-> When enabled, the platform adds package manager repository domains to the `limited` outbound rules for installing `apt`, `cargo`, `gem`, `go`, `npm`, and `pip` dependencies. When disabled or omitted, dependencies declared in `packages` do not automatically allow access to external package repositories.
-
-> If package manager repository domains are not configured on the platform side, enabling this parameter causes the request to fail.
+> When enabled, package managers such as `apt`, `cargo`, `gem`, `go`, `npm`, and `pip` can access package repositories to install dependencies; when this setting is disabled or omitted, external package repositories are not automatically allowed for dependencies declared in `packages`.
 
 **allowed_hosts** `string[]`  |  Host allowlist
 
@@ -452,7 +460,13 @@ The custom business attributes of the environment, returned as string key\-value
 
 **scene** `string`  |  Scene tag
 
-The business scene that the environment belongs to. Options: `default`, `dreams`.
+The business scene that the environment belongs to.
+
+Valid values:
+
+* `default`: General scene.
+
+* `dreams`: Memory organization task scene using the Dream.
 
 **tag** `string`  |  Resource source
 

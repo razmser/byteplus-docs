@@ -24,6 +24,7 @@ AFP deduction coefficients vary by model and harness tier.
 |Text generation (advanced) |deepseek\-v4.1\-flash\-economy |2.4 |0.05 |9.6 |
 |Text generation (advanced) |deepseek\-v4.1\-flash |3 |0.06 |12 |
 |Text generation (advanced) |deepseek\-v4\-pro |13.2 |0.44 |39.6 |
+|Text generation (advanced) |glm\-5.4 |14 |2.6 |44 |
 
 ### Video generation models
 

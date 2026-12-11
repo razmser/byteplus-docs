@@ -2,7 +2,7 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/skills`
 
-Queries the list of preset skills or custom skills on ModelArk.
+Queries the list of preset skills or custom skills on ModelArk. Results are sorted by creation time in descending order. When both preset and custom skills are returned, custom skills are listed first.
 
 ## Authentication
 

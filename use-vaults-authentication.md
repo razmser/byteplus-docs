@@ -47,7 +47,7 @@ The response is the complete vault record:
 ```json
 {
   "type": "vault",
-  "id": "vlt-20260701120000-pqrst",
+  "id": "vlt-yyyyMMddHHmmss-pqrs****st",
   "display_name": "Alice",
   "metadata": {"external_user_id": "usr_abc123"},
   "created_at": "2026-06-29T10:00:00Z",
@@ -155,10 +155,11 @@ Use `mcp_static` when the MCP server uses a fixed key but does not necessarily u
 
 * **`query`**: Injected through a URL query parameter. You must specify the parameter name with `injection_name`.
 
-The following example injects the key into the `X-API-Key` request header:
+The following example injects the key into the `X-API-Key` request header (`vault_id` is passed through a path parameter, and `display_name` and `auth` are required request body parameters):
 
 ```json
 {
+  "display_name": "example-mcp-key",
   "auth": {
     "type": "mcp_static",
     "mcp_server_url": "https://mcp.example.com/mcp",
@@ -337,7 +338,11 @@ Automatic refresh information for OAuth credentials can be updated as follows:
 
 ## Credential lifecycle
 
-While a session is running, the platform re\-resolves the current value when it uses a credential. After a credential is updated or deleted, subsequent requests read the new credential state, with no need to restart the session.
+While a session is running, the platform re\-resolves the current value when it uses a credential. After you update or delete a credential, subsequent requests typically use the new credential state within 5 minutes without requiring a session restart.
+
+> **Tip**
+
+> When you add a new `secret_name` or expand `allowed_hosts`, the change does not take effect immediately for running sessions; it takes effect only after you create a new session or recreate the sandbox.
 
 For `mcp_oauth` and `env_oauth` credentials with automatic refresh enabled, read operations trigger automatic refresh when the access token enters the 5\-minute refresh window. After a refresh succeeds, the platform persists the new access token and expiration time; if the OAuth service also rotates `refresh_token`, the platform saves the new `refresh_token` as well.
 

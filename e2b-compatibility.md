@@ -148,7 +148,7 @@ The ModelArk E2B\-compatible endpoint supports only the following capabilities. 
 |`sandbox.set_timeout(s)` |`sandbox.setTimeout(ms)` |Reset the idle timeout. Python uses seconds, and Node.js uses milliseconds. |
 |`sandbox.pause(mode)` |`sandbox.pause({mode})` |Pause. ModelArk only supports `mode="filesystem"` (only the disk is retained) |
 |`sandbox.kill()` |`sandbox.kill()` |Terminate the current instance |
-|`sandbox.get_host(port)` |`sandbox.getHost(port)` |Get the access address for an application port |
+|`sandbox.get_host(port)` |`sandbox.getHost(port)` |Get the access address for an application port. ModelArk supports only port `49983`; other application ports are not yet supported and return 404. |
 |`sandbox.get_metrics()` |`sandbox.getMetrics()` |Query metrics for a single instance |
 |`Sandbox.update_network(id, config)` |`Sandbox.updateNetwork(id, config)` |Update instance network configuration |
 

@@ -32,7 +32,7 @@ Filter by environment configuration source.
 
 **limit** `integer` `Default 20`  |  Items per page
 
-Items per page. The range is 1 to 100. If omitted.
+The number of items returned per page in a paginated query.
 
 **Range**: `[1, 100]`
 
@@ -47,6 +47,20 @@ Filter by the sandbox instance ID of the snapshot source (starting with `sbi-`).
 **status** `string`  |  Snapshot status
 
 Filter by snapshot status: `creating`, `ready`, `failed`, `deleting`, `expired`, or `deleted`. If this parameter is omitted, all visible statuses are listed.
+
+Valid values:
+
+* `creating`
+
+* `ready`
+
+* `failed`
+
+* `deleting`
+
+* `expired`
+
+* `deleted`
 
 ## Response parameters
 
@@ -106,13 +120,13 @@ The mount ID is used to identify the mount configuration within an instance and 
 
 `data.config_snapshot.mounts.mount_path`
 
-Mount path inside the container. It must be a normalized absolute directory, for example, `/mnt/data`. It cannot contain `..`, `//`, or control characters.
+The mount path inside the container. It must be a standard absolute directory path, for example, `/mnt/data`. It cannot contain `..`, `//`, or invisible characters such as line breaks.
 
 **prefix** `string`  |  Prefix
 
 `data.config_snapshot.mounts.prefix`
 
-The mount object prefix. It must be a relative directory and cannot contain backslashes, control characters, empty path segments, or `.` or `..` path segments. If it does not end with `/`, the server automatically appends it.
+The mount object prefix. It must be a relative directory and cannot contain backslashes, invisible characters such as line breaks, empty path segments, or `.` or `..` path segments. If it does not end with `/`, the server automatically appends it.
 
 **region** `string`  |  Region
 
@@ -137,6 +151,12 @@ Outbound network policy configuration.
 `data.config_snapshot.networking.type`
 
 Outbound network access mode.`unrestricted` allows access to all external networks; `limited` allows access only to the domain names required for platform operation, the domain names in `allowed_hosts`, and the software repository domain names added after `allow_package_managers` is enabled.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 **allow_package_managers** `boolean`  |  Allow package managers
 
@@ -203,6 +223,10 @@ Fixed as `packages`, indicating dependency package configuration.
 `data.config_snapshot.spec`
 
 Frozen runtime specifications, such as `1x`, `2x`, `4x`, and `8x`.
+
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
 
 **template_id** `string`  |  Template ID
 
@@ -274,7 +298,7 @@ The time when the snapshot was last updated in UTC using RFC 3339 format.
 
 `data.environment_id`
 
-The environment configuration source: a custom environment ID (starting with `env-`) or a preset environment ID (starting with `env_preset_`). Mutually exclusive with `sandbox_instance_id`.
+The custom cloud environment ID starting with `env-` used as the environment source. Mutually exclusive with `sandbox_instance_id`.
 
 **error** `object`  |  Error information
 

@@ -115,7 +115,7 @@ To share the same set of TOS data across multiple sessions, mount a TOS director
 |---|---|---|
 |`type` |No |Fixed as `tos`. If omitted, it is treated as `tos`. |
 |`mount_id` |Yes |Mount ID, used to distinguish multiple mounts in the same instance. It must be 1 to 64 characters long, can contain letters, digits, underscores, and hyphens, and must start with a letter or digit. |
-|`mount_path` |Yes |Mount path inside the container. It must be a normalized absolute directory, for example, `/mnt/data`. It cannot contain `..`, `//`, or control characters, and cannot be nested with other mount paths. |
+|`mount_path` |Yes |The mount path inside the container. It must be a standard absolute directory path, for example, `/mnt/data`. It must not contain `..`, `//`, or invisible characters such as line breaks, and must not be nested with other mount paths. |
 |`bucket` |Yes |TOS bucket name, which must match the instance access region. |
 |`prefix` |No |The mount object prefix must be a relative directory. If omitted, the bucket root directory is mounted. If it does not end with `/`, the server automatically appends it. |
 |`region` |Yes |TOS region, for example, `ap-southeast-1`. It must match the instance access region. |
@@ -221,7 +221,7 @@ After you create a sandbox instance, its status goes through several stages. Und
 
 * `deleting`: The instance is being deleted.
 
-* `deleted`: The instance has been deleted.
+* `deleted`
 
 **Expiration control** is determined by two configurable parameters:
 
@@ -288,9 +288,13 @@ Queryable parameters: `cpu_used_pct` (CPU utilization percentage), `cpu_count` (
 Query the latest samples for multiple instances in batches (up to 100 per request):
 
 ```Bash
-curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/metrics?ids=sbi-aaaa,sbi-bbbb" \
+curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/metrics?ids=sbi-aaaa&ids=sbi-bbbb" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
+
+> **Tip**
+
+> `ids` must be passed as repeated parameters (for example, `?ids=a&ids=b`); comma\-separated values are treated as a single ID.
 
 Query the time series of a single instance to observe trends:
 

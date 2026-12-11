@@ -14,11 +14,15 @@ This separation keeps agent definitions reusable and avoids hard\-coding end\-us
 
 When you create an agent, declare MCP servers through the `mcp_servers` array. Each server requires three parameters:
 
-|Parameter |Note |
+|Parameter |Description |
 |---|---|
 |`type` |How the MCP server is declared. Currently, all MCP servers are declared by URL, and the value is `url`. |
 |`name` |MCP server name, up to 255 characters. If the name is omitted or does not follow naming rules, the server generates a name based on `url`; if multiple names conflict, the server adds numeric suffixes to subsequent names, so the caller does not need to ensure name uniqueness. To ensure stable subsequent references, we recommend explicitly specifying a lowercase name in `[a-z0-9_-]{1,64}` that remains unique after normalization instead of relying on the server to generate one. |
 |`url` |MCP server URL. You cannot configure duplicate URLs in the same agent. |
+
+> **Tip**
+
+> The MCP server address must be a complete `https://` URL (for example, `https://mcp.example.com/mcp`), must be no more than 512 bytes long, must not contain whitespace or invisible characters such as spaces or line breaks, must not contain a username or password, must not contain `#` or any fragment after it, and must not be localhost, 127.0.0.1, an internal network address, `0.0.0.0`, or any other local or reserved address.
 
 Each `mcp_toolset` must reference a declared MCP server through `mcp_server_name`. You can also declare only an MCP server without adding the corresponding `mcp_toolset` for now; in this case, the server's tools are not enabled.
 

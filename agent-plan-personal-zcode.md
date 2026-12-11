@@ -120,6 +120,10 @@ Example `~/.zcode/v2/config.json` with the API format set to **Anthropic Message
           "limit": { "context": 1024000, "output": 384000 },
           "modalities": { "input": ["text"], "output": ["text"] }
         },
+        "glm-5.4": {
+          "limit": { "context": 1024000, "output": 128000 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
         "dola-seed-2.1-turbo": {
           "limit": { "context": 256000, "output": 256000 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
@@ -172,6 +176,10 @@ Example `~/.zcode/v2/config.json` with the API format set to **Chat Completions*
           "limit": { "context": 1024000, "output": 384000 },
           "modalities": { "input": ["text"], "output": ["text"] }
         },
+        "glm-5.4": {
+          "limit": { "context": 1024000, "output": 128000 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
         "dola-seed-2.1-turbo": {
           "limit": { "context": 256000, "output": 256000 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
@@ -223,6 +231,10 @@ Example `~/.zcode/v2/config.json` with the API format set to **Responses**
         "deepseek-v4-flash": {
           "limit": { "context": 1024000, "output": 384000 },
           "modalities": { "input": ["text"], "output": ["text"] }
+        },
+        "glm-5.4": {
+          "limit": { "context": 1024000, "output": 128000 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
         },
         "dola-seed-2.1-turbo": {
           "limit": { "context": 256000, "output": 256000 },

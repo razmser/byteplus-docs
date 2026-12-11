@@ -36,9 +36,9 @@ When creating a session, you can choose from the following input methods for the
 |Reference and override an agent and environment |A single task requires different models, system prompts, tools, or environment dependencies. |Existing resources as the base, with only this session's configuration modified and the original resources unchanged. |
 |Create an agent and environment inline |First\-time integration, dynamic agent creation, or no available resources. |Create a new agent and environment with this session. Deleting the session does not delete the newly created agent and environment. |
 
-An agent can reference the agent ID created by [Define an agent](define-agent.md), such as `agent-20260701120000-xxxxx`. You can specify the runtime environment in either of the following ways:
+An agent can reference the agent ID created by [Define an agent](define-agent.md), such as `agent-yyyyMMddHHmmss-a1b2****e5`. You can specify the runtime environment in either of the following ways:
 
-* **Environment ID**: You can pass a custom environment ID created by [configuring a cloud environment](configure-cloud-environment.md), in a format such as `env-20260701120000-xxxxx`. You can also pass a preset environment ID, in a format such as `env_preset_code-runner`, which you can view on the **Preset environments** tab in the console. Both are passed through `environment_id` in the request body. When you pass a custom environment ID, the corresponding environment configuration is used. When you pass a preset environment ID, it is resolved according to the platform preset configuration, and the actual version and configuration are frozen.
+* **Environment ID**: You can pass a custom environment ID created by [configuring a cloud environment](configure-cloud-environment.md), in a format such as `env-yyyyMMddHHmmss-a1b2****e5`. You can also pass a preset environment ID, in a format such as `env_preset_code-runner`, which you can view on the **Preset environments** tab in the console. Both are passed through `environment_id` in the request body. When you pass a custom environment ID, the corresponding environment configuration is used. When you pass a preset environment ID, it is resolved according to the platform preset configuration, and the actual version and configuration are frozen.
 
 * **Standalone sandbox instance ID**: If you need to bind an existing standalone sandbox instance, pass it through `sandbox.sandbox_id` in the request body. In this case, you cannot also pass `environment_id` or `environment`. `resources` cannot contain the TOS type. TOS mounts are configured through `config_overrides.mounts` when you create an instance; `file` and `memory_store` resources can still be used. For details, see [Bind to a session](sandbox-instance-overview.md#bind-to-session) and [Configure instance-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
 
@@ -58,16 +58,16 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions \
   }'
 ```
 
-The response returns the full session record. The `id` parameter (in a format such as `sesn-20260701120100-xxxxx`) is the entry point for all subsequent operations:
+The response returns the full session record. The `id` parameter (in a format such as `sesn-yyyyMMddHHmmss-a1b2****e5`) is the entry point for all subsequent operations:
 
 ```json
 {
-  "id": "sesn-20260701120100-xxxxx",
+  "id": "sesn-yyyyMMddHHmmss-a1b2****e5",
   "type": "session",
   "status": "idle",
-  "environment_id": "env-20260701120000-xxxxx",
+  "environment_id": "env-yyyyMMddHHmmss-a1b2****e5",
   "agent": {
-    "id": "agent-20260701120000-xxxxx",
+    "id": "agent-yyyyMMddHHmmss-a1b2****e5",
     "type": "agent",
     "version": 3
   },
@@ -136,22 +136,22 @@ The key parameters in the response are as follows:
 
 ```json
 {
-  "id": "sesn-20260715083012-xxxxx",
+  "id": "sesn-yyyyMMddHHmmss-a1b2****e5",
   "type": "session",
   "status": "idle",
   "agent": {
-    "id": "agent-20260715083012-xxxxx",
+    "id": "agent-yyyyMMddHHmmss-a1b2****e5",
     "type": "agent",
     "version": 1
   },
-  "environment_id": "env-20260715083012-xxxxx",
+  "environment_id": "env-yyyyMMddHHmmss-a1b2****e5",
   "created_resources": {
     "agent": {
-      "id": "agent-20260715083012-xxxxx",
+      "id": "agent-yyyyMMddHHmmss-a1b2****e5",
       "version": 1
     },
     "environment": {
-      "id": "env-20260715083012-xxxxx"
+      "id": "env-yyyyMMddHHmmss-a1b2****e5"
     }
   }
 }
@@ -778,7 +778,7 @@ export ARK_API_KEY="<ARK_API_KEY>"
 export ARK_BASE_URL="https://ark.ap-southeast.bytepluses.com/api/v3"
 
 run_session_turn \
-  "sesn-20260701120100-xxxxx" \
+  "sesn-yyyyMMddHHmmss-a1b2****e5" \
   "List the files in the current working directory."
 ```
 
