@@ -239,7 +239,7 @@ task ID.
 
 `Accepted.BadcaseType`
 
-the categories selected at submission time; same enum as the report API.
+The issue categories selected at submission time. The values are the same as for the report API. Legacy values are returned as their current equivalents. Options: `instruction_noncompliance`, `reference_inconsistency`, `cross_shot_inconsistency`, `edit_failed`, `spatial_orientation_error`, `text_error`, `audio_pronunciation_issue`, `visual_quality_issue`, `draft_issue`, `other`.
 
 **Feedback** `string`  |  Issue description
 

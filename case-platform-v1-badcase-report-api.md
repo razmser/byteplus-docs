@@ -156,7 +156,20 @@ Example: 2000000000. The BytePlus account ID the Id (task_id) belongs to. Requir
 
 **BadcaseType** `string / string[]`  |  Badcase types
 
-    Example: character_id_drift. Must be one of the enum values listed below; an invalid value returns a 422 parameter validation error for the whole request. Note that task_id\-based import currently supports Seedance\-2.x tasks; if the model behind the task_id is out of scope, the backend returns a business error (for example 60002).
+|**Enum value** |**Meaning** |
+|---|---|
+|`instruction_noncompliance` |Failure to follow instructions |
+|`reference_inconsistency` |Inconsistency with the reference |
+|`cross_shot_inconsistency` |Inconsistency across shots |
+|`edit_failed` |Unsuccessful edit |
+|`spatial_orientation_error` |Incorrect spatial orientation |
+|`text_error` |Text error |
+|`audio_pronunciation_issue` |Audio pronunciation issue |
+|`visual_quality_issue` |Visual quality issue |
+|`draft_issue` |Draft\-related issue |
+|`other` |Other |
+
+    Example: `reference_inconsistency`. An invalid value returns a 422 parameter validation error for the whole request. Note that task_id\-based import currently supports Seedance\-2.x tasks; if the model behind the task_id is out of scope, the backend returns a business error (for example 60002).
 
 BadcaseType is accepted only when the task's model ID is one of the following:
 
@@ -168,21 +181,7 @@ BadcaseType is accepted only when the task's model ID is one of the following:
 
 * dreamina\-seedance\-2\-0\-mini\-260615
 
-|**Enum value** |**Meaning** |
-|---|---|
-|character_id_drift |Character ID drift |
-|subtitle_generation_error |Subtitle generation error |
-|logo_watermark_generated |Logo/watermark generated |
-|style_drift |Style drift |
-|regular_flickering |Regular/periodic flickering |
-|extended_video_joint_jump |Jump\-cut artifact at the extended\-video splice point |
-|duplicate_character_appearance |Duplicate character ("twin") appearance |
-|audio_end_noise |Noise at the end of the audio |
-|chinese_pronunciation_error |Inaccurate pronunciation in the generated speech |
-|voice_tone_reference_error |Inaccurate voice/tone reference |
-|other |Other |
-
-Provide a single enum value or an array of enum values. Options: `character_id_drift`, `subtitle_generation_error`, `logo_watermark_generated`, `style_drift`, `regular_flickering`, `extended_video_joint_jump`, `duplicate_character_appearance`, `audio_end_noise`, `chinese_pronunciation_error`, `voice_tone_reference_error`, `other`.
+Provide a single enum value or an array of enum values. Legacy values are accepted and returned as their current equivalents when queried.
 
 **Supported models**:
 

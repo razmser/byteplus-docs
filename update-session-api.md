@@ -264,7 +264,7 @@ Multi\-agent configuration currently used by the session.
 
 Multi\-agent collaboration mode.`multiagent_20261001` uses `subagents`; `coordinator` uses `agents`.
 
-**agents** `object[]`  |  Member agents
+**agents** `object[]`  |  Sub\-agent list
 
 `agent.multiagent.agents`
 
@@ -274,11 +274,7 @@ When `type` is `coordinator`, the list of member agents recorded when the sessio
 
 `agent.multiagent.agents.type`
 
-Member reference type:
-
-* `agent`: References another agent configuration that was recorded when the session was created.
-
-* `self`: Uses the effective configuration of the current agent when the session was created.
+The source of the sub\-agent.`agent` references an existing agent.
 
 **context_management** `object[]`  |  Context management
 
@@ -322,7 +318,7 @@ The member agent display name snapshot created when the session was created.
 
 `agent.multiagent.agents.id`
 
-The ID of the member agent; when `type` is `self`, the ID of the current agent is returned.
+Member agent ID.
 
 **mcp_servers** `object[]`  |  MCP service list
 
@@ -586,7 +582,7 @@ Custom tool name snapshot created when the session is created.
 
 The member agent version number snapshot created when the session was created.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `agent.multiagent.subagents`
 

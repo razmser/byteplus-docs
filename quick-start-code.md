@@ -626,7 +626,7 @@ public class ManagedAgentsQuickStart {
                 CreateAgentRequest.builder()
                         .name("quick-start-agent-" + suffix)
                         .model(ModelConfig.builder().id("dola-seed-2-1-turbo-260628").build())
-.system("You are an efficient programming assistant.")
+                        .system("You are an efficient programming assistant.")
                         .tools(Arrays.asList(ToolItem.builder().type("agent_toolset_20260916").build()))
                         .build());
         Environment environment = service.createEnvironment(
@@ -648,7 +648,7 @@ public class ManagedAgentsQuickStart {
 
         try {
             ManagedAgentsTextBlock text = ManagedAgentsTextBlock.builder()
-.text("Use Python to output the first 20 Fibonacci numbers.")
+                    .text("Use Python to output the first 20 Fibonacci numbers.")
                     .build();
             ManagedAgentsUserMessageEventParams event =
                     ManagedAgentsUserMessageEventParams.builder()
@@ -685,11 +685,14 @@ public class ManagedAgentsQuickStart {
 
                 boolean agentFinished = false;
                 while ((line = source.readUtf8Line()) != null) {
-                    if (line.startsWith("data:")) {
-                        System.out.println(line.substring(5).trim());
+                    if (!line.startsWith("data:")) {
+                        continue;
                     }
-                    if (line.contains("session.status_idle")
-                            || line.contains("session.status_terminated")) {
+                    String data = line.substring(5).trim();
+                    System.out.println(data);
+                    // Use the top-level type parameter to determine the terminal state and avoid false positives from substring matches in the agent response text.
+                    if (data.contains("\"type\":\"session.status_idle\"")
+                            || data.contains("\"type\":\"session.status_terminated\"")) {
                         agentFinished = true;
                         break;
                     }

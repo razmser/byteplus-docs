@@ -1,0 +1,67 @@
+# Add CUA context note
+
+`POST https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts/{context_id}/notes`
+
+Append a text note to the context. The note is added to the context timeline in append order and can be read by subsequent tasks.
+
+## Authentication
+
+This API supports the following authentication method(s). For details, see [Base URL and authentication](base-url-and-authentication.md).
+
+* API Key authentication. Go to the [API Key Management](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) page. Obtain a long\-lived API key.
+
+---
+
+## Request parameters
+
+### Path parameters
+
+**context_id** `string` `Required`  |  Context ID
+
+Context ID, returned when the context is created and intended for locating the context.
+
+**sandbox_id** `string` `Required`  |  Sandbox instance ID
+
+Sandbox instance ID starting with `sbi-`.
+
+### Body parameters
+
+**text** `string` `Required`  |  Note content
+
+The note text to append, which is added to the context timeline in append order.
+
+## Response parameters
+
+**data** `object`  |  Business data
+
+The business data returned by the API. For the parameter structure, see the object description under data below.
+
+**context_id** `string`  |  Context ID
+
+`data.context_id`
+
+Context ID, returned when the context is created and intended for locating the context.
+
+**note** `object`  |  Note record
+
+`data.note`
+
+The appended note record. The structure is maintained by the platform.
+
+**sandbox_id** `string`  |  Sandbox instance ID
+
+`data.sandbox_id`
+
+Sandbox instance ID, the same as sandbox_id in the request path.
+
+**error** `object`  |  Error information
+
+Error information. Null on success. On failure, it contains an error code and error message.
+
+**ok** `boolean`  |  Success flag
+
+Whether the request was successful. Fixed as true on success.
+
+**request_id** `string`  |  Request ID
+
+Request ID, used for troubleshooting.

@@ -157,8 +157,15 @@ s3dcli task list --type model
 |Parameter |Type |Description |
 |---|---|---|
 |`--type` |string |Required. `image` or `model` |
+|`--cursor` |string |Optional. For image submission history only. Use `result.next_cursor` from the previous page. |
 
-`image` returns a list of image Submissions, with task IDs in each submission's `tasks`. `model` returns a list of model Outputs, with `task_id` in each item. Both queries request only the first 20 records and preserve results and pagination fields returned by the platform. The command has no `--limit` or `--cursor` and does not automatically query the entire history.
+`--type image` returns up to 20 image submissions per page. Each submission lists its task IDs under `tasks`. If `result.has_more` is `true`, replace `<NEXT_CURSOR>` below with the `result.next_cursor` value from that response. Run the command with the same account to get the next page:
+
+```Bash
+s3dcli task list --type image --cursor <NEXT_CURSOR>
+```
+
+When `result.has_more` is `false`, you have reached the last page. `--type model` returns only the first page of up to 20 model outputs, each with a `task_id`. Model history and Studio Agent sessions do not support `--cursor`.
 
 ### `task show`
 

@@ -48,6 +48,10 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 
 > The rate limits in this document are theoretical maximum values. Actual limits depend on platform load and the invocation method. For details, see [Best practices for handling burst traffic](traffic-burst-handling-best-practices.md).
 
+> **Legend**
+
+> ◉ Supported ◯ Not supported
+
 ## Text and code generation
 
 Tutorials: [Text generation](text-generation.md) | [Image understanding](image-understanding.md) | [Video understanding](video-understanding.md) | [Document understanding](document-understanding.md) | [Audio understanding](audio-understanding.md) | [Structured output (beta)](structured-output-beta.md)
@@ -58,21 +62,21 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 
 |Provider |Model ID |Deep<br><br>reasoning |Visual<br><br>understanding |Audio<br><br>understanding |Structured<br><br>output |
 |---|---|---|---|---|---|
-|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |Yes |Yes |No |Yes |
-||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |Yes |Yes |Yes |`json_schema` recommended |
-||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |Yes |Yes |Yes |`json_schema` recommended |
-||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |Yes |Yes |No |No |
-||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |Yes |Yes |No |No |
-|DeepSeek |[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |Yes |Yes |No |Yes |
-||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |Yes |Yes |No |Yes |
-||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |Yes |Yes |No |Yes |
-||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |Yes |No |No |Yes |
-||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |No |No |Yes |
-||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |No |No |No |
-||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |No |No |No |
-|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |No |Yes |
-||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |No |No |
-||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |No |No |Yes |
+|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |◉ |◉ |◯ |◉ |
+||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |◉ |`json_schema` recommended |
+||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |◉ |`json_schema` recommended |
+||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |◉ |◉ |◯ |◯ |
+||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |◉ |◉ |◯ |◯ |
+|DeepSeek |[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◉ |
+||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◉ |
+||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◉ |
+||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |◉ |◯ |◯ |◉ |
+||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |◉ |◯ |◯ |◉ |
+||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |◉ |◯ |◯ |◯ |
+||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |◉ |◯ |◯ |◯ |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |◉ |◉ |◯ |◉ |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |◉ |◉ |◯ |◯ |
+||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |◉ |◯ |◯ |◉ |
 
 ### Limits
 
@@ -102,21 +106,21 @@ Tutorials: [Function call](function-calling.md) | [Cloud-deployed MCP / remote M
 
 |Provider |Model ID |Function calling |MCP |
 |---|---|---|---|
-|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |Yes |Yes |
-||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |Yes |Yes |
-||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |Yes |Yes |
-||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |Yes |No |
-||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |Yes |Yes |
-|DeepSeek |[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |Yes |Yes |
-||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |Yes |Yes |
-||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |Yes |Yes |
-||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |Yes |Yes |
-||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |Yes |
-||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |Yes |
-||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |Yes |
-|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |
-||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |
-||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |Yes |
+|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |◉ |◉ |
+||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |
+||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |
+||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |◉ |◯ |
+||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |◉ |◉ |
+|DeepSeek |[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |
+||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |
+||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |
+||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |◉ |◉ |
+||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |◉ |◉ |
+||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |◉ |◉ |
+||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |◉ |◉ |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |◉ |◉ |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |◉ |◉ |
+||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |◉ |◉ |
 
 ### Context caching
 
@@ -131,21 +135,21 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 |Provider |Model ID |Implicit caching ||||Explicit caching |
 |---|---|---|---|---|---|---|
 |Supported API ||Chat |Responses |Messages |Batch |Responses |
-|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |Yes |Yes |No |Yes |Yes |
-||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |Yes |Yes |No |No |Yes |
-||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |Yes |Yes |No |No |Yes |
-||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |No |No |No |No |Yes |
-||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |No |No |No |No |Yes |
-|DeepSeek |[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |Yes |Yes |No |No |Yes |
-||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |Yes |Yes |No |No |Yes |
-||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |Yes |Yes |No |No |Yes |
-||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |Yes |Yes |No |No |Yes |
-||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |Yes |Yes |No |No |Yes |
-||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |Yes |No |No |No |Yes |
-||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |Yes |No |No |No |Yes |
-|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |Yes |Yes |Yes |No |Yes |
-||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |Yes |Yes |Yes |No |Yes |
-||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |Yes |Yes |No |No |Yes |
+|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |◉ |◉ |◯ |◉ |◉ |
+||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |◯ |◯ |◉ |
+||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |◯ |◯ |◉ |
+||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |◯ |◯ |◯ |◯ |◉ |
+||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |◯ |◯ |◯ |◯ |◉ |
+|DeepSeek |[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◯ |◉ |
+||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◯ |◉ |
+||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◯ |◉ |
+||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |◉ |◉ |◯ |◯ |◉ |
+||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |◉ |◉ |◯ |◯ |◉ |
+||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |◉ |◯ |◯ |◯ |◉ |
+||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |◉ |◯ |◯ |◯ |◉ |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |◉ |◉ |◉ |◯ |◯ |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |◉ |◉ |◉ |◯ |◉ |
+||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |◉ |◉ |◯ |◯ |◉ |
 
 ## Video generation
 
@@ -157,13 +161,13 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 
 |Model ID |Text\-to\-video |First\-frame\-to\-video |First\-last\-frame\-to\-video |Reference\-to\-video |Video editing |Video extension |
 |---|---|---|---|---|---|---|
-|[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |Yes |Yes |Yes |Yes |Yes |Yes |
-|[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |Yes |Yes |Yes |Yes |Yes |Yes |
-|[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |Yes |Yes |Yes |Yes |Yes |Yes |
-|[dreamina-seedance-2-0-fast-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |Yes |Yes |Yes |Yes |Yes |Yes |
-|[dreamina-seedance-2-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |Yes |Yes |Yes |Yes |Yes |Yes |
-|[seedance-1-0-pro-fast-251015](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro-fast) |Yes |Yes |No |No |No |No |
-|[seedance-1-0-pro-250528](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro) |Yes |Yes |Yes |No |No |No |
+|[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |◉ |◉ |◉ |◉ |◉ |◉ |
+|[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |◉ |◉ |◉ |◉ |◉ |◉ |
+|[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |◉ |◉ |◉ |◉ |◉ |◉ |
+|[dreamina-seedance-2-0-fast-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |◉ |◉ |◉ |◉ |◉ |◉ |
+|[dreamina-seedance-2-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |◉ |◉ |◉ |◉ |◉ |◉ |
+|[seedance-1-0-pro-fast-251015](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro-fast) |◉ |◉ |◯ |◯ |◯ |◯ |
+|[seedance-1-0-pro-250528](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro) |◉ |◉ |◉ |◯ |◯ |◯ |
 
 ### Output
 
@@ -182,11 +186,11 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 |Model ID |Default ||Flex |
 |---|---|---|---|
 | |Max RPM |Max concurrency | |
-|[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |No |
-|[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |No |
-|[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |No |
-|[dreamina-seedance-2-0-fast-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |No |
-|[dreamina-seedance-2-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |Non\-4K enterprise: 600<br><br>Non\-4K individual: 180<br><br>4K, all users: 15 |Non\-4K enterprise: 10<br><br>Non\-4K individual: 3<br><br>4K, all users: 1 |No |
+|[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
+|[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
+|[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
+|[dreamina-seedance-2-0-fast-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
+|[dreamina-seedance-2-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |Non\-4K enterprise: 600<br><br>Non\-4K individual: 180<br><br>4K, all users: 15 |Non\-4K enterprise: 10<br><br>Non\-4K individual: 3<br><br>4K, all users: 1 |◯ |
 |[seedance-1-0-pro-fast-251015](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro-fast) |600 |10 |TPD 500B |
 |[seedance-1-0-pro-250528](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro) |600 |10 |TPD 500B |
 
@@ -200,12 +204,12 @@ API documentation: [Generate images](image-generation-api.md)
 
 |Model ID |Interactive editing |Layer decomposition |Single\-image generation |Batch\-image generation |
 |---|---|---|---|---|
-|[dola-seedream-5-5-261028](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |Yes |1 base image + up to 99 layers (rich\-text OCR supported) |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported for all three task types. |No |
-|[dola-seedream-5-0-flash-260915](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |Yes |1 base image + up to 16 layers |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported only for single\-reference image\-to\-image. |No |
-|[dola-seedream-5-0-pro-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |Yes |1 base image + up to 16 layers |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported only for single\-reference image\-to\-image. |No |
-|[seedream-5-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0)<br><br>Also supports `seedream-5-0-lite-260128` |No |No |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Web search supported. |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
-|[seedream-4-5-251128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |No |No |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
-|[seedream-4-0-250828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |No |No |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
+|[dola-seedream-5-5-261028](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |◉ |1 base image + up to 99 layers (rich\-text OCR supported) |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported for all three task types. |◯ |
+|[dola-seedream-5-0-flash-260915](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |◉ |1 base image + up to 16 layers |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported only for single\-reference image\-to\-image. |◯ |
+|[dola-seedream-5-0-pro-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |◉ |1 base image + up to 16 layers |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported only for single\-reference image\-to\-image. |◯ |
+|[seedream-5-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0)<br><br>Also supports `seedream-5-0-lite-260128` |◯ |◯ |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Web search supported. |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
+|[seedream-4-5-251128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |◯ |◯ |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
+|[seedream-4-0-250828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |◯ |◯ |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
 
 ### Limits
 
@@ -263,7 +267,7 @@ Subtitle output is optional for text\-to\-audio, multimodal reference\-to\-audio
 |Provider |Model ID |Output limits ||Rate limits ||Free quota |
 |---|---|---|---|---|---|---|
 | | |Polygon count |Resolution |Max RPM |Max concurrency | |
-|Deemos |[hyper3d-gen2-260112](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=hyper3d-gen2) |Triangular mesh: 0.5K\-1000K<br><br>Quad mesh: 1K\-200K |No |0.06K |3 |150K |
+|Deemos |[hyper3d-gen2-260112](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=hyper3d-gen2) |Triangular mesh: 0.5K\-1000K<br><br>Quad mesh: 1K\-200K |◯ |0.06K |3 |150K |
 |Hitem3D |[hitem3d-2-0-251223](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=hitem3d-2-0) |100K\-2000K |1536<br><br>1536pro |0.6K |30 |500K |
 
 ## Embedding

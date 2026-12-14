@@ -226,45 +226,37 @@ Multi\-agent collaboration mode:
 
 * `multiagent_20261001`: Uses `subagents` to configure predefined agents, self, and inline agents.
 
-* `coordinator`: Uses `agents` to configure predefined agents or self. Predefined agents are treated as leaf agents.
+* `coordinator`: Uses `agents` to configure predefined agents. Predefined agents are treated as leaf agents.
 
 **agents** `object[]`  |  Sub\-agent list
 
 `multiagent.agents`
 
-`coordinator` uses this parameter to configure the sub\-agent list. It supports predefined agents and self, with up to 20 items.`multiagent_20261001` does not use this parameter. In this case, omit it or pass an empty array.
+`coordinator` uses this parameter to configure the sub\-agent list. It supports predefined agents only (whose `type` is `agent`), with up to 20 items.`multiagent_20261001` does not use this parameter. In this case, omit it or pass an empty array.
+
+**id** `string` `Required`  |  Agent ID
+
+`multiagent.agents.id`
+
+The ID of the referenced agent. Used to specify an existing agent that participates in collaboration. This parameter is required.
 
 **type** `string` `Required`  |  Sub\-agent source
 
 `multiagent.agents.type`
 
-Sub\-agent source:
-
-* `agent`: References an existing agent.
-
-   * When used in `multiagent_20261001.predefined_agents`, the referenced agent must also use `multiagent_20261001` so that its member configuration can continue to be expanded within the session depth limit.
-
-   * When a referenced agent uses `coordinator`, it is treated as a leaf member.
-
-* `self`: Reuses the agent configuration that owns the current member list, but does not inherit its member list. This can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`.
-
-**id** `string`  |  Agent ID
-
-`multiagent.agents.id`
-
-The ID of the referenced agent. When `type` is `agent`, this parameter is used to specify an existing agent that participates in collaboration and is required. When `type` is `self`, the current agent participates in collaboration using its own configuration, and this parameter is not specified.
+The source of the sub\-agent.`agent` indicates referencing an existing agent.
 
 **version** `integer`  |  Agent version
 
 `multiagent.agents.version`
 
-The version number of the referenced agent.
+The version number of the referenced agent. If omitted, the latest version is used.
 
 > **Tip**
 
 > If omitted, the sub\-agent version from the time of creation is used and remains fixed; later upgrades to the sub\-agent do not take effect automatically.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `multiagent.subagents`
 
@@ -312,7 +304,7 @@ Sub\-agent source:
 
    * When a referenced agent uses `coordinator`, it is treated as a leaf member.
 
-* `self`: Reuses the agent configuration that owns the current member list, but does not inherit its member list. This can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`.
+* `self`: Reuses the agent configuration that owns the current member list, but does not inherit its member list. Can be used only for `multiagent_20261001.predefined_agents`.
 
 **id** `string`  |  Agent ID
 
@@ -740,7 +732,7 @@ Multi\-agent collaboration mode:
 
 * `multiagent_20261001`: Uses `subagents` to configure predefined agents, self, and inline agents.
 
-* `coordinator`: Uses `agents` to configure predefined agents or self.
+* `coordinator`: Uses `agents` to configure predefined agents.
 
 **agents** `object[]`  |  Sub\-agent list
 
@@ -752,7 +744,7 @@ When `type` is `coordinator`, the subagent list is returned. When `type` is `mul
 
 `multiagent.agents.type`
 
-The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+The source of the sub\-agent.`agent` references an existing agent.
 
 **display_name** `string`  |  Member agent display name
 
@@ -772,7 +764,7 @@ The ID of the referenced agent.
 
 The version number of the referenced agent.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `multiagent.subagents`
 
@@ -818,7 +810,7 @@ List of predefined agents and self.
 
 `multiagent.subagents.predefined_agents.type`
 
-The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. The self value can be used only in `multiagent_20261001.predefined_agents`; when using the self value, do not specify `id` or `version`.
 
 **display_name** `string`  |  Member agent display name
 

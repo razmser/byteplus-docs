@@ -200,23 +200,23 @@ Multi\-agent collaboration mode:
 
 If the current session already uses `multiagent_20261001`, it cannot be switched back to `coordinator`.
 
-**agents** `object[]`  |  Member agents
+**agents** `object[]`  |  Sub\-agent list
 
 `agent.multiagent.agents`
 
-`coordinator` uses this parameter to configure the member agent list. It supports predefined agents and self, with up to 20 items; passing `[]` clears the list.`multiagent_20261001` does not use this parameter.
+`coordinator` uses this parameter to configure the member agent list. It supports predefined agents only (whose `type` is `agent`), with up to 20 items; passing `[]` clears the list.`multiagent_20261001` does not use this parameter.
+
+**id** `string` `Required`  |  Agent ID
+
+`agent.multiagent.agents.id`
+
+Member agent ID. Required.
 
 **type** `string` `Required`  |  Member source
 
 `agent.multiagent.agents.type`
 
-Member source.`agent` indicates an existing agent in the current account and project; `self` indicates reusing the current primary agent. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
-
-**id** `string`  |  Agent ID
-
-`agent.multiagent.agents.id`
-
-Member agent ID. This parameter is required when `type` is `agent`; omit it when `type` is `self`.
+Member source.`agent` indicates referencing an existing agent in the current account and project.
 
 **version** `integer`  |  Agent version
 
@@ -224,7 +224,7 @@ Member agent ID. This parameter is required when `type` is `agent`; omit it when
 
 The member agent version number. It takes effect only when `type` is `agent`. If omitted, the latest version is used.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `agent.multiagent.subagents`
 
@@ -274,7 +274,7 @@ List of predefined agent and self members, up to 20 items. If omitted, the curre
 
 `agent.multiagent.subagents.predefined_agents.type`
 
-Member source.`agent` indicates an existing agent in the current account and project; `self` indicates reusing the current primary agent. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+Member source.`agent` indicates an existing agent in the current account and project; `self` indicates reusing the current primary agent. The self value can be used only in `multiagent_20261001.predefined_agents`; when using the self value, do not specify `id` or `version`.
 
 **id** `string`  |  Agent ID
 
@@ -804,7 +804,7 @@ Multi\-agent configuration used by the current session.
 
 Multi\-agent collaboration mode.`multiagent_20261001` uses `subagents`; `coordinator` uses `agents`.
 
-**agents** `object[]`  |  Member agents
+**agents** `object[]`  |  Sub\-agent list
 
 `agent.multiagent.agents`
 
@@ -814,11 +814,7 @@ When `type` is `coordinator`, the list of member agents recorded when the sessio
 
 `agent.multiagent.agents.type`
 
-Member reference type:
-
-* `agent`: References another agent configuration that was recorded when the session was created.
-
-* `self`: Uses the effective configuration of the current agent when the session was created.
+The source of the sub\-agent.`agent` references an existing agent.
 
 **context_management** `object[]`  |  Context management
 
@@ -862,7 +858,7 @@ The member agent display name snapshot created when the session was created.
 
 `agent.multiagent.agents.id`
 
-The ID of the member agent; when `type` is `self`, the ID of the current agent is returned.
+Member agent ID.
 
 **mcp_servers** `object[]`  |  MCP service list
 
@@ -1126,7 +1122,7 @@ Custom tool name snapshot created when the session is created.
 
 The member agent version number snapshot created when the session was created.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `agent.multiagent.subagents`
 

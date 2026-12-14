@@ -198,7 +198,11 @@ Value is fixed to `url`.
 
 `agent.mcp_servers.url`
 
-The access address of the MCP service. Duplicate MCP service addresses cannot be configured within the same agent.
+The access address of the MCP service. Duplicate addresses cannot be configured within the same agent.
+
+> **Tip**
+
+> The address must be a complete `https://` URL (for example, `https://mcp.example.com/mcp`), must be no more than 512 bytes long, must not contain whitespace or invisible characters such as spaces or line breaks, must not contain a username or password, must not contain `#` or any fragment after it, and must not be localhost, 127.0.0.1, an internal network address, `0.0.0.0`, or any other local or reserved address.
 
 **name** `string`  |  MCP service name.
 
@@ -232,25 +236,25 @@ Multi\-agent collaboration mode:
 
 * `multiagent_20261001`: Uses `subagents` to configure predefined agents, self (`type` is `self`), and inline agents.
 
-* `coordinator`: Uses `agents` to configure predefined agents or self (`type` is `self`). Predefined agents are treated as leaf agents.
+* `coordinator`: Uses `agents` to configure predefined agents. Predefined agents are treated as leaf agents.
 
 **agents** `object[]`  |  Sub\-agent list
 
 `agent.multiagent.agents`
 
-`coordinator` uses this parameter to configure the sub\-agent list. It supports predefined agents and self, with up to 20 items.`multiagent_20261001` does not use this parameter. In this case, omit it or pass an empty array.
+`coordinator` uses this parameter to configure the sub\-agent list. It supports predefined agents only (whose `type` is `agent`), with up to 20 items.`multiagent_20261001` does not use this parameter. In this case, omit it or pass an empty array.
+
+**id** `string` `Required`  |  Agent ID
+
+`agent.multiagent.agents.id`
+
+The ID of the referenced agent.
 
 **type** `string` `Required`  |  Sub\-agent source
 
 `agent.multiagent.agents.type`
 
-The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
-
-**id** `string`  |  Agent ID
-
-`agent.multiagent.agents.id`
-
-The ID of the referenced agent.
+The source of the sub\-agent.`agent` references an existing agent.
 
 **version** `integer`  |  Agent version
 
@@ -258,7 +262,7 @@ The ID of the referenced agent.
 
 The version number of the referenced agent.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `agent.multiagent.subagents`
 
@@ -280,7 +284,13 @@ Runtime inline agent configuration. If omitted, the server uses the current defa
 
 `agent.multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -292,7 +302,7 @@ List of predefined agent and self members, up to 20 items. Omitting this paramet
 
 `agent.multiagent.subagents.predefined_agents.type`
 
-The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. Self can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+The source of the sub\-agent.`agent` references an existing agent. `self` reuses the agent configuration that owns the current member list, but does not inherit its member list. The self value can be used only in `multiagent_20261001.predefined_agents`; when using the self value, do not specify `id` or `version`.
 
 **id** `string`  |  Agent ID
 
@@ -386,13 +396,13 @@ The list of tools used by the new agent. Up to 128 tools are supported.
 
 Tool type.
 
+Valid values:
+
 * `agent_toolset_20260916`: Use ModelArk's built\-in tools, including `bash`, `edit`, `read`, `write`, `glob`, `grep`, `web_fetch`, and `web_search`.
 
 * `mcp_toolset`: Use tools provided by the specified MCP service.
 
 * `custom`: Use a custom tool executed by the client.
-
-   Options: `agent_toolset_20260401`, `agent_toolset_20260701`, `agent_toolset_20260916`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration list
 
@@ -594,7 +604,11 @@ Value is fixed to `url`.
 
 `agent.mcp_servers.url`
 
-The access address of the MCP service. Duplicate MCP service addresses cannot be configured within the same agent.
+The access address of the MCP service. Duplicate addresses cannot be configured within the same agent.
+
+> **Tip**
+
+> The address must be a complete `https://` URL (for example, `https://mcp.example.com/mcp`), must be no more than 512 bytes long, must not contain whitespace or invisible characters such as spaces or line breaks, must not contain a username or password, must not contain `#` or any fragment after it, and must not be localhost, 127.0.0.1, an internal network address, `0.0.0.0`, or any other local or reserved address.
 
 **name** `string`  |  MCP service name.
 
@@ -628,7 +642,13 @@ The model must be activated in the current project and support agentic use. If t
 
 Reasoning effort level. If omitted, the base agent's configuration is used; if an empty string is passed, the current model's default configuration is used.
 
-If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For the supported values and defaults of each model, see [the list of parameters supported by models](model-parameter-support.md). Options: `none` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max`.
+If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For the supported values and defaults of each model, see [the list of parameters supported by models](model-parameter-support.md).
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
@@ -636,7 +656,15 @@ If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For 
 
 Inference service tier. If omitted, the base agent's configuration is used; if an empty string is passed, the current model's default configuration is used.
 
-If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For the supported values and defaults of each model, see [the list of parameters supported by models](model-parameter-support.md). Options: `auto` / `default` / `fast`.
+If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For the supported values and defaults of each model, see [the list of parameters supported by models](model-parameter-support.md).
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed
 
@@ -644,15 +672,29 @@ If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For 
 
 Model inference speed tier. If omitted, the configuration of the base agent is used; if an empty string is passed, the default configuration of the model service is used.
 
-Not all models support `fast`; if an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. Options: `standard` / `fast`.
+Not all models support `fast`; if an unsupported value is passed, HTTP 400 `InvalidParameter` is returned.
+
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
 
 **thinking** `string`  |  Thinking mode
 
 `agent.model.thinking`
 
-Thinking mode.`auto` indicates that the model determines whether to enable thinking; if omitted, the configuration of the base agent is used; if an empty string is passed, the default configuration of the current model is used.
+Thinking mode. If omitted, the base agent's configuration is used; if an empty string is passed, the current model's default configuration is used.
 
-If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For the supported values and defaults of each model, see [the list of parameters supported by models](model-parameter-support.md). Options: `enabled` / `disabled` / `auto`.
+If an unsupported value is passed, HTTP 400 `InvalidParameter` is returned. For the supported values and defaults of each model, see [the list of parameters supported by models](model-parameter-support.md).
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -670,19 +712,19 @@ Multi\-agent collaboration mode.`multiagent_20261001` uses `subagents`; `coordin
 
 `agent.multiagent.agents`
 
-When `type` is `coordinator`, use this sub\-agent list to configure predefined agents and self. You can specify up to 20 items. Passing `[]` clears the `agents` member list of the base agent.
+When `type` is `coordinator`, use this sub\-agent list to configure predefined agents (whose `type` is `agent`). You can specify up to 20 items. Passing `[]` clears the `agents` member list of the base agent.
+
+**id** `string` `Required`  |  Sub\-agent ID
+
+`agent.multiagent.agents.id`
+
+Sub\-agent ID. Required.
 
 **type** `string` `Required`  |  Sub\-agent source
 
 `agent.multiagent.agents.type`
 
-The source of the sub\-agent.`agent` indicates an existing agent in the current account and project; `self` indicates reusing the configuration of the current primary agent. Both sources can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
-
-**id** `string`  |  Sub\-agent ID
-
-`agent.multiagent.agents.id`
-
-Sub\-agent ID. This parameter is required when `type` is `agent`; omit it when `type` is `self`.
+The source of the sub\-agent.`agent` indicates referencing an existing agent in the current account and project.
 
 **version** `integer`  |  Sub\-agent version
 
@@ -690,7 +732,7 @@ Sub\-agent ID. This parameter is required when `type` is `agent`; omit it when `
 
 The sub\-agent version number. It takes effect only when `type` is `agent`. If omitted, the latest version of the sub\-agent is used.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `agent.multiagent.subagents`
 
@@ -700,7 +742,13 @@ When `type` is `multiagent_20261001`, use this parameter to configure subagents.
 
 `agent.multiagent.subagents.type`
 
-Whether subagents can be created. Options: `enabled`, `disabled`.
+Whether subagents can be created.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **inline_agents** `object`  |  Inline agent configuration
 
@@ -712,7 +760,13 @@ Runtime inline agent configuration.
 
 `agent.multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -728,7 +782,7 @@ List of predefined agent and self members, up to 20 items.
 
 `agent.multiagent.subagents.predefined_agents.type`
 
-The source of the sub\-agent.`agent` indicates an existing agent in the current account and project; `self` indicates reusing the configuration of the current primary agent. Both sources can be used for `multiagent_20261001.predefined_agents` and `coordinator.agents`. When using self, do not provide `id` or `version`.
+The source of the sub\-agent.`agent` indicates an existing agent in the current account and project; `self` indicates reusing the configuration of the current primary agent. Both sources can be used for `multiagent_20261001.predefined_agents`. When using self, do not provide `id` or `version`.
 
 **id** `string`  |  Sub\-agent ID
 
@@ -788,13 +842,13 @@ List of tools used for this session. If omitted, the original configuration is r
 
 Tool type.
 
+Valid values:
+
 * `agent_toolset_20260916`: Use ModelArk's built\-in tools, including `bash`, `edit`, `read`, `write`, `glob`, `grep`, `web_fetch`, and `web_search`.
 
 * `mcp_toolset`: Use tools provided by the specified MCP service.
 
 * `custom`: Use a custom tool executed by the client.
-
-   Options: `agent_toolset_20260401`, `agent_toolset_20260701`, `agent_toolset_20260916`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration list
 
@@ -1050,7 +1104,11 @@ Fixed as `packages`.
 
 `environment.config.spec`
 
-Runtime spec used for this session; if omitted, the base environment's specification is used. Options: `1x`, `2x`, `4x`, `8x`.
+Runtime spec used for this session; if omitted, the base environment's specification is used.
+
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
 
 **template_id** `string`  |  Template ID
 
@@ -1102,7 +1160,13 @@ The outbound network policy of the new environment.
 
 `environment.config.networking.type`
 
-The outbound network policy currently used by the session. Options: `unrestricted`, `limited`.
+The outbound network policy currently used by the session.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 **allow_package_managers** `boolean`  |  Allow package managers
 
@@ -1164,7 +1228,7 @@ The mount path of the file in the session runtime environment. If omitted or an 
 
 > **Tip**
 
-> A leading `/` in the path is automatically removed. The path must not contain `..` or `.` path segments, backslashes, double slashes `//`, or control characters, and must not end with `/`.
+> A leading `/` in the path is automatically removed. The path must not contain `..` or `.` path segments, backslashes, double slashes `//`, or invisible characters such as line breaks, and must not end with `/`.
 
 Memory store resource `object`
 
@@ -1234,7 +1298,7 @@ The object prefix of the TOS directory to be mounted.
 
 > **Tip**
 
-* > The prefix must end with `/`; it cannot be `/` or start with `/`, and cannot contain backslashes, double slashes `//`, `.` or `..` path segments, or control characters.
+* > The prefix must end with `/`; it cannot be `/` or start with `/`, and cannot contain backslashes, double slashes `//`, `.` or `..` path segments, or invisible characters such as line breaks.
 
 * > In the same request, TOS resources with the same combination of `tos_bucket`, `tos_key`, and `tos_region` are considered duplicates and cannot be mounted at the same time.
 
@@ -1438,13 +1502,27 @@ Model ID or inference endpoint ID currently used by the session.
 
 `agent.model.reasoning_effort`
 
-The reasoning effort level currently used by the session.
+The reasoning effort level currently used by the session. Different models support different tiers.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `agent.model.service_tier`
 
-The reasoning service tier currently used by the session.
+The reasoning service tier currently used by the session. Different models support different tiers.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed
 
@@ -1452,11 +1530,25 @@ The reasoning service tier currently used by the session.
 
 Model inference speed tier.
 
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
+
 **thinking** `string`  |  Thinking mode
 
 `agent.model.thinking`
 
-Thinking mode currently used by the session.
+Thinking mode currently used by the session. Supported values may vary by model.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **multiagent** `object`  |  Multi Agent configuration
 
@@ -1470,7 +1562,7 @@ Multi\-agent configuration currently used by the session.
 
 Multi\-agent collaboration mode.`multiagent_20261001` uses `subagents`; `coordinator` uses `agents`.
 
-**agents** `object[]`  |  Member agents
+**agents** `object[]`  |  Sub\-agent list
 
 `agent.multiagent.agents`
 
@@ -1480,11 +1572,7 @@ When `type` is `coordinator`, the list of member agents recorded when the sessio
 
 `agent.multiagent.agents.type`
 
-Member reference type:
-
-* `agent`: References another agent configuration that was recorded when the session was created.
-
-* `self`: Uses the effective configuration of the current agent when the session was created.
+The source of the sub\-agent.`agent` references an existing agent.
 
 **context_management** `object[]`  |  Context management
 
@@ -1528,7 +1616,7 @@ The member agent display name snapshot created when the session was created.
 
 `agent.multiagent.agents.id`
 
-The ID of the member agent; when `type` is `self`, the ID of the current agent is returned.
+Member agent ID.
 
 **mcp_servers** `object[]`  |  MCP service list
 
@@ -1570,13 +1658,27 @@ The model ID or inference endpoint ID used by the member agent.
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-The reasoning effort level currently used by the member agent.
+The reasoning effort level currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `agent.multiagent.agents.model.service_tier`
 
-The inference service tier currently used by the member agent.
+The inference service tier currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed
 
@@ -1584,11 +1686,25 @@ The inference service tier currently used by the member agent.
 
 The model inference speed tier used by the member agent.
 
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
+
 **thinking** `string`  |  Thinking mode
 
 `agent.multiagent.agents.model.thinking`
 
-The thinking mode currently used by the member agent.
+The thinking mode currently used by the member agent. Supported values may vary by model.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **name** `string`  |  Agent name
 
@@ -1654,13 +1770,13 @@ The member agent tool configuration list snapshot created when the session was c
 
 Tool type:
 
+Valid values:
+
 * `agent_toolset_20260916`: the current version of the ModelArk built\-in toolset.
 
 * `mcp_toolset`: A toolset provided by the specified MCP service.
 
 * `custom`: A custom tool executed by the client.
-
-   Options: `agent_toolset_20260916`, `agent_toolset_20260701`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration
 
@@ -1794,7 +1910,7 @@ Custom tool name snapshot created when the session is created.
 
 The member agent version number snapshot created when the session was created.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `agent.multiagent.subagents`
 
@@ -1804,7 +1920,13 @@ When `type` is `multiagent_20261001`, the subagent configuration recorded when t
 
 `agent.multiagent.subagents.type`
 
-Whether the current agent is allowed to create subagents. Options: `enabled`, `disabled`.
+Whether the current agent is allowed to create subagents.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **inline_agents** `object`  |  Inline agent configuration
 
@@ -1816,7 +1938,13 @@ Runtime inline agent configuration.
 
 `agent.multiagent.subagents.inline_agents.type`
 
-Whether inline agents can be created at runtime with a name and system instructions. Options: `enabled`, `disabled`.
+Whether inline agents can be created at runtime with a name and system instructions.
+
+Valid values:
+
+* `enabled`
+
+* `disabled`
 
 **predefined_agents** `object[]`  |  Predefined members
 
@@ -1922,13 +2050,27 @@ The model ID or inference endpoint ID used by the member agent.
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-The reasoning effort level currently used by the member agent.
+The reasoning effort level currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `none`: No reasoning effort is applied.
+
+* `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`: Reasoning effort increases from low to high in this order. Different models support different tiers.
 
 **service_tier** `string`  |  Inference service tier
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-The inference service tier currently used by the member agent.
+The inference service tier currently used by the member agent. Different models support different tiers.
+
+Valid values:
+
+* `auto`: The server selects the tier based on the model configuration.
+
+* `default`: Uses the model's default tier.
+
+* `fast`: Requests the fast tier. Only some models support this tier, and it does not change the model's capability boundaries.
 
 **speed** `string`  |  Inference speed
 
@@ -1936,11 +2078,25 @@ The inference service tier currently used by the member agent.
 
 The model inference speed tier used by the member agent.
 
+Valid values:
+
+* `standard`: standard speed.
+
+* `fast`: fast mode.
+
 **thinking** `string`  |  Thinking mode
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-The thinking mode currently used by the member agent.
+The thinking mode currently used by the member agent. Supported values may vary by model.
+
+Valid values:
+
+* `enabled`: Forces reasoning to be enabled.
+
+* `disabled`: Disables reasoning.
+
+* `auto`: The model decides whether to enable reasoning.
 
 **name** `string`  |  Agent name
 
@@ -2006,13 +2162,13 @@ The member agent tool configuration list snapshot created when the session was c
 
 Tool type:
 
+Valid values:
+
 * `agent_toolset_20260916`: the current version of the ModelArk built\-in toolset.
 
 * `mcp_toolset`: A toolset provided by the specified MCP service.
 
 * `custom`: A custom tool executed by the client.
-
-   Options: `agent_toolset_20260916`, `agent_toolset_20260701`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration
 
@@ -2214,13 +2370,13 @@ List of tool configurations currently used by the session.
 
 Tool type:
 
+Valid values:
+
 * `agent_toolset_20260916`: the current version of the ModelArk built\-in toolset.
 
 * `mcp_toolset`: A toolset provided by the specified MCP service.
 
 * `custom`: A custom tool executed by the client.
-
-   Options: `agent_toolset_20260916`, `agent_toolset_20260701`, `mcp_toolset`, `custom`.
 
 **configs** `object[]`  |  Tool configuration
 
@@ -2378,7 +2534,21 @@ The total duration from session creation to the current query time, in seconds. 
 
 The running status of the session. If `initial_events` is not passed or an empty array is passed, the initial status after successful creation is `idle`, and you can continue to send events.
 
-If non\-empty `initial_events` is passed, the server delivers the events and starts the agent loop. The status in the response depends on the status synchronization progress after the events are accepted, and may be `running` or still `idle`.`running` indicates that the task has been accepted and started. It does not mean that the task has completed. Options: `idle` / `running` / `terminated` / `rescheduling` / `initializing` / `failed` / `upgrading`.
+If non\-empty `initial_events` is passed, the server delivers the events and starts the agent loop. The status in the response depends on the status synchronization progress after the events are accepted, and may be `running` or still `idle`.
+
+Valid values:
+
+* `idle`: The session is waiting for input.
+
+* `terminated`: The session has been terminated and no longer accepts new events.
+
+* `rescheduling`: The session is being rescheduled after a temporary error.
+
+* `initializing`: The session is initializing the runtime environment or restoring resources.
+
+* `failed`: The session failed to initialize or run.
+
+* `upgrading`: The session is upgrading the agent or environment runtime configuration.
 
 **type** `string`  |  Object type
 
@@ -2506,7 +2676,13 @@ Container outbound network policy configuration.
 
 `environment.config.networking.type`
 
-The outbound network policy currently used by the session. Options: `unrestricted`, `limited`.
+The outbound network policy currently used by the session.
+
+Valid values:
+
+* `unrestricted`: It means that the targets to visit are not restricted, but the platform's general security blocking policies still apply.
+
+* `limited`: Allows access only to explicitly configured domain names and network rules required for platform operation.
 
 **allow_package_managers** `boolean`  |  Allow package managers
 
@@ -2572,7 +2748,11 @@ Dependency package configuration type, fixed as `packages`.
 
 `environment.config.spec`
 
-The runtime specification used by the session, which controls the sandbox CPU and memory configuration. Options: `1x`, `2x`, `4x`, `8x`.
+The runtime specification used by the session, which controls the sandbox CPU and memory configuration.
+
+Valid values:
+
+* `1x`, `2x`, `4x`, and `8x`: correspond to 2, 4, 8, and 16 vCPUs, respectively. Each vCPU is paired with 2 GiB of memory.
 
 **template_id** `string`  |  Template ID
 
@@ -2774,7 +2954,13 @@ The time when the session resource information was last updated, in RFC 3339 for
 
 `resources.access`
 
-The session's access permissions for the TOS directory. Options: `read_only`, `read_write`.
+The session's access permissions for the TOS directory.
+
+Valid values:
+
+* `read_only`: Read\-only.
+
+* `read_write`: Read/write.
 
 **mount_path** `string`  |  Mount path
 

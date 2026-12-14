@@ -11,7 +11,7 @@ ModelArk supports two multi\-agent configurations: `multiagent_20261001` and `co
 |Comparison item |`multiagent_20261001` |`coordinator` |
 |---|---|---|
 |Member parameter |`subagents` |`agents` |
-|Member source |Predefined agents, self, and inline agents |Predefined agents and Self |
+|Member source |Predefined agents, self, and inline agents |Predefined agent |
 |Use agents with `multiagent_20261001` as predefined members |Supported |Not supported |
 |Delegation method |After the target thread accepts the task, the dispatcher continues execution |The delegator waits for the subagent to finish execution |
 |Result return |The result is asynchronously returned to the parent thread that created the target thread |The result is returned as the tool result for this delegation |
@@ -35,6 +35,12 @@ ModelArk supports two multi\-agent configurations: `multiagent_20261001` and `co
    ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/multiagent-thread-result-routing.svg)
 
 ### `coordinator` mode
+
+> **Note**
+
+> `coordinator` is a compatibility mode used only to maintain existing configurations and is not recommended for new workloads. Use `multiagent_20261001` for new workloads.
+
+> The `agents` parameter in `coordinator` supports only predefined agents with `type: agent`; `self` applies only to `multiagent_20261001.subagents.predefined_agents`.
 
 `coordinator` is suitable for tasks where the main agent calls fixed members one by one and waits directly for the result of each call. It follows these rules:
 
@@ -337,7 +343,7 @@ The script writes the new version number to `COORDINATOR_AGENT_VERSION`. If the 
 
 **Migrate from ** **`coordinator`**
 
-`coordinator` uses `agents` to configure members, and `multiagent_20261001` uses `subagents`. During migration, you must submit the complete `subagents` configuration. Existing `agents` are not converted automatically.
+`coordinator` uses `agents` to configure members, and `agents[].type` supports only `agent`; `multiagent_20261001` uses `subagents`. During migration, you must submit the complete `subagents` configuration. Existing `agents` are not converted automatically.
 
 Follow these rules when switching configurations:
 

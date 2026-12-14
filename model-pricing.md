@@ -51,7 +51,7 @@ Features and unit prices vary with model services. This topic introduces the bil
 ||`deepseek-v4-flash-ga-260731` |Not applicable |<br>$0.44<br> |<br>$0.014<br> |<br>$0.0083<br> |<br>$1.32<br> |
 ||`deepseek-v4-pro-260425` |Not applicable |<br>$1.32<br> |<br>$0.044<br> |<br>$0.0083<br> |<br>$3.96<br> |
 ||`deepseek-v4-flash-260425` |Not applicable |<br>$0.44<br> |<br>$0.014<br> |<br>$0.0083<br> |<br>$1.32<br> |
-|Z.ai |`glm-5-4-261123` |Not applicable |<br>$1.40<br> |<br>$0.26<br> |<br>$0.0083<br> |<br>$4.40<br> |
+|Z.ai |`glm-5-4-261123` |Not applicable |<br>$1.40<br> |<br>$0.26<br> |<br>Not supported<br> |<br>$4.40<br> |
 ||`glm-5-3-flash-260828` |Not applicable |<br>$0.15<br> |<br>$0.03<br> |<br>$0.0083<br> |<br>$0.50<br> |
 ||`glm-5-2-260617` |Not applicable |<br>$1.40<br> |<br>$0.26<br> |<br>$0.0083<br> |<br>$4.40<br> |
 

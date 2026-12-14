@@ -198,19 +198,19 @@ Multi\-agent collaboration mode:
 
 * **`multiagent_20261001`**: Uses `subagents` to configure predefined agents, self (`type` is `self`), and inline agents.
 
-* **`coordinator`**: Use `agents` to configure predefined agents or self (`type` is `self`).
+* **`coordinator`**: Uses `agents` to configure predefined agents.
 
 **agents** `object[]`  |  Sub\-agent list
 
 `multiagent.agents`
 
-When `type` is `coordinator`, returns the list of callable predefined agents or self. For other collaboration modes, this parameter is not returned or an empty array is returned.
+When `type` is `coordinator`, returns the list of callable predefined agents. For other collaboration modes, this parameter is not returned or an empty array is returned.
 
 **type** `string`  |  Sub\-agent source
 
 `multiagent.agents.type`
 
-The source of the sub\-agent.`agent` references an existing agent; `self` reuses the current agent configuration as a sub\-agent for collaboration.
+The source of the sub\-agent.`agent` references an existing agent.
 
 **display_name** `string`  |  Member agent display name
 
@@ -230,7 +230,7 @@ The ID of the referenced agent.
 
 The version number of the referenced agent.
 
-**subagents** `object`  |  Subagent configuration
+**subagents** `object`  |  Sub\-agent configuration
 
 `multiagent.subagents`
 

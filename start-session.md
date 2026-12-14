@@ -292,7 +292,7 @@ Agent overrides follow these rules:
 
 * **Multi\-agent configuration**: The parameter `multiagent` is a full\-object override. If omitted, it uses the base agent's configuration. When the configuration is provided, `type` is fixed as `coordinator`, `agents` can contain up to 20 items, and passing `[]` clears the sub\-agent list.
 
-* When `multiagent.agents[].type` is `agent`, enter the sub\-agent ID from the current account and project. You can specify a version with `version`; if the version is omitted, the latest version is used. When it is set to `self`, the current main agent's configuration is reused.
+* `multiagent.agents[].type` supports only `agent`. Enter the sub\-agent ID in the current account and project. You can pin the version with `version`; if the version is omitted, the latest version is used.
 
 * After creation succeeds, check the `agent` object in the response to confirm the configuration snapshot actually saved for this session.
 
