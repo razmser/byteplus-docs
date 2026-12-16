@@ -56,7 +56,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 * Tools compatible with the OpenAI protocol: https://ark.ap\-southeast.bytepluses.com/api/coding/v3
 
-> **Note**
+> **tip**
 
 > Do not use the Base model URL (https://ark.ap\-southeast.bytepluses.com/api/v3). Requests sent to this Base URL do not consume your Coding Plan quota and will instead incur additional charges.
 
@@ -121,7 +121,7 @@ After selecting the appropriate method based on the operating system to complete
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
-> **Note**
+> **tip**
 
 * > ArkCLI Helper is an upgraded tool configuration service evolved from Ark Helper. Related capabilities will continue to iterate in ArkCLI Helper. We recommend using ArkCLI Helper for tool configuration.
 
@@ -171,7 +171,7 @@ The two API types share the same configuration structure; only the API adapter u
 
 * Chat API configuration: `"api": "openai-completions"`
 
-> **warning**
+> **tip**
 
 > `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window for long sessions involving large codebases. Specify the window size explicitly via the `contextWindow` field.
 
@@ -185,7 +185,7 @@ The two API types share the same configuration structure; only the API adapter u
 
 2. In the left menu bar, select configuration \> **All Settings** \> **Raw** to view and modify the configuration. The specific configuration information is as follows. You need to replace `<ARK_API_KEY>` with your own [API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apikey).
 
-> **warning**
+> **tip**
 
 * > If you have already configured OpenClaw, do not overwrite the existing configuration directly.
 
@@ -327,7 +327,7 @@ The two API types share the same configuration structure; only the API adapter u
 
 2. Modify the configuration information to complete the integration with Coding Plan. Replace `<ARK_API_KEY>` with your own [API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apikey).
 
-> **warning**
+> **tip**
 
 * > If you have already configured OpenClaw, do not overwrite the existing configuration directly. It is recommended to update the `models`, `agents`, and `gateway` node information according to the provided configuration. The `models` node contains the list of supported models.
 
@@ -516,7 +516,7 @@ Please select the corresponding model switching solution according to the model 
 
 Install and configure OpenClaw.
 
-> **Note**
+> **tip**
 
 > The Feishu plugin is in rapid iteration. The plugin version used in this document is **2026.3.10**. If there are differences between actual usage and the following steps, refer to [OpenClaw Feishu official plugin](https://bytedance.larkoffice.com/docx/MFK7dDFLFoVlOGxWCv5cTXKmnMh).
 

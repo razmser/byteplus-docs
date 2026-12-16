@@ -54,7 +54,7 @@ For detailed code examples and instructions, see:
 
 Seedream\-5.0\-pro and Seedream\-5.0\-flash support specifying edit positions by using **bounding boxes, points, arrows, annotation boxes, coordinates**, and other methods to precisely generate or modify local areas. For detailed instructions, see [Dola-Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
-> **Note**
+> **tip**
 
 > The Java examples use `CreateImageGenerationRequestImage`, which requires `com.volcengine:ark-runtime` 0.6.0 or later. If your IDE cannot resolve this type or reports an `image` argument type mismatch, upgrade to the latest stable version available from [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) and reload the project dependencies.
 

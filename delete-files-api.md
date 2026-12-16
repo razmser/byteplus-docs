@@ -20,7 +20,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 The ID of the file to delete. You can obtain it from the `id` parameter returned by the [Upload file](upload-files-api.md) API.
 
-> **Note**
+> **tip**
 
 * > Files cannot be restored after deletion. Make sure the file is no longer referenced by inference tasks before deleting it.
 

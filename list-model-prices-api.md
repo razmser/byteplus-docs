@@ -20,7 +20,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 The list of foundation model names whose prices to query. Duplicate names are queried only once, and results are returned in the order of the deduplicated request list.
 
-> **warning**
+> **tip**
 
 > Passing an empty list returns an empty `ModelPrices`.
 

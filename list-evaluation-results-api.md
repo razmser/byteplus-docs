@@ -182,7 +182,7 @@ The TOS storage location of the user\-defined evaluation dataset. This parameter
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 
@@ -204,7 +204,7 @@ The TOS location of the evaluation result sample file.
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 

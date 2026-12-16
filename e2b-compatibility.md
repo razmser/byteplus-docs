@@ -233,7 +233,7 @@ The following E2B capabilities are not currently supported. Calls return 501:
 
 * Named snapshots (`createSnapshot(name=...)`) and strict pause (`strict=true`)
 
-> **Note**
+> **tip**
 
 > Memory pause and warm resume are not supported. When `autoPauseMemory=true`, `memory=true`, or `mode="full"` is passed, memory and processes are not retained. Execution is handled as file\-system pause, file\-system snapshot, or cold\-start resume.
 

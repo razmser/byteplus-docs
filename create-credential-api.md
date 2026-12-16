@@ -46,7 +46,7 @@ Vault ID, starting with `vlt-`.
 
 Used to configure the credential's authentication method. Fill in the corresponding parameters based on the value of `type`.
 
-> **Note**
+> **tip**
 
 > When creating `mcp_oauth`, `static_bearer`, or `mcp_static` credentials, the server synchronously accesses the target MCP service:
 

@@ -50,7 +50,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 * Tools compatible with the OpenAI protocol: https://ark.ap\-southeast.bytepluses.com/api/coding/v3
 
-> **Note**
+> **tip**
 
 > Do not use the Base model URL (https://ark.ap\-southeast.bytepluses.com/api/v3). Requests sent to this Base URL do not consume your Coding Plan quota and will instead incur additional charges.
 
@@ -134,7 +134,7 @@ claude --version
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
-> **Note**
+> **tip**
 
 * > ArkCLI Helper is an upgraded tool configuration service evolved from Ark Helper. Related capabilities will continue to iterate in ArkCLI Helper. We recommend using ArkCLI Helper for tool configuration.
 
@@ -184,7 +184,7 @@ After completing Claude Code installation, configure the following information.
 
 * **ANTHROPIC_MODEL**: `ark-code-latest`or the name of a specific model
 
-> **warning**
+> **tip**
 
 > Before configuring, clear the following environment variables to avoid conflicts with old configurations:
 
@@ -310,7 +310,7 @@ If the following prompt appears, it may be because you have previously logged in
 
 3. Start the conversation in Claude Code.
 
-   > **Note**
+   > **tip**
 
    > [How to enable the deep\-reasoning mode in Claude Code?](coding-plan-personal-faq.md#5e379f69)
 

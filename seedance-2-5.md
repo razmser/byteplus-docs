@@ -18,7 +18,7 @@ This tutorial introduces the key capabilities and usage of Seedance\-2.5 series 
 
 ## Read before use
 
-> **danger**
+> **tip**
 
 > Seedance\-2.5 series models have special constraints for **video editing, first\-frame/first\-last\-frame video generation, and video extension tasks**. Violating these constraints triggers an [error](https://docs.byteplus.com/en/docs/178/121388#2.5_error_handling).
 
@@ -3580,7 +3580,7 @@ For general prompt\-writing methods and templates, see the [Dreamina-Seedance-2.
 
 ### Omni\-reference input
 
-> **tip**
+> **warning**
 
 > Seedance\-2.5 series does not support directly uploading reference images or videos containing real human faces.
 

@@ -28,7 +28,7 @@ AFP deduction coefficients vary by model and harness tier.
 
 ### Video generation models
 
-> **warning**
+> **tip**
 
 > For the formula for estimating tokens consumed to generate videos, see [Billing examples](model-pricing.md#video-generation-price-examples).
 

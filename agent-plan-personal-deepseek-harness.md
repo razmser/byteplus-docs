@@ -2,7 +2,7 @@
 
 This topic describes how to configure and use ModelArk Agent Plan in DeepSeek Harness.
 
-> **warning**
+> **tip**
 
 > DeepSeek harness is evolving rapidly. Future changes might break compatibility.
 

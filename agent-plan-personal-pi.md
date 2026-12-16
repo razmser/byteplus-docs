@@ -195,7 +195,7 @@ ModelArk Agent Plan Small and higher plans provide image generation model quotas
 
 Pi's `models[].input` declares only **input** modalities (`text` / `image`). Image and video generation require tool calls or MCP integration.
 
-> **warning**
+> **tip**
 
 * > Different plans support different visual models. For details, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 

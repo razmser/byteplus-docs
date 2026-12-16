@@ -34,7 +34,7 @@ The two images come with different preinstalled desktop software. For the full l
 
 When creating a CUA environment:
 
-```bash
+```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/environments" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -49,7 +49,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/environments" \
   }'
 ```
 
-> **Tip**
+> **tip**
 
 * > CUA images support only the `2x`, `4x`, and `8x` specifications. The default is `2x`, and `1x` is not supported. The specific available specifications are subject to the options available during actual creation.
 
@@ -63,7 +63,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/environments" \
 
 Use the `environment_id` of the CUA environment to create an independent sandbox instance. The returned ID that starts with `sbi-` is the `sandbox_id` used by all subsequent desktop APIs:
 
-```bash
+```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -83,7 +83,7 @@ When a session needs to use the desktop, bind this instance through `sandbox.san
 
 A running sandbox instance does not mean the desktop is ready for operations. After creating the instance, query the instance details first and check `desktop_readiness`:
 
-```bash
+```Bash
 # View the overall desktop status and each service status
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
@@ -92,7 +92,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SAND
 
 Call the desktop APIs only after the desktop is ready:
 
-```bash
+```Bash
 while :; do
   STATUS=$(curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID" \
     -H "Authorization: Bearer $ARK_API_KEY" \
@@ -119,7 +119,7 @@ After obtaining a CUA sandbox instance, you can use the desktop MCP endpoint to 
 |Subscribed events |`GET` |Subscribe to the server message stream over SSE with an established `Mcp-Session-Id` |
 |Close session |`DELETE` |Close the MCP transport session without affecting the sandbox instance |
 
-```bash
+```Bash
 # Initialize the MCP session; the response headers return Mcp-Session-Id
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua" \
   -H "Authorization: Bearer $ARK_API_KEY" \
@@ -218,7 +218,7 @@ Instead of writing your own agent loop, submit the natural\-language objective t
 
 The desktop working directory varies by image. Before submitting a task, you can use MCP `environment_describe` to view `working_directory`, or use a relative path directly in the task. For a Linux desktop, it is usually `/root/Desktop/workspace`.
 
-```bash
+```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1/tasks" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -252,7 +252,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SAND
 
 ### Query and wait
 
-```bash
+```Bash
 # Query the current phase
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1/tasks/$TASK_ID" \
   -H "Authorization: Bearer $ARK_API_KEY"
@@ -268,7 +268,7 @@ When `outcome` is `in_progress`, you can continue waiting; when it is `needs_inp
 
 ### Answer and cancel
 
-```bash
+```Bash
 # Answer the task question
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1/tasks/$TASK_ID/answer" \
   -H "Authorization: Bearer $ARK_API_KEY" \
@@ -286,7 +286,7 @@ The cancellation is asynchronous: `cancel_requested` in the response means the r
 
 ### Get artifacts
 
-```bash
+```Bash
 # Artifact list
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1/tasks/$TASK_ID/artifacts" \
   -H "Authorization: Bearer $ARK_API_KEY"
@@ -303,7 +303,7 @@ Each artifact in the artifact list contains `id`, `name` (optional), `mime_type`
 
 Chain submission, waiting, result retrieval, and artifact download into a minimal closed loop. The example depends on `curl` and `jq`:
 
-```bash
+```Bash
 CUA="https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1"
 
 # 1. Submit the task. wait_ms=0 means asynchronous acceptance
@@ -348,7 +348,7 @@ If the wait request returns `needs_input`, call the answer API first, then conti
 
 Maintain conversation history across multiple tasks, so the model knows what previous operations did.
 
-```bash
+```Bash
 # Create a context
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1/contexts" \
   -H "Authorization: Bearer $ARK_API_KEY" \
@@ -387,7 +387,7 @@ Single invocations that are not bound to a context use `POST /v1/invocations`. T
 
 After any CUA desktop instance is created, you can query the currently available model references:
 
-```bash
+```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID/models" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
@@ -408,7 +408,7 @@ When creating an environment configuration, you can omit `model_ref` at first, a
 
 When creating an instance, you can override the environment default model (`config_overrides.cua.model_ref`); existing instances can also be updated live. To update an instance, pass the `cua` object with `model_ref` set to the model reference:
 
-```bash
+```Bash
 curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SANDBOX_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \

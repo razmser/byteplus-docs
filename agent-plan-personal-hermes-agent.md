@@ -167,7 +167,7 @@ model:
 
 ModelArk Agent Plan Small and higher plans provide image generation model quotas, and Large and higher plans provide video generation model quotas. ModelArk provides Skills to help AI tools integrate and use these capabilities. For configuration instructions, see [Video and image generation models](agent-plan-personal-visual-models.md).
 
-> **warning**
+> **tip**
 
 * > Visual models supported by each plan vary. For details, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 
@@ -183,7 +183,7 @@ You can switch **text generation models** at any time as needed.
 
 ## Connect a Feishu bot
 
-> **warning**
+> **tip**
 
 > This document is based on Hermes Agent v0.8.0 (2026.4.8). Configuration steps can differ as the tool evolves. Use the following information to configure the key settings.
 

@@ -118,7 +118,7 @@ An integer seed used to control the randomness of the generated content.
 
 **Range**: `[0, 65535]`
 
-> **Note**
+> **tip**
 
 * > For the same request, different `seed` values produce different results.
 

@@ -48,7 +48,7 @@ The TOS storage location of the user\-defined evaluation dataset. This parameter
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 
@@ -98,7 +98,7 @@ The evaluation algorithm:
 
 The array of evaluation metrics. Each element contains a metric name and score.
 
-> **Note**
+> **tip**
 
 > The metric Name depends on the evaluation dataset and algorithm. Examples include accuracy, F1 score, BLEU, and ROUGE. Value is typically a string representing a score from 0 to 100.
 
@@ -124,7 +124,7 @@ The TOS location of the file containing all evaluation result samples.
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 
@@ -144,7 +144,7 @@ The TOS location of the evaluation result sample file, which contains up to 50 s
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 

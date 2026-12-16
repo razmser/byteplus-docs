@@ -60,7 +60,7 @@ When you update an agent, `context_management` replaces the current configuratio
 |`[]` |Clears the custom policy of the agent. |Uses the platform default compaction policy. The query response can display the current platform default policy and default threshold. |
 |A single `compaction` policy |Replaces the current configuration as a whole. |Inherits the new policy. |
 
-> **Note**
+> **tip**
 
 > Passing `[]` means returning to the platform default compaction policy. It does not disable compaction. When the session history continues to grow and reaches the platform default threshold, which is currently `192000` tokens, the runtime still determines whether to compact earlier context based on the default policy, preventing subsequent model calls from failing because the context is too long. The current API does not provide a configuration option for disabling automatic compaction.
 

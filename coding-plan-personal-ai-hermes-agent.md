@@ -50,7 +50,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 * Tools compatible with the OpenAI protocol: https://ark.ap\-southeast.bytepluses.com/api/coding/v3
 
-> **Note**
+> **tip**
 
 > Do not use the Base model URL (https://ark.ap\-southeast.bytepluses.com/api/v3). Requests sent to this Base URL do not consume your Coding Plan quota and will instead incur additional charges.
 
@@ -98,7 +98,7 @@ Run the following command based on your operating system to install Hermes Agent
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
-> **Note**
+> **tip**
 
 * > ArkCLI Helper is an upgraded tool configuration service evolved from Ark Helper. Related capabilities will continue to iterate in ArkCLI Helper. We recommend using ArkCLI Helper for tool configuration.
 
@@ -144,7 +144,7 @@ Coding Plan is compatible with the OpenAI interface protocol and supports both R
 
 **Responses API**
 
-> **warning**
+> **tip**
 
 > To use Responses API, set `api_mode: codex_responses`.
 
@@ -171,7 +171,7 @@ model:
 
 **Chat API**
 
-> **warning**
+> **tip**
 
 > To use Chat API, set `api_mode: chat_completions`.
 
@@ -226,7 +226,7 @@ You can switch the **text generation model** at any time.
 
 # Integrate Feishu bot
 
-> **Note**
+> **tip**
 
 > This documentation is based on Hermes Agent v0.8.0 (2026.4.8). The configuration steps may vary as the tool evolves. Refer to the instructions below to configure key information.
 

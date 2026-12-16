@@ -10,7 +10,7 @@ An administrator must complete the following actions before subaccounts can conf
 
 2. **Assign seats**: Assign seats to subaccounts. For details, see [2. Assign seats](agent-plan-enterprise-get-started.md#assign-seats).
 
-> **warning**
+> **tip**
 
 > The Agent Plan Team exclusive API Key is different from the API key for the ModelArk platform. Do not use them interchangeably. Use [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine) when configuring a tool.
 
@@ -63,7 +63,7 @@ After Cursor is installed, configure the following information in **Models**.
 
 * **Add Custom Model**: Configure `ark-code-latest` or the Model Name of a text generation model. For model information, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
-> **warning**
+> **tip**
 
 > If you encounter a name conflict when configuring a model in Cursor, we recommend using the model name instead. For example, change `deepseek-v4.1-flash` to `deepseek-v4-1-flash`.
 
@@ -121,7 +121,7 @@ Select **Settings** \- **Providers** \- **Custom provider**, then configure the 
 
 * **Model Name**: Enter the model display name.
 
-> **warning**
+> **tip**
 
 > The Kilo Code client UI changes frequently. Field names, order, or quantity might vary by version. If this topic differs from the client interface, follow the actual client prompts.
 

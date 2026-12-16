@@ -55,7 +55,7 @@ ModelArk online inference uses [Vital Managed Service for Prometheus](https://do
 
    > If there are no available workspaces under your account, click **Change the current project data delivered to VMP Workspace** in the dialog. After creating a workspace, return to the dialog to select it.
 
-   > **warning**
+   > **tip**
 
    * > After a workspace change, only new monitoring data is delivered to the new workspace. Historical data is not migrated.
 

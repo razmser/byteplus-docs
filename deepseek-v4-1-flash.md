@@ -4,15 +4,15 @@
 
 ModelArk currently provides the following versions:
 
-* **Recommended version ** **`deepseek-v4-1-flash-261017`**: On ModelArk, this version supports the multimodal understanding, deep reasoning, prefix completion, context cache, and other capabilities of DeepSeek V4.1 Flash. Compared with `deepseek-v4-1-flash-260910`, it further improves complex programming and full project development capabilities, and reduces task runtime and output length.
+* **Recommended version ** **`deepseek-v4-1-flash-1214-261214`**: On ModelArk, it inherits DeepSeek\-V4.1\-Flash capabilities such as multimodal understanding, deep reasoning, prefix completion, and context cache. Compared with `deepseek-v4-1-flash-261017`, it uses self\-feedback reinforcement learning to enhance code development and agent task capabilities, supports building complete projects such as games and 3D projects from scratch, and optimizes task completion time and output length.
 
-* **Economy edition ** **`deepseek-v4-1-flash-economy-261017`**: Uses exactly the same model weights as the standard edition, with identical capabilities and results. It is lower priced and generates responses slightly more slowly, making it suitable for scenarios that focus on cost and do not require high generation speed.
+* **Economy edition ** **`deepseek-v4-1-flash-1214-economy-261214`**: Uses exactly the same model weights as the standard edition, with identical capabilities and results. It is lower priced and generates responses slightly more slowly, making it suitable for scenarios that focus on cost and do not require high generation speed.
 
 Useful links:
 
-* [deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash): View model information such as capabilities, context and rate limits, and supported APIs.
+* [deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash-1214): View model information such as capabilities, context and rate limits, and supported APIs.
 
-* [deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash-economy): View information about the economy edition.
+* [deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash-1214-economy): View information about the economy edition.
 
 * [Pricing](model-pricing.md#standard-online-inference): View pricing information for peak hours and off\-peak hours.
 
@@ -122,7 +122,7 @@ The DeepSeek V4.1 Flash model supports **passing back the original thinking cont
 |---|---|---|---|
 |Parameter for adjusting reasoning length |**reasoning_effort** |**output_config.effort** |**reasoning.effort** |
 |Default value |`high` |`high` |`high` |
-|Compatibility mapping rules |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `low`, `high`, `max`.<br><br>> **Note**<br><br><br>> `output_config.effort` takes effect only when `thinking.type` is `adaptive`.<br><br><br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`. |
+|Compatibility mapping rules |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `low`, `high`, `max`.<br><br>> **tip**<br><br><br>> `output_config.effort` takes effect only when `thinking.type` is `adaptive`.<br><br><br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`. |
 
 ## Maximum output length: **max_tokens**/**max_completion_tokens**/**max_output_tokens**
 
@@ -133,12 +133,12 @@ The DeepSeek V4.1 Flash model supports **passing back the original thinking cont
 |API |Chat API |Responses API |
 |---|---|---|
 |Arguments |**max_tokens**/**max_completion_tokens** |**max_output_tokens** |
-|Rules |**Controls the length of the model response and model chain\-of\-thought content.**  No error is reported if the length is exceeded.<br><br>> **Note**<br><br><br>> If the chain\-of\-thought content exceeds **max_tokens**, the reasoning will be truncated.<br> |Controls the length of the model response and model chain\-of\-thought content. No error is reported if the length is exceeded. |
+|Rules |**Controls the length of the model response and model chain\-of\-thought content.**  No error is reported if the length is exceeded.<br><br>> **tip**<br><br><br>> If the chain\-of\-thought content exceeds **max_tokens**, the reasoning will be truncated.<br> |Controls the length of the model response and model chain\-of\-thought content. No error is reported if the length is exceeded. |
 |Default value |131072 (128K) |131072 (128K) |
 
 # Code samples
 
-The examples use the current recommended version `deepseek-v4-1-flash-261017`. To reproduce the behavior of the earlier version, replace **model** with `deepseek-v4-1-flash-260910`.
+The examples use the currently recommended version, `deepseek-v4-1-flash-1214-261214`. To use an earlier version, replace **model** with `deepseek-v4-1-flash-261017`.
 
 Chat API code samples:
 
@@ -149,7 +149,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "deepseek-v4-1-flash-261017",
+    "model": "deepseek-v4-1-flash-1214-261214",
     "messages": [
         {
             "role": "user",
@@ -178,7 +178,7 @@ client = Ark(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model = "deepseek-v4-1-flash-261017",
+    model = "deepseek-v4-1-flash-1214-261214",
     messages=[
         {
             "role": "user",
@@ -223,7 +223,7 @@ func main() {
     // Construct chat, specify model and message
     req := &chat.ChatCompletionRequest{
         // Replace with Model ID
-       Model: "deepseek-v4-1-flash-261017",
+       Model: "deepseek-v4-1-flash-1214-261214",
        Messages: []chat.ChatCompletionRequestMessage{
 chat.ChatCompletionRequestMessage{OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(chat.ChatCompletionRequestUserMessage{Role: chat.ChatCompletionRequestUserMessageRoleUser, Content: chat.NewChatCompletionContentPartArrayChatCompletionMessageContent(contentParts)})},
        },
@@ -294,7 +294,7 @@ public class MultiImageSample {
          .build());
 
     ChatCompletionRequest req = ChatCompletionRequest.builder()
-         .model("deepseek-v4-1-flash-261017") //Replace with Model ID  .
+         .model("deepseek-v4-1-flash-1214-261214") //Replace with Model ID  .
          .messages(messagesForReqList)
          .build();
 

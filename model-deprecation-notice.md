@@ -16,7 +16,7 @@
 
 ## Deprecated model list
 
-> **Note**
+> **tip**
 
 * > Capabilities, API parameters, pricing, and real\-world performance vary by model/version. Before migrating, please carefully review the model documentation and run necessary evaluations to compare performance before and after the switch.
 
@@ -123,7 +123,7 @@ The platform supports **smooth switching of inference endpoints** for switching 
 
 ### Deprecated model list
 
-> **Note**
+> **tip**
 
 > Capabilities, API parameters, pricing, and real\-world performance vary by model/version. Before migrating, please carefully review the model documentation and run necessary evaluations to compare performance before and after the switch.
 
@@ -149,7 +149,7 @@ The platform supports **smooth switching of inference endpoints** for switching 
 
 ### Deprecated model list
 
-> **Note**
+> **tip**
 
 > Capabilities, API parameters, pricing, and real\-world performance vary by model/version. Before migrating, please carefully review the model documentation and run necessary evaluations to compare performance before and after the switch.
 

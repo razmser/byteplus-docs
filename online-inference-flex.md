@@ -34,6 +34,8 @@
 
 The supported model versions are listed below. Actual availability is subject to the ModelArk console and API responses.
 
+* `deepseek-v4-1-flash-1214-261214`
+
 * `deepseek-v4-pro-ga-260813`
 
 * `deepseek-v4-flash-ga-260731`
@@ -166,7 +168,7 @@ Only custom inference endpoints support this method. Use it when an entire appli
 
 2. Save the configuration and invoke the model with the endpoint ID. Requests that do not explicitly specify `service_tier` use Online inference (Flex) by default.
 
-   > **warning**
+   > **tip**
 
    > The `service_tier` value explicitly specified in a request takes precedence over the default service tier configured for the inference endpoint.
 

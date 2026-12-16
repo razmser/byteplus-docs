@@ -31,7 +31,7 @@ When configuring the model name, we recommend using the latest alias to avoid th
 |---|---|
 |ark\-code\-latest |Auto\-selected by console configuration (recommended for BP endpoint) |
 
-> **warning**
+> **tip**
 
 > On the BytePlus endpoint, only `ark-code-latest` is routed as a latest alias. Other `*-latest` variants (`glm-latest`, `minimax-latest`, `kimi-latest`, `deepseek-latest`) are not accepted at the coding\-plan endpoint.
 

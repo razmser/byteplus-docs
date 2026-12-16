@@ -4,7 +4,7 @@ OpenViking is a context database built for AI agents. It is primarily suited to 
 
 This topic describes how to configure and use ModelArk Agent Plan in OpenViking.
 
-> **warning**
+> **tip**
 
 > OpenViking is evolving rapidly. This topic uses version **0.4.15**. If your usage differs from this topic, see [OpenViking: Context Database for AI Agents](https://github.com/volcengine/OpenViking/blob/main/docs/repository/README_CN.md).
 

@@ -38,7 +38,7 @@ Specifies the parameters to include additionally in the response. Some APIs retu
 
 Value is fixed to `message.input_image.image_url`.
 
-> **Note**
+> **tip**
 
 > Valid values:
 
@@ -64,7 +64,7 @@ Controls the sort order of input items.
 
 The context element list, whose structure is exactly the same as the `input` parameter (the list of input elements) when creating a model request.
 
-> **Note**
+> **tip**
 
 > If `previous_response_id` is referenced in the request, the server also returns the context contained in the previous response.
 
@@ -508,7 +508,7 @@ File ID.
 
 Pixel range of the image input to the model. If it is not within this range, the image will be scaled proportionally to fit this range.
 
-> **Note**
+> **tip**
 
 > The image pixel value must fall in the range of `[196, 36000000]` px; otherwise, an error will be reported.
 

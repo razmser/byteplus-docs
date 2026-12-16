@@ -314,7 +314,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](deep-thinking.md).
 

@@ -96,7 +96,7 @@ The TOS storage location of the evaluation results after the job succeeds.
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 
@@ -110,7 +110,7 @@ The TOS object path (Object Key).
 
 Status metadata for the model evaluation job, including its current status, status update time, and additional details.
 
-> **Note**
+> **tip**
 
 > A model evaluation job typically transitions from `Queued` (queued) to `Running` (running), then to `Succeeded` (completed), `Failed` (failed), or `Terminated` (stopped). A stopped or failed job cannot be resumed. Create a new job to run the evaluation again.
 

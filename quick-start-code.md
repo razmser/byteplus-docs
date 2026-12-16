@@ -126,7 +126,7 @@ echo "Session ID: $SESSION_ID"
 
 After you obtain `session_id`, first establish an SSE connection through [Stream session events](stream-events-api.md) and wait for the server to return `: ready`, then send a `user.message` event through [Send session event](send-event-api.md). The client receives the agent status, tool calls, and response content through the established connection.
 
-> **Note**
+> **tip**
 
 > SSE only pushes events generated after the connection is established. It does not replay historical events. If you send the message before establishing the connection, the client will miss events generated before the connection is established.
 

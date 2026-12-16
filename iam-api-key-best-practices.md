@@ -29,7 +29,7 @@ The main differences between ModelArk API keys and IAM API keys are the **creati
 |Supported ModelArk subscriptions |All ModelArk subscriptions<br><br>> Pay\-as\-you\-go and Coding Plan use a standard ModelArk API key. Coding Plan must use the dedicated base URL `https://ark.ap-southeast.bytepluses.com/api/coding/v3` with an OpenAI\-compatible protocol. |Pay\-as\-you\-go, Managed Agents, and Coding Plan only<br><br>> Coding Plan Team is not supported. |
 |Use cases |Use ModelArk as the primary product. |Centrally manage credentials and permissions for multiple cloud products by IAM user. For details, see [Access Key & API Key](https://docs.byteplus.com/en/docs/IAM/about-access-keys). |
 
-> **warning**
+> **tip**
 
 * > API keys created in the IAM console are not displayed or managed on the ModelArk **API Key management** page. Manage these keys in the IAM console.
 
@@ -99,7 +99,7 @@ This example shows how to use credentials owned by the same IAM user to pass a v
 
 * **IAM API key**: Call ModelArk. ModelArk uses API key authentication.
 
-> **warning**
+> **tip**
 
 > The TOS bucket, internal TOS domain, and ModelArk service must be in the same Region. TOS and ModelArk use different credential types. The credentials are not interchangeable, but they can belong to the same IAM user.
 

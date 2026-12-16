@@ -10,7 +10,7 @@ Model Playground currently supports the following experiences:
 
 * Speech models: Try capabilities such as audio generation and video voice\-over.
 
-> **Note**
+> **tip**
 
 > You need available free trial credits.
 

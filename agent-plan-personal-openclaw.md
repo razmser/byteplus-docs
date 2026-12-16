@@ -28,7 +28,7 @@ Run the following installation command in Windows PowerShell:
 
 2. Follow the prompts to configure OpenClaw using the settings below.
 
-   > **warning**
+   > **tip**
 
    > OpenClaw is continuously updated. If the setup differs from the following configuration, select "Skip" or the default options to finish setup. You can then follow this document to configure and use Agent Plan.
 
@@ -115,7 +115,7 @@ The configuration is similar for both APIs. Specify the corresponding API adapte
 
 2. In the left sidebar, select **Configuration** \> **Settings** \> **Advanced**, then click **Open** to view and edit the configuration. Use the following configuration and replace `<ARK_API_KEY>` with your [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan).
 
-> **warning**
+> **tip**
 
 > If OpenClaw is already configured, do not overwrite the existing configuration directly. Update the `models`, `agents`, and `gateway` nodes using the configuration provided. The `models` node contains the list of supported models.
 
@@ -249,7 +249,7 @@ The following is a configuration example for the Responses API.
 
    ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-personal-api-key.png)
 
-> **warning**
+> **tip**
 
 > If OpenClaw is already configured, do not overwrite the existing configuration directly. Update the `models`, `agents`, and `gateway` nodes using the configuration provided. The `models` node contains the list of supported models.
 
@@ -512,7 +512,7 @@ Configure the embedding model using either of the following methods.
 
 ModelArk Agent Plan provides image and video generation models that you can integrate through Skills in AI tools. For configuration details, see [Visual model configuration](agent-plan-personal-visual-models.md).
 
-> **warning**
+> **tip**
 
 * > Visual model availability varies by plan. For details, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 
@@ -524,7 +524,7 @@ ModelArk Agent Plan provides image and video generation models that you can inte
 
 Install and configure OpenClaw. See [OpenClaw installation](agent-plan-personal-openclaw.md#b51c87f8) and [OpenClaw configuration](agent-plan-personal-openclaw.md#48c0b1ea).
 
-> **warning**
+> **tip**
 
 > The Feishu plugin is being updated rapidly. This document uses plugin version **2026.3.10**. If your experience differs from the steps below, see the [official OpenClaw Feishu plugin documentation](https://bytedance.larkoffice.com/docx/MFK7dDFLFoVlOGxWCv5cTXKmnMh).
 

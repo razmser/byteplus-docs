@@ -50,7 +50,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 * Tools compatible with the OpenAI protocol: https://ark.ap\-southeast.bytepluses.com/api/coding/v3
 
-> **Note**
+> **tip**
 
 > Do not use the Base model URL (https://ark.ap\-southeast.bytepluses.com/api/v3). Requests sent to this Base URL do not consume your Coding Plan quota and will instead incur additional charges.
 
@@ -78,7 +78,7 @@ opencode --version
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
-> **Note**
+> **tip**
 
 * > ArkCLI Helper is an upgraded tool configuration service evolved from Ark Helper. Related capabilities will continue to iterate in ArkCLI Helper. We recommend using ArkCLI Helper for tool configuration.
 
@@ -170,7 +170,7 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
 
    Using `ark-code-latest` as an example:
 
-   > **warning**
+   > **tip**
 
    * > `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window for long sessions involving large codebases. Specify the window size explicitly via the `limit.context` field.
 

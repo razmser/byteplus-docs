@@ -38,7 +38,7 @@ Value is fixed to `1`.
 
 The subscription instance ID of the shared package to renew, rather than the shared package ID.
 
-> **warning**
+> **tip**
 
 > An empty string or a string containing only whitespace is not allowed.
 

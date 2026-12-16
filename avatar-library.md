@@ -6,7 +6,7 @@ The Model Playground also provides a wide range of video generation templates. Y
 
 > Tip: You can use digital character assets with the [Create video generation task API](create-video-generation-task-api.md). For details, see [Use preset digital characters](seedance-portrait-asset-guide.md#preset-avatar).
 
-> **Note**
+> **tip**
 
 * > ModelArk strives to present users with more diverse content. If you have any comments or suggestions about this feature, please [create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00001514) or contact Support for feedback. We will carefully read and evaluate your feedback and handle it as soon as possible.
 

@@ -6,15 +6,15 @@ Features and unit prices vary with model services. This topic introduces the bil
 
 > To learn about the billing method and detailed billing rules, see [Model service billing](model-service-pricing.md).
 
-> **Pricing notes**
+> **tip**
 
-* > Unless otherwise specified, prices use the following units:
+> Pricing notes：\* Unless otherwise specified, prices use the following units:
 
-   * > Token prices are **USD per million tokens**. Cache\-storage prices are **USD per million tokens per hour**.
+> \* Token prices are **USD per million tokens**. Cache\-storage prices are **USD per million tokens per hour**.
 
-   * > Image generation prices are **per image**.
+> \* Image generation prices are **per image**.
 
-   * > 3D generation prices are **per call**.
+> \* 3D generation prices are **per call**.
 
 * > The peak and off\-peak hours for DeepSeek\-V4.1\-Flash series models are as follows:
 
@@ -41,7 +41,11 @@ Features and unit prices vary with model services. This topic introduces the bil
 |||(128, 256] |<br>$1.00<br> |<br>$0.20<br> |<br>$0.0083<br> |<br>$6.00<br> |
 ||`seed-2-0-code-preview-260328` |[0, 128] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$3.00<br> |
 |||(128, 256] |<br>$1.00<br> |<br>$0.20<br> |<br>$0.0083<br> |<br>$6.00<br> |
-|DeepSeek |`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
+|DeepSeek |`deepseek-v4-1-flash-1214-economy-261214` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
+|||Peak hours |<br>$0.24<br> |<br>$0.005<br> |<br>$0.0083<br> |<br>$0.96<br> |
+||`deepseek-v4-1-flash-1214-261214` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.0083<br> |<br>$0.60<br> |
+|||Peak hours |<br>$0.30<br> |<br>$0.006<br> |<br>$0.0083<br> |<br>$1.20<br> |
+||`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
 |||Peak hours |<br>$0.24<br> |<br>$0.005<br> |<br>$0.0083<br> |<br>$0.96<br> |
 ||`deepseek-v4-1-flash-261017` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.0083<br> |<br>$0.60<br> |
 |||Peak hours |<br>$0.30<br> |<br>$0.006<br> |<br>$0.0083<br> |<br>$1.20<br> |
@@ -74,7 +78,7 @@ Features and unit prices vary with model services. This topic introduces the bil
 ||`seed-2-0-mini-260428` |[0, 128] |<br>$0.05<br> |<br>$0.02<br> |<br>$0.20<br> |
 |||(128, 256] |<br>$0.10<br> |<br>$0.04<br> |<br>$0.40<br> |
 |DeepSeek |`deepseek-v4-pro-ga-260813` |Not applicable |<br>$0.66<br> |<br>$0.044<br> |<br>$1.98<br> |
-||`deepseek-v4-1-flash-260910` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.60<br> |
+||`deepseek-v4-1-flash-260910` |Not applicable |<br>$0.15<br> |<br>$0.003<br> |<br>$0.60<br> |
 ||`deepseek-v4-flash-ga-260731` |Not applicable |<br>$0.22<br> |<br>$0.014<br> |<br>$0.66<br> |
 
 **Batch**
@@ -86,8 +90,8 @@ Features and unit prices vary with model services. This topic introduces the bil
 ||`seed-2-0-mini-260428` |[0, 128] |<br>$0.05<br> |<br>$0.02<br> |<br>$0.20<br> |
 |||(128, 256] |<br>$0.10<br> |<br>$0.04<br> |<br>$0.40<br> |
 |DeepSeek |`deepseek-v4-pro-ga-260813` |Not applicable |<br>$0.66<br> |<br>$0.044<br> |<br>$1.98<br> |
-||`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.48<br> |
-||`deepseek-v4-1-flash-260910` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.60<br> |
+||`deepseek-v4-1-flash-economy-261017` |Not applicable |<br>$0.12<br> |<br>$0.002<br> |<br>$0.48<br> |
+||`deepseek-v4-1-flash-260910` |Not applicable |<br>$0.15<br> |<br>$0.003<br> |<br>$0.60<br> |
 ||`deepseek-v4-flash-260425` |Not applicable |<br>$0.22<br> |<br>$0.014<br> |<br>$0.66<br> |
 ||`deepseek-v4-flash-ga-260731` |Not applicable |<br>$0.22<br> |<br>$0.014<br> |<br>$0.66<br> |
 ||`deepseek-v4-pro-260425` |Not applicable |<br>$0.66<br> |<br>$0.044<br> |<br>$1.98<br> |

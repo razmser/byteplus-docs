@@ -208,6 +208,8 @@ For the entry points and complete parameters of each API, see [Chat API](chat-ap
 |`deepseek-v4-1-flash-261017` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
 |`deepseek-v4-1-flash-260910` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
 |`deepseek-v4-1-flash-economy-261017` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-1214-261214` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-1214-economy-261214` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
 
 For other deep reasoning models not listed in the table, if the request ends with only an assistant message, the `thinking` setting becomes ineffective and the model keeps its default reasoning behavior.
 

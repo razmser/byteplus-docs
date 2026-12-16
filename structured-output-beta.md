@@ -918,14 +918,15 @@ When using required, it is recommended to always add `"additionalProperties": fa
 
 Before
 
-```JSON
+The following example is missing the `required` field.
+
+```json
 {
   "type": "object",
   "properties": {
     "steps": { "type": "array", "items": { "type": "string" } },
     "final_answer": { "type": "string" }
   }
-  // No required is specified
 }
 ```
 

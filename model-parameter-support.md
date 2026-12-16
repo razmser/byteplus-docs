@@ -4,7 +4,7 @@ This topic introduces the `thinking`, `reasoning_effort`, and `service_tier` par
 
 Managed Agents validates `thinking`, `reasoning_effort`, and `service_tier` separately based on the target model version. Before creating an agent, updating an agent, or temporarily overriding session model parameters, you must first confirm whether the target model version supports the corresponding value.
 
-> **Note**
+> **tip**
 
 > The model support scope may change as models are upgraded. The actual supported values and default values of each parameter depend on the target model version. During calls, if you pass a value that the current model does not support, Managed Agents returns 400 `InvalidParameter`.
 
@@ -27,7 +27,7 @@ Managed Agents validates `thinking`, `reasoning_effort`, and `service_tier` sepa
 
 * If no default value is configured in the model metadata, Managed Agents does not pass the corresponding parameter to the underlying model call. The underlying model service handles it according to its default policy.
 
-> **Note**
+> **tip**
 
 > Seedance Managed Agent does not use the model default value of `reasoning_effort`. When you create a Seedance Managed Agent, if `reasoning_effort` is omitted, the server fills it in as `high`; if it is explicitly specified, it can only be set to `high`. Other values return 400 `InvalidParameter`. Select a model from the models displayed on the Seedance Managed Agent creation page in the console, and confirm that the model supports `high`.
 
@@ -53,7 +53,7 @@ The following model versions support `service_tier: "fast"`:
 
 Other model versions currently support `auto` and `default`, with the default value being `default`.
 
-> **Note**
+> **tip**
 
 > `service_tier: "fast"` only means requesting the fast service tier. It does not change the capability boundaries of the model itself. Before configuring the fast tier, you should confirm that your business can accept the capability boundaries and inference parameter limits of the corresponding model version.
 

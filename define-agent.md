@@ -238,7 +238,7 @@ When updating an agent, we recommend that you follow these rules:
 |Empty array `[]` |Clears the saved configuration of the corresponding parameter. |Explicitly removes all MCP servers, tools, or skills. |
 |Non\-empty array |Replaces the current configuration with the entire array in the request. |Read and merge all entries that need to be retained first. |
 
-> **Note**
+> **tip**
 
 > To limit the built\-in tool scope of the main agent, explicitly configure the built\-in toolset and disable the default scope. Do not do this by clearing `tools`. For details, see [Check default tool scope](tools.md#tool-defaults-and-boundaries).
 

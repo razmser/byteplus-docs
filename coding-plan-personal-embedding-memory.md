@@ -14,13 +14,13 @@ The following core configuration is required when using embedding models in Codi
 
 * API Key: [Obtain API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apikey)
 
-> **warning**
+> **tip**
 
 > We recommend using the same version of the embedding model consistently. Do not mix different versions.
 
 # Configure
 
-> **Note**
+> **tip**
 
 > As with other models, the Embedding model consumes plan quota based on the number of model calls.
 

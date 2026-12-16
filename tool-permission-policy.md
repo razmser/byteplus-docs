@@ -146,7 +146,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/agents \
   }'
 ```
 
-> **Note**
+> **tip**
 
 > We recommend using the `always_allow` policy explicitly only after you have confirmed that the MCP server and the tools it exposes are trustworthy. If the MCP server has new tools later, the toolset\-level automatic allow policy also applies to the new tools.
 

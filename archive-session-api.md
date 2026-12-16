@@ -1142,7 +1142,7 @@ The time when the session information was last updated, in RFC 3339 format.
 
 The time when the session was first archived, as a UTC timestamp in RFC 3339 format. When the archive API is called, the server changes `idle` sessions to `terminated`.
 
-> **Tip**
+> **tip**
 
 > For historical sessions that were terminated before the archive feature was launched, the server cannot restore the original termination time, so it may not return this parameter.
 

@@ -178,7 +178,7 @@ Note: **Only one of ** **`duration`** ** and ** **`frames`** ** is returned.**  
 
 The error information. If the task succeeds, `null` is returned. If the task fails, error data is returned. For details, see [Error handling](error-codes.md#common-error-codes-agent).
 
-> **Note**
+> **tip**
 
 > For certain Dreamina\-Seedance\-2.5 series task types, an error is returned only after the queued task is consumed. For details, see [Error handling](seedance-2-5.md#2.5_error_handling).
 
@@ -300,7 +300,7 @@ Token usage of this request.
 
 Number of tokens consumed for the model to output the video, which can be used as the basis for billing reconciliation.
 
-> **warning**
+> **tip**
 
 > Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models have a minimum token usage. If the actual token usage is lower than the minimum, this field returns the minimum token usage and billing is based on that minimum.
 

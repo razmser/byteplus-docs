@@ -150,7 +150,7 @@ The model configuration used by the agent, including the model ID or inference e
 
 * **Model parameter support**: For details, see [List of supported model parameters](model-parameter-support.md).
 
-> **Note**
+> **tip**
 
 > Select the model corresponding to the specified model ID or inference endpoint ID from the models available in the Managed Agents console, or see [Parameters supported by models](model-parameter-support.md). When you use an inference endpoint ID, the endpoint must belong to the current project. Otherwise, the server returns 400 `InvalidParameter`.
 
@@ -496,7 +496,7 @@ Describes the function and use cases of the custom tool, so the model can determ
 
 Defines the input parameters and constraints for the custom tool.
 
-> **Note**
+> **tip**
 
 * > When updating an agent, the server verifies that `input_schema.type` is `object` and that `input_schema.properties` is a JSON object, but does not check each property definition.
 

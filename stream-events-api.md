@@ -60,7 +60,7 @@ Valid values:
 
 > Multiple values can be passed in multiple times (`?event_deltas=agent.message&event_deltas=agent.thinking`) or as a comma\-separated list (`?event_deltas=agent.message,agent.thinking`).
 
-> **Note**
+> **tip**
 
 > The parameter name must be `event_deltas`, not `event_deltas[]`. The server ignores unknown parameter names and unsupported event types and continues to return HTTP 200; ignored values do not produce preview frames.
 

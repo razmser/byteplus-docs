@@ -36,7 +36,7 @@ ModelArk supports two multi\-agent configurations: `multiagent_20261001` and `co
 
 ### `coordinator` mode
 
-> **Note**
+> **tip**
 
 > `coordinator` is a compatibility mode used only to maintain existing configurations and is not recommended for new workloads. Use `multiagent_20261001` for new workloads.
 
@@ -230,7 +230,7 @@ The core configuration submitted by the script is as follows:
 
 * If there are no predefined members, pass `predefined_agents: []`.
 
-> **Note**
+> **tip**
 
 > When `subagents.type` is `enabled`, omitting `inline_agents` allows inline agents to be created. To prevent temporary roles from being created at task runtime, you must explicitly pass `"inline_agents": {"type": "disabled"}`.
 
@@ -246,7 +246,7 @@ After you create a session, the three types of subagents determine their model a
 
 Subagents in the same session share the environment, sandbox, file system, and bound vault credentials, but they do not automatically share conversation history. Therefore, you must determine the environment and the vault credentials to mount when you create the session.
 
-> **Note**
+> **tip**
 
 > A shared file system is not the same as shared context. After one thread writes to a file, other threads can read the file, but the main agent does not automatically receive the write process or conclusions. The subagent must explicitly return the file path and summary.
 
@@ -655,7 +655,7 @@ The task for this turn succeeds only if all of the following conditions are met:
 
 * No termination or error event that requires handling occurs in this turn.
 
-> **Note**
+> **tip**
 
 > HTTP 200 only indicates that the server has accepted the event. `session.status_idle` does not necessarily mean that the task succeeded. You still need to check `stop_reason` and the status of each thread.
 
@@ -824,7 +824,7 @@ After you update the main agent, existing sessions do not automatically use the 
 
 * There are no other upgrade requests in progress.
 
-> **Note**
+> **tip**
 
 > The upgrade direction must follow these rules:
 
@@ -993,7 +993,7 @@ fi
 
 The command does not delete member agents or the environment.
 
-> **Warning**
+> **warning**
 
 > Deleted sessions or agents cannot be restored. Use only the exact IDs recorded on this page. Do not use fuzzy name matching or batch\-delete shared resources.
 

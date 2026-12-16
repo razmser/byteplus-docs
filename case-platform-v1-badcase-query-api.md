@@ -10,7 +10,7 @@ The report API retrieves the original task data from upstream using `task_id`, s
 
 If `Status` is `processing`, the investigation is still in progress and `ProblemLabel` and `SolutionNote` are not yet available. Query again later. Attachment URLs are re\-signed on each query; use the URLs from the latest response and query again if a link expires.
 
-> **Note**
+> **warning**
 
 > BytePlus does not store the detailed logs of your inference tasks by default. To let BytePlus ModelArk investigate a quality issue from a task ID alone, the corresponding request logs must be retained for a short period, and that requires your explicit consent.
 
@@ -117,20 +117,6 @@ A screenshot download failure does not prevent case creation and is not retried 
 |`40020` |`not_image` |The content is not PNG, JPEG, or WebP. Check whether you submitted a web page or another file type. |
 |`40023` |`too_large` |The image exceeds 10 MB. Compress images before future submissions. |
 |`50010` |`storage_failed` |Platform storage failure. Contact technical support with the task ID. |
-
-### Error codes
-
-For HTTP 4xx or 5xx, errors appear in `ResponseMetadata.Error`. Even with HTTP 200, check `Result.Accepted` and `Result.Rejected` to confirm the result for each task.
-
-|HTTP |Error code |Meaning and resolution |
-|---|---|---|
-|422 |`40011` |After normalization, `Id` is empty or contains more than 50 tasks. Correct the task list. |
-|400 |`100023` |Request validation failed. Check the JSON and field types according to `Message`. |
-|503 |`100050` |The upstream task query is busy or timed out. Retry later. |
-|200 |`40002` |The task does not exist or does not belong to the current account. Check the task ID and the account used for authentication. |
-|200 |`40012` |No badcase has been reported for this task. Call the report API first. |
-
-In the query API, `40012` means that no report has been submitted. It differs from `40012` in the report API, which means the task ID format is invalid. Error messages may be in Chinese or English. Your application should use error codes to determine the cause.
 
 ### Error Codes
 

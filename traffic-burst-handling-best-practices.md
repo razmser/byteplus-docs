@@ -16,7 +16,7 @@ Rate limits are a common practice for API services, and configuring rate limits 
 
 * **Help manage overall infrastructure load**: if API service requests spike, they may put significant pressure on server\-side resources, causing performance issues. Rate limit settings can help all users maintain a smooth, stable experience.
 
-> **Note**
+> **tip**
 
 > Rate limiting defines an upper bound on service usage per unit time—it is not a hard guarantee of available capacity. When workload spikes (for example, burst traffic) or the system stays under sustained high load, rate limiting may still be triggered. To make the best use of your rate limit quota and avoid failed requests consuming it, we recommend smoothing traffic ramp\-up and/or distributing traffic across models.
 
@@ -77,7 +77,7 @@ Business assessment indicates the presence of burst traffic rate limits. The fol
 
 * Client\-side traffic splitting \- load\-balance traffic across multiple models: Leverage ModelArk's independent burst tolerance across multiple models to distribute traffic to several models with redundant capacity, preventing resource exhaustion of a single model.
 
-   > **Note**
+   > **tip**
 
    * > Only cross\-model distribution is supported (for example, calling both "Model A" and "Model B" at the same time): the resource pools of different models are independent of each other, which can distribute traffic pressure;
 
@@ -424,7 +424,7 @@ Advantages:
 
 * Add random jitter to the wait time to avoid a large number of requests retrying simultaneously.
 
-> **Note**
+> **tip**
 
 > Failed requests count toward the per\-minute request limit, so frequent retries will hit the rate limit threshold faster and lead to more request failures.
 

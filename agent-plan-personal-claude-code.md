@@ -38,7 +38,7 @@ If you are familiar with Claude Code, use a configuration tool such as CC Switch
 
 * **ANTHROPIC_MODEL**: Configure a text\-generation model. You can configure `ark-code-latest` or a model name. For model information, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 
-> **warning**
+> **tip**
 
 > Before configuring, clear the following environment variables to avoid conflicts with existing configuration:
 
@@ -156,7 +156,7 @@ After saving the configuration file, run subsequent commands in a new terminal w
 
 ModelArk Agent Plan Small and higher plans provide image generation model quotas, and Large and higher plans provide video generation model quotas. ModelArk provides Skills to help AI tools integrate and use these capabilities. For configuration instructions, see [Video and image generation models](agent-plan-personal-visual-models.md).
 
-> **warning**
+> **tip**
 
 * > Different plans support different visual models. For details, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 
@@ -188,7 +188,7 @@ Agent Plan supports a 1M context window for some models, for use in long session
 }
 ```
 
-> **warning**
+> **tip**
 
 * > To enable 1M context, add the `[1m]` suffix to the model name, such as `deepseek-v4.1-flash[1m]`, and configure the compaction window parameter `"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"`.
 

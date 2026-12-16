@@ -316,7 +316,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](deep-thinking.md).
 
@@ -400,7 +400,7 @@ Value is fixed to `text`.
 
 **thinking** `object`  |  Deep reasoning configuration.
 
-> **Note**
+> **tip**
 
 > Whether assistant prefill takes effect depends on the model. Some models ignore the last `assistant` prefill and return a complete response; the `thinking` setting does not change this behavior.
 
@@ -778,9 +778,9 @@ Value is fixed to `content_block_start`.
 
 Value is fixed to `error`.
 
-> **Note**
+> **tip**
 
-> Currently, only the `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-economy-261017` models support returning this parameter.
+> Currently, only `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214` support returning this parameter.
 
 **request_id** `string`  |  Request ID
 
@@ -788,9 +788,9 @@ Value is fixed to `error`.
 
 The unique identifier of the request corresponding to the error response.
 
-> **Note**
+> **tip**
 
-> Currently, only the `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-economy-261017` models support returning this parameter.
+> Currently, only `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214` support returning this parameter.
 
 **MessagesResponseContentBlock** `object`  |  Content block delta event.
 

@@ -1134,7 +1134,7 @@ For complete field definitions, coordinate rules, and response structures, see [
 
 Text reconstruction means using OCR information in an application or design tool to lay out the text in a text layer as editable text. Text\-line geometry and run styles together determine the text's position, orientation, and appearance, allowing the application to render a text effect similar to the original image.
 
-> **Note**
+> **tip**
 
 > Absolute coordinates, bounding box dimensions, font sizes for text reconstruction, and additional letter spacing for all text lines use the returned base image as a common scale, regardless of an individual layer's dimensions.
 
@@ -1158,7 +1158,7 @@ The diagram below uses the actual OCR results for `SO MUCH!`, which is rotated r
 
 > The rotation center is the center of the unrotated text\-line bounding box, calculated as `((left + right) / 2, (top + bottom) / 2)`.
 
-> **warning**
+> **tip**
 
 * > **When reconstructing text on the original input image or a proportionally scaled base image**, scale absolute coordinates and bounding box dimensions according to the target image's size relative to the returned base image. Keep the rotation angle unchanged.
 

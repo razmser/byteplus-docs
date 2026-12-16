@@ -8,7 +8,7 @@ After generating a video with Seedance\-2.x, you can use this API to report the 
 
 This API retrieves the original task data from upstream using `task_id`, so reports must be submitted within the **3\-day (72\-hour)**  window. BytePlus cleans up task logs on the hour; plan to submit within **72 hours**. Once the logs expire, ModelArk may no longer be able to retrieve the task data needed to accept and investigate the report. Enable Model Generations Quality Diagnostics before generating the task, as described below.
 
-> **Note**
+> **warning**
 
 > BytePlus does not store the detailed logs of your inference tasks by default. To let BytePlus ModelArk investigate a quality issue from a task ID alone, the corresponding request logs must be retained for a short period, and that requires your explicit consent.
 

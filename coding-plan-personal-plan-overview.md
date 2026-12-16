@@ -35,7 +35,7 @@ The ModelArk Coding Plan is a subscription service for AI coding scenarios tailo
 |Lite |Moderate\-intensity development tasks, suitable for most developers. |* Every 5 hours: Up to approximately 1,900 requests.<br><br>* Per week: Up to approximately 12,000 requests.<br><br>* Per subscription month: Up to approximately 24,000 requests. |
 |Pro |Complex project development, suitable for developers with high\-intensity workloads. |> 5× that of the Lite plan.<br><br><br>* Every 5 hours: Up to approximately 9,500 requests.<br><br>* Per week: Up to approximately 60,000 requests.<br><br>* Per subscription month: Up to approximately 120,000 requests. |
 
-> **Note**
+> **tip**
 
 > As with other models, the Embedding model consumes plan quota based on the number of model calls.
 
@@ -47,7 +47,7 @@ The estimated request count refers to the expected number of model invocations. 
 
 Actual usage depends on complexity, repository size, auto\-accept, and thinking. Check usage on the [Activation Management](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=model) page.
 
-> **Note**
+> **tip**
 
 * > The Lite plan provides a usable total quota equivalent to 3× that of the Claude Pro plan, while the Pro plan offers 5× the quota of the Lite plan.
 
@@ -83,7 +83,7 @@ After the quota is exhausted within the time cycle, you need to wait for the nex
 
 # Integration
 
-> **Note**
+> **tip**
 
 > Be sure to use the supported models and Base URL: https://ark.ap\-southeast.bytepluses.com/api/coding/v3 (OpenAI compatible) or https://ark.ap\-southeast.bytepluses.com/api/coding (Anthropic compatible).
 
@@ -105,7 +105,7 @@ You can configure the model in either of the following ways (see [Key configurat
 
 > You can view the model's default thinking behavior in the console. In actual use, you can override this behavior by specifying the relevant parameters.
 
-> **Note**
+> **tip**
 
 > `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support 1M context windows for long sessions that involve large codebases. To enable a 1M context window in tools, see [Claude Code](coding-plan-personal-ai-claude-code.md#92b07719), [OpenCode](coding-plan-personal-ai-opencode.md#31ccb411), and [OpenClaw](coding-plan-personal-ai-openclaw.md#48c0b1ea).
 
@@ -115,11 +115,11 @@ You can configure the model in either of the following ways (see [Key configurat
 |Dola\-Seed\-2.0\-Pro |Focused on long\-chain reasoning and stability in complex task execution, designed for complex real\-world business scenarios. |
 |Dola\-Seed\-2.0\-Lite |Balances generation quality and response speed, making it a strong general\-purpose production model. |
 |Dola\-Seed\-2.0\-Code |Enhanced coding capabilities leveraging Seed 2.0 Agent and visual understanding capabilities, with outstanding front\-end development performance and multi\-language support. (Multimodal visual understanding) |
-|GLM\-5.2 |Zhipu's flagship model. It supports a 1M context window, performs strongly on long\-running tasks, and ranks highly on multiple authoritative benchmarks.<br><br>> **Tip**<br><br><br>> GLM\-5.2 length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 128k<br> |
-|GLM\-5.3\-Flash |Zhipu's first native multimodal model uses a cost\-efficient architecture to deliver stronger intelligence than GLM\-5.2.<br><br>> **Note**<br><br><br>> `glm-5.3-flash` is a native multimodal model and supports image input.<br><br><br>> **Tip**<br><br><br>> GLM\-5.3\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 128k<br> |
-|DeepSeek\-V4\-Flash |DeepSeek\-V4\-Flash provides faster and more cost\-effective API services. Deep reasoning is enabled by default and can be turned off manually.<br><br>> **Note**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> DeepSeek\-V4\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
+|GLM\-5.2 |Zhipu's flagship model. It supports a 1M context window, performs strongly on long\-running tasks, and ranks highly on multiple authoritative benchmarks.<br><br>> **tip**<br><br><br>> GLM\-5.2 length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 128k<br> |
+|GLM\-5.3\-Flash |Zhipu's first native multimodal model uses a cost\-efficient architecture to deliver stronger intelligence than GLM\-5.2.<br><br>> **tip**<br><br><br>> `glm-5.3-flash` is a native multimodal model and supports image input.<br><br><br>> **tip**<br><br><br>> GLM\-5.3\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 128k<br> |
+|DeepSeek\-V4\-Flash |DeepSeek\-V4\-Flash provides faster and more cost\-effective API services. Deep reasoning is enabled by default and can be turned off manually.<br><br>> **warning**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> DeepSeek\-V4\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
 |DeepSeek\-V4\-Pro |DeepSeek\-V4\-Pro offers significantly enhanced agent capabilities and extensive world knowledge. Deep reasoning is enabled by default and can be turned off manually.<br><br>> **warning**<br><br><br><br>* > The official DeepSeek\-V4\-Pro model is now available, with a comprehensive leap in Agent capabilities, and can be selected by model name or in the console.<br><br><br>* > DeepSeek\-V4\-Pro has a relatively high quota deduction coefficient and consumes quota quickly. It is recommended for difficult and complex problems; for everyday use, switching to another model is recommended.<br><br><br>* > The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br><br>> **tip**<br><br><br>> DeepSeek\-V4\-Pro length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
-|DeepSeek\-V4.1\-Flash |DeepSeek\-V4.1\-Flash is a lightweight flagship model in DeepSeek's new architecture series. With 552B total MoE parameters, it delivers intelligence beyond its class and natively supports multimodal visual understanding. Deep reasoning (thinking) is enabled by default and can be disabled manually.<br><br>> **Note**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> DeepSeek\-V4.1\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
+|DeepSeek\-V4.1\-Flash |DeepSeek\-V4.1\-Flash is a lightweight flagship model in DeepSeek's new architecture series. With 552B total MoE parameters, it delivers intelligence beyond its class and natively supports multimodal visual understanding. Deep reasoning (thinking) is enabled by default and can be disabled manually.<br><br>> **warning**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> DeepSeek\-V4.1\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
 
 ## Supported coding tools
 

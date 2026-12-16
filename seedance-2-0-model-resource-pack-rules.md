@@ -4,7 +4,7 @@ This topic introduces the purchase rules, deduction rules, and considerations fo
 
 Go to [Seedance series resource packs](https://console.byteplus.com/common-buy/ModelArk%7C%7Cd7d6aanpgiftptb9ajcg) to purchase a resource pack.
 
-> **Note**
+> **tip**
 
 1. > Resource packs are non\-refundable. Check your required quota before purchasing.
 

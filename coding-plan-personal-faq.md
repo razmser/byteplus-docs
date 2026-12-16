@@ -409,7 +409,7 @@ Resource consumption varies significantly with request context length and model 
 |Lite |Moderate\-intensity development tasks, suitable for most developers. |* Every 5 hours: up to approximately 1,200 requests.<br><br>* Per week: up to approximately 9,000 requests.<br><br>* Per subscription month: up to approximately 18,000 requests. |
 |Pro |Complex project development, suitable for developers with high\-intensity workloads. |> Five times the usage of the Lite plan.<br><br><br>* Every 5 hours: up to approximately 6,000 requests.<br><br>* Per week: up to approximately 45,000 requests.<br><br>* Per subscription month: up to approximately 90,000 requests. |
 
-> **Note**
+> **tip**
 
 > Actual usage may vary depending on the complexity of development tasks, the size of the codebase, and how the coding tools are used.
 

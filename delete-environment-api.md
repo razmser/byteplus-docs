@@ -4,7 +4,9 @@
 
 Permanently deletes the specified environment in the current project. The environment can be deleted only when it is no longer associated with any undeleted sessions; sessions whose `status` is `terminated` or whose `archived_at` has a value must still be deleted first.
 
-> **Deletion conditions**
+> **tip**
+
+> Deletion conditions:
 
 > As long as the environment is still associated with undeleted sessions, the server returns HTTP 400 `InvalidAction`. Sessions whose `status` is `terminated` or whose `archived_at` has a value still count as associated; delete all associated sessions before deleting the environment.
 

@@ -137,7 +137,7 @@ The input file is a `.jsonl` file where each line contains the details of a sing
 
 Below is a sample input file for batch inference in the chat model. It contains two requests:
 
-```json
+```jsonl
 {"custom_id": "request-1", "body": {"messages": [{"role": "user", "content": "Why is the sky so blue?"}], "max_tokens": 1000, "top_p": 1}}
 {"custom_id": "request-2", "body": {"messages": [{"role": "system", "content": "You are an unhelpful assistant."}, {"role": "user", "content": "Why is the sky so blue?"}], "max_tokens": 1000}}
 ```
@@ -196,7 +196,7 @@ See the specific call method [sample code](batch-inference.md#batch-chat-example
 
    * Do not distinguish between versions, such as 241215 and 240815 versions under Skylark\-pro\-32k share quotas.
 
-* Quota segregation: Quotas are isolated from the rate limits of the online inference model (see [Enabling Management](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false)[ ](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false)page). Running batch inference tasks does not consume the rate limits of online inference models.
+* Quota segregation: Quotas are isolated from the rate limits of the online inference model (see [Enabling Management](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false) page). Running batch inference tasks does not consume the rate limits of online inference models.
 
 * Overquota task: When a user submits a task that exceeds the TPD quota, it will try to continue execution when the platform resources are idle.
 

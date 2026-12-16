@@ -20,7 +20,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 The evaluation dataset list used to assess the target model across different capability dimensions. You can specify multiple evaluation datasets for a combined evaluation.
 
-> **Note**
+> **tip**
 
 > Evaluation datasets can be platform\-provided (`AdminDataset`) or user\-defined (`UserDataset`). Upload user\-defined datasets to TOS first and organize the samples in the JSONL format required by the platform. For BytePlus, upload to TOS in Johor (`ap-southeast-1`).
 
@@ -78,7 +78,7 @@ The TOS storage location of the user\-defined evaluation dataset. This parameter
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`). Verify the region when creating or selecting a bucket.
 
@@ -202,7 +202,7 @@ The TOS storage location of the evaluation results. If this parameter is not spe
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`). Verify the region when creating or selecting a bucket.
 

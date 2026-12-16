@@ -38,7 +38,7 @@ Administrators must manage seats on the [Agent Plan Team - Seat management](http
 
 * **Unassign seats**: Enterprise users can unassign seats when they no longer need the resources associated with them. You can unassign an individual seat or unassign multiple seats in batches.
 
-   > **warning**
+   > **tip**
 
    > Each seat can be reassigned up to three times in a subscription month. After this limit is exceeded, the seat cannot be assigned to a user for the rest of that month.
 
@@ -82,7 +82,7 @@ After an administrator assigns seats, assigned users can click [Agent Plan Team]
 
    If daily usage is high and the usage limit is reached, contact an administrator to **change the seat plan**. For example, if the current seat is a Agent Plan Team Small plan, unassign it and then assign a seat from another plan that supports more usage. After changing seats, you **must use the dedicated API Key for the new seat** and configure it again in the tool.
 
-   > **warning**
+   > **tip**
 
    > Each seat can be reassigned up to three times in a subscription month. After this limit is exceeded, the seat cannot be assigned to a user for the rest of that month.
 

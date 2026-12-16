@@ -230,7 +230,7 @@ The TOS storage location of the evaluation results.
 
 The TOS bucket name.
 
-> **Note**
+> **tip**
 
 > Use TOS buckets in Johor (`ap-southeast-1`).
 
@@ -252,7 +252,7 @@ Status metadata for the evaluation job.
 
 The current status phase of the evaluation job. Common values include `Queued`, `Running`, `Succeeded`, `Failed`, and `Terminated`.
 
-> **Note**
+> **tip**
 
 > A job transitions from `Queued` to `Running`, then to `Succeeded`, `Failed`, or `Terminated`. A job cannot resume after it reaches a terminal state.
 

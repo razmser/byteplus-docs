@@ -40,7 +40,7 @@ Authentication information used to update the credential.
 
 * `type` identifies the current credential type and must match the current value.
 
-> **Note**
+> **tip**
 
 > When `mcp_static.token` is updated, the server synchronously accesses the target MCP service:
 

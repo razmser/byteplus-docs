@@ -24,7 +24,7 @@ Visit the [ModelArk Coding Plan page](https://www.byteplus.com/en/activity/codin
 
 3. Click the **Create Now** button to submit the creation application.
 
-   > **Note**
+   > **tip**
 
    > Before creating ArkClaw with a sub\-account, contact your account administrator to grant the sub\-account the following IAM permissions: `iam:CreateRole`, `iam:GetRole`, `iam:AttachRolePolicy`, and `iam:ListAttachedRolePolicies`. After the permissions are configured, you can start creating ArkClaw.
 
@@ -32,7 +32,7 @@ Visit the [ModelArk Coding Plan page](https://www.byteplus.com/en/activity/codin
 
 4. Once creation is successful, you can converse with ArkClaw in ModelArk.
 
-   > **Note**
+   > **tip**
 
    > To perform personalized configuration and management for ArkClaw, such as configuring message channels, switching the model in use, defining tool personas, configuring Skills, setting scheduled tasks, and managing the ArkClaw service, refer to the tips listed below.
 

@@ -255,7 +255,7 @@ Example `~/.zcode/v2/config.json` with the API format set to **Responses**
 }
 ```
 
-> **warning**
+> **tip**
 
 * > Replace `<ARK_API_KEY>` with your [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan).
 

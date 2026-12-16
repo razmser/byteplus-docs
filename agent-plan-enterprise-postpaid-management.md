@@ -18,7 +18,7 @@ Prerequisite: Model service has been enabled on the [Model activation page](http
 
    * When disabled: If the plan quota is insufficient, the seat user cannot continue using the corresponding model.
 
-> **warning**
+> **tip**
 
 * > Seat users cannot enable overage postpaid billing for models that the administrator has not allowed.
 
@@ -56,6 +56,6 @@ After you enable overage postpaid billing, usage is deducted from your plan quot
 
    * In the **Harness** area, enable or disable the overage postpaid switch for the corresponding harness card as needed.
 
-> **warning**
+> **tip**
 
 > For harness services that support overage postpaid billing and their postpaid rules, see [Harness overage postpaid rules](agent-plan-enterprise-over-quota-postpaid-rules.md#harness-overage-postpaid-rules).

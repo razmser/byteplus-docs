@@ -56,7 +56,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 * Tools compatible with the OpenAI protocol: https://ark.ap\-southeast.bytepluses.com/api/coding/v3
 
-> **Note**
+> **tip**
 
 > Do not use the Base model URL (https://ark.ap\-southeast.bytepluses.com/api/v3). Requests sent to this Base URL do not consume your Coding Plan quota and will instead incur additional charges.
 

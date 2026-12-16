@@ -52,7 +52,7 @@ Select the configured model in the lower\-right corner of the AI chat input box,
 
 ModelArk Agent Plan Small and higher plans provide image generation model quotas, and Large and higher plans provide video generation model quotas. ModelArk provides Skills to help AI tools integrate and use these capabilities. For configuration instructions, see [Video and image generation models](agent-plan-personal-visual-models.md).
 
-> **warning**
+> **tip**
 
 * > Supported visual models vary by plan. For details, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 

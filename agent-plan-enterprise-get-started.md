@@ -110,7 +110,7 @@ If you are familiar with Claude Code, use configuration tools such as CC Switch,
 
 * **ANTHROPIC_MODEL**: Configure a text generation model. You can configure `ark-code-latest` or a model name. For model information, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
-> **warning**
+> **tip**
 
 > If you already have local Claude Code configuration, such as terminal startup commands in `.bashrc` or `.zshrc`, configuration conflicts may prevent Claude Code from working. Try backing up and clearing the local configuration, then run it again.
 
@@ -221,7 +221,7 @@ For more usage instructions, see the [Claude Code official quickstart](https://c
 
 Agent Plan Team Small and higher plans provide image generation model quota, and Large and higher plans provide video generation model quota. For configuration instructions, see [Video and image generation models](agent-plan-enterprise-visual-models.md).
 
-> **warning**
+> **tip**
 
 * > Different plans support different visual models. For details, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 

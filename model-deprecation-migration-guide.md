@@ -4,7 +4,7 @@ As ModelArk models are upgraded, older versions are gradually retired. After a m
 
 This guide compares API parameter behavior before and after migration for the models in the retirement notice. Review and update your requests before migration to avoid request errors or unexpected behavior.
 
-> **Note**
+> **tip**
 
 > Model capabilities, API parameters, pricing, and real\-world performance vary by model and version. Before migrating, review the model documentation and evaluate the replacement model against your workloads.
 
@@ -69,7 +69,7 @@ Use `reasoning_effort` with the Chat API or `reasoning.effort` with the Response
 
 When thinking summary is enabled, the model returns a summary in `reasoning_content` and encrypted original reasoning content in `encrypted_content` instead of returning the original reasoning content in plaintext. For details, see [Deep reasoning](deep-thinking.md).
 
-> **Note**
+> **tip**
 
 > When thinking summary is enabled, return `encrypted_content` to the model as specified for agent scenarios such as multi\-turn tool calls. Omitting the encrypted content can reduce reasoning quality. For the correct request and passback pattern, see [Best practices of model calling for agents](agent-model-invocation-practice.md).
 

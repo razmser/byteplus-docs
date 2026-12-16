@@ -10,6 +10,8 @@ Keep track of newly released models on ModelArk.
 
 |**Provider** |**Model ID** |**Model type** |**Change type** |**Instructions** |
 |---|---|---|---|---|
+|DeepSeek |deepseek\-v4\-1\-flash\-1214\-261214 |Deep reasoning |Version update |DeepSeek\-V4.1\-Flash\-1214 is a high\-efficiency cost\-effective large model. It inherits the million\-level context window and advanced architecture, delivering faster inference speed at lower costs For instructions, see [Deep reasoning](deep-thinking.md). |
+|DeepSeek |deepseek\-v4\-1\-flash\-1214\-economy\-261214 |Deep reasoning |Version update |DeepSeek\-V4.1\-Flash\-1214\-Economy uses the same model weights as the Standard version, delivering identical capabilities and quality at a lower cost, with slightly slower generation speeds. For instructions, see [Deep reasoning](deep-thinking.md). |
 |Z.ai |glm\-5\-4\-261123 |Deep reasoning |New release |Z.ai GLM\-series flagship LLM with sparse Mixture\-of\-Experts architecture, optimized for long\-horizon agents and complex multi\-file coding, with ultra\-long context and strong reasoning/code ability. For instructions, see [Deep reasoning](deep-thinking.md). |
 
 # 202611

@@ -67,7 +67,7 @@ Shared packages follow the same AFP deduction rules as Agent Plan Team seat plan
 
 ## Quick start
 
-> **warning**
+> **tip**
 
 * > Shared packages can only be centrally managed and configured by enterprise administrators with Arkfullaccess permissions.
 

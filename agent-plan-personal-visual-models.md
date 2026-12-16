@@ -471,7 +471,7 @@ print(imagesResponse.data[0].url)
 
 ## Supported models and capabilities
 
-> **warning**
+> **tip**
 
 > Agent Plan plans support different models. For details, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness).
 

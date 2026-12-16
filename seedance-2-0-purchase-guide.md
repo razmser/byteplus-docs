@@ -18,7 +18,7 @@ The Dreamina Seedance Advanced Creation Rights package is a value\-added subscri
 
    * [BytePlus Platform Customer Code of Conduct and Default Handling Rules](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/2353368)
 
-> **Tip**
+> **tip**
 
 > After completing the real\-name authentication, select a plan on the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=mediaAsset&projectName=default).
 

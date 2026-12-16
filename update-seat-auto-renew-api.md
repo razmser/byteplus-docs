@@ -4,7 +4,7 @@
 
 Allows a team administrator to batch set the auto\-renewal status of team seats. Supports enabling or disabling auto\-renewal for multiple seats at the same time and returns processing results using partial success semantics.
 
-> **Note**
+> **tip**
 
 > This API uses partial success semantics: the returned result lists seats that were updated successfully and seats that failed to update in `SuccessIds` and `FailedResults`, respectively. The caller must retry or fix failed items based on `FailedResults`.
 

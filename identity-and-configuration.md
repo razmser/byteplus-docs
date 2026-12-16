@@ -1,18 +1,18 @@
 # Identity & Configuration
 
-Identity and configuration: sign\-in, local config, non\-interactive bootstrap, and the Profile identity facet every command runs against.
+Identity and configuration: sign\-in, local config, non\-interactive bootstrap, and the Profile identity context every command runs against.
 
 * `auth` covers SSO sign\-in/out and ARK API keys; `config` covers local profile settings and the `update.mode` policy;
 
-* `profile` is the `type × region × project × owner_trn × api_keys` identity facet and the config source for all commands;
+* `profile` bundles `type × region × project × owner_trn × api_keys` as the config source for all commands;
 
-* `resources` is read\-only and resolves an endpoint into its authoritative model and modality — the authoritative reference for what the endpoint can actually run.
+* `resources` resolves endpoints into their authoritative models and modalities, and manages local resource inventories.
 
 ## auth
 
 Authentication and credential management: SSO login, status inspection, logout, and ARK API Key generation/selection.
 
-* `auth login` is the interactive entry; use `--no-browser` two\-phase flow in headless environments (fetch URL, paste back the Base64 code);
+* `auth login` is the interactive entry; use the `--no-browser` two\-phase flow in headless environments (fetch URL, paste back the Base64 code);
 
 * `auth login` signs in with BytePlus SSO and configures the profile;
 
@@ -44,7 +44,7 @@ arkcli auth apikey create
 
 ### auth login
 
-Log in to BytePlus ModelArk
+Log in to BytePlus ModelArk with BytePlus SSO.
 
 ```Bash
 arkcli auth login
@@ -53,9 +53,28 @@ arkcli auth login
 |Flag |Type |Description |
 |---|---|---|
 |`--code` |string |No\-browser Phase 2: enter the Base64 authorization code shown in the browser to complete login (for agents/sandboxes) |
-|`--credential-store` |string |Broker verifier storage backend: encrypted\-file (default, no keyring access) or keyring (fails fast when unavailable) |
-|`--login-mode` |string |Login mode: auto (falls back to the legacy flow by error type when the new flow fails) \| legacy (legacy flow only) \| broker (new flow only) |
 |`--no-browser` |bool |No\-browser mode: complete SSO login on any device, then manually paste the authorization code |
+|`--yes` |bool |Confirm replacement of local identity profiles when switching identities; required when confirmation is needed in non\-interactive mode |
+
+After an explicit login succeeds, arkcli starts resource synchronization for the bound profiles. Interactive terminals show progress; press Enter to let synchronization continue in the background. Non\-interactive sessions start it in the background.
+
+#### auth login aksk
+
+Log in with BytePlus AK/SK. You can also select AK/SK in the interactive `auth login` menu.
+
+```Bash
+arkcli auth login aksk --access-key <access-key> --secret-key <secret-key>
+arkcli auth login aksk --access-key <access-key> --secret-key-stdin
+```
+
+|Flag |Type |Description |
+|---|---|---|
+|`--access-key` |string |BytePlus Access Key |
+|`--secret-key` |string |BytePlus Secret Key |
+|`--secret-key-stdin` |bool |Read the Secret Key from standard input; mutually exclusive with `--secret-key` |
+|`--yes` |bool |Confirm replacement of local identity profiles when switching identities |
+
+Provide the Access Key and Secret Key as a pair. Non\-interactive login fails when credentials are missing. Switching an existing identity requires confirmation; use `--yes` in non\-interactive mode.
 
 ### auth logout
 
@@ -87,11 +106,11 @@ arkcli auth whoami
 
 ## config
 
-Local configuration management entry. Profile creation, inspection, switching, and deletion belong to the `profile` domain.
+Manage local configuration here. Profile creation, inspection, switching, and deletion belong to the `profile` domain.
 
-* Still supported here: `config reset` (wipes all local state, destructive), `config set update.mode automatic|disabled` (update policy), and `config lang`;
+* Still supported here: `config reset` (wipes all local state, destructive), `config set update.mode automatic|disabled` (update policy), `config set observability.enabled on|off` (observability policy), and `config lang`;
 
-* Profile attribution and legacy yaml troubleshooting belong to the `profile` domain.
+* Profile attribution and legacy YAML troubleshooting belong to the `profile` domain.
 
 ### config lang get
 
@@ -127,19 +146,20 @@ arkcli config reset
 
 ### config set
 
-Set an allowlisted global configuration value
+Set an allowlisted global configuration value. The `observability.enabled` key accepts `on|off`, with `true|false` as aliases.
 
 ```Bash
 arkcli config set <key> <value>
+arkcli config set observability.enabled on
 ```
 
 ## profile
 
-A Profile is arkcli's unified identity facet between control plane and data plane: `type × region × project × owner_trn × api_keys` bound as one group, serving as the central config source for every command.
+A Profile is arkcli's unified identity context between the control plane and data plane: `type × region × project × owner_trn × api_keys` bound as one group, serving as the central config source for every command.
 
 * Common operations: list/show/create/switch/delete/rename, manage API Keys and per\-type default resources inside a profile;
 
-* `profile project` re\-selects the active project after login: project\-scoped profiles are re\-derived, personal plan profiles are kept as\-is — no identity swap, no re\-login;
+* `profile project` re\-selects the active project after login: it re\-derives the Platform Profile and refreshes Plan Profiles. Profiles with a subscription or seat in the new project are updated (team profiles may be created), while those without one are deleted — no identity swap, no re\-login;
 
 * The first\-login project selector offers a synthetic "all account resources" option (the default), meaning no ProjectName is set and everything is account\-wide.
 
@@ -154,7 +174,8 @@ arkcli profile apikey get
 |Flag |Type |Description |
 |---|---|---|
 |`--profile` |string |Profile name (default: active profile) |
-|`--plain` |bool |Print only the key itself, without JSON envelope |
+|`--plain` |bool |Print only the key itself, without the JSON envelope |
+|`--no-verify` |bool |Skip control\-plane validity checking and export the stored key as\-is |
 
 ### profile create
 
@@ -166,19 +187,19 @@ arkcli profile create
 
 |Flag |Type |Description |
 |---|---|---|
-|`--name` |string |Profile name (default: {type} *{region}* {project}) |
-|`--type` |string |Profile type: platform \| agent\-plan \| agent\-plan\-team \| coding\-plan \| coding\-plan\-team \| agent\-plan\-team\-shared\-pool (full Agent Plan support since arkcli v1.0.66; agent\-plan\-team\-shared\-pool added in arkcli v1.0.64: Agent Plan Team shared package, must be paired with \-\-default\-api\-key carrying the admin\-distributed pool API key) |
-|`--region` |string |Region (fixed: ap\-southeast\-1) |
+|`--name` |string |Profile name (default: {type} *{region}* {project}; `inference` for key\-only) |
+|`--type` |string |Profile type: platform \| agent\-plan \| agent\-plan\-team \| coding\-plan \| coding\-plan\-team \| agent\-plan\-team\-shared\-pool (full Agent Plan support since arkcli v1.0.66; agent\-plan\-team\-shared\-pool added in arkcli v1.0.64: Agent Plan Team shared package; it must be paired with \-\-default\-api\-key carrying the admin\-distributed pool API key) |
+|`--region` |string |Region: `ap-southeast-1` (default) or `eu-west-1`; the control\-plane region and public data\-plane host are derived from this value |
 |`--project` |string |Project name (default: default) |
-|`--default-api-key` |string |Default API key to bind (optional) |
-|`--owner-trn` |string |Owner TRN (optional; usually left empty for self\-heal) |
-|`--plan-tier` |string |[personal plan only] Force PlanTier (small\|medium\|large\|max for Agent Plan, lite\|pro for Coding Plan); bypasses subscription detection |
+|`--default-api-key` |string |Default API key to bind (optional; non\-interactive key\-only setup reads `ARK_API_KEY` when omitted) |
+|`--owner-trn` |string |Owner TRN (optional; usually left empty — arkcli fills it in automatically) |
+|`--plan-tier` |string |[personal plan only] Force PlanTier (small\|medium\|large\|max for Agent Plan, lite\|pro for Coding Plan); bypasses automatic subscription detection |
 |`--set-default` |bool |Set this profile as default after creation |
 |`--no-interactive` |bool |Skip prompts; fail fast on missing required fields |
 
 ### profile delete
 
-Delete a profile (must confirm with \-\-yes for non\-interactive)
+Delete a profile (must confirm with \-\-yes in non\-interactive mode)
 
 ```Bash
 arkcli profile delete <profile>
@@ -190,7 +211,7 @@ arkcli profile delete <profile>
 
 ### profile apikey list
 
-List API keys in current/specified profile (masked)
+List the API keys in the current or specified profile (masked)
 
 ```Bash
 arkcli profile apikey list
@@ -202,7 +223,7 @@ arkcli profile apikey list
 
 ### profile apikey refresh
 
-Re\-fetch API key list from control plane and update profile
+Re\-fetch the API key list from the control plane and update the profile
 
 ```Bash
 arkcli profile apikey refresh
@@ -246,7 +267,7 @@ arkcli profile models list
 
 ### profile models refresh
 
-Re\-fetch the text\-model list and update Resources.Text.Default to the first model in the list
+Re\-fetch the model catalog for the current PlanTier and update the default resources: Text.Default for all supported plan types, plus Image.Default and Video.Default for Agent Plan and Agent Plan Team
 
 ```Bash
 arkcli profile models refresh
@@ -258,7 +279,7 @@ arkcli profile models refresh
 
 ### profile project
 
-Re\-select active project; deletes old platform profile and creates a fresh one for the new project
+Re\-select the active project; delete the old platform profile and create a fresh one for the new project. Plan Profiles are updated, created, or removed according to the subscriptions and seats in the new project.
 
 ```Bash
 arkcli profile project [<project-name>]
@@ -282,7 +303,7 @@ arkcli profile rename <profile> --to <display-name>
 
 ### profile set\-default
 
-Set the default resource id for a modality on the active profile
+Set the default resource ID for a modality on the active profile
 
 ```Bash
 arkcli profile set-default <id>
@@ -291,8 +312,8 @@ arkcli profile set-default <id>
 |Flag |Type |Description |
 |---|---|---|
 |`--profile` |string |Profile name (default: active) |
-|`--modality` |string |Modality: text \| image \| video |
-|`--skip-verify` |bool |Skip inline verify (bypass control\-plane availability check) |
+|`--modality` |string |Modality: text \| image \| video \| audio |
+|`--skip-verify` |bool |Skip inline verification (bypass the control\-plane availability check) |
 
 ### profile show
 
@@ -316,15 +337,17 @@ arkcli profile use [profile]
 
 ## resources
 
-Realtime control\-plane resource queries: list resources visible to the current/specified profile with call compatibility, and resolve an Endpoint to its authoritative model, modalities, and candidate workflows.
+Query live resources and resolve endpoints. Volc and BytePlus also support saved resource queries and local model and endpoint inventory management.
 
-* Read\-only; never writes profile.yaml. With an ad\-hoc `ep-...`, resolve here first to decide between chat/understand/gen;
+* The default live mode of `resources list` and `resources resolve` only read cloud resources and do not write `profile.yaml`;
 
-* This is the authoritative reference for Skills and the API Explorer: returned model bindings and modalities are the real callable contract.
+* `resources list --saved` reads the local inventory. `resources sync` manages local state: it writes the local inventory, and Volc can also reconcile Profile credentials and defaults when requested;
+
+* Returned model bindings and modalities are the authoritative reference for Skills and the API Explorer.
 
 ### resources list
 
-List available resources for the active profile (real\-time, no cache)
+By default, list resources available to the active profile in real time without using the cache. On Volc and BytePlus, use `--saved` to read the local inventory and defaults instead.
 
 ```Bash
 arkcli resources list
@@ -333,11 +356,23 @@ arkcli resources list
 |Flag |Type |Description |
 |---|---|---|
 |`--profile` |string |Profile name (default: active) |
-|`--modality` |string |Modality: text \| image \| video |
+|`--modality` |string |Live modality: text \| image \| video \| audio \| 3d; with `--saved`, `all` and `unknown` are also accepted |
+|`--saved` |bool |Read the local inventory and defaults without querying live resources |
+|`--include-models` |bool |With `--saved`, include distinct model version observations for the listed resources; cannot be used alone |
+
+### resources sync
+
+Synchronize local model and endpoint inventories for bound profiles without modifying cloud resources. Interactive terminals show progress. An explicit successful login also starts this synchronization; non\-interactive sessions run it in the background.
+
+```Bash
+arkcli resources sync
+```
+
+On BytePlus, `resources sync` only refreshes local resource snapshots. Login owns credential discovery, and this command has no additional business flags.
 
 ### resources resolve
 
-Resolve an endpoint to its bound model, modalities, APIs, and candidate workflows
+Resolve an endpoint to its bound model, modalities, APIs, and candidate workflows. This command is read\-only and does not write `profile.yaml`.
 
 ```Bash
 arkcli resources resolve <endpoint-id>

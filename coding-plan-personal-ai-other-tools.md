@@ -52,7 +52,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 * Tools compatible with the OpenAI protocol: https://ark.ap\-southeast.bytepluses.com/api/coding/v3
 
-> **Note**
+> **tip**
 
 > Do not use the Base model URL (https://ark.ap\-southeast.bytepluses.com/api/v3). Requests sent to this Base URL do not consume your Coding Plan quota and will instead incur additional charges.
 
@@ -107,7 +107,7 @@ After Cursor is installed, you must log in to a paid account to configure Models
 
 * Add Custom Model: Specify either `ark-code-latest` or a supported model here. See [Key configuration](coding-plan-personal-ai-other-tools.md#key-configuration) for details.
 
-   > **Note**
+   > **tip**
 
    > If `glm-5.2` or `glm-5.3-flash` cannot be used because of a naming conflict, use `glm-5-2` or `glm-5-3-flash`, respectively.
 
@@ -139,7 +139,7 @@ Select **Settings** → **Providers** → **Custom provider**, then configure th
 
 * **Model Name**: Display name of the model. Fill in as needed.
 
-> **warning**
+> **tip**
 
 > The Kilo Code client UI is updated frequently. Field names, order, and count may change across versions. This document reflects a recent version and is for reference only. If your local UI differs, follow the actual prompts shown in the client.
 

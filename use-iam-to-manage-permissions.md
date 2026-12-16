@@ -4,7 +4,7 @@ To ensure the security of your cloud resource usage, avoid accessing ModelArk di
 
 This document explains how to use IAM to manage ModelArk resources and console permissions. For more information about IAM, see [IAM Overview](https://docs.byteplus.com/en/docs/byteplus-platform/docs-overview-3).
 
-> **Note**
+> **tip**
 
 > IAM is used to manage user permissions for resources and the console, i.e., control\-plane permissions.
 

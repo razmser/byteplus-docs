@@ -355,7 +355,7 @@ The Files API supports uploading files in two ways: binary files and file URLs.
 
    * TOS URI: A resource location identifier specific to TOS, in the format `tos://<bucket>/<prefix>/<file_name>`.When this method is used, files can only be stored in a BytePlus TOS bucket.
 
-> **Note**
+> **tip**
 
 > When uploading voice registration files, the `url` parameter does not support TOS URIs. Files can only be stored in the default storage space managed by ModelArk.
 
@@ -1150,7 +1150,7 @@ The preprocessing rules for general files are as follows:
 
 * PDF files: PDF files are processed page by page into multiple images. During preprocessing, the split images are not scaled in resolution, so that the original information in the PDF file can be preserved completely and clearly.
 
-> **Tip**
+> **tip**
 
 > When the `tos` parameter is passed, file preprocessing outputs are saved to the TOS path specified by the parameter. For example, if `tos[bucket]=my-bucket` and `tos[prefix]=ark-files/` are configured in the request, the preprocessing outputs are stored in the `my-bucket/ark-files/ark_processed/{file_id}/` directory, where `{file_id}` is the ID of the file uploaded this time.
 

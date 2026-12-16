@@ -31,7 +31,7 @@ After you add `agent_toolset_20260916` to an agent, the following tools are enab
 
 Different versions of the base toolset contain the same tools. Historical values are used only for compatibility with existing agent configurations. Use `agent_toolset_20260916` for newly created agents.
 
-> **Note**
+> **tip**
 
 > The web search tool is billed based on the actual number of calls.
 
@@ -106,7 +106,7 @@ After configuration, when the agent needs to query an order, it sends `agent.cus
 
 Before creating an agent, first determine which tools the task must use, which tools can modify data, and which calls require confirmation from the business application. Explicitly configure `default_config.enabled` and `permission_policy`, and then override individual tools through `configs`. This can prevent differences in the default behavior of different tool types from causing deviations in the permission scope.
 
-> **Note**
+> **tip**
 
 > Do not disable the main agent's basic tools by omitting `tools`, passing an empty array `[]`, or configuring only other tools such as MCP or custom tools. When the main agent does not find a basic toolset configuration, it falls back to enabling all basic tools and uses `always_allow`. To restrict the tool scope, explicitly configure `agent_toolset_20260916`, set `default_config.enabled` to `false`, and then enable the required tools one by one. For details, see [Check the default tool scope](https://docs.byteplus.com/en/docs/178/121440#tool-defaults-and-boundaries).
 
@@ -321,9 +321,9 @@ When a basic tool or MCP tool uses `always_ask`, the session pauses and waits fo
 
 4. After all pending confirmation events are handled, the session returns `session.status_running`. Tools which are allowed to run continue to run, and rejected results are passed to the agent to adjust subsequent processing.
 
-   > **Handle confirmation results**
+   > **tip**
 
-   > When rejecting a call, you can pass the reason back to the agent through `deny_message`. The agent chooses another tool, falls back to degraded processing, or explains to the end user that it cannot continue based on the rejection reason.
+   > Handle confirmation results：When rejecting a call, you can pass the reason back to the agent through `deny_message`. The agent chooses another tool, falls back to degraded processing, or explains to the end user that it cannot continue based on the rejection reason.
 
    > During the `requires_action` stage, handle all confirmation events in `stop_reason.event_ids` first. Do not use a new `user.message` as a substitute for confirmation. For `always_allow`, `always_ask`, and override rules, see [Tool permission policy](tool-permission-policy.md).
 

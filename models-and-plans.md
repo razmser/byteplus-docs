@@ -4,9 +4,9 @@ Models and plans: querying and activating public foundation models, subscription
 
 * `models` covers public foundation models only; account custom models (`cm-*`) live under `models custommodel`;
 
-* `plans` covers Agent Plan / Coding Plan (full Agent Plan support since arkcli v1.0.66) (personal and enterprise, including seat assignment and API key rotation); `pricing` returns discounted unit prices and subscription prices;
+* `plans` covers Agent Plan / Coding Plan (personal and enterprise, including seat assignment and API key rotation; full Agent Plan support since arkcli v1.0.66); `pricing` returns discounted unit prices and subscription prices;
 
-* `iam` queries identity and project lists, mainly for diagnostics and first\-login project selection;
+* `iam` queries identity information for diagnostics; project ownership is configured through the active profile/project settings;
 
 * `docs` searches Ark documentation, API contracts and platform announcements from the terminal.
 
@@ -15,6 +15,8 @@ Models and plans: querying and activating public foundation models, subscription
 Search and read ModelArk documentation: search, list, fetch by URL, plus API doc enumeration and OpenAPI spec retrieval (`apis list/spec`).
 
 * Query model integration guides, API contracts, and platform announcements from the terminal without switching to a browser.
+
+* `--docs-mcp-url` overrides the backend for the entire `docs` command group. Resolution order: `--docs-mcp-url` → `ARK_DOCS_MCP_URL` → `ARK_MCP_URL`.
 
 ### docs apis list
 
@@ -26,7 +28,7 @@ arkcli docs apis list
 
 |Flag |Type |Description |
 |---|---|---|
-|`--api-mcp-url` |string |MCP URL for APIs list/spec only; also ARK_DOCS_API_MCP_URL. Does not change search/list/get backends |
+|`--api-mcp-url` |string |MCP URL for docs apis list/spec only; can also be set with ARK_DOCS_API_MCP_URL. Does not change the search/list/get backends |
 
 ### docs apis spec
 
@@ -38,7 +40,7 @@ arkcli docs apis spec
 
 |Flag |Type |Description |
 |---|---|---|
-|`--api-mcp-url` |string |MCP URL for APIs list/spec only; also ARK_DOCS_API_MCP_URL. Does not change search/list/get backends |
+|`--api-mcp-url` |string |MCP URL for docs apis list/spec only; can also be set with ARK_DOCS_API_MCP_URL. Does not change the search/list/get backends |
 |`--id` |string |Filter by the unique catalog id, for example chat\-ChatCompletions_create; mutually exclusive with \-\-service / \-\-api\-path; preferred for the public catalog |
 |`--service` |string |Filter by the catalog filename group, for example chat or endpoints; not a coarse service label. Most groups are not unique—use \-\-id or \-\-api\-path when the command refuses. Mutually exclusive with \-\-id / \-\-api\-path |
 |`--api-path` |string |Filter by the exact path stored in the catalog, for example /api/v3/chat/completions or /?Action=ListEndpoints&Version=2024\-01\-01. Mutually exclusive with \-\-id / \-\-service |
@@ -86,18 +88,18 @@ arkcli docs search <query>
 |Flag |Type |Description |
 |---|---|---|
 |`--top-k` |int |Maximum results (default 5); accepts 1\-50 |
-|`--snapshot` |string |Reuse the snapshot returned by search to pin the candidate set and ranking while paging (it lives about 5 minutes) |
+|`--snapshot` |string |Reuse the snapshot returned by search to pin the candidate set and ranking while paging (it remains valid for about 5 minutes) |
 |`--offset` |int |Starting index in the search results (default 0); requires \-\-snapshot when above 0 |
 
 ## iam
 
-Identity and access management helpers: query the current identity (`userid`) and IAM metadata such as project lists.
+Identity and access management helpers: query the current identity (`userid`) and other IAM identity metadata.
 
-* Primarily for diagnostics and first\-login project selection; everyday commands resolve project ownership automatically through the profile facet.
+* Primarily for diagnostics; everyday commands automatically resolve project ownership from the active profile.
 
 ### iam userid
 
-Resolve IAM UserID by username prefix (or return current identity's UserID when \-\-username is omitted)
+Resolve an IAM UserID by username prefix (or return the current identity's UserID when \-\-username is omitted)
 
 ```Bash
 arkcli iam userid
@@ -105,7 +107,7 @@ arkcli iam userid
 
 |Flag |Type |Description |
 |---|---|---|
-|`--username` |string |Comma\-separated username prefixes to look up (e.g. ivan,bob); omit to return current identity's UserID |
+|`--username` |string |Comma\-separated username prefixes to look up (e.g. ivan,bob); omit to return the current identity's UserID |
 
 ## models
 
@@ -119,7 +121,7 @@ Choose the exact model ID from the [Model list](model-list.md), such as `seed-2-
 
 ### models activate
 
-Activate (open) a foundation model's charge item — wraps OpenModelChargeItem
+Activate a foundation model's billing item
 
 ```Bash
 arkcli models activate <foundation-model-name>
@@ -127,7 +129,7 @@ arkcli models activate <foundation-model-name>
 
 |Flag |Type |Description |
 |---|---|---|
-|`--sub-services` |string_slice |SubServices to open: base \| context\-cache \| fast\-infer (comma\-separated; default opens base only) |
+|`--sub-services` |string_slice |Subservices to activate: base \| context\-cache \| fast\-infer (comma\-separated; activates base only by default) |
 |`--yes` |bool |Skip the [Y/N] confirmation prompt (non\-interactive) |
 
 ### models custommodel available\-quantizations
@@ -181,7 +183,7 @@ arkcli models custommodel list
 |`--source-jobs` |string_slice |Filter by model customization job IDs |
 |`--statuses` |string_slice |Filter by status: preparation,processing,ready,failed,exporting,exportfailed |
 |`--sources` |string_slice |Filter by source: import,customization |
-|`--mine` |bool |Only include custom models created by current SSO sub\-user |
+|`--mine` |bool |Only include custom models created by the current SSO sub\-user |
 |`--sort-by` |string |Sort field, default CreateTime |
 |`--sort-order` |string |Sort order: asc \| desc (default: desc) |
 
@@ -229,7 +231,7 @@ arkcli models custommodel upload
 
 ### models finetune\-config
 
-Get authoritative finetune hyperparameter schema for a model version. Returns Parameters[] with Name/DefaultValue/Min/Max/Description per training type. Use this BEFORE `train finetune create` to discover correct field names (GRPO uses lr+num_steps, SFT uses learning_rate+epoch, etc.)
+Get the authoritative finetune hyperparameter schema for a model version. Returns Parameters[] with Name/DefaultValue/Min/Max/Description per training type. Use this BEFORE `train finetune create` to discover correct field names (GRPO uses lr+num_steps, SFT uses learning_rate+epoch, etc.)
 
 ```Bash
 arkcli models finetune-config <model-name> [version]
@@ -239,7 +241,7 @@ arkcli models finetune-config <model-name> [version]
 |---|---|---|
 |`--model` |string |Foundation model name (or pass positionally as first arg). Select a model that supports the requested training type using `arkcli train finetune capability get`. |
 |`--version` |string |Model version (or pass positionally as second arg). Empty = first version returned by API. Use `arkcli models versions <MODEL_NAME>` to list available versions |
-|`--type` |string |Filter to one customization type: sft \| lora \| dpo \| dpo\-lora \| grpo \| grpo\-lora \| ppo \| opd \| opd\-lora \| pt. Empty = all populated types |
+|`--type` |string |Filter to one customization type: sft \| lora \| dpo \| dpo\-lora \| grpo \| grpo\-lora \| ppo \| opd \| opd\-lora \| pt \| sdt. Empty = all populated types |
 
 ### models get
 
@@ -254,7 +256,6 @@ arkcli models get <id> [version]
 |`--id` |string |Model identifier, e.g. `seed-2-0-pro-260328` (or pass positionally) |
 |`--version` |string |Optional model version override, e.g. `260328` (or pass positionally) |
 |`--no-cache` |bool |Bypass local CardView and ArkModels metadata caches |
-|`--web` |bool |Open the model square console page in the browser instead of printing detail |
 
 ### models list
 
@@ -302,7 +303,7 @@ arkcli models search [keyword]
 
 ### models versions
 
-List user\-visible versions of a foundation model with each ActiveConfigurationId (input for `models finetune-config`)
+List user\-visible versions of a foundation model with each version's ActiveConfigurationId (input for `models finetune-config`)
 
 ```Bash
 arkcli models versions <model-name>
@@ -314,7 +315,7 @@ arkcli models versions <model-name>
 
 ## plans
 
-ModelArk subscription plan management (Agent Plan / Coding Plan, personal + team (full Agent Plan support since arkcli v1.0.66)): list holdings, buy, renew, model catalogs, API Key rotation; team edition includes full seat management (seat\-list / seat\-assign / rotate\-apikey).
+ModelArk subscription plan management (Agent Plan / Coding Plan, personal + team; full Agent Plan support since arkcli v1.0.66): list holdings, buy, renew, model catalogs, API key rotation; team edition includes full seat management (seat\-list / seat\-assign / rotate\-apikey).
 
 * Purchase parameters are clarified step by step; on `payment_failed` with an Order ID you resume or cancel the existing order instead of re\-buying;
 
@@ -322,7 +323,7 @@ ModelArk subscription plan management (Agent Plan / Coding Plan, personal + team
 
 ### plans buy
 
-Review an Agent Plan / Coding Plan purchase (personal or team) or an Agent Plan Team shared package; with \-\-yes the CLI creates an unpaid pre\-order and returns the BytePlus payment URL for browser checkout (full Agent Plan support since arkcli v1.0.66)
+Review an Agent Plan / Coding Plan purchase (personal or team) or an Agent Plan Team shared package; with \-\-yes the CLI creates an unpaid pre\-order and returns the BytePlus payment URL for browser checkout (full Agent Plan support since arkcli v1.0.66). For \-\-yes orders, Agent Plan Team, Coding Plan Team, and Agent Plan Team shared pools require the corresponding seat allowlist; otherwise the CLI returns team_plan_not_supported and creates no order
 
 ```Bash
 arkcli plans buy
@@ -330,9 +331,9 @@ arkcli plans buy
 
 |Flag |Type |Description |
 |---|---|---|
-|`--plan` |string (required) |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team (coding\-plan\-team is legacy/allowlist\-managed only); pass agent\-plan\-team with \-\-type agent\-plan\-team\-shared\-pool for an Agent Plan Team shared package (arkcli v1.0.64) |
+|`--plan` |string (required) |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team; pass agent\-plan\-team with \-\-type agent\-plan\-team\-shared\-pool for an Agent Plan Team shared package (arkcli v1.0.64) |
 |`--type` |string (required) |Tier: small / medium / large / max (agent\-plan\*) \| lite / pro (coding\-plan\*); or agent\-plan\-team\-shared\-pool with \-\-plan agent\-plan\-team (arkcli v1.0.64) |
-|`--project-name` |string |[shared package] Project scope (default: default) (arkcli v1.0.64) |
+|`--project-name` |string |[shared package] Project scope; defaults to the concrete project in the active profile. If that project is empty or account\-wide, explicitly pass \-\-project\-name or switch to a project\-bound profile (arkcli v1.0.64) |
 |`--duration` |int |Subscription length in months (1\-12, default 1) |
 |`--quantity` |int |Seat count (required for \*\-team plans); shared\-package count when \-\-type is agent\-plan\-team\-shared\-pool |
 |`--dry-run` |bool |Preview the request metadata without sending it |
@@ -341,11 +342,15 @@ arkcli plans buy
 
 ### plans get
 
-Show current Coding Plan subscriptions (personal and team) with tier status
+Show current account subscriptions for Agent Plan / Coding Plan (personal + team) and Agent Plan Team shared packages — names and tier status; shared\-package rows are hidden from non\-administrators
 
 ```Bash
 arkcli plans get
 ```
+
+|Flag |Type |Description |
+|---|---|---|
+|`--project-name` |string |[shared package] Project scope; defaults to the concrete project in the active profile. If that project is empty or account\-wide, the shared\-package row is omitted; explicitly pass a concrete project to include it |
 
 ### plans model\-apply
 
@@ -357,13 +362,14 @@ arkcli plans model-apply
 
 |Flag |Type |Description |
 |---|---|---|
-|`--plan` |string |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team (default: agent\-plan\-team) (full Agent Plan support since arkcli v1.0.66) |
-|`--type` |string |Use agent\-plan\-team\-shared\-pool with \-\-plan agent\-plan\-team; shared\-package model\-apply is not supported in phase one |
+|`--plan` |string (required) |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team; omitting it returns an error instead of auto\-detecting a plan |
+|`--type` |string |Use agent\-plan\-team\-shared\-pool with \-\-plan agent\-plan\-team to select a shared package; applying a route to a shared package is not currently supported |
+|`--project-name` |string |[shared package] Project scope; defaults to the concrete project in the active profile. If that project is empty or account\-wide, explicitly pass \-\-project\-name or switch to a project\-bound profile |
 |`--model` |string |Route target: model id, output name, or "auto"; required in non\-interactive mode |
 
 ### plans model\-list
 
-List models supported by a plan, their capabilities, and the current ark\-latest\-model (auto\-detects the only active plan when omitted)
+List models supported by a plan, their capabilities, and the current ark\-latest\-model. When \-\-plan is omitted, the CLI auto\-detects the only active plan; specify it when multiple plans are active
 
 ```Bash
 arkcli plans model-list
@@ -371,14 +377,26 @@ arkcli plans model-list
 
 |Flag |Type |Description |
 |---|---|---|
-|`--plan` |string |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team (omitted: auto\-detect the only active plan) (full Agent Plan support since arkcli v1.0.66) |
+|`--plan` |string |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team; when omitted, auto\-detect the only active plan and require an explicit value if multiple plans are active |
 |`--type` |string |Use agent\-plan\-team\-shared\-pool with \-\-plan agent\-plan\-team to query the shared\-package model catalog |
-|`--project-name` |string |[shared\-pool] Project scope (default: default) |
+|`--project-name` |string |[shared package] Project scope; defaults to the concrete project in the active profile. If that project is empty or account\-wide, explicitly pass \-\-project\-name or switch to a project\-bound profile |
 |`--mode` |string |Model catalog: all \| direct \| routing (default: all) |
+
+### plans personal rotate\-apikey
+
+Rotate (regenerate) the Agent Plan personal API Key — the old key is invalidated immediately
+
+```Bash
+arkcli plans personal rotate-apikey
+```
+
+|Flag |Type |Description |
+|---|---|---|
+|`--yes` |bool |Skip the [Y/N] confirmation prompt (non\-interactive) |
 
 ### plans renew
 
-Review an Agent Plan / Coding Plan renewal (personal or team) or an Agent Plan Team shared package; with \-\-yes the CLI creates an unpaid renewal pre\-order and returns the BytePlus payment URL for browser checkout (full Agent Plan support since arkcli v1.0.66)
+Review an Agent Plan / Coding Plan renewal (personal or team) or an Agent Plan Team shared package; with \-\-yes the CLI creates an unpaid renewal pre\-order and returns the BytePlus payment URL for browser checkout (full Agent Plan support since arkcli v1.0.66). For \-\-yes orders, Agent Plan Team, Coding Plan Team, and Agent Plan Team shared pools require the corresponding seat allowlist; otherwise the CLI returns team_plan_not_supported and creates no order
 
 ```Bash
 arkcli plans renew
@@ -388,7 +406,7 @@ arkcli plans renew
 |---|---|---|
 |`--plan` |string (required) |Plan name: agent\-plan \| coding\-plan \| agent\-plan\-team \| coding\-plan\-team; pass agent\-plan\-team with \-\-type agent\-plan\-team\-shared\-pool to renew an Agent Plan Team shared package (arkcli v1.0.64) |
 |`--type` |string |Pass agent\-plan\-team\-shared\-pool with \-\-plan agent\-plan\-team to renew a shared package (arkcli v1.0.64); omit for seat renewals |
-|`--project-name` |string |[shared package] Project scope (default: default) (arkcli v1.0.64) |
+|`--project-name` |string |[shared package] Project scope; defaults to the concrete project in the active profile. If that project is empty or account\-wide, explicitly pass \-\-project\-name or switch to a project\-bound profile (arkcli v1.0.64) |
 |`--duration` |int |Renewal length in months (1\-12, default 1) |
 |`--seat-ids` |string |Comma\-separated seat IDs to renew (required for \*\-team seat renewals, e.g. seat\-001,seat\-002) |
 |`--dry-run` |bool |Preview the request metadata without sending it |
@@ -410,7 +428,7 @@ arkcli plans team rotate-apikey
 
 ### plans team seat\-assign
 
-Assign Agent Plan Team / Coding Plan Team seats to sub\-users via GrantSeats; repeat \-\-bind for batch assignment
+Assign Agent Plan Team / Coding Plan Team seats to sub\-users; repeat \-\-bind for batch assignment
 
 ```Bash
 arkcli plans team seat-assign
@@ -444,15 +462,15 @@ arkcli plans team seat-list
 
 ## pricing
 
-Query foundation model settlement prices (including per\-account discounts) and AgentPlan/CodingPlan subscription prices.
+Query foundation model settlement prices (including per\-account discounts) and Agent Plan/Coding Plan subscription prices.
 
-* `Price` is the final post\-contract/promotion/subscription unit price; `OriginalPrice` is the list price;
+* `Price` is the final unit price after contract/promotion/subscription discounts; `OriginalPrice` is the list price;
 
 * Use for cost estimation before model selection, plan value evaluation, and cross\-modal price comparison.
 
 ### pricing models
 
-List foundation\-model billing schedule (Price reflects post\-discount unit price for the active account)
+List foundation model billing rates (Price reflects the post\-discount unit price for the active account)
 
 ```Bash
 arkcli pricing models
@@ -468,7 +486,7 @@ arkcli pricing models
 
 ### pricing plans
 
-List BytePlus AgentPlan / CodingPlan subscription pricing (personal & enterprise, full Agent Plan support since arkcli v1.0.66)
+List BytePlus Agent Plan / Coding Plan subscription pricing (personal & enterprise, full Agent Plan support since arkcli v1.0.66)
 
 ```Bash
 arkcli pricing plans

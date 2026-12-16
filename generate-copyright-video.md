@@ -26,7 +26,7 @@ Follow the steps described below to generate customized copyrighted videos:
 
 1. Go to the [ModelArk Model Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-0-260128).
 
-2. Click the **Copyright Library** tab, or select **Copyright Generation** from the **Mode** drop\-down menu in the lower\-left corner of the dialog box.
+2. Click the **Copyright Library** tab.
 
 3. Hover over the cover of a copyrighted IP. You can choose to use the IP or view its copyright information.
 

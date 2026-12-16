@@ -20,7 +20,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 The file to upload. It must be a binary file. For specific limits, see [File storage limits](file-api.md#d75377d6).
 
-> **Note**
+> **tip**
 
 > File upload supports two input methods: binary file and file URL. `file` and `url` are mutually exclusive required parameters and cannot be passed at the same time.
 
@@ -54,7 +54,7 @@ File URL. The following two URL types are supported:
 
 * TOS URI: A resource location identifier specific to TOS, in the format `tos://<bucket>/<prefix>/<file_name>`. Here, `<bucket>`, `<prefix>`, and `<file_name>` represent the bucket name, storage path, and file name, respectively. For detailed usage instructions, see the [Upload via TOS URI](file-api.md#tos-uri-upload) section. You can also go to [BytePlus TOS bucket](https://console.byteplus.com/tos/bucket?projectName=default) to manage buckets.
 
-> **Note**
+> **tip**
 
 * > File upload supports two input methods: binary file and file URL. `file` and `url` are mutually exclusive required parameters and cannot be passed at the same time.
 
@@ -70,7 +70,7 @@ The TOS information where the file is stored. TOS is BytePlus Object Storage. Af
 
 * If the `tos` parameter is passed: The file is stored in the user\-specified BytePlus TOS bucket. Video files can be up to 2 GB, and other file types can be up to 512 MB. For supported formats, see [File types](file-api.md#81920512). Files that are authorized to be stored in user\-specified TOS buckets cannot be deleted or modified on the TOS console. To delete files, call the Files API. See [Delete files](delete-files-api.md) for more information.
 
-> **Note**
+> **tip**
 
 > When `purpose` is `voice`, the file can only be stored in the default storage space managed by ModelArk, and the `tos` parameter is not supported. A single file can be up to 15 MB. For other limits, see [File storage limits](file-api.md#d75377d6).
 
@@ -90,7 +90,7 @@ The prefix path where the file is stored in the target TOS bucket. Enter a relat
 
 Used to set preprocessing rules for different file types.
 
-> **Note**
+> **tip**
 
 > When `purpose` is `voice`, this parameter and its child parameters are not supported.
 
@@ -100,7 +100,7 @@ Used to set preprocessing rules for different file types.
 
 Configurations related to video preprocessing.
 
-> **Note**
+> **tip**
 
 > After the `model` parameter is configured, the system automatically fills in the default values of the `max_video_tokens`, `min_frame_tokens`, `max_frame_tokens`, and `min_frames` parameters based on the frame sampling strategy of the corresponding model. For specific values, see [Frame sampling strategy](video-understanding.md#203baa92).
 
@@ -110,7 +110,7 @@ Configurations related to video preprocessing.
 
 The number of frames to be extracted from the video per second. The higher the value, the more sensitive it is to frame changes in the video. The lower the value, the less sensitive it is to frame changes in the video, but it consumes fewer tokens and runs faster.
 
-> **Note**
+> **tip**
 
 > Value range: `[0.2, 5]`. The token usage range for a single video is `[10K, 80K]`.
 
@@ -122,7 +122,7 @@ The number of frames to be extracted from the video per second. The higher the v
 
 The video understanding model ID or endpoint ID used for inference with this file.
 
-> **Note**
+> **tip**
 
 > The model ID set in the Files API is not strongly coupled with the model ID used for inference. It only affects the preprocessing frame sampling strategy when uploading video files. For the preprocessing frame sampling strategy, see [Frame sampling strategy](video-understanding.md#203baa92).
 
@@ -132,7 +132,7 @@ The video understanding model ID or endpoint ID used for inference with this fil
 
 * > If this parameter is not passed: By default, the frame sampling strategy for models earlier than `seed-1-8` is used.
 
-> **Note**
+> **tip**
 
 > To process audio content in videos, set this parameter to a model that supports audio understanding. For supported models, see [Model list](model-list.md#audio-understanding).
 
@@ -174,7 +174,7 @@ Set the storage validity period. You must pass a UTC Unix timestamp (unit: secon
 
 **Value range**: `[current time + 86400, current time + 2592000]`, meaning the file is retained for at least 1 day and at most 30 days. If this parameter is not passed, files are retained for 7 days by default (current time + 604800).
 
-> **Note**
+> **tip**
 
 > When `purpose` is `voice`, you can set this parameter to `-1` to make the file permanently valid. You can call [Delete file](delete-files-api.md) to delete files at any time.
 
@@ -328,7 +328,7 @@ Configurations related to video preprocessing.
 
 The number of frames to be extracted from the video per second. The higher the value, the more sensitive it is to frame changes in the video. The lower the value, the less sensitive it is to frame changes in the video, but it consumes fewer tokens and runs faster.
 
-> **Note**
+> **tip**
 
 > Value range: `[0.2, 5]`. The token usage range for a single video is `[10K, 80K]`.
 
@@ -340,7 +340,7 @@ The number of frames to be extracted from the video per second. The higher the v
 
 The video understanding model ID or endpoint ID used for inference with this file.
 
-> **Note**
+> **tip**
 
 > The model ID set in the Files API is not strongly coupled with the model ID used for inference. It only affects the preprocessing frame sampling strategy when uploading video files. For the preprocessing frame sampling strategy, see [Frame sampling strategy](video-understanding.md#203baa92).
 
@@ -350,7 +350,7 @@ The video understanding model ID or endpoint ID used for inference with this fil
 
 * > If this parameter is not passed: By default, the frame sampling strategy for models earlier than `seed-1-8` is used.
 
-> **Note**
+> **tip**
 
 > To process audio content in videos, set this parameter to a model that supports audio understanding. For supported models, see [Model list](model-list.md#audio-understanding).
 

@@ -42,7 +42,7 @@ An array of filters supporting fields such as authentication token, model name, 
 
 Filtering field. Currently supported fields:
 
-> **Note**
+> **tip**
 
 > As part of a security upgrade, usage queries will transition to queries based on `ApiKeyID`.
 
@@ -62,7 +62,7 @@ Filtering field. Currently supported fields:
 
 * `ApikeyID`: Resource ID of the API key.
 
-> **Description**
+> **tip**
 
 > When usage is aggregated by API key, different names may appear. **They refer to the same unique API key identifier** and differ only in naming:
 

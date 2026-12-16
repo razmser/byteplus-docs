@@ -49,8 +49,7 @@ Configuration examples:
 
 * Retain chain\-of\-thought content from the last N turns: (N must be \> 0)
 
-   ```JSON
-   // Retain chain-of-thought content from the last 3 turns
+   ```json
    {
        "type": "clear_thinking",
        "keep": {
@@ -60,9 +59,11 @@ Configuration examples:
    }
    ```
 
+   The example above retains chain\-of\-thought content from the last 3 turns.
+
 * Retain all chain\-of\-thought content:
 
-   ```Bash
+   ```json
    {
        "type": "clear_thinking",
        "keep": "all"

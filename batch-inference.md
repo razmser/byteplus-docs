@@ -16,7 +16,7 @@ See available models in the [Console](https://ai.byteplus.com/ark/region:ap-sout
 
 > Please submit [a ticket](https://console.byteplus.com/workorder/create) to check the availability of models that are not listed in the console.
 
-> **warning**
+> **tip**
 
 > For models with thinking summary enabled by default (see [Pass encrypted thinking content back](deep-thinking.md#8cfd447b)), batch inference **does not return thinking content**: the response does not include `choices.message.reasoning_content` (the thinking content summary) and contains only the answer content (`choices.message.content`). If you need thinking content in batch inference, please submit [a ticket](https://console.byteplus.com/workorder/create).
 

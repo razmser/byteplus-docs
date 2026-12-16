@@ -20,7 +20,7 @@ If you have already purchased a plan, see [Quick start guide](agent-plan-persona
 
 ## Plan overview
 
-> **warning**
+> **tip**
 
 > Small and Medium plans are intended for lightweight trials and do not support video generation. Large and Max plans are recommended if you need video generation.
 
@@ -50,7 +50,7 @@ Models and harness availability vary by plan, as detailed below:
 
 Usage is deducted in credits (AFP). For detailed deduction rules, see [AFP credit deduction rules](agent-plan-personal-afp-credits-billing-rules.md).
 
-> **warning**
+> **tip**
 
 * > Image generation models, video generation models, and harness have no 5\-hour or weekly quota limits. They are subject only to model daily quotas and plan monthly quotas.
 
@@ -84,7 +84,7 @@ Plan validity is measured in calendar months from the date of successful purchas
 
 * **Postpaid overage usage enabled**: Plan quota is deducted first while quota remains in the period. Once the quota is exhausted, the system automatically switches to postpaid overage usage and generates a postpaid bill. No configuration changes (such as Base URL, API Key, or model name) are required. For rules and operations, see [Overage billing rules](agent-plan-personal-over-quota-postpaid-rules.md) and [Manage overage billing](agent-plan-personal-over-quota-postpaid-management.md).
 
-   > **warning**
+   > **tip**
 
    * > Text generation and embedding models: With postpaid overage usage enabled, usage automatically switches to postpaid billing when the 5\-hour, weekly, or monthly limit is reached. When the plan quota refreshes, usage automatically switches back to plan quota deduction.
 
@@ -122,7 +122,7 @@ A single order cannot exceed 12 months. The combined duration of existing and ne
 
 Upgrade by paying the price difference while keeping the plan validity period unchanged. Upgrades are available through [Subscription](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan). **Plans support upgrades only, not downgrades**.
 
-> **warning**
+> **tip**
 
 > After an upgrade, the current month's 5\-hour, weekly, and monthly limits are adjusted according to the upgrade rules. Quota already consumed in the current month remains unchanged and is not reset.
 

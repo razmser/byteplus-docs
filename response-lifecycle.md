@@ -772,7 +772,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -842,7 +842,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **Note**
+> **tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -858,7 +858,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **Note**
+> **tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -874,7 +874,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **Note**
+> **tip**
 
 > Only takes effect when *type* is `json_schema`.
 
@@ -1930,7 +1930,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -2000,7 +2000,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **Note**
+> **tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -2016,7 +2016,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **Note**
+> **tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -2032,7 +2032,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **Note**
+> **tip**
 
 > Only takes effect when *type* is `json_schema`.
 
@@ -3088,7 +3088,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -3158,7 +3158,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **Note**
+> **tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -3174,7 +3174,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **Note**
+> **tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -3190,7 +3190,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **Note**
+> **tip**
 
 > Only takes effect when *type* is `json_schema`.
 
@@ -4246,7 +4246,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -4316,7 +4316,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **Note**
+> **tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -4332,7 +4332,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **Note**
+> **tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -4348,7 +4348,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **Note**
+> **tip**
 
 > Only takes effect when *type* is `json_schema`.
 
@@ -5404,7 +5404,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **Note**
+> **tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -5474,7 +5474,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **Note**
+> **tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -5490,7 +5490,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **Note**
+> **tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -5506,7 +5506,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **Note**
+> **tip**
 
 > Only takes effect when *type* is `json_schema`.
 

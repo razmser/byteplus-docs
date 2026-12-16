@@ -2,7 +2,7 @@
 
 When your plan quota is insufficient but you still need to use models or harness services supported by the current plan, you can enable overage postpaid billing. This topic describes how to enable or disable overage postpaid billing for models and harness services in Agent Plan, along with related notes.
 
-> **warning**
+> **tip**
 
 > You must complete real\-name verification before enabling overage postpaid billing. For details, see [Real\-name verification](https://docs.byteplus.com/en/docs/Account/real-name-verification).
 
@@ -16,7 +16,7 @@ Prerequisite: Model service has been enabled on the [Model activation page](http
 
 2. On the **Model** tab of **Post\-payment management**, enable or disable the model's overage postpaid switch as needed.
 
-   > **warning**
+   > **tip**
 
    * > If model service is disabled on the [Model activation page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=model), you can no longer use overage postpaid billing for models in Agent Plan.
 
@@ -46,6 +46,6 @@ You can use either of the following methods to enable or disable harness overage
 
 * In the **Harness** area, enable or disable the overage postpaid switch for the corresponding harness card as needed.
 
-> **warning**
+> **tip**
 
 > For harness services that support overage postpaid billing and their postpaid rules, see [Harness overage postpaid rules](agent-plan-personal-over-quota-postpaid-rules.md#harness-overage-postpaid-rules).

@@ -120,7 +120,7 @@ Sample model response:
 }
 ```
 
-> **Note**
+> **tip**
 
 > `sparse_embedding` is returned when sparse vector is enabled.
 

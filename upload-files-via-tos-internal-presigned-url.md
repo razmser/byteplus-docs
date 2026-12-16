@@ -14,7 +14,7 @@ This method provides the following benefits:
 
 * When the URL uses the internal endpoint supported by your environment, file transfer can avoid public network traffic, reducing network costs and improving transfer efficiency.
 
-> **Note**
+> **tip**
 
 > The TOS bucket and the ModelArk service must be in the same region.
 

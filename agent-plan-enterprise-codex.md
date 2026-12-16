@@ -91,7 +91,7 @@ After configuration, Codex automatically recognizes the configured model. Start 
    wire_api = "responses"
    ```
 
-   > **warning**
+   > **tip**
 
    * > `model_reasoning_effort`: Controls the reasoning length. You can set it to `low`, `medium`, or `high`.
 
@@ -151,7 +151,7 @@ After signing in to the ChatGPT desktop app, switch between ChatGPT Work and Cod
    wire_api = "responses"
    ```
 
-   > **warning**
+   > **tip**
 
    * > `model_reasoning_effort`: Controls the reasoning length. You can set it to `low`, `medium`, or `high`.
 

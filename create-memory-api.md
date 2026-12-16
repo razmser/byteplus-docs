@@ -40,7 +40,7 @@ Used to specify the target memory store. It starts with `memstore-`. Pass the fu
 
 The body written to the memory file.
 
-> **Note**
+> **tip**
 
 > Memory content must be valid UTF\-8 text. Empty strings are allowed, and the content must not exceed 102400 bytes (100 KiB).
 
@@ -48,7 +48,7 @@ The body written to the memory file.
 
 The file path of the memory in the memory store.
 
-> **Note**
+> **tip**
 
 > The path must start with `/` and end with `.md` or `.txt`. It must not exceed 1024 bytes after UTF\-8 encoding, and must not contain control characters, `%`, `;`, or `?`. Path segments must not be empty, `.`, or `..`.
 

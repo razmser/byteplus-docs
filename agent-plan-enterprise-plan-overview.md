@@ -26,7 +26,7 @@ ModelArk Agent Plan Team is a subscription plan for enterprise users that suppor
 
 ## Plan overview
 
-> **warning**
+> **tip**
 
 > Small and Medium plans are intended for lightweight trials and do not support video generation. Large and Max plans are recommended if you need video generation.
 
@@ -56,7 +56,7 @@ Models and harness availability for each plan are listed below:
 
 Usage is deducted in credits (AFP). For detailed deduction rules, see [AFP credit deduction rules](agent-plan-enterprise-afp-credits-billing-rules.md).
 
-> **warning**
+> **tip**
 
 * > Image generation models, video generation models, and harness have no 5\-hour or weekly quota limits. They are subject only to model daily quotas and plan monthly quotas.
 
@@ -90,7 +90,7 @@ Plan validity is measured in calendar months from the date of successful purchas
 
 * **Postpaid overage usage enabled**: Plan quota is deducted first while quota remains in the period. Once the quota is exhausted, the system automatically switches to postpaid overage usage and generates a postpaid bill. No configuration changes (such as Base URL, API Key, or model name) are required. For rules and operations, see [Overage billing rules](agent-plan-enterprise-over-quota-postpaid-rules.md) and [Manage postpaid billing](agent-plan-enterprise-postpaid-management.md).
 
-   > **warning**
+   > **tip**
 
    * > Text generation and embedding models: With postpaid overage usage enabled, usage automatically switches to postpaid billing when the 5\-hour, weekly, or monthly limit is reached. When the plan quota refreshes, usage automatically switches back to plan quota deduction.
 

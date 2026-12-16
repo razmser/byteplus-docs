@@ -6,7 +6,7 @@ Free Tokens Only mode is an experience mode provided by the ModelArk platform th
 
 In this mode, calls to the inference API consume only the 500k free tokens granted by the platform. When the free quota is nearly exhausted, the service will be automatically paused to prevent any additional charges.
 
-> **Note**
+> **tip**
 
 > The free quota applies only to offset tokens consumed by model inference and cannot be used to cover fees incurred from using plugins.
 
@@ -18,7 +18,7 @@ Free Tokens Only mode is configured at the account level and applies to all mode
 
 * When disabled: Online inference calls first consume the free quota. After the free quota is used up, usage is billed based on actual token consumption.
 
-> **Note**
+> **tip**
 
 * > If you wish to continue making calls after the service has been paused, you must disable it.
 

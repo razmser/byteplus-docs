@@ -34,7 +34,7 @@ The following flow applies to business applications in cloud and self\-hosted en
 
 If you need to display usage or perform billing, read the `session.usage` cumulative usage snapshot returned before `session.status_idle`. `session.usage` is not a condition for determining that the current turn is complete.
 
-> **Note**
+> **tip**
 
 > **Do not send a message before establishing SSE.** SSE only pushes events generated after the connection is established. If you send a message before establishing SSE, you will miss real\-time events generated before the connection is established, and the client will also need to query historical events to fill the gap.
 
@@ -346,7 +346,7 @@ When you need to update the UI before the complete message is generated, specify
 
 Multiple values can be passed in multiple times, such as `?event_deltas=agent.message&event_deltas=agent.thinking`, or passed as a comma\-separated list, such as `?event_deltas=agent.message,agent.thinking`.
 
-> **Note**
+> **tip**
 
 > The parameter name must be `event_deltas`, not `event_deltas[]`. The server ignores unknown parameter names and unsupported event types, and continues to return HTTP 200. The client should determine whether the preview subscription has taken effect based on whether the corresponding `event_start` and `event_delta` are received.
 

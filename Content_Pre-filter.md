@@ -38,7 +38,7 @@ When a user enables the Content filter System feature, the system will detect an
 
 * For users calling the API, when the system identifies risky content, the "finish_reason" field in the Response will be assigned the value "content_filter". For example:
 
-   ```JSON
+   ```text
    ...
    Response
    {

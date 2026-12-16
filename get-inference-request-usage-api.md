@@ -24,7 +24,7 @@ Start time of the hour that contains the request record, in `YYYY-MM-DD HH:00:00
 
 ID of the synchronous inference request to query.
 
-> **Note**
+> **tip**
 
 > `RequestID` is the `id` returned in the response body for a synchronous inference request.
 

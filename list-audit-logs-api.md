@@ -26,7 +26,7 @@ The filter conditions for audit logs. You can specify a time range, risk levels,
 
 The audit log type to filter by. `SshLogin` indicates SSH login to a secure sandbox, `ContainerLogin` indicates local login to a secure sandbox, `Connection` indicates outbound network connections from a secure sandbox, `ContainerBreakout` indicates a secure sandbox container escape, `VarmorDefence` indicates vArmor protection, `KMSAccess` indicates KMS access, and `TksAccess` indicates Trusted Key Service (TKS) key access. Options: `SshLogin` / `ContainerLogin` / `Connection` / `ContainerBreakout` / `VarmorDefence` / `KMSAccess` / `TksAccess` / `AuthStatistic` / `Auth`.
 
-> **Note**
+> **tip**
 
 > `TksAccess` is currently a paid feature in private beta. Contact your sales manager to enable it if needed.
 
@@ -144,7 +144,7 @@ The audit log details. The content varies by *LogType*. `SshLogin` shows the log
 
 The audit log type. `SshLogin` indicates SSH login to a secure sandbox, `ContainerLogin` indicates local login to a secure sandbox, `Connection` indicates outbound network connections from a secure sandbox, `ContainerBreakout` indicates a secure sandbox container escape, `VarmorDefence` indicates vArmor protection, `KMSAccess` indicates KMS access, and `TksAccess` indicates Trusted Key Service (TKS) key access. Options: `SshLogin` / `ContainerLogin` / `Connection` / `ContainerBreakout` / `VarmorDefence` / `KMSAcess` / `TksAccess` / `AuthStatistic` / `Auth`.
 
-> **Note**
+> **tip**
 
 > `TksAccess` is currently a paid feature in private beta. Contact your sales manager to enable it if needed.
 

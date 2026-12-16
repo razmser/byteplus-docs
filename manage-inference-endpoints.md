@@ -41,7 +41,7 @@ In the overview information, you can view the model information of the inference
 
 Some models support version switching. You can replace the version in use with another one without creating a new endpoint.
 
-> **Note**
+> **tip**
 
 * > Models may differ in pricing, rate limits, inference\-cache behavior, and API parameters. We recommend that you fully review and test before switching model versions.
 

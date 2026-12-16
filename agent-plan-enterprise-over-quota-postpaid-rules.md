@@ -2,7 +2,7 @@
 
 After overage postpaid billing is enabled, available plan quota is deducted first during each plan cycle (five hours, weekly, or monthly). When the quota for the current cycle is exhausted, supported models or harnesses automatically switch to overage postpaid billing without changes to configuration such as the Base URL, API key, or model name. The applicable requests are billed on a postpaid basis. When the quota for the corresponding cycle is refreshed, the system automatically resumes deducting plan quota first.
 
-> **warning**
+> **tip**
 
 > Voice models and harnesses do not have five\-hour or weekly limits. After overage postpaid billing is enabled, they switch to overage postpaid billing only when the monthly limit is reached.
 

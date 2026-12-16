@@ -52,7 +52,7 @@ State transition rules:
 
 * A session can change from any status to `terminated`. After termination, the session no longer accepts events, but the record and event history are retained.
 
-> **Tip**
+> **tip**
 
 > The status value of the session resource is `rescheduling`; the corresponding SSE status event name is `session.status_rescheduled`. When you call the query API or use the `status` parameter for filtering, pass `rescheduling` instead of `rescheduled` from the event name.
 
@@ -166,7 +166,7 @@ curl "https://ark.ap-southeast.bytepluses.com/api/v3/sessions?agent_id=agent-202
 
 The upgrade API keeps the original `session_id` unchanged and does not support rebinding to another agent or environment. Before you start an upgrade, the session must be in `idle`, and the previous task turn must have ended with `end_turn`. After the API returns `upgrading`, poll `GET /sessions/{session_id}`. When the status returns to `idle`, the upgrade process has ended.
 
-> **Note**
+> **tip**
 
 > Do not use the [Update session API](update-session-api.md) to modify the agent, environment, `tools`, or `mcp_servers`. This API only updates the title and tags. To change runtime configuration, you must use the [Upgrade Session API](upgrade-session-api.md). Sessions whose `archived_at` already has a value or whose `status` is `terminated` cannot be updated or upgraded.
 

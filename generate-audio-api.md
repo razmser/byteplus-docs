@@ -79,7 +79,7 @@ A list of content passed to the model. The following tasks and input combination
 
 * Video
 
-> **Note**
+> **tip**
 
 * > **Text\-to\-audio, multimodal reference\-to\-audio, audio track separation, and video translation and dubbing are four mutually exclusive tasks and cannot be combined**.
 
@@ -295,7 +295,7 @@ Adjusts the volume of the generated audio.
 
 **Value range**: `[-50, 100]`. The default value `0` means that the volume is not adjusted. `-50` is approximately 0.5 times the volume, and `100` is approximately 2 times the volume.
 
-> **Note**
+> **tip**
 
 > Video translation and dubbing tasks and audio track separation tasks do not support this field. Specifying it returns an error.
 
@@ -307,7 +307,7 @@ Adjusts the pitch of the generated audio.
 
 **Value range**: `[-12, 12]`. The default value `0` means that the pitch is not adjusted. A larger value indicates a higher pitch.
 
-> **Note**
+> **tip**
 
 > Video translation and dubbing tasks and audio track separation tasks do not support this field. Specifying it returns an error.
 
@@ -329,7 +329,7 @@ Adjusts the speech rate of the generated audio.
 
 **Value range**: `[-50, 100]`. The default value `0` means that the speech rate is not adjusted. `-50` is approximately 0.5 times the speed, and `100` is approximately 2 times the speed.
 
-> **Note**
+> **tip**
 
 > Video translation and dubbing tasks and audio track separation tasks do not support this field. Specifying it returns an error.
 
@@ -339,7 +339,7 @@ Video translation and dubbing configuration.
 
 Video translation and dubbing configuration.
 
-> **Note**
+> **tip**
 
 > This field takes effect only when `content` contains a video asset whose `role` is `dubbing_video`, indicating a video translation and dubbing task. Otherwise, configuring this field returns an error.
 
@@ -373,7 +373,7 @@ The target language for video translation and dubbing. The following 30 language
 
 External subtitles in the target language used for video translation and dubbing. When this field is specified, the model skips automatic translation and generates dubbing strictly according to the subtitle text and timeline. If this field is omitted, the model automatically translates the speech in the input video.
 
-> **Note**
+> **tip**
 
 * > This field and `glossaries` are mutually exclusive and cannot be specified together.
 

@@ -171,7 +171,7 @@ Seed\-Audio\-1.5 supports timeline control for the timing and duration of sound 
 
 * **Gentle mentor or meditation guide**: slow grounded pace, soft and warm, sincere and peaceful.
 
-> **Note**
+> **tip**
 
 * > Avoid vague terms such as *pleasant* or *sophisticated*. They do not provide useful guidance to the model.
 
@@ -195,7 +195,7 @@ Seed\-Audio\-1.5 supports timeline control for the timing and duration of sound 
 |Timing |before speaking; during speech; during a pause; after the line |
 |Reading scope |speak only the quoted dialogue; read both narration and dialogue; do not read speaker labels or directions aloud |
 
-> **Note**
+> **tip**
 
 * > For a simple voice\-over, specify only the voice qualities, delivery, and dialogue.
 
@@ -228,7 +228,7 @@ Scene descriptions shape immersion, which distinguishes Seed Audio from conventi
 |Ambience |Continuous or recurring background sounds that establish the setting, atmosphere, and distance. |quiet room tone; soft wind ambience; steady rainfall; indistinct crowd murmur; distant street traffic; sparse bird calls; distant rumbling thunder; distant ocean waves |
 |Action and event sound effects, including Foley |Sounds produced by specific actions or events. Specify texture, timing, and change. |soft footsteps crunching through snow; subtle clothing rustle; water droplets hitting the floor; two light metallic clinks; a sudden crackle as a log is added to the fire; gentle paper rustling; the sound of a lock turning |
 
-> **Note**
+> **tip**
 
 * > Choose background sounds and event effects to suit the scene. Specify their timing and relative volume.
 
@@ -261,7 +261,7 @@ Background music is instrumental only and does not support singing. To generate 
 
 * **Meditation or education**: minimal airy pad, slow, calm, spacious, no heavy rhythm.
 
-> **Note**
+> **tip**
 
 * > All drama and advertising prompts must specify that the music be kept at a low volume and remain secondary to the spoken voice, ensuring that all speech remains clear and prominent.
 

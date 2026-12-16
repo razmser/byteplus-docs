@@ -24,7 +24,7 @@ Names of the resources to activate for this service type. The list must not be e
 
 The service type. See the table below for the values that correspond to each product. Specify one type per request.
 
-> **Note**
+> **tip**
 
 > |Product or service in the console |`ResourceType` |`ResourceNames` |
 > |---|---|---|

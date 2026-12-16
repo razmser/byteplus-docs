@@ -383,7 +383,7 @@ run_query_order_turn "$SESSION_ID" "Query the status of order ORDER-1001."
 
 When the function completes normally, it outputs the agent's final response and returns status code `0`. A return value of `3` indicates that retries for the current turn have been exhausted, and `4` indicates that the session has terminated. If SSE disconnects before reaching a terminal state, the function returns a non\-zero status and does not treat the interrupted stream as a success.
 
-> **Note**
+> **tip**
 
 > This section uses fixed order results to demonstrate the business\-side executor. When connecting to a real system, replace only the business query logic for `query_order` in the function, and keep the processing order for `: ready`, `requires_action.event_ids`, `custom_tool_use_id`, and `end_turn`.
 
@@ -963,7 +963,7 @@ echo "Deleted Session and Agent."
 
 This section does not delete the existing cloud environment from the prerequisites. This environment was not created by this tutorial and may still be used by other sessions.
 
-> **Warning**
+> **warning**
 
 > Deletion operations cannot be undone. Use only the exact `SESSION_ID` and `AGENT_ID` saved from the creation response in this tutorial. Do not look up resources by name and delete them in bulk.
 

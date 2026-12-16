@@ -32,7 +32,7 @@ Bill split refers to the splitting of already confirmed bill data according to t
 
 [Enable the split billing feature](https://console.byteplus.com/finance/bill/split-bill).
 
-> **Note**
+> **tip**
 
 > Only consumption incurred after enabling the bill split function can be queried in the bill split. Please be sure to enable the bill split function in advance!
 

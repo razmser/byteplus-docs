@@ -16,7 +16,7 @@ To use embedding models with Agent Plan Team, configure the following:
 
 * **Supported model**: `skylark-embedding-vision` (corresponding model: [skylark-embedding-vision-251215](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=skylark-embedding-vision))
 
-> **warning**
+> **tip**
 
 * > We recommend consistently using the same embedding model version. Do not mix versions.
 

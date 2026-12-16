@@ -18,7 +18,7 @@ Renew a Personal plan.
 
 > After purchase, you may request to withdraw your data authorization at any time through BytePlus's official support channels. Withdrawing authorization will not affect your ability to use your Individual Plan. For details on data processing, please refer to the [Data Authorization Agreement](https://docs.byteplus.com/en/docs/legal/data_authorization_agreement_modelark).
 
-> **Note**
+> **tip**
 
 * > The API executes asynchronously and deducts fees automatically. Make sure your cloud account has sufficient balance before placing an order.
 

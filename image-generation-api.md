@@ -204,7 +204,7 @@ Controls whether to additionally return rich\-text OCR results for regular text 
 
 * `false`: Does not return rich\-text OCR results.
 
-> **Note**
+> **tip**
 
 * > For the supported font range, see [Dola\-Seedream\-5.5 OCR supported fonts](ocr-supported-fonts.md).
 
@@ -627,7 +627,7 @@ Sets the mode used for prompt optimization.
 
 Specifies the file format of generated images. Valid values: `png` and `jpeg`.
 
-> **Note**
+> **tip**
 
 * > In layer decomposition, `output_format` controls only the base image's output format. Layers are always returned in `png` format.
 
@@ -925,7 +925,7 @@ The absolute pixel coordinates of the output layer bounding box in the coordinat
 
 > For example, `[225, 442, 796, 1414]` indicates that the top\-left corner of the layer is `(225, 442)` and the bottom\-right corner is `(796, 1414)`.
 
-> **Restore a layer by using bounding_box.absolute**
+> **tip**
 
 > You can use `bounding_box.absolute` to restore the output layer to its bounding box area in the coordinate system of the output base image. Calculate the placement as follows:
 
@@ -951,7 +951,7 @@ The normalized coordinates of the layer bounding box in the coordinate system of
 
 > For example, `[220, 432, 777, 1000]` indicates that the left boundary of the layer is 22.0% of the base image width away from the left boundary, the top boundary is 43.2% of the base image height away from the top boundary, the right boundary is 77.7% of the base image width away from the left boundary, and the bottom boundary aligns with the bottom edge of the base image.
 
-> **Restore a layer by using bounding_box.normalized**
+> **tip**
 
 > You can use `bounding_box.normalized` to restore the output layer to the bounding box area in a target canvas. Assume that the target canvas size is `W × H`:
 

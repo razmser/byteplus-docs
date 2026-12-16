@@ -1,6 +1,6 @@
 # Inferential session data application layer encryption scheme
 
-> **Note**
+> **tip**
 
 > When you call the SDK, you only need to add one line of code to use this function for free. See [Data encryption](sdk-common-examples.md#23274b89) for example code.
 

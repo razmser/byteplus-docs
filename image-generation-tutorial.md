@@ -1981,7 +1981,7 @@ Input image constraints vary by scenario, as shown in the following table:
 |Size |Up to 30 MB |Up to 30 MB |
 |Number of input images |Dola\-Seedream\-5.5, Seedream\-5.0\-pro, and Seedream\-5.0\-flash support up to 10 images. Seedream\-5.0\-lite, Seedream\-4.5, and Seedream\-4.0 support up to 14 images. |Only one image is supported. |
 
-> **Note**
+> **tip**
 
 > Total pixels refer to the product of the width and height of a single image, rather than a limit on either dimension individually.
 

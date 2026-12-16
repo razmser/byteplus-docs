@@ -4,7 +4,7 @@
 
 Batch assign team seats to specified sub\-users. You can assign corresponding users to multiple seats in a single call. This API uses partial success semantics: the returned result lists seats that were assigned successfully and seats that failed to be assigned separately, so the caller can retry failed items accordingly. Seats that have already been assigned to other users are not overwritten and are returned as failed items.
 
-> **Note**
+> **tip**
 
 > This API uses partial success semantics: the returned result lists seats that were assigned successfully and seats that failed to update in `SuccessIds` and `FailedResults`, respectively. The caller must retry or fix based on `FailedResults`. Seats that have already been assigned to other users are not overwritten and are included in FailedResult.
 

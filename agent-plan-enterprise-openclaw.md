@@ -32,7 +32,7 @@ Run the following installation command in Windows PowerShell:
 
 2. Follow the prompts to configure OpenClaw using the settings below.
 
-   > **warning**
+   > **tip**
 
    > OpenClaw is continuously updated. If the setup differs from the following configuration, select "Skip" or the default options to finish setup. You can then follow this document to configure and use Agent Plan Team.
 
@@ -119,7 +119,7 @@ The configuration is similar for both APIs. Specify the corresponding API adapte
 
 2. In the left sidebar, select **Configuration** \> **Settings** \> **Advanced**, then click **Open** to view and edit the configuration. Use the following configuration and replace `<ARK_API_KEY>` with your [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine).
 
-> **warning**
+> **tip**
 
 > If OpenClaw is already configured, do not overwrite the existing configuration directly. Update the `models`, `agents`, and `gateway` nodes using the configuration provided. The `models` node contains the list of supported models.
 
@@ -253,7 +253,7 @@ The following is a configuration example for the Responses API.
 
    ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
-> **warning**
+> **tip**
 
 > If OpenClaw is already configured, do not overwrite the existing configuration directly. Update the `models`, `agents`, and `gateway` nodes using the configuration provided. The `models` node contains the list of supported models.
 
@@ -516,7 +516,7 @@ Configure the embedding model using either of the following methods.
 
 ModelArk Agent Plan Team Small and higher plans provide image generation model quotas, and Large and higher plans provide video generation model quotas. ModelArk provides Skills to help AI tools integrate and use these capabilities. For configuration instructions, see [Video and image generation models](agent-plan-enterprise-visual-models.md).
 
-> **warning**
+> **tip**
 
 * > Visual model availability varies by plan. For details, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
@@ -528,7 +528,7 @@ ModelArk Agent Plan Team Small and higher plans provide image generation model q
 
 Install and configure OpenClaw. See [OpenClaw installation](agent-plan-enterprise-openclaw.md#b51c87f8) and [OpenClaw configuration](agent-plan-enterprise-openclaw.md#48c0b1ea).
 
-> **warning**
+> **tip**
 
 > The Feishu plugin is being updated rapidly. This document uses plugin version **2026.3.10**. If your experience differs from the steps below, see the [official OpenClaw Feishu plugin documentation](https://bytedance.larkoffice.com/docx/MFK7dDFLFoVlOGxWCv5cTXKmnMh).
 

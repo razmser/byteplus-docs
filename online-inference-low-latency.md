@@ -121,7 +121,7 @@ Only custom inference endpoints support this method. Use it when an entire workl
 
 2. Save the configuration and invoke the model by using the endpoint ID. Requests that do not explicitly specify `service_tier` use low\-latency online inference by default.
 
-   > **warning**
+   > **tip**
 
    > An explicit `service_tier` value in a request takes precedence over the default service tier of the inference endpoint.
 
@@ -169,7 +169,7 @@ To ensure fairness, the platform dynamically limits accounts that exceed the def
 
 * Protection against attacks and long requests: When the platform detects risks such as unusually high concurrency or excessively long requests, it falls back to **Online inference (standard)**  to protect service stability.
 
-> **warning**
+> **tip**
 
 * > **Online inference (low latency)** is not recommended for requests with long outputs.
 

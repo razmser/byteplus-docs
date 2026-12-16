@@ -107,7 +107,7 @@ First call [Create skill](create-skill-api.md) to upload the skill. After you ge
 
 > A single agent can be configured with at most 50 skills.
 
-> **Tip**
+> **tip**
 
 > Skills take effect with the agent configuration. Even if multiple sessions are bound to the same sandbox instance, skills are installed according to their respective agent configurations. Skills are not automatically shared because the sessions use the same instance. For details about resource ownership in a shared instance, see [Resource boundaries when multiple sessions share an instance](sandbox-instance-overview.md#shared-sandbox-resource-boundaries).
 

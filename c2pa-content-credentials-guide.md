@@ -1,6 +1,6 @@
 # C2PA Content Credentials Guide
 
-> **Note**
+> **warning**
 
 > **This document explains the C2PA Content Credentials mechanism embedded by BytePlus ModelArk in eligible image and video generation outputs by default:**
 
@@ -22,7 +22,7 @@ The core C2PA data structure is the **Manifest**, which consists of the followin
 
 For eligible generated outputs, including image generation and video generation, **BytePlus ModelArk embeds a C2PA Manifest by default**. This is zero\-configuration for customers: outputs returned through the ModelArk API already carry Content Credentials and can be checked using Content Credentials Verify after download.
 
-> **Note**
+> **tip**
 
 > **Please note: detecting a valid C2PA Content Credential means that the credential's digital signature has passed validation, and the current file can be integrity\-checked against the content and provenance information declared in the credential.** This indicates that the relevant statements were issued by the corresponding signing entity and that the file has not undergone changes that would invalidate the credential.
 
@@ -57,7 +57,7 @@ Content Credentials Verify is a official public verification tool provided by th
 
 4. Expand the panel to view the fields in the Manifest, such as issuer, AI tool, and action history.
 
-> **Tip**
+> **tip**
 
 > **Recommendation:** To obtain complete and stable verification results, upload the **original generated output file**, meaning the file returned directly by BytePlus ModelArk and not secondarily compressed, re\-encoded, or transcoded by a social platform. After secondary processing, the Content Credential may remain readable, may be removed or damaged, or may fail integrity verification depending on the processing method.
 
@@ -93,7 +93,7 @@ After uploading a BytePlus ModelArk\-generated output to Content Credentials Ver
 
 * **Consumer disclosure:**  It can help present that the content was generated with an AI tool to end users. Whether this satisfies specific legal or platform requirements still needs to be assessed against applicable rules.
 
-> **Note**
+> **tip**
 
 > **Privacy boundary:** C2PA credentials disclose the declared source entity, AI tool, and creation action of the content. **They do not include the user account, API Key, full prompt, or input materials.**
 

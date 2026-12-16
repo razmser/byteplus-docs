@@ -224,7 +224,7 @@ The input is written to the cache only after it reaches the minimum number of to
 
 * **Default threshold**: At least 1024 tokens.
 
-* **128 tokens**: `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `glm-5-4-261123`.
+* **128 tokens**: `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, `deepseek-v4-1-flash-1214-economy-261214`, and `glm-5-4-261123`.
 
 * **256 tokens**: `deepseek-v4-1-flash-260910`.
 

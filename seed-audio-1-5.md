@@ -201,7 +201,7 @@ The following table summarizes the determination rules and input/output for the 
 
 Describe what you want in a prompt to generate an audio clip with speech, background music, sound effects, and ambient sound. Use this for projects such as narration, ads, and radio dramas. You can also generate instrumental music or ambient sound effects on their own.
 
-> **warning**
+> **tip**
 
 > You do not need to provide dialogue when generating instrumental music or ambient sound effects. To generate dialogue, include the exact lines in the prompt. The model does not add dialogue on its own.
 
@@ -244,7 +244,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
 
 ### Multimodal reference\-to\-audio
 
-> **warning**
+> **tip**
 
 > You do not need to provide dialogue when generating instrumental music or ambient sound effects. To generate dialogue, include the exact lines in the prompt. The model does not add dialogue on its own.
 
@@ -771,7 +771,7 @@ Chinese `zh`, English `en`, Japanese `ja`, Korean `ko`, German `de`, French `fr`
 
 * Up to 1 item can be passed in per request.
 
-> **warning**
+> **tip**
 
 > You do not need to provide dialogue when generating instrumental music or ambient sound effects. To generate dialogue, include the exact lines in the prompt. The model does not add dialogue on its own.
 
