@@ -4,23 +4,23 @@
 
 ModelArk currently provides the following versions:
 
-* **Recommended version ** **`deepseek-v4-1-flash-1214-261214`**: On ModelArk, it inherits DeepSeek\-V4.1\-Flash capabilities such as multimodal understanding, deep reasoning, prefix completion, and context cache. Compared with `deepseek-v4-1-flash-261017`, it uses self\-feedback reinforcement learning to enhance code development and agent task capabilities, supports building complete projects such as games and 3D projects from scratch, and optimizes task completion time and output length.
+* **Recommended version ** **`deepseek-v4-1-flash-261214`**: inherits the capabilities of DeepSeek\-V4.1\-Flash on the ModelArk platform, including multimodal understanding, deep reasoning, prefix completion, and context caching. Compared with `deepseek-v4-1-flash-261017`, it focuses on enhanced agent capabilities and natively supports autonomous computer operation (Computer Use). After authorization is granted, it can read the screen, click, and type in the background, and continuously execute long complex tasks. Through parallel tool calls, it significantly reduces end\-to\-end latency while keeping the output length similar to the previous version.
 
-* **Economy edition ** **`deepseek-v4-1-flash-1214-economy-261214`**: Uses exactly the same model weights as the standard edition, with identical capabilities and results. It is lower priced and generates responses slightly more slowly, making it suitable for scenarios that focus on cost and do not require high generation speed.
+* **Economy edition ** **`deepseek-v4-1-flash-economy-261214`**: Uses exactly the same model weights as the standard edition, with identical capabilities and results. It is lower priced and generates responses slightly more slowly, making it suitable for scenarios that focus on cost and do not require high generation speed. The previous version `deepseek-v4-1-flash-economy-261017` is still listed in the model catalog.
 
 Useful links:
 
-* [deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash-1214): View model information such as capabilities, context and rate limits, and supported APIs.
+* [deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash): View model information such as capabilities, context and rate limits, and supported APIs.
 
-* [deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash-1214-economy): View information about the economy edition.
+* [deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?name=deepseek-v4-1-flash-economy): View information about the economy edition.
 
 * [Pricing](model-pricing.md#standard-online-inference): View pricing information for peak hours and off\-peak hours.
 
-# What's different
+## What's different
 
 The ModelArk `deepseek-v4-1-flash-260910` model has been upgraded to bring more features, and improve the user experience and compatibility. The following table compares the capabilities and API parameter differences between ModelArk and the DeepSeek by scenario, helping you quickly understand ModelArk support for each scenario.
 
-## Capabilities
+### Capabilities
 
 |Scenario |DeepSeek |ModelArk |
 |---|---|---|
@@ -30,25 +30,25 @@ The ModelArk `deepseek-v4-1-flash-260910` model has been upgraded to bring more 
 |Explicit cache |Not supported |Supported |
 |Prefix completion |Supported<br><br>> Supported in the beta API. |Supported<br><br><br>* Chat API: Aligned with DeepSeek.<br><br>* Responses API: Supported through existing ModelArk API parameters.<br><br>> For details, see [Prefix completion](https://docs.byteplus.com/en/docs/178/121382#prefix-continuation). |
 
-## Key API parameters
+### Key API parameters
 
 |Scenario |DeepSeek |ModelArk |
 |---|---|---|
 |Maximum output length: **max_tokens** |Controls the length of the model response and model chain\-of\-thought content. An error is reported if the length is exceeded. |**Controls the length of the model response and model chain\-of\-thought content.**  No error is reported if the length is exceeded. |
-||In the Chat API, the default is 8K in non\-thinking mode and 64K in thinking mode (128K when **reasoning_effort** is `max`). |The default value for the Chat API is 131072 (128K). The corresponding parameter for the Responses API is **max_output_tokens**, with a default of 131072 (128K). For details, see [Maximum output length](https://docs.byteplus.com/en/docs/178/121382#max-tokens-parameter).<br><br>> **Tip**<br><br><br><br>* > `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-260910`: **max_tokens** controls the length of the model response and the model chain\-of\-thought content. The default value is 131072 (128K). If the chain\-of\-thought content exceeds **max_tokens**, the reasoning is truncated.<br><br><br>* > Other models: **max_tokens** controls the length of the model response, excluding chain\-of\-thought content. The default value is 4096 (4K).<br> |
+||In the Chat API, the default is 8K in non\-thinking mode and 64K in thinking mode (128K when **reasoning_effort** is `max`). |The default value for the Chat API is 131072 (128K). The corresponding parameter for the Responses API is **max_output_tokens**, with a default of 131072 (128K). For details, see [Maximum output length](https://docs.byteplus.com/en/docs/178/121382#max-tokens-parameter).<br><br>> **Tip**<br><br><br><br>* > `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-260910`: **max_tokens** controls the length of the model response and the model chain\-of\-thought content. The default value is 131072 (128K). If the chain\-of\-thought content exceeds **max_tokens**, the reasoning is truncated.<br><br><br>* > Other models: **max_tokens** controls the length of the model response, excluding chain\-of\-thought content. The default value is 4096 (4K).<br> |
 |Adjust reasoning length: **reasoning_effort**/**reasoning.effort**/**output_config.effort** |Chat API / Responses API / Messages API are all supported, with a default value of `high`. |Chat API / Responses API / Messages API are all supported, with a default value of `high`. |
 ||* OpenAI format / Anthropic format: Valid values are `low`/`high`/`max`.<br><br>* Responses API format: Valid values are `none`/`low`/`high`/`max`. |* Chat API format / Responses API format: Valid values are `none`/`low`/`high`/`max`.<br><br>* Messages API format: Valid values are `low`/`high`/`max`.<br><br>> For details, see [Adjust chain-of-thought length](https://docs.byteplus.com/en/docs/178/121382#reasoning-effort). |
 |Nucleus sampling threshold: **top_p** |* Thinking mode: The parameter takes effect. If the passed value is `< 0.95`, the system automatically raises it to `0.95`; if the passed value is `≥ 0.95`, the actual passed value is used. If this parameter is not passed, the default value is 1.<br><br>* Non\-thinking mode: The parameter value is fixed at `1.0`, and the passed value is ignored. |* Thinking mode: The parameter takes effect. If the passed value is `< 0.95`, the system automatically raises it to `0.95`; if the passed value is `≥ 0.95`, the actual passed value is used. If this parameter is not passed, the default value is 0.95 when using a tool, and 1 in other cases.<br><br>* Non\-thinking mode: The parameter value is fixed at `1.0`, and the passed value is ignored. |
 |Log probabilities: **logprobs** / **top_logprobs** |Supported |Supported<br><br>To ensure consistency with the OpenAI protocol, after **logprobs** is enabled in ModelArk, the API returns the per\-token log probabilities of the model's complete generated sequence in **choices[].logprobs.content**, including chain\-of\-thought content and the final response. |
-|Stop sequence: **stop** |Up to `16` strings are supported. |* Chat API default: Up to 4 stop sequences are supported.<br><br>* Chat API for `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-260910` model: Up to `16` strings are supported. |
+|Stop sequence: **stop** |Up to `16` strings are supported. |* Chat API default: Up to 4 stop sequences are supported.<br><br>* Chat API for `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-261017` and `deepseek-v4-1-flash-260910` model: Up to `16` strings are supported. |
 |Whether the value of **role** can be developer |Not supported |Supported |
 |**tool_choice** |In thinking mode, **tool_choice** as `required` is not supported, and the API reports an error. |In thinking mode, **tool_choice** as `required` is supported. |
 |Parallel tool calls: **parallel_tool_calls** |Not supported. Parallel tool calls are always enabled. |The parameter can be passed normally, but it does not take effect for DeepSeek V4.1 Flash (including the Economy edition): when `false` is passed, the model may still return multiple tool calls at once. |
 |Overall compatibility of the Responses API |Weak validation: all unsupported parameters are not validated, and no error will be reported. |Strict validation: unsupported parameters are still validated, and an error is returned.<br><br>> **Tip**<br><br><br>> If the User Agent contains `codex`, weak validation is also used, but **store** is not supported.<br> |
 
-# Model usage notes
+## Model usage notes
 
-## Prefix completion
+### Prefix completion
 
 > For how to configure and use prefill\-based response, see [Prefill-based response](continuation-mode.md#parameter-configuration).
 
@@ -58,7 +58,7 @@ The prefix completion behavior supported by `deepseek-v4-1-flash-260910` is as f
 |---|---|---|---|
 |Prefix completion trigger |* The **role** of the last message in the **messages** list is `assistant`.<br><br>* Set the **prefix** parameter of the last message to `true` |* Set the **role** of the last message in the **input** list to assistant.<br><br>* Set **partial** to `true` to enable prefill\-based response (not setting **partial** does not cause an error; it simply does not enable prefill\-based response). |* Prefill\-based response is not supported.<br><br>* The last assistant message does not take effect as a prefill; use the Chat API or Responses API instead when you need prefill\-based response. |
 
-## Image understanding
+### Image understanding
 
 > For supported input methods and usages of image understanding, see [Image understanding](image-understanding.md).
 
@@ -82,7 +82,7 @@ The **detail modes and scaling rules** supported by `deepseek-v4-1-flash-260910`
 |Number of images in a single request |3600 images |
 |Total size of image files passed by URL in a single request |200 MB |
 
-## Video understanding
+### Video understanding
 
 > For supported input methods and usages of video understanding, see [Video understanding](video-understanding.md).
 
@@ -106,13 +106,13 @@ The core method of video processing is "structured concatenation of frames and t
 
 * After concatenation, an ordered sequence of "timestamp + image" is formed, and the model understands the temporal logic and content changes of the video through this sequence.
 
-## Pass thinking content back
+### Pass thinking content back
 
 > For the tutorial on passing chain\-of\-thought back, see [Best practices of model calling for agents](agent-model-invocation-practice.md).
 
 The DeepSeek V4.1 Flash model supports **passing back the original thinking content** (plaintext). In agent scenarios, you need to add the original thinking content back into the next request.
 
-## Adjust reasoning length: **reasoning_effort**/**reasoning.effort**/**output_config.effort**
+### Adjust reasoning length: **reasoning_effort**/**reasoning.effort**/**output_config.effort**
 
 > For configuration and usage of adjusting reasoning length in the Chat API and Responses API, see [Adjust chain-of-thought length](deep-thinking.md#fc5eac89).
 
@@ -122,9 +122,9 @@ The DeepSeek V4.1 Flash model supports **passing back the original thinking cont
 |---|---|---|---|
 |Parameter for adjusting reasoning length |**reasoning_effort** |**output_config.effort** |**reasoning.effort** |
 |Default value |`high` |`high` |`high` |
-|Compatibility mapping rules |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `low`, `high`, `max`.<br><br>> **tip**<br><br><br>> `output_config.effort` takes effect only when `thinking.type` is `adaptive`.<br><br><br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`. |
+|Compatibility mapping rules |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `low`, `high`, `max`.<br><br>> **Tip**<br><br><br>> `output_config.effort` takes effect only when `thinking.type` is `adaptive`.<br><br><br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`.<br><br>* If `ultra` is passed: It will be mapped to `max`. |Valid values: `none`, `low`, `high`, `max`.<br><br><br>* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`. |
 
-## Maximum output length: **max_tokens**/**max_completion_tokens**/**max_output_tokens**
+### Maximum output length: **max_tokens**/**max_completion_tokens**/**max_output_tokens**
 
 > For the general configuration method for maximum output length, see [Set maximum output length](deep-thinking.md#cfc7c5a8).
 
@@ -133,12 +133,12 @@ The DeepSeek V4.1 Flash model supports **passing back the original thinking cont
 |API |Chat API |Responses API |
 |---|---|---|
 |Arguments |**max_tokens**/**max_completion_tokens** |**max_output_tokens** |
-|Rules |**Controls the length of the model response and model chain\-of\-thought content.**  No error is reported if the length is exceeded.<br><br>> **tip**<br><br><br>> If the chain\-of\-thought content exceeds **max_tokens**, the reasoning will be truncated.<br> |Controls the length of the model response and model chain\-of\-thought content. No error is reported if the length is exceeded. |
+|Rules |**Controls the length of the model response and model chain\-of\-thought content.**  No error is reported if the length is exceeded.<br><br>> **Tip**<br><br><br>> If the chain\-of\-thought content exceeds **max_tokens**, the reasoning will be truncated.<br> |Controls the length of the model response and model chain\-of\-thought content. No error is reported if the length is exceeded. |
 |Default value |131072 (128K) |131072 (128K) |
 
-# Code samples
+## Code samples
 
-The examples use the currently recommended version, `deepseek-v4-1-flash-1214-261214`. To use an earlier version, replace **model** with `deepseek-v4-1-flash-261017`.
+The examples use the currently recommended version, `deepseek-v4-1-flash-261214`. To use an earlier version, replace **model** with `deepseek-v4-1-flash-261017`.
 
 Chat API code samples:
 
@@ -149,7 +149,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "deepseek-v4-1-flash-1214-261214",
+    "model": "deepseek-v4-1-flash-261214",
     "messages": [
         {
             "role": "user",
@@ -178,7 +178,7 @@ client = Ark(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model = "deepseek-v4-1-flash-1214-261214",
+    model = "deepseek-v4-1-flash-261214",
     messages=[
         {
             "role": "user",
@@ -223,7 +223,7 @@ func main() {
     // Construct chat, specify model and message
     req := &chat.ChatCompletionRequest{
         // Replace with Model ID
-       Model: "deepseek-v4-1-flash-1214-261214",
+       Model: "deepseek-v4-1-flash-261214",
        Messages: []chat.ChatCompletionRequestMessage{
 chat.ChatCompletionRequestMessage{OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(chat.ChatCompletionRequestUserMessage{Role: chat.ChatCompletionRequestUserMessageRoleUser, Content: chat.NewChatCompletionContentPartArrayChatCompletionMessageContent(contentParts)})},
        },
@@ -294,7 +294,7 @@ public class MultiImageSample {
          .build());
 
     ChatCompletionRequest req = ChatCompletionRequest.builder()
-         .model("deepseek-v4-1-flash-1214-261214") //Replace with Model ID  .
+         .model("deepseek-v4-1-flash-261214") //Replace with Model ID  .
          .messages(messagesForReqList)
          .build();
 

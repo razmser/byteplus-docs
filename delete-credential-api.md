@@ -4,7 +4,7 @@
 
 Delete the specified credential.
 
-> **warning**
+> **Note**
 
 > After deletion, this credential cannot be restored or read. Subsequent runs also cannot use this credential to access MCP services or inject environment variables. Before deleting it, confirm that your business no longer uses this credential.
 

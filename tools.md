@@ -18,7 +18,7 @@ When a task needs to process files, run commands, or retrieve web page informati
 
 After you add `agent_toolset_20260916` to an agent, the following tools are enabled by default.
 
-|Tool |Configuration name |Note |
+|Tool |Configuration name |Description |
 |---|---|---|
 |Bash |`bash` |Execute Bash commands in the sandbox. |
 |Read |`read` |Read files in the sandbox. |
@@ -31,7 +31,7 @@ After you add `agent_toolset_20260916` to an agent, the following tools are enab
 
 Different versions of the base toolset contain the same tools. Historical values are used only for compatibility with existing agent configurations. Use `agent_toolset_20260916` for newly created agents.
 
-> **tip**
+> **Tip**
 
 > The web search tool is billed based on the actual number of calls.
 
@@ -39,7 +39,7 @@ Different versions of the base toolset contain the same tools. Historical values
 
 When a task needs to access an external system that has been integrated through an MCP server, or needs to reuse a set of standardized external tools, use the MCP toolset `mcp_toolset`. Typical use cases include querying project data, reading business information, and triggering external workflows.
 
-The MCP toolset provides the tools exposed by an MCP server to the agent through `type: "mcp_toolset"`.`mcp_server_name` must be the same as `mcp_servers[].name`; if you only declare an MCP server without adding the corresponding `mcp_toolset`, the agent cannot call the tools on that server.
+The MCP toolset provides the tools exposed by an MCP server to the agent through `type: "mcp_toolset"`. `mcp_server_name` must be the same as `mcp_servers[].name`; if you only declare an MCP server without adding the corresponding `mcp_toolset`, the agent cannot call the tools on that server.
 
 MCP tools in both cloud and self\-hosted environments are executed on the ModelArk side and are not handed off to the enterprise worker.
 
@@ -106,7 +106,7 @@ After configuration, when the agent needs to query an order, it sends `agent.cus
 
 Before creating an agent, first determine which tools the task must use, which tools can modify data, and which calls require confirmation from the business application. Explicitly configure `default_config.enabled` and `permission_policy`, and then override individual tools through `configs`. This can prevent differences in the default behavior of different tool types from causing deviations in the permission scope.
 
-> **tip**
+> **Tip**
 
 > Do not disable the main agent's basic tools by omitting `tools`, passing an empty array `[]`, or configuring only other tools such as MCP or custom tools. When the main agent does not find a basic toolset configuration, it falls back to enabling all basic tools and uses `always_allow`. To restrict the tool scope, explicitly configure `agent_toolset_20260916`, set `default_config.enabled` to `false`, and then enable the required tools one by one. For details, see [Check the default tool scope](https://docs.byteplus.com/en/docs/178/121440#tool-defaults-and-boundaries).
 
@@ -287,7 +287,7 @@ The following uses querying order status and organizing the results as an exampl
 
 ### Handle cloud environment tool calls
 
-In a cloud environment, ModelArk executes basic tools and MCP tools. The following diagram shows how the agent initiates a call, waits for business application confirmation as needed, and returns the result.`always_allow` executes the tool directly; `always_ask` first pauses the session for the business application to approve or reject the call.
+In a cloud environment, ModelArk executes basic tools and MCP tools. The following diagram shows how the agent initiates a call, waits for business application confirmation as needed, and returns the result. `always_allow` executes the tool directly; `always_ask` first pauses the session for the business application to approve or reject the call.
 
 ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/managed-tool-event-sequence.svg)
 
@@ -321,9 +321,9 @@ When a basic tool or MCP tool uses `always_ask`, the session pauses and waits fo
 
 4. After all pending confirmation events are handled, the session returns `session.status_running`. Tools which are allowed to run continue to run, and rejected results are passed to the agent to adjust subsequent processing.
 
-   > **tip**
+   > **Tip**
 
-   > Handle confirmation results：When rejecting a call, you can pass the reason back to the agent through `deny_message`. The agent chooses another tool, falls back to degraded processing, or explains to the end user that it cannot continue based on the rejection reason.
+   > Handle confirmation results: When rejecting a call, you can pass the reason back to the agent through `deny_message`. The agent chooses another tool, falls back to degraded processing, or explains to the end user that it cannot continue based on the rejection reason.
 
    > During the `requires_action` stage, handle all confirmation events in `stop_reason.event_ids` first. Do not use a new `user.message` as a substitute for confirmation. For `always_allow`, `always_ask`, and override rules, see [Tool permission policy](tool-permission-policy.md).
 
@@ -351,7 +351,7 @@ The following process applies only to the six enterprise\-side tools of the main
 
 3. The worker obtains the corresponding work and executes the tool in the enterprise sandbox.
 
-4. The worker passes the result back through `user.tool_result`.`tool_use_id` must be set to the corresponding `agent.tool_use.id`. If tool execution fails, set `is_error` to `true` and return the failure description in `content`.
+4. The worker passes the result back through `user.tool_result`. `tool_use_id` must be set to the corresponding `agent.tool_use.id`. If tool execution fails, set `is_error` to `true` and return the failure description in `content`.
 
 5. After all pending results are passed back, the session returns `session.status_running`, and the agent continues processing the task based on the tool results.
 
@@ -427,7 +427,7 @@ If `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` does not a
 |---|---|---|
 |Basic tools |`tools` contains `type: "agent_toolset_20260916"`; confirm that the target tool is enabled based on `default_config.enabled` and the override results from `configs`. |The test task explicitly requires reading actual files, executing commands, or accessing web pages, and provides a file path, command target, or search topic. Plain\-text question answering does not require tool calls. |
 |MCP tool |`mcp_servers[].name` matches `tools[].mcp_server_name`; confirm that the target MCP tool is enabled based on `default_config` and `configs`. |The test task explicitly requires accessing the corresponding external system and provides a project, record, or other business identifier. |
-|Custom tools |`tools` contains `type: "custom"`, and the correct `name`, `description`, and `input_schema` are saved.`description` must describe the applicable conditions. |The test task explicitly requires executing this business operation and provides the required information in `input_schema`. |
+|Custom tools |`tools` contains `type: "custom"`, and the correct `name`, `description`, and `input_schema` are saved. `description` must describe the applicable conditions. |The test task explicitly requires executing this business operation and provides the required information in `input_schema`. |
 
 The agent determines whether to call a tool based on the task content and tool description. A single missed tool call does not directly prove that the configuration is invalid; first reproduce the issue with a test task that explicitly requires the target capability.
 
@@ -497,9 +497,9 @@ After fixing the MCP configuration, update the agent and create a new session or
 
 ### Check file and network isolation
 
-> **Note**
+> **Tip**
 
-> Disabling `write`, `edit`, `web_fetch`, or `web_search` does not mean strong isolation is in place.`read`, `glob`, and `grep` may still access sensitive files; if the agent can still use `bash`, or the environment allows unrestricted network access, commands may still read or modify files and access the network. When strong isolation is required, also restrict the basic tools, environment file and network policies, and external credential permissions.
+> Disabling `write`, `edit`, `web_fetch`, or `web_search` does not mean strong isolation is in place. `read`, `glob`, and `grep` may still access sensitive files; if the agent can still use `bash`, or the environment allows unrestricted network access, commands may still read or modify files and access the network. When strong isolation is required, also restrict the basic tools, environment file and network policies, and external credential permissions.
 
 ## Related documents
 

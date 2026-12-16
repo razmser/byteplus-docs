@@ -340,7 +340,7 @@ Manage Codex shared sandbox instances. Bind one to a session with `--sandbox-ins
 
 |Subcommand |Description |
 |---|---|
-|`sandbox-instance create` |Create an instance: \-\-name and \-\-idempotency\-key are required; \-\-environment\-id selects the source Environment template (required for non\-Volc products; Volc may use \-\-template\-id instead); optional \-\-runtime (loop\|codex\|dsh), \-\-expiration\-policy (pause\|delete), \-\-ttl\-seconds (300–86400), \-\-description, \-\-metadata, \-\-wait, and \-\-timeout (default 300 seconds). After an uncertain result, reuse the same idempotency key and request body; a wait timeout does not cancel creation |
+|`sandbox-instance create` |Create an instance: \-\-name and \-\-idempotency\-key are required; \-\-environment\-id selects the source Environment template (required); optional \-\-runtime (loop\|codex\|dsh), \-\-expiration\-policy (pause\|delete), \-\-ttl\-seconds (300–86400), \-\-description, \-\-metadata, \-\-wait, and \-\-timeout (default 300 seconds). After an uncertain result, reuse the same idempotency key and request body; a wait timeout does not cancel creation |
 |`sandbox-instance get <sandbox-instance-id>` |Get the instance and its asynchronous status; \-\-wait waits for ready and \-\-timeout bounds the local wait |
 |`sandbox-instance list` |List instances: \-\-status / \-\-limit / \-\-page (opaque next_page cursor); supports global \-\-page\-all |
 |`sandbox-instance update <sandbox-instance-id>` |Change at least one of \-\-description, \-\-metadata, or \-\-expires\-at (RFC3339); an empty description clears it, and expires\-at does not promise automatic deletion |
@@ -1209,7 +1209,7 @@ arkcli agent skill download <skill-id>
 |Flag |Type |Description |
 |---|---|---|
 |`--version` |string |Skill semantic version; defaults to the latest version |
-|`--output` |string |Local output zip path; defaults to\-v.zip |
+|`--output` |string |Local output zip path; defaults to the .zip filename from the download URL, falling back to\-v.zip when no such filename is available |
 
 ### agent skill get
 

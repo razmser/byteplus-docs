@@ -67,8 +67,8 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 ||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |◉ |`json_schema` recommended |
 ||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |◉ |◉ |◯ |◯ |
 ||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |◉ |◉ |◯ |◯ |
-|DeepSeek |[deepseek-v4-1-flash-1214-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◉ |
-||[deepseek-v4-1-flash-1214-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◉ |
+|DeepSeek |[deepseek-v4-1-flash-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◉ |
+||[deepseek-v4-1-flash-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◉ |
 ||[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◉ |
 ||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◉ |
 ||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◉ |
@@ -84,25 +84,31 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 
 The default output is 4K for all models unless otherwise specified. Max output includes CoT.
 
-|Provider |Model ID |Context |Max input |Max output |Max CoT |Max RPM |Max TPM |Max concurrency (per 1M TPM) |
-|---|---|---|---|---|---|---|---|---|
-|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |256K |256K |256K |256K |0.5K |1000K |— |
-||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |256K |224K |128K |128K |30K |1500K |— |
-||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |256K |224K |128K |128K |30K |1500K |— |
-||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |256K |224K |128K |128K |30K |1500K |— |
-||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |256K |224K |128K |128K |30K |1500K |— |
-|DeepSeek |[deepseek-v4-1-flash-1214-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |1024K |1024K |384K |128K |3K |5000K |15 |
-||[deepseek-v4-1-flash-1214-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |1024K |1024K |384K |128K |3K |5000K |5 |
-||[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |1024K |1024K |384K |128K |3K |5000K |— |
-||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |1024K |1024K |384K |128K |3K |5000K |— |
-||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |1024K |1024K |384K |128K |3K |5000K |— |
-||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |1024K |1024K |384K |128K |0.5K |1000K |— |
-||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |1024K |1024K |384K |128K |0.5K |1000K |— |
-||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |1024K |1024K |384K |128K |15K |1500K |— |
-||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |1024K |1024K |384K |128K |15K |1500K |— |
-|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |1024K |1024K |128K |128K |3K |3000K |— |
-||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |1024K |1024K |128K |128K |0.5K |1000K |— |
-||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |1024K |1024K |128K |128K |0.5K |1000K |— |
+|Provider |Model ID |Context |Max input |Max output |Max CoT |Max RPM |Max TPM |
+|---|---|---|---|---|---|---|---|
+|ByteDance |[dola-seed-2-1-turbo-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-2-1-turbo) |256K |256K |256K |256K |0.5K |1000K |
+||[seed-2-0-lite-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-lite) [LTS](lts-mechanism.md#lts-model-list) |256K |224K |128K |128K |30K |1500K |
+||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |256K |224K |128K |128K |30K |1500K |
+||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |256K |224K |128K |128K |30K |1500K |
+||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |256K |224K |128K |128K |30K |1500K |
+|DeepSeek |[deepseek-v4-1-flash-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |1024K |1024K |384K |128K |3K |5000K |
+||[deepseek-v4-1-flash-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |1024K |1024K |384K |128K |3K |5000K |
+||[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |1024K |1024K |384K |128K |3K |5000K |
+||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |1024K |1024K |384K |128K |3K |5000K |
+||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |1024K |1024K |384K |128K |3K |5000K |
+||[deepseek-v4-pro-ga-260813](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro-ga) |1024K |1024K |384K |128K |0.5K |1000K |
+||[deepseek-v4-flash-ga-260731](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash-ga) |1024K |1024K |384K |128K |0.5K |1000K |
+||[deepseek-v4-flash-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-flash) |1024K |1024K |384K |128K |15K |1500K |
+||[deepseek-v4-pro-260425](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-pro) |1024K |1024K |384K |128K |15K |1500K |
+|Z.ai |[glm-5-4-261123](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4) |1024K |1024K |128K |128K |3K |3000K |
+||[glm-5-3-flash-260828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-3-flash) |1024K |1024K |128K |128K |0.5K |1000K |
+||[glm-5-2-260617](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-2) |1024K |1024K |128K |128K |0.5K |1000K |
+
+> **Tip**
+
+> `deepseek-v4-1-flash-economy-261214` has a maximum concurrency of 15 per 1M TPM.
+
+> `deepseek-v4-1-flash-261214` has a maximum concurrency of 5 per 1M TPM.
 
 ### Tool use
 
@@ -115,8 +121,8 @@ Tutorials: [Function call](function-calling.md) | [Cloud-deployed MCP / remote M
 ||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |
 ||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |◉ |◯ |
 ||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |◉ |◉ |
-|DeepSeek |[deepseek-v4-1-flash-1214-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |
-||[deepseek-v4-1-flash-1214-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |
+|DeepSeek |[deepseek-v4-1-flash-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |
+||[deepseek-v4-1-flash-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |
 ||[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |
 ||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |
 ||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |
@@ -146,8 +152,8 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 ||[seed-2-0-mini-260428](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-mini) [LTS](lts-mechanism.md#lts-model-list) |◉ |◉ |◯ |◯ |◉ |
 ||[seed-2-0-code-preview-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-code) |◯ |◯ |◯ |◯ |◉ |
 ||[seed-2-0-pro-260328](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seed-2-0-pro) |◯ |◯ |◯ |◯ |◉ |
-|DeepSeek |[deepseek-v4-1-flash-1214-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◯ |◉ |
-||[deepseek-v4-1-flash-1214-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◯ |◉ |
+|DeepSeek |[deepseek-v4-1-flash-economy-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◯ |◉ |
+||[deepseek-v4-1-flash-261214](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◯ |◉ |
 ||[deepseek-v4-1-flash-economy-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash-economy) |◉ |◉ |◯ |◯ |◉ |
 ||[deepseek-v4-1-flash-261017](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◯ |◉ |
 ||[deepseek-v4-1-flash-260910](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=deepseek-v4-1-flash) |◉ |◉ |◯ |◯ |◉ |

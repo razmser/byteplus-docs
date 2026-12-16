@@ -4,7 +4,7 @@
 
 Delete the specified vault and all credentials in it.
 
-> **warning**
+> **Note**
 
 > Deleting a vault also deletes all credentials in it.
 

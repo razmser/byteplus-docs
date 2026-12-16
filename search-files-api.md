@@ -110,7 +110,7 @@ The file processing status. Common values: `active` (processing complete and ava
 
 Error information object returned when file upload or processing fails. It contains parameters such as the error code and error message.
 
-> **tip**
+> **Tip**
 
 > Returned only when the file processing status `status` is `failed`.
 

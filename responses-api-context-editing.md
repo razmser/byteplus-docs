@@ -12,7 +12,7 @@ Context editing can manage chain\-of\-thought content and tool call content in t
 
 > This capability is still in beta stage. Please use it with caution in production environments.
 
-# Supported models
+## Supported models
 
 * dola\-seed\-2\-1\-turbo\-260628
 
@@ -22,20 +22,20 @@ Context editing can manage chain\-of\-thought content and tool call content in t
 
 * seed\-2\-0\-pro\-260328
 
-# API documentation
+## API documentation
 
 [Responses API](create-model-responses-api.md)
 
-# Feature policies
+## Feature policies
 
 |Feature policies |Identifier |Description |
 |---|---|---|
 |Clear chain\-of\-thought content |`clear_thinking` |Manages chain\-of\-thought content when thinking is enabled.<br><br>This policy automatically clears older chain\-of\-thought content from previous turns. |
 |Clear tool call content |`clear_tool_uses` |Clears tool call content when the conversation context grows beyond the configured threshold.<br><br>This policy automatically clears older tool call content from previous turns. |
 
-# Clear chain\-of\-thought content
+## Clear chain\-of\-thought content
 
-## Configuration options
+### Configuration options
 
 The `clear_thinking` policy supports the following configuration:
 
@@ -70,7 +70,7 @@ Configuration examples:
    }
    ```
 
-## Usage examples
+### Usage examples
 
 **Curl**
 
@@ -96,9 +96,9 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
     }'
 ```
 
-# Clear tool call content
+## Clear tool call content
 
-## Configuration options
+### Configuration options
 
 The `clear_tool_uses` policy supports the following configuration:
 
@@ -128,7 +128,7 @@ Configuration examples:
 }
 ```
 
-## Usage examples
+### Usage examples
 
 **Curl**
 
@@ -180,7 +180,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
     }'
 ```
 
-# Combined policies
+## Combined policies
 
 You can use chain\-of\-thought content clearing and tool call content clearing at the same time. When using multiple policies:
 

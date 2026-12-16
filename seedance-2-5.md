@@ -1,5 +1,9 @@
 # Dreamina Seedance 2.5 tutorial
 
+> **Model information published**
+
+> Information about Dreamina Seedance 2.6 and Dreamina Seedance 2.6 flash is now available. Visit the model details pages for [Dreamina Seedance 2.6](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) and [Dreamina Seedance 2.6 flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6-flash) to learn more. Online model trials and API access are coming soon. Stay tuned.
+
 Dreamina\-Seedance\-2.5 series (hereinafter referred to as Seedance\-2.5 series) includes Seedance\-2.5 and Seedance\-2.5\-flash. These next\-generation video creation models deliver major improvements in long\-form storytelling, omni reference support, and editing. They can generate up to 30 seconds of video in one request, extend videos over multiple rounds, accept substantially more omni reference assets per request, and perform precise timestamp\-based editing. Improved visual quality produces results with a more realistic, cinematic look.
 
 This tutorial introduces the key capabilities and usage of Seedance\-2.5 series models to help you call the [Create video generation task API](create-video-generation-task-api.md).
@@ -33,7 +37,7 @@ Seedance\-2.5 series models determine the task type based on the input assets an
 |Text\-to\-video ||Only a text prompt is provided. |No special constraints on `ratio` or `duration`. |
 |First\-frame/first\-last\-frame video generation ||`content.role` is set to `first_frame` or `last_frame`. |`ratio` must be `adaptive`.<br><br>> The model automatically keeps the output video aspect ratio consistent with the first\-frame image specified by `first_frame`. |
 |Omni reference video generation |Reference\-to\-video |`content` contains at least one reference asset whose `role` is `reference_image`, `reference_video`, or `reference_audio`. |No special constraints on `ratio` or `duration`. |
-||Video editing |`content` contains at least one reference video whose `role` is `reference_video`, and the prompt expresses an editing intent. |* `ratio` must be `adaptive`, and `duration` must be `-1`.<br><br>> The model selects the video to edit based on the prompt intent and automatically keeps the output video aspect ratio and duration consistent with the selected video.<br><br><br>\* The reference video must be 4–30 seconds long. |
+||Video editing |`content` contains at least one reference video whose `role` is `reference_video`, and the prompt expresses an editing intent. |* `ratio` must be `adaptive`, and `duration` must be `-1`.<br><br>> The model selects the video to edit based on the prompt intent and automatically keeps the output video aspect ratio and duration consistent with the selected video.<br><br><br>\* The video to edit must be 4–30 seconds long. |
 ||Video extension |`content` contains at least one reference video whose `role` is `reference_video`, and the prompt expresses an extension intent. |`ratio` must be `adaptive`.<br><br>> The model selects the video to extend based on the prompt intent and automatically keeps the output video aspect ratio consistent with the selected video. |
 
 > **tip**
@@ -66,7 +70,7 @@ For a clear video editing task, use the following **configuration method**:
 
 2. Include at least one reference video whose `role` is `reference_video` in `content`.
 
-3. `ratio` must be `adaptive`; `duration` must be `-1`; the reference video must be 4–30 seconds long.
+3. `ratio` must be `adaptive`; `duration` must be `-1`; the video identified by the model as the video to edit must be 4–30 seconds long.
 
 4. The prompt must include at least one keyword or phrase such as edit the video, add, delete/remove, or modify/replace/change.
 
@@ -3622,11 +3626,9 @@ For general prompt\-writing methods and templates, see the [Dreamina-Seedance-2.
 
 * Duration:
 
-   * Non\-video\-editing tasks: Each video must be [2, 30] s long.
+   * Each video must be [2, 30] s long. The total duration of all videos must not exceed 30 s.
 
-   * [Video editing tasks](seedance-2-5.md#2.5_task_type_intro): Each video must be [4, 30] s long.
-
-   * The total duration of all videos must not exceed 30 s.
+   * In [video editing tasks](seedance-2-5.md#2.5_task_type_intro), the video identified by the model as the video to edit must be [4, 30] s long.
 
 * Single video dimensions:
 

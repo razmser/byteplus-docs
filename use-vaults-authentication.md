@@ -157,17 +157,22 @@ Use `mcp_static` when the MCP server uses a fixed key but does not necessarily u
 
 The following example injects the key into the `X-API-Key` request header (`vault_id` is passed through a path parameter, and `display_name` and `auth` are required request body parameters):
 
-```json
-{
-  "display_name": "example-mcp-key",
-  "auth": {
-    "type": "mcp_static",
-    "mcp_server_url": "https://mcp.example.com/mcp",
-    "token": "<MCP_API_KEY>",
-    "injection_type": "header",
-    "injection_name": "X-API-Key"
-  }
-}
+**Curl**
+
+```Bash
+curl https://ark.ap-southeast.bytepluses.com/api/v3/vaults/vlt-20260701120000-pqrst/credentials \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "display_name": "MCP Service Fixed API Key",
+    "auth": {
+      "type": "mcp_static",
+      "mcp_server_url": "https://mcp.example.com/mcp",
+      "token": "<MCP_API_KEY>",
+      "injection_type": "header",
+      "injection_name": "X-API-Key"
+    }
+  }'
 ```
 
 > **Tip**

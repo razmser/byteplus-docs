@@ -292,7 +292,17 @@ The model ID called by this request, used to specify the model that processes th
 
 * > If multiple applications need to call model services separately or you need more fine\-grained permission management, you can pass an endpoint ID (the ID of an online inference endpoint) instead. For details, see [Obtain the endpoint ID](online-inference-standard.md).
 
-**max_tokens** `integer`  |  Maximum number of output tokens.
+**max_tokens** `integer`  |  Maximum output length
+
+Controls the maximum length of the model output for this response (in tokens), including the model answer and chain\-of\-thought content.
+
+> **Tip**
+
+* > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910` and `deepseek-v4-1-flash-economy-261017` models, the default value of this parameter is 131072 (128K).
+
+* > The total model output length is also limited by the model's context length. The actual available upper limit is subject to the model list.
+
+* > The counted output tokens include the sum of the model answer and chain\-of\-thought content.
 
 **output_config** `object`  |  Output configuration.
 
@@ -316,7 +326,9 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **tip**
+* `ultra`: Maps to the highest reasoning level supported by the model.
+
+> **Tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](deep-thinking.md).
 
@@ -362,9 +374,11 @@ When the model encounters the string specified by the `stop_sequences` parameter
 
 * Kimi series (not available for BytePlus users) models support up to `5` stop sequences.
 
-* DeepSeek V4, Kimi, and GLM series models support the `stop_sequences` parameter regardless of whether deep reasoning is enabled.
+> **Tip**
 
-* Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop_sequences` parameter only when deep reasoning is disabled.
+* > DeepSeek V4, Kimi, and GLM series models support the `stop_sequences` parameter regardless of whether deep reasoning is enabled.
+
+* > Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop_sequences` parameter only when deep reasoning is disabled.
 
 Example: `["hello", "weather"]`.
 
@@ -394,13 +408,25 @@ Structured system prompt. `object[]`
 
 Value is fixed to `text`.
 
-**temperature** `number`  |  Sampling temperature.
+**temperature** `number`  |  Sampling temperature
+
+The sampling temperature that controls the degree of smoothing applied to the probability distribution of each candidate word when generating text.
+
+* When the value is 0, the model only considers the token with the highest log probability.
+
+* Higher values (e.g., 0.8) make the output more random, while lower values (e.g., 0.2) make the output more focused and deterministic.
+
+> **Tip**
+
+* > For `seed-2-0-pro-260328`, the **temperature** parameter is fixed as `1.0`, and manually specified parameter values are ignored.
+
+* > For `deepseek-v4-1-flash` series models, the **temperature** parameter does not take effect in reasoning mode.
 
 **Range**: `[0, 2]`
 
 **thinking** `object`  |  Deep reasoning configuration.
 
-> **tip**
+> **Tip**
 
 > Whether assistant prefill takes effect depends on the model. Some models ignore the last `assistant` prefill and return a complete response; the `thinking` setting does not change this behavior.
 
@@ -498,7 +524,29 @@ Describes what the tool is used for and when the model should call it.
 
 `tools.input_schema`
 
-**top_p** `number`  |  Nucleus sampling probability.
+**top_p** `number`  |  Nucleus sampling threshold
+
+Nucleus sampling probability threshold. The model only considers tokens whose cumulative probability mass is within `top_p`; when the value is 0, it only considers the single token with the highest log probability.
+
+> **Tip**
+
+> It is generally recommended to adjust either `temperature` or `top_p`, while modifying both is not advised.
+
+> **Tip**
+
+* > For `seed-2-0-pro-260328` models, the top_p parameter value is fixed as `0.95`, and manually specified parameter values are ignored.
+
+* > For the `glm-5-4-261123` and `glm-5-3-flash-260828` models, the default value is 0.95.
+
+* > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, and `deepseek-v4-1-flash-economy-261017` models, the rules for `top_p` parameter values are as follows:
+
+   * > Reasoning mode: The parameter takes effect. If this parameter is not passed, the default value is 0.95 when using a tool, and 1 in other cases.
+
+      * <div data-tips="true" data-tips-type="tip">Passed value < 0.95: It is automatically raised to 0.95.</div>
+
+      * > Passed value ≥ 0.95: The actual passed value is used.
+
+   * > Non\-reasoning mode: The parameter value is fixed at 1.0, and the passed value is ignored.
 
 **Range**: `[0, 1]`
 
@@ -778,9 +826,9 @@ Value is fixed to `content_block_start`.
 
 Value is fixed to `error`.
 
-> **tip**
+> **Tip**
 
-> Currently, only `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214` support returning this parameter.
+> Currently, only the following models support returning this parameter: `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261017`.,.
 
 **request_id** `string`  |  Request ID
 
@@ -788,9 +836,9 @@ Value is fixed to `error`.
 
 The unique identifier of the request corresponding to the error response.
 
-> **tip**
+> **Tip**
 
-> Currently, only `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214` support returning this parameter.
+> Currently, only the following models support returning this parameter: `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261017`.,.
 
 **MessagesResponseContentBlock** `object`  |  Content block delta event.
 

@@ -2,7 +2,7 @@
 
 The Dreamina Seedance Advanced Creation Rights package is a value\-added subscription service for enterprise users of Dreamina\-Seedance\-2.0 series and Dreamina\-Seedance\-2.5 series models. It supports yearly and monthly subscriptions, providing larger capacity for private asset libraries, higher API call QPM, and enterprise\-level content creation support.
 
-# Prerequisites
+## Prerequisites
 
 * Register a BytePlus account and complete the enterprise verification.
 
@@ -22,7 +22,7 @@ The Dreamina Seedance Advanced Creation Rights package is a value\-added subscri
 
 > After completing the real\-name authentication, select a plan on the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=mediaAsset&projectName=default).
 
-# Benefits overview
+## Benefits overview
 
 Dreamina Seedance Advanced Creation Rights package supports yearly and monthly subscriptions. **After purchasing the package, you can enjoy the following benefits**:
 
@@ -43,17 +43,17 @@ For detailed benefits and terms, please refer to the following.
 |**Advanced Creation Rights** |$14,000/year<br><br>$1,400/month |◉ |◉ |◉ |Assets: 1M / Asset Groups: 1M |Max QPM: 120 |Clear pathway to substantiate usage rights |
 |**Advanced Creation Rights (Premium)**  |$42,000/year<br><br>$4,200/month |◉ |◉ |◉ |Assets: 5M / Asset Groups: 5M |Max QPM: 300 |Clear pathway to substantiate usage rights |
 
-# How to Subscribe
+## How to Subscribe
 
 1. Go to **Model activation** \> [Advanced Creation Rights](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=mediaAsset)
 
 2. Select your desired package, and complete payment
 
-# Usage monitoring
+## Usage monitoring
 
 After subscribing, you can view your usage on the **Model activation** \> [Advanced Creation Rights](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=mediaAsset).
 
-# Rules
+## Rules
 
 **Effective Period**:
 
@@ -114,7 +114,7 @@ Once the subscription service is purchased, it is considered confirmed and refun
 
    * Renewal is no longer available. A new purchase is required to resume service.
 
-# FAQs
+## FAQs
 
 **Q: Will uploaded assets be deleted after the entitlement expires?**
 

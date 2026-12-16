@@ -34,7 +34,7 @@ After a sandbox instance is created, an MA session can bind to it. After the ses
 
 Multiple sessions can bind to the same sandbox instance. For example, your development and test environments can share the same dependencies and files. Archiving or deleting a session does not affect the sandbox instance. The session only "uses" the sandbox instance; it does not own it.
 
-> **tip**
+> **Tip**
 
 > Idle time is measured based on "no active sessions": As long as one bound session is still active, the sandbox instance will not be paused because of a timeout.
 
@@ -52,7 +52,7 @@ When multiple sessions are bound to the same sandbox instance, they share the in
 |Vaults |Session |Bound through the session's `vault_ids`Sharing an instance does not automatically share vaults or their credentials. |
 |Files API files and memory |Session |Bound through the `file` and `memory_store` types in session `resources`TOS types cannot be passed when binding an instance. |
 
-> **tip**
+> **Tip**
 
 * > Skills are installed to the sandbox's `/mnt/skills` directory during session initialization. When multiple sessions share an instance, a skill with the same name uses the most recently installed version; skills with different names can coexist.
 
@@ -121,7 +121,7 @@ To share the same set of TOS data across multiple sessions, mount a TOS director
 |`region` |Yes |TOS region, for example, `ap-southeast-1`. It must match the instance access region. |
 |`access` |Yes |`read_only` or `read_write`. Read\-only mounts require the prefix to already exist; read\-write mounts require write permission. |
 
-> **tip**
+> **Tip**
 
 * > Customer TOS mounts for an instance can only come from `config_overrides.mounts` at creation. If omitted, the instance has no customer TOS mounts.
 
@@ -177,13 +177,13 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sessions" \
   }'
 ```
 
-> **tip**
+> **Tip**
 
 > When binding a standalone sandbox instance, `sandbox` is mutually exclusive with `environment` and `environment_id`; passing them together returns 400 `InvalidParameter`.
 
 > `resources` cannot contain the TOS type. When you need to access TOS in the instance, configure it through `config_overrides.mounts` when creating the instance. Resources of type `file` and `memory_store` can still be passed in the same way as for a regular session.
 
-> **tip**
+> **Tip**
 
 > When upgrading an existing session, `sandbox` cannot be passed together with `resources`; constraints on the upgrade API differ from those on the create API. The upgrade API is authoritative.
 
@@ -229,7 +229,7 @@ After you create a sandbox instance, its status goes through several stages. Und
 
 * **`expiration_policy`**: What to do after expiration. `pause` (default) pauses the sandbox instance and retains the disk; `delete` deletes the instance and its files.
 
-> **tip**
+> **Tip**
 
 > Shared sandbox instances created with `template_id` support only the `pause` expiration policy; if you need to delete the instance after it expires, create the instance with `environment_id`.
 

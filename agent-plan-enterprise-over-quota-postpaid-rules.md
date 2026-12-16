@@ -23,7 +23,7 @@ The following table lists the models that support overage postpaid billing and t
 |Text generation (standard) |deepseek\-v4\-flash |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Text generation (advanced) |dola\-seed\-2.1\-turbo |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Text generation (advanced) |deepseek\-v4\-pro |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
-|Text generation (advanced) |deepseek\-v4.1\-flash |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
+|Text generation (advanced) |deepseek\-v4.1\-flash\-1214<br><br>> `deepseek-v4.1-flash` has been upgraded to version 1214. |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Text generation (advanced) |glm\-5.4 |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Embedding |skylark\-embedding\-vision |◉ |[Model pricing](model-service-pricing.md) |[Model billing details](model-service-pricing.md) |
 |Image generation |dola\-seedream\-5.5 |◯ |◯ |◯ |

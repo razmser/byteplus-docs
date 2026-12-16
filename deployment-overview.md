@@ -6,7 +6,7 @@ ModelArk supports multiple model inference methods for different business scenar
 
 > If you are new to ModelArk or want to quickly evaluate a model, call the model directly by model ID. ModelArk automatically matches the model to a preset inference service, so no additional deployment is required. For details, see [Quick start](quick-start.md).
 
-# Inference method comparison
+## Inference method comparison
 
 |Inference method |Online inference (standard) |Online inference (low latency) |Online inference (Flex) |Model Unit |Batch inference |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ ModelArk supports multiple model inference methods for different business scenar
 |Billing method |Token usage<br><br>No charges when not invoked |Token usage<br><br>No charges when not invoked |Token usage<br><br>No charges when not invoked |Number of Model Units purchased<br><br><br>* Monthly prepaid billing<br><br>* Postpaid billing based on purchase duration |Token usage<br><br>No charges when not invoked |
 |Price |Low |Medium |Lower; input and output token unit prices are approximately half those of Online inference (standard) |High |Lower; input and output token unit prices are approximately half those of Online inference (standard) |
 
-# Recommendations
+## Recommendations
 
 * For general\-purpose workloads, use [Online inference (standard)](online-inference-standard.md). You are not charged when you do not invoke the service.
 
@@ -29,7 +29,7 @@ ModelArk supports multiple model inference methods for different business scenar
 
 * To let the platform manage and process an entire batch when longer completion times are acceptable, use [Batch inference](batch-inference.md#batch-job). This method is designed for processing data at very large scale and for workloads that require task status tracking, result files, and failure recovery.
 
-# About inference endpoints
+## About inference endpoints
 
 An inference endpoint is the entry point for invoking a model. Inference endpoints are divided into the following types:
 

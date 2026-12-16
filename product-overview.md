@@ -1,6 +1,6 @@
 # Overview
 
-# Quick start
+## Quick start
 
 To make your first API call, see [Quick start](quick-start.md).
 
@@ -124,7 +124,7 @@ response = client.responses.create(
 print(response)
 ```
 
-# Models
+## Models
 
 Complete model list: [Model catalog](model-list.md)
 
@@ -152,7 +152,7 @@ Complete model list: [Model catalog](model-list.md)
 
 * **Key limit:**  50 max IPM
 
-# Basic usage
+## Basic usage
 
 Quickly learn model usage rules, call limits, and examples of common use cases.
 
@@ -228,7 +228,7 @@ Function calling
 
 Calls custom tools to enhance model capabilities
 
-# Advanced usage
+## Advanced usage
 
 Learn how to expand model capabilities, improve performance, and reduce costs.
 

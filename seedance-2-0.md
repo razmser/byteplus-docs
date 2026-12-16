@@ -14,11 +14,11 @@ Dreamina\-Seedance\-2.0 series (hereinafter referred to as Seedance\-2.0 series)
 
 > For detailed rules, see [Activate, use, and cancel Dreamina\-Seedance models](seedance-model-activation-usage-and-refund.md).
 
-# Getting started
+## Getting started
 
 This getting started tutorial is designed specifically for **users new to API**, to help you set up a Python development environment, create virtual environments, and install the ModelArk SDK with one click. With the provided out\-of\-the\-box Seedance\-2.0 series code samples, you only need to replace the input assets to start your video creation.
 
-## **1. Prerequisites**
+### **1. Prerequisites**
 
 Before you start, make sure you have completed the following preparations:
 
@@ -30,7 +30,7 @@ Before you start, make sure you have completed the following preparations:
 
 4. **Download and unzip the file**: Click [here](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/f85a5be8202b45c1bb226669214af8c6~tplv-goo7wpa0wc-image.image) to download the attachment, and unzip it to your local directory (such as the desktop or "Downloads" folder).
 
-## **2. Procedure**
+### **2. Procedure**
 
 **Windows users**
 
@@ -68,7 +68,7 @@ Before you start, make sure you have completed the following preparations:
 
 5. Run `./run_demo.sh` to run the Python SDK code sample (python/demo_standard.py).
 
-## **3. What the script does**
+### **3. What the script does**
 
 After running the script, you will see the following process:
 
@@ -80,7 +80,7 @@ After running the script, you will see the following process:
 
 4. **Get the results**: After the task is completed successfully, the console will output the URL of the generated video. You can copy the link to your browser to download or play it online.
 
-## **4. Next steps**
+### **4. Next steps**
 
 After you successfully run this sample, you can try to modify `python/demo_standard.py` to create your own video\-generation task:
 
@@ -94,7 +94,7 @@ After you successfully run this sample, you can try to modify `python/demo_stand
 
 3. Continue to explore the following examples.
 
-# Model capabilities
+## Model capabilities
 
 The Seedance\-2.0 series models currently include Dreamina\-Seedance\-2.0 (hereinafter referred to as Seedance\-2.0), Dreamina\-Seedance\-2.0\-fast (hereinafter referred to as Seedance\-2.0\-fast) and Dreamina\-Seedance\-2.0\-mini (hereinafter referred to as Seedance\-2.0\-mini). The three models support largely the same features, with the primary differences being the trade\-off between generation quality and cost:
 
@@ -127,9 +127,9 @@ The Seedance\-2.0 series models currently include Dreamina\-Seedance\-2.0 (herei
 ||Max. concurrency |**Non\-4K**:<br><br><br>* Enterprise users: 10<br><br>* Individual users: 3<br><br>   **4K**:<br><br>* Enterprise users: 1<br><br>* Individual users: 1 |* Enterprise users: 10<br><br>* Individual users: 3 |* Enterprise users: 10<br><br>* Individual users: 3 |
 |Offline inference rate limits |Max. TPD |◯ |◯ |◯ |
 
-# Basic usage
+## Basic usage
 
-## Omni reference
+### Omni reference
 
 Input text, reference images, videos (with or without audio tracks), and audio to generate a new video. It can inherit core information including character image, visual style, and screen composition from reference images; subject, camera movement, action performance, and overall style from reference videos; and timbre, music melody, and dialogue content from reference audio.
 
@@ -529,7 +529,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 * > See [Omni reference input](video-generation-tutorial.md#63a97f09) for input requirements for each modality.
 
-## Edit video
+### Edit video
 
 You can provide the video to be edited, reference images or audio, and use prompts together to complete various video editing tasks, such as replacing the video subject, adding, deleting and modifying objects in the video, redrawing/repairing partial frames, etc.
 
@@ -853,7 +853,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 }
 ```
 
-## Extend video
+### Extend video
 
 Based on the original video, you can extend the video forward or backward, or stitch multiple video clips (up to 3 clips) into a coherent video.
 
@@ -1208,7 +1208,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 * > When you pass 2 to 3 video clips to fill in the intermediate transition part, the generated video will include both the original video content and the newly generated video content.
 
-## Output 4K videos
+### Output 4K videos
 
 > Supported only by Seedance\-2.0
 
@@ -1533,11 +1533,11 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 }
 ```
 
-## More capabilities
+### More capabilities
 
 Seedance\-2.0 series models also support common basic capabilities such as text\-to\-video, first\-frame image\-to\-video, first\-and\-last\-frame image\-to\-video, and video output specification configuration. For details, see [Video generation tutorial](video-generation-tutorial.md).
 
-# Create portrait videos
+## Create portrait videos
 
 Seedance\-2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides the following solutions to help you create videos with portrait assets. For detailed instructions, see [Create portrait videos with Dreamina-Seedance models](seedance-portrait-asset-guide.md).
 
@@ -1547,7 +1547,7 @@ Seedance\-2.0 series models do not support direct uploads of reference images or
 |[Use preset digital characters](seedance-portrait-asset-guide.md#preset-avatar) |ModelArk has a pre\-built digital character library that provides creatives with free, compliant, and diverse portrait assets. It is suitable for scenarios that require realistic but not specific human faces, and pursue zero compliance risk and fast creation. |
 |[Use authorized real-person assets](seedance-portrait-asset-guide.md#authorized-real-person) |Supports video generation using authorized real portrait assets. |
 
-# Prompt engineering techniques
+## Prompt engineering techniques
 
 Prompts must reference assets in the format **asset type + number**, where the number is the sorting order of the asset among assets of the same type in the request body. For example, "Image n" refers to the nth reference image with `type="image_url"` in the `content` array (counting starts from 1 in array order). **Note that referencing assets by Asset ID is not supported.**
 
@@ -1575,7 +1575,7 @@ The following section describes typical prompt formulas for omni reference, vide
 
 
 <span id="b34e43cc"></span>
-## **Omni reference**
+### **Omni reference**
 
 
 * Image reference: Reference / extract / combine + "subject / referenced element description" from "Image n" to generate "plot description", keeping the characteristics of "subject / referenced element description" consistent.
@@ -1590,7 +1590,7 @@ The following section describes typical prompt formulas for omni reference, vide
 
 
 <span id="bd0f005e"></span>
-## **Edit video**
+### **Edit video**
 
 
 * Add elements: Clearly describe "element characteristics" + "appearance timing" + "appearance position".
@@ -1601,7 +1601,7 @@ The following section describes typical prompt formulas for omni reference, vide
 
 
 <span id="d7a8f9f2"></span>
-## **Extend video**
+### **Extend video**
 
 
 * Extend video: Extend "Video n" forward/backward + "description of the video to be extended".
@@ -1610,15 +1610,15 @@ The following section describes typical prompt formulas for omni reference, vide
 
 
 <span id="66cb028f"></span>
-# Limitations
+## Limitations
 
 See [Limitations](video-generation-tutorial.md#66cb028f).
 
 <span id="d21b3c92"></span>
-# FAQs
+## FAQs
 
 <span id="4k_player"></span>
-## Playback compatibility for videos with 10\-bit color depth and H.265/HEVC encoding
+### Playback compatibility for videos with 10\-bit color depth and H.265/HEVC encoding
 
 The following compatibility test results cover playback of videos with 10\-bit color depth and H.265/HEVC encoding in browsers and media players on different platforms. Actual performance may vary depending on device configuration.
 
@@ -1631,11 +1631,11 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <span id="windows"></span>
-### Windows
+#### Windows
 
 
 <Tabs>
-<Tab zoneid="CYK9FRRNeH" title="Browser">
+<Tab zoneid="ctyk36j6fd" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1649,7 +1649,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="HJiCK4LxEG" title="Player">
+<Tab zoneid="qfTkaoZHwI" title="Player">
 <TabTitle>Player</TabTitle>
 
 
@@ -1672,11 +1672,11 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <span id="macos"></span>
-### macOS
+#### macOS
 
 
 <Tabs>
-<Tab zoneid="zPns58nRNd" title="Browser">
+<Tab zoneid="ZlKWESGK5M" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1691,7 +1691,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="fAckBve9rD" title="Player">
+<Tab zoneid="sBnTF1cBA2" title="Player">
 <TabTitle>Player</TabTitle>
 
 
@@ -1714,7 +1714,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <span id="1df655fb"></span>
-## Video frames contain abrupt jumps
+### Video frames contain abrupt jumps
 
 **Typical Symptoms**
 

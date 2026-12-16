@@ -30,6 +30,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -64,9 +66,9 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Install and configure OpenClaw
+## Install and configure OpenClaw
 
-## Install
+### Install
 
 **Prerequisite**: Install [Node.js 22 or later](https://nodejs.org/en/download/).
 
@@ -113,11 +115,11 @@ PowerShell:
    |Enable hooks? |Press the Spacebar to select an option, then press Enter to proceed to the next step. |
    |How do you want to hatch your bot? |Select "Hatch in TUI". |
 
-# Configure
+## Configure
 
 After selecting the appropriate method based on the operating system to complete the configuration, the configuration file will include the complete list of models supported by Coding Plan, making it easy to quickly switch between target models.
 
-## Method 1: Automated configuration (recommended)
+### Method 1: Automated configuration (recommended)
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
@@ -161,7 +163,7 @@ ArkCLI Helper is a coding tool assistant that helps quickly configure the select
 
 After you complete these steps, OpenClaw is configured automatically. No manual installation is required.
 
-## Method 2: Configure manually
+### Method 2: Configure manually
 
 Coding Plan is compatible with the OpenAI interface protocol and supports both Responses API and Chat API. The Responses API configuration is recommended for better reasoning quality.
 
@@ -173,7 +175,7 @@ The two API types share the same configuration structure; only the API adapter u
 
 > **tip**
 
-> `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window for long sessions involving large codebases. Specify the window size explicitly via the `contextWindow` field.
+> `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1214`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window for long sessions involving large codebases. Specify the window size explicitly via the `contextWindow` field.
 
 **Web UI**
 
@@ -278,6 +280,16 @@ The two API types share the same configuration structure; only the API adapter u
             ]
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "deepseek-v4.1-flash-1214",
+            "contextWindow": 1024000,
+            "maxTokens": 65536,
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          {
             "id": "deepseek-v4.1-flash",
             "name": "deepseek-v4.1-flash",
             "contextWindow": 1024000,
@@ -305,6 +317,7 @@ The two API types share the same configuration structure; only the API adapter u
         "byteplus-plan/glm-5.3-flash": {},
         "byteplus-plan/deepseek-v4-flash": {},
         "byteplus-plan/deepseek-v4-pro": {},
+        "byteplus-plan/deepseek-v4.1-flash-1214": {},
         "byteplus-plan/deepseek-v4.1-flash": {}
       }
     }
@@ -418,6 +431,16 @@ The two API types share the same configuration structure; only the API adapter u
             ]
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "deepseek-v4.1-flash-1214",
+            "contextWindow": 1024000,
+            "maxTokens": 65536,
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          {
             "id": "deepseek-v4.1-flash",
             "name": "deepseek-v4.1-flash",
             "contextWindow": 1024000,
@@ -445,6 +468,7 @@ The two API types share the same configuration structure; only the API adapter u
         "byteplus-plan/glm-5.3-flash": {},
         "byteplus-plan/deepseek-v4-flash": {},
         "byteplus-plan/deepseek-v4-pro": {},
+        "byteplus-plan/deepseek-v4.1-flash-1214": {},
         "byteplus-plan/deepseek-v4.1-flash": {}
       }
     }
@@ -461,7 +485,7 @@ The two API types share the same configuration structure; only the API adapter u
    openclaw gateway restart
    ```
 
-## Get started
+### Get started
 
 * Open TUI and view the Gateway status.
 
@@ -476,7 +500,7 @@ The two API types share the same configuration structure; only the API adapter u
    openclaw dashboard
    ```
 
-## Switch model
+### Switch model
 
 Please select the corresponding model switching solution according to the model configuration method.
 
@@ -510,9 +534,9 @@ Please select the corresponding model switching solution according to the model 
 
    Model switching actions: On the [activation management page](https://www.byteplus.com/en/activity/codingplan), select the model to use. The switch will take effect within 3–5 minutes.
 
-# Integrate Feishu bot
+## Integrate Feishu bot
 
-## Prerequisites
+### Prerequisites
 
 Install and configure OpenClaw.
 
@@ -520,7 +544,7 @@ Install and configure OpenClaw.
 
 > The Feishu plugin is in rapid iteration. The plugin version used in this document is **2026.3.10**. If there are differences between actual usage and the following steps, refer to [OpenClaw Feishu official plugin](https://bytedance.larkoffice.com/docx/MFK7dDFLFoVlOGxWCv5cTXKmnMh).
 
-## Install the Feishu plugin
+### Install the Feishu plugin
 
 1. Run the following command to install the Feishu plugin.
 
@@ -538,7 +562,7 @@ Install and configure OpenClaw.
 
 5. Send a message to the bot in Feishu to start a conversation.
 
-# Advanced guide: Configure embedding models
+## Advanced guide: Configure embedding models
 
 The ModelArk Coding Plan provides the `skylark-embedding-vision` model, which enables OpenClaw to generate semantic vector representations, converting conversations, documentation, and task information into high\-dimensional vectors for efficient retrieval based on semantic similarity.
 
@@ -616,9 +640,9 @@ Select any of the following methods to configure the embedding model.
    openclaw gateway restart
    ```
 
-# FAQs
+## FAQs
 
-## OpenClaw configuration issues
+### OpenClaw configuration issues
 
 * [How to enable the deep reasoning mode in OpenClaw?](coding-plan-personal-faq.md#8463b9f0)
 
@@ -630,7 +654,7 @@ Select any of the following methods to configure the embedding model.
 
 * [How to handle the error 'run error: 404 The model or endpoint xxx does not exist or you do not have access to it' when configuring OpenClaw?](coding-plan-personal-faq.md#1031e91a)
 
-## Feishu plugin usage issues
+### Feishu plugin usage issues
 
 * [How to upgrade the Feishu plugin?](coding-plan-personal-faq.md#9ea2656a)
 
@@ -640,12 +664,12 @@ Select any of the following methods to configure the embedding model.
 
 * [How to modify the reply mode of the Feishu bot in the group?](coding-plan-personal-faq.md#bf4d91a0)
 
-## Ark Helper usage issues
+### Ark Helper usage issues
 
 * [How to upgrade Ark Helper?](coding-plan-personal-faq.md#ef5aba2a)
 
 * [How to uninstall Ark Helper?](coding-plan-personal-faq.md#d1dcd27a)
 
-# Error code
+## Error code
 
 When using the Coding Plan package in programming tools, you may encounter errors. You can identify the corresponding error scenario based on the error message and troubleshoot the issue. For details, see [Error codes](error-codes.md).

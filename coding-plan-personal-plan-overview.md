@@ -14,7 +14,7 @@ The ModelArk Coding Plan is a subscription service for AI coding scenarios tailo
 
 > See the [Quick start guide](coding-plan-personal-get-started.md) to enable and set up the service in a few steps.
 
-# Scenarios and requirements
+## Scenarios and requirements
 
 |Scenarios and quotas ||Description |
 |---|---|---|
@@ -22,13 +22,13 @@ The ModelArk Coding Plan is a subscription service for AI coding scenarios tailo
 |**Quota** |Rules |Only available in **AI coding tools**. Quotas are **shared within the plan**. |
 ||Limitation |**Not available for API calls.** <br><br>> **tip**<br><br><br>> Using the Coding Plan–provided **Base URL** and **API key** outside AI coding tools may be identified as abuse or a policy violation, which could result in subscription deactivation or account suspension.<br> |
 
-# Special offers
+## Special offers
 
 [Time-limited referral campaign](coding-plan-personal-invitation-rewards.md): Invite friends to subscribe—your friends get an extra 10% off and you receive 10% voucher rewards with no upper limit.
 
-# Subscription details
+## Subscription details
 
-## Subscription options
+### Subscription options
 
 |Plan |Scenario |Limits |
 |---|---|---|
@@ -55,7 +55,7 @@ Actual usage depends on complexity, repository size, auto\-accept, and thinking.
 
    > The Pro plan offers higher TPM limits, while the Lite plan still fully supports individual developer workflows.
 
-## Plan validity period
+### Plan validity period
 
 Plan validity is calculated in calendar months, starting from the date of successful purchase. For example, a 1\-month plan is valid as follows:
 
@@ -65,7 +65,7 @@ Plan validity is calculated in calendar months, starting from the date of succes
 |01.31 |1 Month |02.28 23:59 |
 |02.01 |1 Month |03.01 23:59 |
 
-## Quota refresh rules
+### Quota refresh rules
 
 After the quota is exhausted within the time cycle, you need to wait for the next cycle for the quota to automatically recover. Exceeding the quota will not consume other packages or your account balance.
 
@@ -75,13 +75,13 @@ After the quota is exhausted within the time cycle, you need to wait for the nex
 
 * Monthly limit: The monthly quota resets at 00:00:00 on the first day of each subscription month.
 
-## Notes
+### Notes
 
 * The same subscription can be used across all supported tools, and quota is shared.
 
 * The quota is only applicable to supported programming tools and cannot be used for API calls. Using the Base URL and API Key associated with ModelArk Coding Plan entitlements in non\-AI programming products may be considered abuse or a violation, which can result in subscription deactivation or account suspension.
 
-# Integration
+## Integration
 
 > **tip**
 
@@ -91,7 +91,7 @@ After the quota is exhausted within the time cycle, you need to wait for the nex
 
 * > If the specified Base URL is not in use, you will not be able to use the Coding Plan quota and may incur additional API request charges.
 
-## Supported models
+### Supported models
 
 Mainstream coding models are supported. The models available in each region are subject to what's shown in the console.
 
@@ -107,7 +107,7 @@ You can configure the model in either of the following ways (see [Key configurat
 
 > **tip**
 
-> `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support 1M context windows for long sessions that involve large codebases. To enable a 1M context window in tools, see [Claude Code](coding-plan-personal-ai-claude-code.md#92b07719), [OpenCode](coding-plan-personal-ai-opencode.md#31ccb411), and [OpenClaw](coding-plan-personal-ai-openclaw.md#48c0b1ea).
+> `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash-1214`, `deepseek-v4-flash`, and `deepseek-v4-pro` support 1M context windows for long sessions that involve large codebases. To enable a 1M context window in tools, see [Claude Code](coding-plan-personal-ai-claude-code.md#92b07719), [OpenCode](coding-plan-personal-ai-opencode.md#31ccb411), and [OpenClaw](coding-plan-personal-ai-openclaw.md#48c0b1ea).
 
 |Model |Description |
 |---|---|
@@ -119,9 +119,9 @@ You can configure the model in either of the following ways (see [Key configurat
 |GLM\-5.3\-Flash |Zhipu's first native multimodal model uses a cost\-efficient architecture to deliver stronger intelligence than GLM\-5.2.<br><br>> **tip**<br><br><br>> `glm-5.3-flash` is a native multimodal model and supports image input.<br><br><br>> **tip**<br><br><br>> GLM\-5.3\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 128k<br> |
 |DeepSeek\-V4\-Flash |DeepSeek\-V4\-Flash provides faster and more cost\-effective API services. Deep reasoning is enabled by default and can be turned off manually.<br><br>> **warning**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> DeepSeek\-V4\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
 |DeepSeek\-V4\-Pro |DeepSeek\-V4\-Pro offers significantly enhanced agent capabilities and extensive world knowledge. Deep reasoning is enabled by default and can be turned off manually.<br><br>> **warning**<br><br><br><br>* > The official DeepSeek\-V4\-Pro model is now available, with a comprehensive leap in Agent capabilities, and can be selected by model name or in the console.<br><br><br>* > DeepSeek\-V4\-Pro has a relatively high quota deduction coefficient and consumes quota quickly. It is recommended for difficult and complex problems; for everyday use, switching to another model is recommended.<br><br><br>* > The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br><br>> **tip**<br><br><br>> DeepSeek\-V4\-Pro length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
-|DeepSeek\-V4.1\-Flash |DeepSeek\-V4.1\-Flash is a lightweight flagship model in DeepSeek's new architecture series. With 552B total MoE parameters, it delivers intelligence beyond its class and natively supports multimodal visual understanding. Deep reasoning (thinking) is enabled by default and can be disabled manually.<br><br>> **warning**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> DeepSeek\-V4.1\-Flash length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
+|`deepseek-v4.1-flash-1214` |DeepSeek V4.1 Flash is now updated to V4.1\-Flash\-1214, with enhanced agent capabilities for complex, long\-horizon tasks.<br><br>> **warning**<br><br><br>> The DeepSeek models are provided in compliance with applicable local laws and regulations.<br><br><br>> **tip**<br><br><br>> deepseek\-v4.1\-flash\-1214 length limits are as follows:<br><br><br><br>* > Context window: 1024k<br><br><br>* > Maximum output length: 384k<br> |
 
-## Supported coding tools
+### Supported coding tools
 
 If you encounter an error while using the Coding Plan, check the corresponding error scenario to help diagnose the issue. For details, see [Error codes](error-codes.md).
 
@@ -165,6 +165,6 @@ AI\-native code editor
 
 Lightweight, high\-performance coding tool
 
-# FAQ
+## FAQ
 
 See [FAQs](coding-plan-personal-faq.md).

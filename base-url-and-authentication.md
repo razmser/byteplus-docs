@@ -2,7 +2,7 @@
 
 ModelArk APIs are divided into data plane APIs (APIs for model calls) and control plane APIs related to management, such as managing inference endpoints. The authentication methods they support are different. The following describes the authentication methods for ModelArk APIs.
 
-# Concepts
+## Concepts
 
 * **Data plane API**: An interface that directly handles **business data transfer, real\-time interaction, and user request processing**. It focuses on the "flow and processing of actual business data" and carries the core service capabilities that the system provides externally.The Chat API and Responses API used to request large model services are both data plane APIs.
 
@@ -10,7 +10,7 @@ ModelArk APIs are divided into data plane APIs (APIs for model calls) and contro
 
 * **Base URL**: The "base template" used to build a complete API request URL. It includes the **protocol (such as http/https), host (host domain name or IP), port (optional), and base path (optional)** , and is the "common prefix" for all specific API paths. You can concatenate the base URL with parameters such as the API path/version to form a complete API URL. Typical structure: `[protocol]://[host]/[base path (optional)]`
 
-# Base URL
+## Base URL
 
 > **Note**
 
@@ -20,19 +20,19 @@ Base URLs for each API type:
 
 * Data plane API: https://ark.ap\-southeast.bytepluses.com/api/v3
 
-# Data plane API authentication
+## Data plane API authentication
 
 Two authentication methods are supported: API key authentication (simple and convenient) and Access key authentication (traditional permission control for cloud resources, allowing management by dimensions such as resource groups and cloud products, for fine\-grained enterprise management).
 
-## API key signature authentication
+### API key signature authentication
 
-### Prerequisites
+#### Prerequisites
 
 > **Tip**
 
 > If you're new to ModelArk, see [Quick start](quick-start.md) to get up and running quickly.
 
-### Signature construction
+#### Signature construction
 
 Add the `Authorization` header to the HTTP request header as follows:
 
@@ -63,9 +63,9 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
 
 * Replace the model ID as needed. To look up the model ID, see [Model catalog](model-list.md).
 
-## Access Key signature authentication
+### Access Key signature authentication
 
-### Prerequisites
+#### Prerequisites
 
 You have obtained an access key. To create/view an access key, see [API access key management](https://console.byteplus.com/iam/keymanage).
 
@@ -73,14 +73,14 @@ You have obtained an access key. To create/view an access key, see [API access k
 
 > When using access key authentication, the `model` parameter must be configured as the endpoint ID.
 
-# Control plane API authentication
+## Control plane API authentication
 
 Control plane APIs include APIs such as managing API keys and managing inference endpoints.
 
-## Access Key signature authentication
+### Access Key signature authentication
 
 You have obtained an access key. To create/view an access key, see [API access key management](https://console.byteplus.com/iam/keymanage).
 
-### Method: Usage examples/instructions (simple, recommended)
+#### Method: Usage examples/instructions (simple, recommended)
 
 See [OpenAPI Center](https://api.byteplus.com/api-explorer?action=GetApiKey&groupName=Manage%20API%20Key&serviceCode=ark&tab=3&tab_sdk=GO&version=2024-01-01).

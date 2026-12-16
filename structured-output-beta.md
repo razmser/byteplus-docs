@@ -918,7 +918,7 @@ When using required, it is recommended to always add `"additionalProperties": fa
 
 Before
 
-The following example is missing the `required` field.
+The following example is missing the `required` parameter.
 
 ```json
 {

@@ -41,7 +41,7 @@ Models and harness availability for each plan are listed below:
 ||Text generation (standard) |seed\-2.0\-lite |* Context window: 256K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video<br><br>Audio |◉ |◉ |◉ |◉ |
 ||Text generation (advanced) |dola\-seed\-2.1\-turbo |* Context window: 256K<br><br>* Maximum output: 256K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
 ||Text generation (advanced) |deepseek\-v4.1\-flash\-economy |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
-||Text generation (advanced) |deepseek\-v4.1\-flash |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
+||Text generation (advanced) |deepseek\-v4.1\-flash\-1214<br><br>> `deepseek-v4.1-flash` has been upgraded to version 1214. |* Context window: 1024K<br><br>* Maximum output: 384K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
 ||Text generation (advanced) |deepseek\-v4\-pro |* Context window: 1024K<br><br>* Maximum output: 384K |Text |◉ |◉ |◉ |◉ |
 ||Text generation (advanced) |glm\-5.4 |* Context window: 1024K<br><br>* Maximum output: 128K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |
 ||Embedding |skylark\-embedding\-vision |* Context window: 128K |Text<br><br>Image<br><br>Video |◉ |◉ |◉ |◉ |

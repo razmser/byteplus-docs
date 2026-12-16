@@ -45,7 +45,7 @@ Background tasks are suitable for tool calls that take a long time and should no
 
 For example, after you send "Run the tests in the background and summarize the failed cases after completion", the agent starts a Bash background task and obtains `task_id`. If subsequent messages do not depend on the task result, the agent can continue processing. Steps that depend on the task result continue after the task is complete.
 
-> **tip**
+> **Tip**
 
 > As long as there are unfinished background tasks or pending completion notifications, the session resource's `status` remains `running`. The main thread may temporarily be waiting, but this does not mean the session has entered `idle`. The task completion notification wakes up the main thread and lets the agent continue processing. Do not determine whether a background task is complete only by polling the session status. Query the corresponding task's `state` instead.
 
@@ -135,7 +135,7 @@ When querying a single task, if the task status is `succeeded`, `failed`, `cance
 
 * **`finished_at`**: The time when the task enters a terminal state, as a Unix timestamp in milliseconds.
 
-> **tip**
+> **Tip**
 
 > The list API does not return `result`. To read artifact paths, log locations, or error details, you must query the individual task.
 

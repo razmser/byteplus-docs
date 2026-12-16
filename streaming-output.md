@@ -944,7 +944,7 @@ A non\-empty delta parameter only indicates that the current event carries a new
 
 ### Determine the response result
 
-A semantic terminal state is the API's explicit conclusion about the status of this generation result, used to determine whether the result is complete, partial, waiting for a tool, or failed.`[DONE]`, EOF, or connection closure is only the end of transmission and cannot by itself prove that generation succeeded.
+A semantic terminal state is the API's explicit conclusion about the status of this generation result, used to determine whether the result is complete, partial, waiting for a tool, or failed. `[DONE]`, EOF, or connection closure is only the end of transmission and cannot by itself prove that generation succeeded.
 
 |API |Semantic signal |Result classification |Client action |
 |---|---|---|---|

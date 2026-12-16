@@ -1,28 +1,28 @@
 # Network configuration
 
-# 1. Function introduction
+## 1. Function introduction
 
 A Virtual Private Cloud (VPC) builds an isolated, self\-configured virtual network environment for cloud resources. Users can customize network features such as IP address ranges, security groups, and routing policies within the VPC, managing cloud resources simply, efficiently, and securely. PrivateLink establishes private network connections through endpoints and endpoint services, enabling private access to service resources from different VPCs. Private access offers higher security, service stability, and lower traffic costs compared to public access. ModelArk provides a convenient way to access ModelArk resources and services through a private network.
 
-# 2. Usage process
+## 2. Usage process
 
-## 2.1 Preliminary steps
+### 2.1 Preliminary steps
 
 You can configure the private network on the ModelArk Network Configuration page, selecting existing VPCs and subnets to access resources and services on ModelArk. If you don't have a VPC and subnet yet, please refer to [Creating a VPC and Subnet](https://docs.byteplus.com/en/docs/vpc/Creating-a-VPC). Before using a VPC to access ModelArk resources and services, you need to complete two configuration steps: activating the PrivateLink service and configuring the VPC.
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/dce3284b2445458ebda0acb2ce7a86bb~tplv-goo7wpa0wc-image.image)
 
-### Step 1: Activate PrivateLink service
+#### Step 1: Activate PrivateLink service
 
 The PrivateLink service is generally activated by default. If it shows as deactivated, click the "Activate PrivateLink Service" button in Step 1 on the Network Configuration page. This will redirect you to the cross\-service authorization page of the PrivateLink product. Click "Authorize Now" to activate and configure.
 
-### Step 2: VPC configuration
+#### Step 2: VPC configuration
 
 Click the "VPC Configuration" button in Step 2 on the Network Configuration page to configure the VPC. Select the VPC and corresponding availability zones and subnets under your account that you need to connect, and click "Confirm." The Network Configuration page will display the private network record you created. ModelArk automatically associates the `default` security group and creates endpoints and endpoint services for you. Through this VPC, you can directly access ModelArk without modifying the access address.
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/624ce712e1934570b5bde3291d5a5b8e~tplv-goo7wpa0wc-image.image)
 
-## 2.2 Test connectivity
+### 2.2 Test connectivity
 
 The private network connection created through the above steps allows you to access ModelArk resources and services under the corresponding VPC. Follow these steps to test connectivity:
 

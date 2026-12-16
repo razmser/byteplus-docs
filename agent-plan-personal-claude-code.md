@@ -172,7 +172,7 @@ You can switch text\-generation models through the console, command parameters, 
 
 ## Extended context
 
-Agent Plan supports a 1M context window for some models, for use in long sessions involving large codebases. For supported models, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness). The following uses `deepseek-v4.1-flash` as an example:
+Agent Plan supports a 1M context window for some models, for use in long sessions involving large codebases. For supported models, see [Supported models and harness](agent-plan-personal-plan-overview.md#supported-models-harness). The following uses `deepseek-v4.1-flash-1214` as an example:
 
 ```JSON
 {
@@ -180,17 +180,17 @@ Agent Plan supports a 1M context window for some models, for use in long session
         "ANTHROPIC_AUTH_TOKEN": "<ARK_API_KEY>",
         "ANTHROPIC_BASE_URL": "https://ark.ap-southeast.bytepluses.com/api/plan",
         "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000",
-        "ANTHROPIC_MODEL": "deepseek-v4.1-flash[1m]",
-        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4.1-flash[1m]",
-        "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash[1m]",
-        "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-v4.1-flash[1m]"
+        "ANTHROPIC_MODEL": "deepseek-v4.1-flash-1214[1m]",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4.1-flash-1214[1m]",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash-1214[1m]",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-v4.1-flash-1214[1m]"
     }
 }
 ```
 
 > **tip**
 
-* > To enable 1M context, add the `[1m]` suffix to the model name, such as `deepseek-v4.1-flash[1m]`, and configure the compaction window parameter `"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"`.
+* > To enable 1M context, add the `[1m]` suffix to the model name, such as `deepseek-v4.1-flash-1214[1m]`, and configure the compaction window parameter `"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"`.
 
 * > If Claude Code cannot identify the model after the `[1m]` suffix is added, upgrade Claude Code to the latest version and try again.
 

@@ -2,7 +2,7 @@
 
 This article introduces prompt usage tips for Seedream\-4.5 and 4.0's text\-to\-image generation, image editing, reference\-based generation and multi\-image creation, helping you quickly get started with image creation and turn ideas into image creations.
 
-# General guidelines
+## General guidelines
 
 Seedream\-4.5 and 4.0 support a wide range of tasks such as text\-to\-image generation, image editing, reference\-based generation and multi\-image creation. For optimal image creation results, consider the following best practices when crafting prompts:
 
@@ -54,9 +54,9 @@ Seedream\-4.5 and 4.0 support a wide range of tasks such as text\-to\-image gene
 
    * Avoid: Put that one in pink clothes.
 
-# Prompt guide
+## Prompt guide
 
-## Text\-to\-Image
+### Text\-to\-Image
 
 Use clear and detailed **natural language** to describe the scene. For complex images, describe elements thoroughly to control the output precisely.
 
@@ -74,11 +74,11 @@ Seedream\-4.5 and 4.0 can transform knowledge and reasoning outcomes into high\-
 | **[prompt]**  Draw the following system of binary linear equations and the corresponding solution steps on the blackboard: 5x + 2y = 26; 2x \-y = 5. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/5542418531b54f068073d9ea7e2cf206~tplv-goo7wpa0wc-image.image) |
 | **[prompt]**  Create an infographic showing the causes of inflation. Each cause should be presented independently with an icon. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/1fd2da22c89f4f528a1f0a505ef01e27~tplv-goo7wpa0wc-image.image) |
 
-## Image\-to\-Image
+### Image\-to\-Image
 
 Seedream\-4.5 and 4.0 support combining text and images to perform image editing and reference\-based generation tasks. Visual cues like **arrows**, **bounding** **boxes** and **doodles** can help designate specific regions within the image.
 
-### Image editing
+#### Image editing
 
 Seedream\-4.5 and 4.0 support image editing operations such as **addition**, **deletion**, **replacement**, and **modification** through text prompts. It is recommended to use clear and concise language to precisely indicate the target elements for editing and the specific changes required.
 
@@ -96,7 +96,7 @@ When the image content is complex and **difficult to describe accurately using t
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/1da20e56baf64f2e94992b3eaa157cbb~tplv-goo7wpa0wc-image.image)<br><br>>  **[Doodle]** <br><br>> **prompt**: Insert a TV where **the red area is marked** and a sofa where **the blue area is marked**. Keep the original wooden style. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/d08146660f894b0db00d3696b73a3d26~tplv-goo7wpa0wc-image.image) |
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/69b235500bdd47fe8abf3505c4d3a2cb~tplv-goo7wpa0wc-image.image)<br><br>>  **[Bounding** **Box]** <br><br>> **prompt**: Enlarge the title to **match the red box** and change its style to match the saxophone icon. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/7ff2ba9212934e06af93e54c7f92b02c~tplv-goo7wpa0wc-image.image) |
 
-### Reference\-based generation
+#### Reference\-based generation
 
 Seedream\-4.5 and 4.0 support extracting key information from reference images, such as character design, artistic style, and product features, to enable tasks like character creation, style transfer, and product design.
 
@@ -128,7 +128,7 @@ When converting sketches (like wireframes, floor plans, hand\-drawn prototypes) 
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/40ee854a670a4e8790512881500a10b2~tplv-goo7wpa0wc-image.image)<br><br>>  **[Floor Plan]** <br><br>> **prompt: Based on this floor plan**, generate a photorealistic image of a "modern minimalist furnished living room + open dining area". The room layout and furniture placement should exactly match the reference. Use a Mediterranean color palette, and keep the spatial structure and orientation consistent with the example. The room should appear spacious and three\-dimensional (with a sunlit double\-height ceiling above the dining area). From front to back, the scene should include: sofa & green plants, television, dining table & chairs, and floor\-to\-ceiling windows. Do not include any text or hand\-drawn edges from the original sketch. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/3c29067cac8e419c9c9360e30a1f2bea~tplv-goo7wpa0wc-image.image) |
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/ddf2d38a48064f5589bd116591dcc021~tplv-goo7wpa0wc-image.image)<br><br>>  **[Hand\-Drawn Prototype]** <br><br>> **prompt**: This is a hand\-drawn wireframe of a web\-based housing rental platform's detail page. Please render it into a high\-fidelity UI interface **according to the textual annotations in the sketch**. Add sample images in the gallery section, and include sample text content in the housing information and reservation information sections. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/46ab4bc54f7140c484044df24bc56c69~tplv-goo7wpa0wc-image.image) |
 
-## Multi\-image input
+### Multi\-image input
 
 Seedream\-4.5 and 4.0 support multi\-image inputs for **composite editing** such as **combination**, **replacement**, or **style transfer**. When using this feature, it's recommended to clearly specify what to reference or edit from each image.
 
@@ -140,7 +140,7 @@ For example, replace **the character in Image 2** with **the character from Imag
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/54b6a31586be475fb22d79bb34f4f132~tplv-goo7wpa0wc-image.image)<br><br>>  **[Combination]** <br><br>> **prompt**: Dress **the character in Image 1** with **the outfit from Image 2**. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/b2be95beccef461f904747381ca3de99~tplv-goo7wpa0wc-image.image) |
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/e97caaa8aa2047ae9e8a797b13be5c2b~tplv-goo7wpa0wc-image.image)<br><br>>  **[Style Transfer]** <br><br>> **prompt**: Apply **the style of Image 2** to Image 1. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/b38d0b74cfd642938ae43b20d4ef0497~tplv-goo7wpa0wc-image.image) |
 
-## Multi\-image output
+### Multi\-image output
 
 Seedream\-4.5 and 4.0 support generating image sequences with **consistent character continuity** and **unified style**, making it suitable for storyboarding, comic creation, and set\-based design scenarios that require a cohesive visual identity, such as IP product design or emoji pack creation.
 

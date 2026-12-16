@@ -24,6 +24,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`

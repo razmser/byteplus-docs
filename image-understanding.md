@@ -2,7 +2,7 @@
 
 Some large models with image understanding capabilities support image input via local files and image URLs, and are suitable for scenarios such as image description, classification, and visual grounding.
 
-# Quick start
+## Quick start
 
 Experiment with the following Responses API code samples, and have a glance at how image understanding works by passing images via URL.
 
@@ -194,11 +194,11 @@ for item in response.output:
                 print(f"Answer: {content.text}")
 ```
 
-# Supported models
+## Supported models
 
 * See [Capabilities](model-list.md#visual-understanding).
 
-# APIs
+## APIs
 
 * [Responses API](create-model-responses-api.md): Supports images as input for analysis. Accepts file ID as an input for image understanding. For instructions, see [Upload via Files API (recommended)](image-understanding.md#2c38c01b).
 
@@ -206,7 +206,7 @@ for item in response.output:
 
 * [Messages API](messages-api.md): Supports images as input for analysis.
 
-# Image input methods
+## Image input methods
 
 The supported image input methods are as follows:
 
@@ -220,7 +220,7 @@ The supported image input methods are as follows:
 
 > Chat API is stateless. If you want the model to perform multi\-turn understanding on an image, you must pass that image in each request.
 
-## Upload via Files API (recommended)
+### Upload via Files API (recommended)
 
 Uploading local files via the filepath is recommended, because it supports files up to 512 MB. After you upload an image through the Files API and the file status changes to `active`, both the Responses API and Chat API support passing the image by using `file_id`.
 
@@ -230,7 +230,7 @@ The following examples first call the Files API to upload a local file and wait 
 
 > * You can also upload local files directly using the Files API. For details, see [Files API tutorial](file-api.md).
 
-### Responses API code samples
+#### Responses API code samples
 
 **Python**
 
@@ -386,7 +386,7 @@ public class Main {
 }
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 **Python**
 
@@ -556,7 +556,7 @@ public class Main {
 }
 ```
 
-## Pass Base64 string
+### Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
 
@@ -572,7 +572,7 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 |---|---|
 |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```messages=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "image_url",```<br>```                "image_url": {```<br>```                    "url": f"data:image/png;base64,{base64_image}"```<br>```                }```<br>```            },```<br>```            {```<br>```                "type": "text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```input=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "input_image",```<br>```                "image_url": f"data:image/png;base64,{base64_image}"```<br>```            },```<br>```            {```<br>```                "type": "input_text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |
 
-### Responses API code samples
+#### Responses API code samples
 
 **Curl**
 
@@ -782,7 +782,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 **Curl**
 
@@ -1003,7 +1003,7 @@ public class Sample {
 }
 ```
 
-## Passing image URL
+### Passing image URL
 
 If the image already has a publicly accessible URL, you can directly fill in the public URL of the image in the request. A single image cannot exceed 10 MB. (Supported by both Responses API and Chat API.)
 
@@ -1015,11 +1015,11 @@ If the image already has a publicly accessible URL, you can directly fill in the
 |---|---|
 |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```messages=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "image_url",```<br>```                "image_url": {```<br>```                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"```<br>```                }```<br>```            },```<br>```            {```<br>```                "type": "text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```input=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "input_image",```<br>```                "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"```<br>```            },```<br>```            {```<br>```                "type": "input_text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |
 
-### Responses API code samples
+#### Responses API code samples
 
 For code samples, see [Quick start](image-understanding.md#18cf565a).
 
-### Chat API code samples
+#### Chat API code samples
 
 **Curl**
 
@@ -1187,9 +1187,9 @@ public class MultiImageSample {
 }
 ```
 
-# Use cases
+## Use cases
 
-## Multi\-image input
+### Multi\-image input
 
 The API supports accepting and processing multiple image inputs. These images can be passed to the model via accessible URLs or converted Base64 strings. The model will combine information from all passed images to answer questions.
 
@@ -1524,7 +1524,7 @@ public class MultiImageSample {
 }
 ```
 
-## Precision control of image understanding
+### Precision control of image understanding
 
 Controlling the precision of image understanding (referring to the detail level of the image): The **image_pixel_limit** parameter and the **detail** parameter. If both are configured, the effective logic is as follows:
 
@@ -1536,7 +1536,7 @@ Controlling the precision of image understanding (referring to the detail level 
 
 The following sections explain how to control the precision of visual understanding via **detail** and **image_pixel_limit**.
 
-### Use the detail parameter (image understanding)
+#### Use the detail parameter (image understanding)
 
 Control the precision of the model's image understanding via the `detail` parameter. The detail options, token ranges, and image pixel ranges supported by different models are as follows:
 
@@ -1886,7 +1886,7 @@ public class MultiImageSample {
 }
 ```
 
-### **Use the image_pixel_limit object**
+#### **Use the image_pixel_limit object**
 
 Control the pixel range of the image passed to ModelArk. If it is not within this range, it will be scaled proportionally up or down to fit within the range before being passed to the model for understanding. You can finely control the number of image pixels that the model can understand via the **image_pixel_limit** object.
 
@@ -2041,7 +2041,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0])
 ```
 
-## Mixed input of images and text
+### Mixed input of images and text
 
 Supports passing prompts and images flexibly. You can pass images and text in `system message` or `User message`, and adjust the order arbitrarily. The model will return the processing results in order. Examples are as follows.
 
@@ -2520,13 +2520,13 @@ public class MultiImageSample {
 }
 ```
 
-# Instructions
+## Instructions
 
 > **Tip**
 
 > Processed images and videos will be deleted from the ModelArk server. ModelArk will not retain user data such as images, videos, and text information you submit for model training.
 
-## About image pixels
+### About image pixels
 
 1. The pixel ranges for images are as follows. An exception will be thrown if the limit is exceeded.
 
@@ -2540,7 +2540,7 @@ public class MultiImageSample {
 
    According to the model used and the set detail option, the image is scaled proportionally to the corresponding range (see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc) for details), which can reduce model response latency and token consumption.
 
-## About image token usage
+### About image token usage
 
 Token usage is calculated based on the width and height pixels of the image. The logic for estimating image token usage for different models is as follows. For the token range of a single image, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
 
@@ -2558,7 +2558,7 @@ Taking the maximum token count of 1280 for a single image passed to the bytedanc
 
    In this case, the image will be compressed, meaning some details will be lost. For example, in images with very small text, the model may not be able to recognize the text.
 
-## About image quantity
+### About image quantity
 
 The number of images passed in a single request is limited by the model's context window. When the input is too long to be held in the model's context window, the information will be truncated.
 
@@ -2574,7 +2574,7 @@ The number of images passed in a single request is limited by the model's contex
 
 > The quality of the model's response is affected by the amount of information in the input images. Too many images will lead to a decline in the quality of the model's response. Please pass a reasonable number of images in a single request.
 
-## About image size
+### About image size
 
 * The **usage limits** for image files for models other than the DeepSeek V4.1 Flash series are as follows:
 
@@ -2586,7 +2586,7 @@ The number of images passed in a single request is limited by the model's contex
 
 * For the **usage limits** of image files for the DeepSeek V4.1 Flash series, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
 
-## Supported image formats
+### Supported image formats
 
 The supported image formats are shown in the table below. Note that the file suffix must match the image format, which means that the image file extension (when passed via URL) and the image format declaration (when passed via Base64 encoding) must be consistent with the actual image information.
 
@@ -2616,7 +2616,7 @@ The supported image formats are shown in the table below. Note that the file suf
 
 * > For images in TIFF, SGI, ICNS, and JPEG2000 formats, make sure they match the metadata, such as by correctly setting the file metadata in object storage. Otherwise, parsing will fail. For details, see [InvalidParameter error when using the visual understanding model?](modelark-faq.md#effccb14).
 
-## API parameter description
+### API parameter description
 
 The following parameters are not currently supported for visual understanding:
 
@@ -2626,6 +2626,6 @@ The following parameters are not currently supported for visual understanding:
 
 * Generating multiple responses for a single request is not supported. There is no **n** parameter.
 
-# FAQs
+## FAQs
 
 * [InvalidParameter error when using the visual understanding model?](modelark-faq.md#effccb14)

@@ -30,7 +30,7 @@ Used to identify the memory store to update. It starts with `memstore-`. Pass th
 
 The purpose and stored content description used to replace the existing description. Passing an empty string clears the existing description.
 
-> **tip**
+> **Tip**
 
 > Must not exceed 2048 bytes after UTF\-8 encoding.
 
@@ -46,7 +46,7 @@ Used to replace all existing custom metadata of the memory store. If omitted or 
 
 The memory store name used to replace the existing name. Memory stores with the same name are allowed under the same account and project. They can be distinguished by their respective memory store IDs.
 
-> **tip**
+> **Tip**
 
 > 1–64 characters in length.
 

@@ -10,7 +10,7 @@ The current permission policies apply only to tools executed on the server side:
 
 ## Permission policy types
 
-|Policies |Note |
+|Policies |Description |
 |---|---|
 |`always_allow` |Tool calls are executed automatically and do not require human confirmation. |
 |`always_ask` |Pause before a tool call and continue after confirmation by business applications. |
@@ -146,7 +146,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/agents \
   }'
 ```
 
-> **tip**
+> **Tip**
 
 > We recommend using the `always_allow` policy explicitly only after you have confirmed that the MCP server and the tools it exposes are trustworthy. If the MCP server has new tools later, the toolset\-level automatic allow policy also applies to the new tools.
 

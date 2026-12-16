@@ -2,7 +2,7 @@
 
 Key feature updates of the ModelArk platform in 2025.
 
-# Release note \- 202512
+## Release note \- 202512
 
 |Module |Description |Documentation/link |
 |---|---|---|
@@ -12,7 +12,7 @@ Key feature updates of the ModelArk platform in 2025.
 |Usage |* Supports viewing the total cache hit count for inputs under the model and endpoint dimensions |[Usage](https://ai.byteplus.com/ark/region:ap-southeast-1/usageTracking) |
 |API |* Launched the Models API, supporting the query of models and their features.<br><br>* Video generation models support offline inference: The Content Generation API has added the service tier and execution_expires_after parameters, which allow setting the inference mode and inference timeout for video generation models. |[Video Generation API](create-video-generation-task-api.md) |
 
-# Release note \- 202511
+## Release note \- 202511
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
@@ -20,7 +20,7 @@ Key feature updates of the ModelArk platform in 2025.
 |Playground |* Completed consistency optimization for the experience of LLMs and vision models, while focusing on upgrading features such as model selection switching and model information display, to improve the efficiency of understanding and experiencing models. |[Playground](experience-center-overview.md) |
 |Monitoring |* Supports viewing usage and call counts by model, endpoint, and API Key; also supports viewing overall usage and that of each sub\-module. |[Monitoring](usage-statistics.md) |
 
-# Release note \- 202509
+## Release note \- 202509
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
@@ -30,7 +30,7 @@ Key feature updates of the ModelArk platform in 2025.
 |Model Activation |\* Optimized One\-Click Model Experience Activation: Added Select All/Unselect All toggle, Worry\-Free Experience, Error Alerts, and other enhancements. |[Model Activation](activation-management.md) |
 |API |* Seedance\-1.0\-lite model adds a reference image parameter, supporting video generation with multi\-image reference.<br><br>* Responses API SDK now supports Python SDK |[Chat Completions](chat-api.md) |
 
-# Release note \- 202508
+## Release note \- 202508
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
@@ -38,7 +38,7 @@ Key feature updates of the ModelArk platform in 2025.
 |Model Activation |* Support for self\-service cache shutdown<br><br>* Support for one\-click activation of all model services |[Model Activation](activation-management.md) |
 |AI App Lab |* Support for creating and duplicating high\-code applications<br><br>* Open\-source interactive bilingual video generation application |[AI App Lab](https://ai.byteplus.com/ark/region:ap-southeast-1/application) |
 
-# Release note \- 202507
+## Release note \- 202507
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
@@ -48,14 +48,14 @@ Key feature updates of the ModelArk platform in 2025.
 |Model Activation |\* Support self\-service De\-activate the model service |[Model Activation](activation-management.md) |
 |API |* The content of all roles in the chat API Message supports the list type.<br><br>* The video generation API has added a `seed` parameter to control the randomness of the generated content. For the same request, if the same random seed is used, similar video generation results will be produced.<br><br>* A new option 21: 9 has been added to the ratio parameter of the video generation API.<br><br>* The visual understanding model supports uploading video files. |[Retrieve a video generation task](get-video-generation-task-api.md) |
 
-# Release note \- 202506
+## Release note \- 202506
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
 |Console |\* Added overview page, offering quick start and user guidance | |
 |Model capability |* Supported JSON object on certain models<br><br>* Supported Context Caching |* [Text generation](text-generation.md)<br><br>* [Context cache](context-cache.md) |
 
-# Release note \- 202504
+## Release note \- 202504
 
 |**Module** |**Description** |**Documentation** |
 |---|---|---|
@@ -64,7 +64,7 @@ Key feature updates of the ModelArk platform in 2025.
 |Model Inference |* Added usage field for each chunk in streaming output of the chat/completions API<br><br>* Supported Function calling on DeepSeek\-V3 and DeepSeek\-R1<br><br>* Updated **Free Tokens Only Mode**, allowing users to consume free tokens only during API calls, ensuring zero billing |[Free Tokens Only mode](free-tokens-only-mode.md)<br><br>[Create Standard inference endpoint](online-inference-standard.md) |
 |Monitoring |* Separated endpoints and playground usage | |
 
-# Release note \- 202502
+## Release note \- 202502
 
 |Module |Description |Documentation |
 |---|---|---|

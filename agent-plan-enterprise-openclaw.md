@@ -211,6 +211,16 @@ The following is a configuration example for the Responses API.
               "text",
               "image"
             ]
+          },
+          {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "deepseek-v4.1-flash-1214",
+            "contextWindow": 1024000,
+            "maxTokens": 65536,
+            "input": [
+              "text",
+              "image"
+            ]
           }
         ]
       }
@@ -229,7 +239,8 @@ The following is a configuration example for the Responses API.
         "byteplus-enterprise-agent-plan/dola-seed-2.1-turbo": {},
         "byteplus-enterprise-agent-plan/deepseek-v4-flash": {},
         "byteplus-enterprise-agent-plan/deepseek-v4-pro": {},
-        "byteplus-enterprise-agent-plan/deepseek-v4.1-flash": {}
+        "byteplus-enterprise-agent-plan/deepseek-v4.1-flash": {},
+        "byteplus-enterprise-agent-plan/deepseek-v4.1-flash-1214": {}
       }
     }
   },
@@ -345,6 +356,16 @@ The following is a configuration example for the Responses API.
               "text",
               "image"
             ]
+          },
+          {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "deepseek-v4.1-flash-1214",
+            "contextWindow": 1024000,
+            "maxTokens": 65536,
+            "input": [
+              "text",
+              "image"
+            ]
           }
         ]
       }
@@ -363,7 +384,8 @@ The following is a configuration example for the Responses API.
         "byteplus-enterprise-agent-plan/dola-seed-2.1-turbo": {},
         "byteplus-enterprise-agent-plan/deepseek-v4-flash": {},
         "byteplus-enterprise-agent-plan/deepseek-v4-pro": {},
-        "byteplus-enterprise-agent-plan/deepseek-v4.1-flash": {}
+        "byteplus-enterprise-agent-plan/deepseek-v4.1-flash": {},
+        "byteplus-enterprise-agent-plan/deepseek-v4.1-flash-1214": {}
       }
     }
   },

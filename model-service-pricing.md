@@ -1,6 +1,6 @@
 # Model service billing
 
-# **Billing cycle**
+## **Billing cycle**
 
 BytePlus ModelArk model services support hourly billing and near real\-time billing. Different features support different billing cycle modes. This section describes the differences between these modes and the billing cycle supported by each model service feature.
 
@@ -8,7 +8,7 @@ BytePlus ModelArk model services support hourly billing and near real\-time bill
 
 > This service upgrade will start in batches **from** **March 6, 2026 to March 31, 2026 (UTC+8)** and will gradually cover all online customer accounts. During the upgrade process, your service will not be affected. The billing time will be based on the actual billing time of the system.
 
-## Comparison of billing cycle modes
+### Comparison of billing cycle modes
 
 |**Hourly billing** |**Near real\-time billing** |
 |---|---|
@@ -22,7 +22,7 @@ BytePlus ModelArk model services support hourly billing and near real\-time bill
 
 > We apologize for any delay in billing time due to technical reasons. The billing time and cycle are subject to the actual execution of the platform. BytePlus shall not be liable for any losses you incur from using this billing mode.
 
-## Billing cycle for different functions of the model service
+### Billing cycle for different functions of the model service
 
 |**Model service** |**Billing method** |**Billing item** |**Billing cycle mode** |
 |---|---|---|---|

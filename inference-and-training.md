@@ -524,7 +524,7 @@ arkcli train finetune create
 |`--save-model-limit` |int |Cap training artifacts kept (1\-10; backend default 1) |
 |`--enable-trajectory` |bool |Enable RL rollout\-trajectory logging (recommended for GRPO/PPO debugging) |
 |`--pipeline` |string |@file path to JSON RL pipeline config (custom_rl_pipeline; required for GRPO/PPO with custom rollout/grader) |
-|`--resource-group` |string |Resource group ID; pass it exactly as returned by discovery, then verify account/project access, job resource templates, and group availability before submission |
+|`--resource-group` |string |Resource group ID; pass it exactly as returned by discovery. Before submission, the CLI checks account/project access, job resource templates, and group availability |
 |`--yes` |bool |Skip the interactive confirmation prompts: the upload\-to\-TOS gate (\-\-train\-file) and the final submit prompt. NOTE: model activation is always refused in non\-interactive environments (agent/CI/pipe) regardless of \-\-yes; set ARKCLI_ALLOW_HEADLESS_ACTIVATION=1 for unattended activation, otherwise the base model must already be activated. |
 |`--estimate` |bool |Run the online token and price estimate without creating a fine\-tuning job |
 |`--allow-invalid-data` |bool |Submit even when the server\-side training\-data preflight fails; use only when you explicitly accept the risk of invalid or unreadable data |
@@ -623,7 +623,7 @@ arkcli train finetune metrics <job-id>
 
 ### train finetune pause
 
-Pause a running fine\-tuning job (resumable via `train finetune resume`). Distinct from `stop` which terminates irreversibly.
+Pause a running fine\-tuning job (resumable via `train finetune resume`). Unlike `stop`, which irreversibly terminates the job, `pause` allows the job to be resumed later.
 
 ```Bash
 arkcli train finetune pause <job-id>
@@ -681,7 +681,7 @@ arkcli train finetune resume <job-id>
 
 ### train finetune sdk login
 
-Write ark_sdk's `~/.ark/authorization.json` from arkcli's STS — replaces `ark login`. Required only when the user runs their own `python3 submit_job.py`: ark_sdk 0.6.0 Python lib's submit hot path reads only this file (not env vars), upstream SDK constraint. Refreshes STS if expired. Refuses to overwrite an existing file from a different account unless \-\-force.
+Write ark_sdk's `~/.ark/authorization.json` from arkcli's STS — replaces `ark login`. Required only when the user runs their own `python3 submit_job.py`: ark_sdk 0.6.0 Python lib's submit hot path reads only this file (not env vars), upstream SDK constraint. For identities that support refresh, the command refreshes expired STS automatically. STS injected by `arkcli init-bp` cannot be refreshed. When it expires, the injecting party must provide new `BYTEPLUS_INIT_STS_*` values and rerun `arkcli init-bp`. Refuses to overwrite an existing file from a different account unless \-\-force.
 
 ```Bash
 arkcli train finetune sdk login
@@ -689,7 +689,7 @@ arkcli train finetune sdk login
 
 |Flag |Type |Description |
 |---|---|---|
-|`--refresh` |bool |Force a product\-native SSO STS refresh before writing. |
+|`--refresh` |bool |For a product\-native SSO identity that supports refresh, force an STS refresh before writing. This flag cannot refresh STS injected by `arkcli init-bp`; reinject fresh STS as described above. |
 |`--force` |bool |Overwrite an existing authorization.json even if its account_id differs from arkcli's active profile. |
 |`--path` |string |Override the output path. Default: ~/.ark/authorization.json (matches ARK_SDK_AUTHORIZATION_FILE env). |
 
@@ -782,7 +782,7 @@ arkcli train finetune trajectory get <job-id>
 
 ### train finetune trajectory list
 
-List RL rollout trajectories for a fine\-tuning job. Reads directly from the per\-job training TLS topic (TrajectoryTLSConfig.TopicID) — bypasses ARK control\-plane. Default output is a SUMMARY (step / sample_id / phase / reward / advantage / tokens / duration) — Agent\-safe ~150 bytes/entry. Pass \-\-full for the heavy form (sample / trajectory / metrics / reward_details / plugin_details unfolded, ~3KB/entry). Pass \-\-output FILE to dump full JSON to disk and keep stdout to a small metadata blob. Requires an SSO\-authenticated profile (same constraint as logs).
+List RL rollout trajectories for a fine\-tuning job. Reads directly from the per\-job training TLS topic (TrajectoryTLSConfig.TopicID) — bypasses the ARK control plane. Default output is a SUMMARY (step / sample_id / phase / reward / advantage / tokens / duration) — Agent\-safe ~150 bytes/entry. Pass \-\-full for the heavy form (sample / trajectory / metrics / reward_details / plugin_details unfolded, ~3KB/entry). Pass \-\-output FILE to dump full JSON to disk and keep stdout to a small metadata blob. Requires an SSO\-authenticated profile (same constraint as logs).
 
 ```Bash
 arkcli train finetune trajectory list <job-id>

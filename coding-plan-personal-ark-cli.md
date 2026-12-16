@@ -1,12 +1,12 @@
 # Ark CLI guide for Coding Plan
 
-# 1. Install and sign in to Ark CLI
+## 1. Install and sign in to Ark CLI
 
 **Environment requirement:**  Node.js 16 or later
 
 **Install and sign in manually**
 
-## Install Ark CLI
+### Install Ark CLI
 
 Run the following commands in a terminal:
 
@@ -18,7 +18,7 @@ npm install -g @byteplus/ark-cli@latest
 arkcli --version
 ```
 
-## Sign in to Ark CLI
+### Sign in to Ark CLI
 
 ```Bash
 # Sign in
@@ -36,7 +36,7 @@ Copy the following prompt to an AI agent, such as Claude Code, Codex, Cursor, or
 Install Ark CLI for me by using the following command: https://sf16-sg.tiktokcdn.com/obj/eden-sg/psjryh/ljhwZthlaukjlkulzlp/intro/byteplus.md
 ```
 
-# 2. Configure Coding Plan
+## 2. Configure Coding Plan
 
 > Ark CLI currently supports mainstream tools such as Claude Code, Codex, OpenCode, OpenClaw, and TRAE. Support for more AI agents is being added.
 
@@ -48,9 +48,9 @@ To configure Claude Code for Coding Plan, complete the following steps in the TU
 
 Select the Coding Plan profile, select a model, and then select Claude Code.
 
-# 3. Use Ark CLI
+## 3. Use Ark CLI
 
-## Capability overview
+### Capability overview
 
 Ark CLI commands for Coding Plan cover three areas: **plan transactions, configuration, and usage**. For more capabilities, see the [Ark CLI guide](ark-cli.md).
 
@@ -60,7 +60,7 @@ Ark CLI commands for Coding Plan cover three areas: **plan transactions, configu
 
 * Usage: Query the remaining quota and usage.
 
-## Plan transactions
+### Plan transactions
 
 **Use an AI agent**
 
@@ -111,13 +111,13 @@ Ark CLI commands for Coding Plan cover three areas: **plan transactions, configu
    arkcli plans get
    ```
 
-## Configuration
+### Configuration
 
 |Capability |Example prompt |
 |---|---|
 |Query models supported by a plan |"Which models does Coding Plan Pro support?" |
 
-## Usage
+### Usage
 
 |Capability |Example prompt |
 |---|---|

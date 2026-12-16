@@ -41,9 +41,9 @@ Features and unit prices vary with model services. This topic introduces the bil
 |||(128, 256] |<br>$1.00<br> |<br>$0.20<br> |<br>$0.0083<br> |<br>$6.00<br> |
 ||`seed-2-0-code-preview-260328` |[0, 128] |<br>$0.50<br> |<br>$0.10<br> |<br>$0.0083<br> |<br>$3.00<br> |
 |||(128, 256] |<br>$1.00<br> |<br>$0.20<br> |<br>$0.0083<br> |<br>$6.00<br> |
-|DeepSeek |`deepseek-v4-1-flash-1214-economy-261214` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
+|DeepSeek |`deepseek-v4-1-flash-economy-261214` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
 |||Peak hours |<br>$0.24<br> |<br>$0.005<br> |<br>$0.0083<br> |<br>$0.96<br> |
-||`deepseek-v4-1-flash-1214-261214` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.0083<br> |<br>$0.60<br> |
+||`deepseek-v4-1-flash-261214` |Off\-peak hours |<br>$0.15<br> |<br>$0.003<br> |<br>$0.0083<br> |<br>$0.60<br> |
 |||Peak hours |<br>$0.30<br> |<br>$0.006<br> |<br>$0.0083<br> |<br>$1.20<br> |
 ||`deepseek-v4-1-flash-economy-261017` |Off\-peak hours |<br>$0.12<br> |<br>$0.002<br> |<br>$0.0083<br> |<br>$0.48<br> |
 |||Peak hours |<br>$0.24<br> |<br>$0.005<br> |<br>$0.0083<br> |<br>$0.96<br> |
@@ -155,27 +155,31 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 **Input without video**
 
-|Model |<br>Online inference<br> |||<br>Offline inference<br> |
-|---|---|---|---|---|
-| |<br>480p and 720p<br> |<br>1080p<br> |<br>4K<br> | |
-|dreamina\-seedance\-2\-5\-flash\-261115 |<br>$7.00<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-5\-260628 |<br>$10.70<br> |<br>$11.70<br> |<br>$4.70<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-0\-260128 |<br>$7.00<br> |<br>$7.70<br> |<br>$4.00<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-0\-fast\-260128 |<br>$5.60<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-0\-mini\-260615 |<br>$3.50<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
-|seedance\-1\-0\-pro\-250528 |<br>$2.50<br> |||<br>$1.25<br> |
-|seedance\-1\-0\-pro\-fast\-251015 |<br>$1<br> |||<br>$0.50<br> |
+|Model |<br>Online inference<br> ||||<br>Offline inference<br> |
+|---|---|---|---|---|---|
+| |<br>480p<br> |<br>720p<br> |<br>1080p<br> |<br>4K<br> | |
+|dreamina\-seedance\-2\-6\-261215 |<br>Not supported<br> |<br>$11.30<br> |<br>$12.40<br> |<br>$5.00<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-6\-flash\-261215 |<br>Not supported<br> |<br>$7.40<br> |<br>$8.20<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-5\-flash\-261115 |<br>$7.00<br> |<br>$7.00<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-5\-260628 |<br>$10.70<br> |<br>$10.70<br> |<br>$11.70<br> |<br>$4.70<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-260128 |<br>$7.00<br> |<br>$7.00<br> |<br>$7.70<br> |<br>$4.00<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-fast\-260128 |<br>$5.60<br> |<br>$5.60<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-mini\-260615 |<br>$3.50<br> |<br>$3.50<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|seedance\-1\-0\-pro\-250528 |<br>$2.50<br> |<br>$2.50<br> |<br>Not supported<br> |<br>Not supported<br> |<br>$1.25<br> |
+|seedance\-1\-0\-pro\-fast\-251015 |<br>$1<br> |<br>$1<br> |<br>Not supported<br> |<br>Not supported<br> |<br>$0.50<br> |
 
 **Input with video**
 
-|Model |<br>Online inference<br> |||<br>Offline inference<br> |
-|---|---|---|---|---|
-| |<br>480p and 720p<br> |<br>1080p<br> |<br>4K<br> | |
-|dreamina\-seedance\-2\-5\-flash\-261115 |<br>$4.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-5\-260628 |<br>$6.40<br> |<br>$7.00<br> |<br>$2.90<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-0\-260128 |<br>$4.30<br> |<br>$4.70<br> |<br>$2.40<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-0\-fast\-260128 |<br>$3.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
-|dreamina\-seedance\-2\-0\-mini\-260615 |<br>$2.10<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|Model |<br>Online inference<br> ||||<br>Offline inference<br> |
+|---|---|---|---|---|---|
+| |<br>480p<br> |<br>720p<br> |<br>1080p<br> |<br>4K<br> | |
+|dreamina\-seedance\-2\-6\-261215 |<br>Not supported<br> |<br>$6.80<br> |<br>$7.40<br> |<br>$3.10<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-6\-flash\-261215 |<br>Not supported<br> |<br>$4.50<br> |<br>$5.00<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-5\-flash\-261115 |<br>$4.30<br> |<br>$4.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-5\-260628 |<br>$6.40<br> |<br>$6.40<br> |<br>$7.00<br> |<br>$2.90<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-260128 |<br>$4.30<br> |<br>$4.30<br> |<br>$4.70<br> |<br>$2.40<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-fast\-260128 |<br>$3.30<br> |<br>$3.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-0\-mini\-260615 |<br>$2.10<br> |<br>$2.10<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
 
 ### Billing rules
 
@@ -204,6 +208,27 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 ### Billing examples
 
 The following estimated prices illustrate typical input and output specifications.
+
+#### Dreamina\-Seedance\-2.6 series
+
+**Input without video**
+
+|Resolution |480p |720p |1080p |4K |
+|---|---|---|---|---|
+|Aspect ratio |16:9 |16:9 |16:9 |16:9 |
+|Output video duration (seconds) |5 |5 |5 |5 |
+|Dreamina\-Seedance\-2.6 |Not supported |* $1.220 per video<br><br>* $0.244 per second |* $3.013 per video<br><br>* $0.603 per second |* $4.860 per video<br><br>* $0.972 per second |
+|Dreamina\-Seedance\-2.6\-flash |Not supported |* $0.799 per video<br><br>* $0.160 per second |* $1.993 per video<br><br>* $0.399 per second |Not supported |
+
+**Input with video**
+
+|Resolution |480p |720p |1080p |4K |
+|---|---|---|---|---|
+|Aspect ratio |16:9 |16:9 |16:9 |16:9 |
+|Input duration (seconds) |2\-30 |2\-30 |2\-30 |2\-30 |
+|Output duration (seconds) |5 |5 |5 |5 |
+|Dreamina\-Seedance\-2.6 |Not supported |$1.322\-$5.141<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$3.237\-$12.587<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$5.424\-$21.092<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |
+|Dreamina\-Seedance\-2.6\-flash |Not supported |$0.875\-$3.402<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |$2.187\-$8.505<br><br><br>* Lowest price: 2\-4 seconds input<br><br>* Highest price: 30 seconds input |Not supported |
 
 #### Dreamina\-Seedance\-2.5 series
 
@@ -349,9 +374,17 @@ Billing formula: `Cost per request = Σ (each input image × input image unit pr
 
 ### Billing rules
 
-* Billable audio usage is based on `usage.duration_ms` in the response. This field represents the duration of the model's original audio output before speech\-rate adjustment. Adjusting `audio_config.speech_rate` in the API request does not affect the billable duration. For example, if the model originally generates one minute of audio and the request sets `audio_config.speech_rate` to `100` (approximately 2× speed), the returned audio is approximately 30 seconds long, but billing is still based on one minute.
+* Multimodal reference\-to\-audio and video translation and dubbing: `total cost = unit price × output audio duration`.
 
-* Audio track separation is billed separately for each output track. A composite track counts as one output track, regardless of how many audio categories it contains.
+* Audio track separation: `total cost = unit price × number of tracks × duration of each track`. For example, a 1\-minute input split into three 1\-minute tracks is billed as 3 minutes. Note that a composite track counts as one output track and is billed by its own duration, regardless of how many audio categories it contains.
+
+* Billable audio usage is based on `usage.duration_ms` in the response, which represents the duration of the model's original audio output.
+
+   * Adjusting the speed does not affect the billable duration. For example, if the model originally generates one minute of audio and the request is made at 2× speed, the actual output audio is 0.5 minutes, but billing is still based on one minute.
+
+   * The billable duration is the actual seconds converted from `usage.duration_ms`, without rounding up to the next full minute. For example, 1 minute 30 seconds of text\-to\-audio output is billed as 90 seconds, not 2 minutes.
+
+* For video translation and dubbing tasks and audio and video reference (video dubbing, TAV2A) tasks, the output audio duration matches the input video duration (for example, a 64\-second input video yields 64 seconds of audio).
 
 * Audio that is not successfully generated due to content moderation or similar reasons is not billed.
 

@@ -19,7 +19,7 @@ The model IDs in the table identify the specific model versions covered by LTS g
 
 LTS models provide **lifecycle coverage of at least one year**. After a model version is confirmed as LTS, ModelArk will publish the earliest retirement date for that version to help you plan business integration, evaluation, and migration.
 
-|Coverage item |Note |
+|Coverage item |Description |
 |---|---|
 |Support period |Except for [exceptions](https://docs.byteplus.com/en/docs/178/125798#exceptions), a model version will not stop providing service before the published earliest retirement date. |
 |Retirement notification |A notification will be issued at least three months before formal retirement, leaving time for business evaluation and migration. |

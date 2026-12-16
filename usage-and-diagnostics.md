@@ -46,6 +46,16 @@ arkcli billing list
 |`--offset` |int |Pagination mode: skip N rows per wire call. Loop offset += limit until offset \>= total_records (single fan\-out) or use shell loop for multi fan\-out. |
 |`--output` |string |Write the full Output (items + summary + partial_failures) to FILE as JSON; stdout shows metadata only (items omitted). Auto\-raises the internal page cap to 1000 (300k rows) so large accounts can dump full detail in one go; an explicit \-\-page\-limit=N takes precedence. |
 
+## dashboard
+
+Show the interactive startup dashboard with local CLI status and suggested next actions. The dashboard renders once and then returns to the shell.
+
+```Bash
+arkcli dashboard
+```
+
+Running `arkcli` without a subcommand in an interactive terminal also opens the dashboard. Non\-interactive invocations print help instead. Set `ARKCLI_NO_DASHBOARD=1` to make bare `arkcli` print help; the explicit `arkcli dashboard` command still opens the dashboard in an interactive terminal.
+
 ## doctor
 
 Run CLI health checks (installation / connectivity / configuration)

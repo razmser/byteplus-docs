@@ -26,6 +26,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -60,20 +62,20 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Available tools
+## Available tools
 
 |Interface Protocol |Base URL |Compatible Tools |
 |---|---|---|
 |Compatible with Anthropic interface protocol |`https://ark.ap-southeast.bytepluses.com/api/coding` |Claude Code |
 |Compatible with OpenAI interface protocol |`https://ark.ap-southeast.bytepluses.com/api/coding/v3` |OpenCode, OpenClaw, TraeCode, Hermes Agent, Codex CLI, Cline, Cursor, Kilo Code, Roo Code, and more |
 
-# Integrate with Cline
+## Integrate with Cline
 
-## Install
+### Install
 
 Open VSCode and search for `Cline` in the extension marketplace to install.
 
-## Configure
+### Configure
 
 After the Cline plugin is installed, you need to configure the following information.
 
@@ -87,13 +89,13 @@ After the Cline plugin is installed, you need to configure the following informa
 
 After configuration is complete, you can input requirements in the input box and interact with the model.
 
-# Integrate with Cursor
+## Integrate with Cursor
 
-## Install
+### Install
 
 Official website installation package: Download and install Cursor from the [Cursor official website](https://cursor.com/features).
 
-## Configure
+### Configure
 
 > **Tip**
 
@@ -113,15 +115,15 @@ After Cursor is installed, you must log in to a paid account to configure Models
 
 Once configuration is complete, you can select the configured model in the chat panel to interact with the model.
 
-# Integrate with Kilo Code
+## Integrate with Kilo Code
 
-## Install
+### Install
 
 Open VSCode, search for `kilo code` in the extension marketplace to install. After installation, select "Trust Publisher".
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/3e991c168c0c49bc9449f6f6efc29bd7~tplv-goo7wpa0wc-image.image)
 
-## Configure
+### Configure
 
 Select **Settings** → **Providers** → **Custom provider**, then configure the following information.
 
@@ -145,19 +147,19 @@ Select **Settings** → **Providers** → **Custom provider**, then configure th
 
 Once configuration is complete, you can enter your requirements in the input box and interact with the model.
 
-# Integrate with Roo Code
+## Integrate with Roo Code
 
 > **tip**
 
 > If model performance is abnormal, we recommend updating the plugin to the latest version (3.43.0 or later).
 
-## Install
+### Install
 
 Open VSCode, search for `Roo Code` in the extension marketplace to install. After installation, select "Trust Publisher".
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/dd47c5150044469cb4e95b8de067d817~tplv-goo7wpa0wc-image.image)
 
-## Configure
+### Configure
 
 After installation is complete, configure the following information.
 
@@ -171,6 +173,6 @@ After installation is complete, configure the following information.
 
 Once configuration is complete, you can enter your requirements in the input box and interact with the model.
 
-# Error codes
+## Error codes
 
 When using the Coding Plan in coding tools, you may encounter errors. You can identify the corresponding error scenario based on the error message and troubleshoot the issue. For details, see [Error codes](error-codes.md).

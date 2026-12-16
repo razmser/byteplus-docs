@@ -2,7 +2,7 @@
 
 Online inference (standard) runs in a public resource pool and uses token\-based billing, providing flexible, usage\-based pricing. It is designed for individual developers and small businesses. This topic covers its key features, supported models, use cases, and workflow.
 
-# Key features
+## Key features
 
 * Postpaid billing based on the number of tokens consumed during inference. No charges apply when you do not send requests.
 
@@ -10,7 +10,7 @@ Online inference (standard) runs in a public resource pool and uses token\-based
 
 * Public resource pool deployment. Latency and concurrency can vary with platform resource availability.
 
-# Use cases
+## Use cases
 
 * New ModelArk users
 
@@ -20,16 +20,16 @@ Online inference (standard) runs in a public resource pool and uses token\-based
 
 * Workloads with unpredictable traffic that can tolerate occasional errors caused by limited resource availability
 
-# Supported models
+## Supported models
 
 |Endpoint type |Invocation method |Supported models |
 |---|---|---|
 |Preset inference endpoint |Call a model directly by model ID; no endpoint creation is required |All foundation models available on ModelArk |
 |Custom inference endpoint |Call a model only by endpoint ID; create the endpoint first |All foundation models available on ModelArk and models fine\-tuned with LoRA |
 
-# Procedure
+## Procedure
 
-## 1. Create an inference endpoint (optional)
+### 1. Create an inference endpoint (optional)
 
 Create a custom inference endpoint in the target project. If you plan to use a preset inference endpoint, skip to step 2.
 
@@ -41,13 +41,13 @@ Create a custom inference endpoint in the target project. If you plan to use a p
 
    > By default, ModelArk creates inference endpoints in the `default` project. To use another project, switch projects in the lower\-left corner of the console navigation bar.
 
-## 2. Get the ID for model calls
+### 2. Get the ID for model calls
 
 * For a custom inference endpoint, go to [Online inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint), then view and copy the endpoint ID.
 
 * For a preset inference endpoint, get the model ID from [Model catalog](model-list.md).
 
-## 3. Call a model by endpoint ID or model ID
+### 3. Call a model by endpoint ID or model ID
 
 The following example shows a typical model call. For more examples, see [Text generation](text-generation.md).
 

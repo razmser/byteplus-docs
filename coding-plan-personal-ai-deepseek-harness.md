@@ -32,6 +32,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -66,7 +68,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Configure DeepSeek Harness
+## Configure DeepSeek Harness
 
 Prerequisites: You have installed Node.js (LTS version recommended).
 
@@ -138,7 +140,7 @@ Click **Add custom provider** and fill in the following information to create a 
                 input: [text, image]
       ```
 
-# Use DeepSeek Harness
+## Use DeepSeek Harness
 
 1. On the page, click **Select workspace** and add the project directory in which you started `dsh`. The conversation input box is only available after a workspace is selected.
 

@@ -217,7 +217,7 @@ The server validates all initial events before creating the session: if any even
 
 * The event content does not meet the validation rules for the send event API.
 
-> **tip**
+> **Tip**
 
 > When you use `initial_events`, events start being delivered while the create request is being processed. At this point, the session ID is not available yet, so you cannot establish an SSE connection in advance. If you need to receive the complete real\-time event stream from the first turn, create the session first, then subscribe to the event stream, and finally send the first event; events that have already been generated can be queried from the event list at any time.
 
@@ -298,7 +298,7 @@ Agent overrides follow these rules:
 
 * After the multi\-agent configuration takes effect, the main agent can delegate tasks to sub\-agents. The platform creates separate threads for sub\-agents and returns the sub\-agents' results to the main thread.
 
-> **tip**
+> **Note**
 
 > When you override lists, omission and clearing have different meanings:
 
@@ -412,7 +412,7 @@ Output storage overrides follow these rules:
 
 * When `config.tos` is omitted, outputs use the storage location configured in the environment; when an empty object `{}` is passed, the outputs of this session are stored in ModelArk managed TOS.
 
-> **tip**
+> **Tip**
 
 > Whether you reuse or override the storage configuration, have the agent write deliverables to the outputs directory, such as `/workspace/outputs/` or `/mnt/session/outputs/`. A `config.tos` override only affects the storage location of artifacts after they are registered with the Files API; it does not change the sandbox mount directory for `type: tos` in `resources`.
 
@@ -439,7 +439,7 @@ For multiple vaults matching rules, runtime behavior when no match is found, rot
 
 ## Start a session: subscribe to the event stream first, then send the first event.
 
-> **tip**
+> **Tip**
 
 > **When****`initial_events`****is not used, creating a session only completes sandbox configuration and does not start any work.** You must send a `user.message` event before the agent starts execution.
 
@@ -453,7 +453,7 @@ This decoupled design lets the client inject vaults credentials and check the sa
 
 4. Continue reading the same event stream until you receive `session.status_idle` or `session.status_terminated`.
 
-   > **tip**
+   > **Tip**
 
    > SSE only pushes events generated after the connection is established. It does not replay historical events. If you send the message before establishing the connection, the client may miss messages, tool calls, or status events that have already been generated.
 

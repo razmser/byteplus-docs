@@ -1322,9 +1322,9 @@ By prefilling part of the **assistant** role's content, you can guide and contro
 
 * deepseek\-v4\-1\-flash\-economy\-261017
 
-* deepseek\-v4\-1\-flash\-1214\-261214
+* deepseek\-v4\-1\-flash\-261214
 
-* deepseek\-v4\-1\-flash\-1214\-economy\-261214
+* deepseek\-v4\-1\-flash\-economy\-261214
 
 ### Core configuration
 
@@ -1341,7 +1341,7 @@ In the **input** list, set the **role** of the last message to `assistant` and s
 
 > When using prefill\-based response, note the following:
 
-* > When using `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, `deepseek-v4-1-flash-1214-economy-261214`, not setting `partial` does not cause an error; it simply does not enable prefill\-based response.
+* > When using the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, or `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261214` model, not setting `partial` does not cause an error; it simply does not enable prefill\-based response.
 
 * > For a new round of input, you can set the **content** of the `assistant` role to empty for prefill, so that the model can generate continuous responses across multiple rounds.
 

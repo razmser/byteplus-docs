@@ -24,6 +24,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -58,7 +60,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Install
+## Install
 
 In the command line interface, execute the following command to install OpenCode.
 
@@ -72,9 +74,9 @@ After installation is complete, execute the following command to check the insta
 opencode --version
 ```
 
-# Configure
+## Configure
 
-## Method 1: Automated configuration (recommended)
+### Method 1: Automated configuration (recommended)
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
@@ -118,7 +120,7 @@ ArkCLI Helper is a coding tool assistant that helps quickly configure the select
 
 After you complete these steps, OpenCode is configured automatically. No manual installation is required.
 
-## Method 2: Configure manually
+### Method 2: Configure manually
 
 1. Create and open OpenCode's configuration file. The file path varies by system.
 
@@ -172,7 +174,7 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
 
    > **tip**
 
-   * > `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window for long sessions involving large codebases. Specify the window size explicitly via the `limit.context` field.
+   * > `glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1214`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window for long sessions involving large codebases. Specify the window size explicitly via the `limit.context` field.
 
    * > Under `provider.byteplus-plan.models`, **two locations** (the object key and the `name` field) must be **replaced with the same Model Name**. Do not miss either one.
 
@@ -258,6 +260,22 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
           "limit": {
             "context": 1024000,
             "output": 65536
+          }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214",
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           }
         },
         "deepseek-v4.1-flash": {
@@ -395,6 +413,22 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
             "output": 65536
           }
         },
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214",
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
         "deepseek-v4.1-flash": {
           "name": "deepseek-v4.1-flash",
           "limit": {
@@ -450,7 +484,7 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
 }
 ```
 
-# Get started
+## Get started
 
 1. Start OpenCode:
 
@@ -460,9 +494,9 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
 
 2. Enter `/models`, select the configured `<Model_Name>`, and use it in OpenCode.
 
-# FAQs
+## FAQs
 
-## How do I enable Deep Thinking mode in OpenCode?
+### How do I enable Deep Thinking mode in OpenCode?
 
 1. Edit the OpenCode configuration file: `~/.config/opencode/opencode.json`. In the `ark-code-latest` model configuration, add the following `options` field: `{ "thinking": { "type": "enabled" } }`.
 
@@ -502,6 +536,6 @@ Configuration file path on Windows: `%USERPROFILE%\.config\opencode\opencode.jso
 
       ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/beb557544bfe466bbc41b242c8ecf7cb~tplv-goo7wpa0wc-image.image)
 
-# Error code
+## Error code
 
 When using the Coding Plan package in programming tools, you may encounter errors. You can view the corresponding error scenarios based on the error information and locate the issue. For details, see [Error codes](error-codes.md).

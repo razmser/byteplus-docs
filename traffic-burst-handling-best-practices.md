@@ -2,11 +2,11 @@
 
 This document explains how services experiencing sudden traffic spikes can make simple changes to application code to avoid rate limits caused by spikes and maintain request success rates.
 
-# What are rate limits?
+## What are rate limits?
 
 The ModelArk API enforces rate limits on requests per time window, token usage, usage growth rate, and concurrent requests to ensure stable operation and fair resource allocation. When a client's request triggers the API's rate limits, the API responds with a 429: 'Too Many Requests' error.
 
-## Why is rate limiting necessary?
+### Why is rate limiting necessary?
 
 Rate limits are a common practice for API services, and configuring rate limits serves the following purposes:
 
@@ -20,7 +20,7 @@ Rate limits are a common practice for API services, and configuring rate limits 
 
 > Rate limiting defines an upper bound on service usage per unit time—it is not a hard guarantee of available capacity. When workload spikes (for example, burst traffic) or the system stays under sustained high load, rate limiting may still be triggered. To make the best use of your rate limit quota and avoid failed requests consuming it, we recommend smoothing traffic ramp\-up and/or distributing traffic across models.
 
-## Rate limit targets
+### Rate limit targets
 
 ModelArk currently supports the following rate limit targets:
 
@@ -32,7 +32,7 @@ ModelArk currently supports the following rate limit targets:
 
 * **Inference endpoint rate limits**: rate limits apply to inference endpoints (EP). Users can adjust them to flexibly control model service usage in applications.
 
-## Types of rate limit
+### Types of rate limit
 
 ModelArk provides various rate limit metrics.
 
@@ -44,11 +44,11 @@ ModelArk provides various rate limit metrics.
 |IPM |Limit on the number of pictures generated per minute for picture\-generation models. |Typically a metric for rate limits on picture\-generation model services. |
 |Inflight Batchsize |Number of concurrent in\-flight requests: the limit on how many requests for the specified model can be processed simultaneously under the same primary account. An in\-flight request spans the entire lifecycle, including queuing, data transfer, computation, and response delivery. |Nearly all models have a corresponding concurrency metric. |
 
-## Error codes for rate limits
+### Error codes for rate limits
 
 > For detailed ModelArk error codes, see [Error codes](error-codes.md).
 
-# What is burst traffic?
+## What is burst traffic?
 
 Request volume can fluctuate sharply within a given time window, for example a sudden surge of requests, commonly seen in scheduled data processing jobs and trending events. Compared with the previous minute, an increase of 3 million TPM or a 20% increase within 3 minutes is recognized by ModelArk as burst traffic (the platform dynamically adjusts the threshold based on current load and capacity).
 
@@ -58,7 +58,7 @@ The TPM chart is shown below:
 |---|---|
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**Common patterns**<br><br><br>* Increased request frequency<br><br>* Sudden spikes in input or output length<br><br><br>**Monitoring metrics (TPM, RPM)** <br><br><br>* In the console, go to [Online Inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint) \> **View details** \> **Monitoring** |
 
-# Platform handling strategy
+## Platform handling strategy
 
 In this scenario, the platform quickly expands the service cluster for the specified model to progressively accommodate the load. At the same time, to protect the experience of most users, when burst traffic consumes too many resources and affects overall service utility, the platform prioritizes rate\-limiting or circuit\-breaking burst traffic to safeguard other users' utility. When rate limiting or circuit breaking is triggered, ModelArk responds to the surge in requests with the "429: 'Too Many Requests'" error and gradually recovers as resources expand to a certain level (on the order of minutes).
 
@@ -69,7 +69,7 @@ Burst traffic rate\-limiting error codes are as follows:
 |429 |TooManyRequests |ServerOverloaded |The service is currently unable to handle additional requests due to server overload. Please retry later. Request ID: {id} |Service resources are insufficient. Please try again later. It often occurs when there is a sudden increase in calling traffic or when an inference endpoint is called after being idle for a long time.<br><br>> **tip**<br><br><br>> If you hit the burst\-traffic limit when calling the `seed-1-8` models or earlier models, this error code is returned.<br> |
 |429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |The surge in request volume has triggered system protection. Please slow down the ramp\-up rate, gradually increase traffic, and try again.<br><br>> **tip**<br><br><br>> If you hit the burst\-traffic limit when calling the `seed-2-0` models or later models, this error code is returned.<br> |
 
-# Client\-side handling strategies
+## Client\-side handling strategies
 
 Business assessment indicates the presence of burst traffic rate limits. The following proactive optimization strategies are recommended to further improve request success rates and mitigate the risk of rate limits.
 
@@ -95,9 +95,9 @@ Recommendations for strategy selection
 
 For services with burst traffic, consider the following strategies when sending task requests to avoid rate limits/circuit breaking.
 
-## Practice 1: client\-side peak shaving and valley filling
+### Practice 1: client\-side peak shaving and valley filling
 
-### Design
+#### Design
 
 `Client-side burst peak requests → MQ receives without limitation (peak shaving) → Consumer-side consumption at a controlled rate and steady pace (valley filling) → ModelArk SDK calls the large model`
 
@@ -205,11 +205,11 @@ if __name__ == '__main__':
     consumer()
 ```
 
-## Practice 2: Implement the QPS ramp\-up strategy (recommended)
+### Practice 2: Implement the QPS ramp\-up strategy (recommended)
 
 The client monitors server response status in real time, dynamically adjusts the request rate, gradually increases throughput, effectively avoids service rate limits, and ensures service stability.
 
-### Design
+#### Design
 
 The QPS ramp\-up working principle is shown in the figure below: count errors caused by rate limits at fixed time intervals to assess online service load.
 
@@ -221,7 +221,7 @@ The QPS ramp\-up working principle is shown in the figure below: count errors ca
 
 4. It ultimately reaches the total rate limits (TPM, RPM) of the platform's corresponding model
 
-### Core mechanism 1: dynamic rate adjustment
+#### Core mechanism 1: dynamic rate adjustment
 
 QPS Climber (per\-second query rate climber) uses a trial\-and\-error adjustment strategy. It dynamically adjusts the request rate by periodically evaluating the request success rate. The core implementation is in the `adjustQPS()` method:
 
@@ -265,7 +265,7 @@ func (q *QPSClimber) adjustQPS() {
 }
 ```
 
-### Core mechanism 2: client rate limits and retry strategy
+#### Core mechanism 2: client rate limits and retry strategy
 
 QPS Climber implements two layers of protection:
 
@@ -314,7 +314,7 @@ func (q *QPSClimber) DoRequest(ctx context.Context, req *model.CreateChatComplet
 }
 ```
 
-### Core mechanism 3: intelligent routing after error classification
+#### Core mechanism 3: intelligent routing after error classification
 
 Classify server\-side response errors into the following categories:
 
@@ -341,7 +341,7 @@ func convertToCode(statusCode int) Code {
 }
 ```
 
-### Configuration
+#### Configuration
 
 ```Go
 func defaultOptions() *Options {
@@ -372,7 +372,7 @@ func defaultOptions() *Options {
 |**RetryBaseDelay** |100 ms |50ms\-500ms |Unit: ms. Initial retry delay; adjust based on service response speed. |
 |**RetryMaxDelay** |3 s |3s\-10s |Maximum retry wait time. |
 
-### Usage recommendations
+#### Usage recommendations
 
 * **Use the singleton pattern**: create a single `QPSClimber` instance in your application, and have all API calls share this instance to avoid wasting resources
 
@@ -408,11 +408,11 @@ func defaultOptions() *Options {
 
 * **Fallback plan**: in extreme cases, consider implementing request fallback or a circuit\-breaking mechanism to keep core functionality available
 
-## Practice 3: backoff and retry strategy
+### Practice 3: backoff and retry strategy
 
 Using a backoff algorithm for request retries is a simple and effective way to avoid rate limits (not only in burst traffic scenarios). A randomized exponential backoff algorithm automates request retries.
 
-### Design
+#### Design
 
 When a rate limit error occurs, pause briefly, then retry the failed request. If the request still fails, the system increases the wait duration and tries again. This process repeats until the request succeeds or reaches the maximum number of retries.
 

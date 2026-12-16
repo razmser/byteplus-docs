@@ -145,6 +145,12 @@ Create and edit `~/.pi/agent/models.json`. Configure the following:
              "id": "deepseek-v4.1-flash",
              "input": ["text", "image"],
              "maxTokens": 384000
+           },
+           {
+             "contextWindow": 1024000,
+             "id": "deepseek-v4.1-flash-1214",
+             "input": ["text", "image"],
+             "maxTokens": 384000
            }
          ]
        }

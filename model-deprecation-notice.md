@@ -6,15 +6,15 @@
 
 > Long\-term support (LTS) models provide lifecycle support for at least one year. For services that need to run stably over the long term and minimize version migrations, we recommend prioritizing LTS model versions as candidate versions and completing service validation before integration. For the list of LTS models and the support mechanism, see [LTS mechanism overview](lts-mechanism.md).
 
-# Fourth batch of model deprecations (November 11, 2026)
+## Fourth batch of model deprecations (November 11, 2026)
 
-## Deprecation timetable
+### Deprecation timetable
 
 |**First Notification Date** |**Deprecation Date** |**Deactivation Date** |**Impact Description** |
 |---|---|---|---|
 |September 8, 2026 |September 15, 2026 |November 11, 2026 |Model deprecation will proceed from the notification date; starting from the First Notification Date, quotas for deprecated models will be gradually reduced.<br><br>After the Deprecation Date, new inference endpoints or fine\-tuning tasks based on deprecated models cannot be created.<br><br>By the Deactivation Date, the model will be officially deactivated and cease service; switching to the recommended model is advised. |
 
-## Deprecated model list
+### Deprecated model list
 
 > **tip**
 
@@ -54,11 +54,11 @@
 
 * > `seedream-5-0-lite-260128`
 
-# **Background**
+## **Background**
 
 As ModelArk platform models undergo upgrades and releases, newer versions will significantly outperform older ones in performance, offer lower inference latency, and improve in other aspects. Therefore, we will gradually deactivate these older versions. When a model is confirmed to be deprecated, we will issue notifications via in\-site messages and other methods before its official deactivation. Please review these notifications promptly.
 
-## Model deprecation and deactivation process
+### Model deprecation and deactivation process
 
 The complete model deprecation and deactivation process is as follows:
 
@@ -70,7 +70,7 @@ The complete model deprecation and deactivation process is as follows:
 
 Note: In general, each model version will be officially deprecated and deactivated a few months after launch. Before service termination, we will reserve sufficient time for you to complete performance tests of the new version and manually switch related endpoints to the newer version after testing.
 
-## **Notification methods**
+### **Notification methods**
 
 * We will issue notifications about model deprecation and deactivation through multiple channels such as **in\-site messages and platform announcements**.
 
@@ -78,7 +78,7 @@ Note: In general, each model version will be officially deprecated and deactivat
 
 * Please pay attention to relevant notifications about model deprecation.
 
-## **Impact of Model Deprecation and Deactivation**
+### **Impact of Model Deprecation and Deactivation**
 
 * **Model Deprecation**
 
@@ -96,9 +96,9 @@ Note: In general, each model version will be officially deprecated and deactivat
 
 * > If inference quotas are configured, the related endpoints will be shut down on the model's deactivation date.
 
-## **Model switching instructions**
+### **Model switching instructions**
 
-### **Switching between different versions of the same model or across models**
+#### **Switching between different versions of the same model or across models**
 
 The platform supports **smooth switching of inference endpoints** for switching between **different versions of the same model, or across models and their versions**.
 
@@ -111,17 +111,17 @@ The platform supports **smooth switching of inference endpoints** for switching 
 |3. Click [Switch Version], select the target model version on the [Select Model] page, then click [Confirm]. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/540642d09c1949d5bb74848672f6aa71~tplv-goo7wpa0wc-image.image) ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/2a94108598ea4cebb4c51f0c01417198~tplv-goo7wpa0wc-image.image) |
 |4. Check the model version on the **inference endpoint details page** to confirm the smooth switch.<br><br><br>**Note**:<br><br><br>* Switch time: The version migration process will not exceed 1 hour.<br><br>* Cancel switch: Click [Cancel Switch] to cancel the migration; traffic will gradually shift back to the original version.<br><br>* Both switch and cancel processes use proportional traffic switching and will not affect normal business. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/6d9dd2924a744826b8a94b51da3d462f~tplv-goo7wpa0wc-image.image) |
 
-# Deprecated models
+## Deprecated models
 
-## Third batch of model deprecations (March 17, 2026)
+### Third batch of model deprecations (March 17, 2026)
 
-### Deprecation timetable
+#### Deprecation timetable
 
 |**First Notification Date** |**Deprecation Date** |**Deactivation Date** |**Impact Description** |
 |---|---|---|---|
 |March 17, 2026 |March 23, 2026 |May 13, 2026 |Model deprecation will proceed from the notification date; starting from the First Notification Date, quotas for deprecated models will be gradually reduced.<br><br>After the Deprecation Date, new inference endpoints or fine\-tuning tasks based on deprecated models cannot be created.<br><br>By the Deactivation Date, the model will be officially deactivated and cease service; switching to the recommended model is advised. |
 
-### Deprecated model list
+#### Deprecated model list
 
 > **tip**
 
@@ -139,15 +139,15 @@ The platform supports **smooth switching of inference endpoints** for switching 
 |doubao\-1\-5\-pro\-32k\-250115 |seed\-2\-0\-mini\-260215 |seed\-2\-0\-mini\-260215 |
 |skylark\-pro\-sc\-250615 |bytedance\-seed\-sc\-260215 |bytedance\-seed\-sc\-260215 |
 
-## **Second batch of model deprecations (November 17, 2025)**
+### **Second batch of model deprecations (November 17, 2025)**
 
-### **Deprecation timetable**
+#### **Deprecation timetable**
 
 |**First Notification Date** |**Deprecation Date** |**Deactivation Date** |**Impact Description** |
 |---|---|---|---|
 |November 17, 2025 |November 24, 2025 |January 22, 2026 |Model deprecation will proceed from the notification date.<br><br>After the Deprecation Date, new inference endpoints or fine\-tuning tasks based on deprecated models cannot be created.<br><br>By the Deactivation Date, the model will be officially deactivated and cease service; switching to the recommended model is advised.<br><br>**Note**: Allowed throughput rate (TPM/RPM/IPM) of all the preset inference endpoints will be set to **0** on the **Deactivation Date**. |
 
-### Deprecated model list
+#### Deprecated model list
 
 > **tip**
 

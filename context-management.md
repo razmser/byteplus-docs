@@ -2,9 +2,9 @@
 
 Model context includes input information (questions) and output information (answers). When deep reasoning is triggered, the output also includes chain\-of\-thought (CoT) content. The chain\-of\-thought content shows the model's problem\-solving process, including splitting the problem into multiple sub\-problems to process, generating multiple responses and synthesizing a better answer. In multi\-turn conversations, context management is very important for maintaining topic consistency. ModelArk provides several methods for managing context.
 
-# Context input
+## Context input
 
-## Input context manually
+### Input context manually
 
 [Chat API](chat-api.md) requests are independent and stateless, so you need to manage context manually. You need to alternate user messages and assistant messages so that the model can obtain previous conversation information in the request.
 
@@ -218,7 +218,7 @@ if hasattr(completion.choices[0].message, 'reasoning_content'):
 print(completion.choices[0].message.content)
 ```
 
-## Input context by ID
+### Input context by ID
 
 [Responses API](create-model-responses-api.md) supports a simpler way to manage context. By default, the input and output of requests are persisted. For subsequent requests, you only need to pass in the ID to include the input and output of the corresponding request.
 
@@ -408,7 +408,7 @@ second_response = client.responses.create(
 print(second_response)
 ```
 
-# Control context length
+## Control context length
 
 When you input long content or the number of conversation turns increases, you also need to consider the model output length and context window limits. Model input and output are metered. When the length limit is reached, content is truncated or an error is reported. Control the model output length properly to balance outcome quality, cost, and stability:
 
@@ -424,7 +424,7 @@ In addition, the platform supports controlling token usage by controlling the le
 
 > The context window, maximum input, and maximum chain\-of\-thought length supported by different models vary. You can query them in the [Model catalog](model-list.md).
 
-## Control the output (answer + chain\-of\-thought) length
+### Control the output (answer + chain\-of\-thought) length
 
 [Chat API](chat-api.md) uses the **max_completion_tokens** parameter to control the model output length. When the model output reaches the configured value, the model stops reasoning.
 
@@ -591,7 +591,7 @@ public class ChatCompletionsExample {
 
 * > **max_tokens** and **max_completion_tokens** cannot be set at the same time. Otherwise, an error is reported.
 
-## Control response length
+### Control response length
 
 [Chat API](chat-api.md) lets you control the model's response length by setting the **max_tokens** parameter. When the response length reaches the configured value, the model stops reasoning.
 
@@ -753,7 +753,7 @@ public class ChatCompletionsExample {
 
 * > [Responses API](create-model-responses-api.md) does not support the **max_tokens** parameter.
 
-## Control chain\-of\-thought length
+### Control chain\-of\-thought length
 
 Set **reasoning_effort** to adjust the degree of deep reasoning and indirectly control the length of chain\-of\-thought content. Currently, seven levels are available:
 
@@ -990,15 +990,15 @@ print(completion.choices[0])
 
 For the complete code samples and usage, see [Adjust chain-of-thought length](responses-api-deep-thinking.md#dc4c1547) (Responses API) and [Adjust chain-of-thought length](deep-thinking.md#fc5eac89) (ChatCompletion API).
 
-# Context passing logic
+## Context passing logic
 
-## Multi\-turn conversations
+### Multi\-turn conversations
 
 |Flowchart |Description |
 |---|---|
 |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/context-management-02.svg) |* During each turn of the conversation, the deep reasoning model outputs chain\-of\-thought (CoT) content and the final answer.<br><br>* In the next conversation turn, the previously output chain\-of\-thought content will not be spliced into the context.<br><br>> The chain\-of\-thought content shows the model's problem\-solving process, including splitting the problem into multiple sub\-problems to process, generating multiple responses and synthesizing a better answer, etc. |
 
-## Tool calling
+### Tool calling
 
 The deep reasoning execution logic is optimized for tool calling scenarios. The platform determines on its own whether to input the chain\-of\-thought content to the model so that it participates in reasoning in subsequent turns, ensuring that the output is coherent, accurate, and explainable.
 
@@ -1267,7 +1267,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
     }'
 ```
 
-# Length limit logic
+## Length limit logic
 
 The model output = model response + model chain\-of\-thought (if any).
 
@@ -1275,7 +1275,7 @@ The model output = model response + model chain\-of\-thought (if any).
 
 * **max_completion_tokens**: Controls the total length of the model response and model chain\-of\-thought. If the limit is triggered, the model stops responding, and the **finish_reason** parameter in the returned struct is `length`. If **max_completion_tokens** is configured, the default value of max_tokens becomes invalid. It is often used for ultra\-long text output or to control the length returned by the model.
 
-## Configure only max_tokens (default logic)
+### Configure only max_tokens (default logic)
 
 The length limits for each object are described below.
 
@@ -1294,7 +1294,7 @@ Content truncation logic example: model A has the following properties: context 
 
 * When the user input question is 22K and the model outputs a 32K chain\-of\-thought, the **maximum chain\-of\-thought length** limit is triggered, and the model stops reasoning.
 
-## Configure only **max_completion_tokens**
+### Configure only **max_completion_tokens**
 
 |Affected/controlled object |Key parameter |Description |Configurable |
 |---|---|---|---|

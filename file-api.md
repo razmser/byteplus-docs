@@ -1150,9 +1150,9 @@ The preprocessing rules for general files are as follows:
 
 * PDF files: PDF files are processed page by page into multiple images. During preprocessing, the split images are not scaled in resolution, so that the original information in the PDF file can be preserved completely and clearly.
 
-> **tip**
+   > **tip**
 
-> When the `tos` parameter is passed, file preprocessing outputs are saved to the TOS path specified by the parameter. For example, if `tos[bucket]=my-bucket` and `tos[prefix]=ark-files/` are configured in the request, the preprocessing outputs are stored in the `my-bucket/ark-files/ark_processed/{file_id}/` directory, where `{file_id}` is the ID of the file uploaded this time.
+   > When the `tos` parameter is passed, file preprocessing outputs are saved to the TOS path specified by the parameter. For example, if `tos[bucket]=my-bucket` and `tos[prefix]=ark-files/` are configured in the request, the preprocessing outputs are stored in the `my-bucket/ark-files/ark_processed/{file_id}/` directory, where `{file_id}` is the ID of the file uploaded this time.
 
 ### Preprocessing timeout limit
 

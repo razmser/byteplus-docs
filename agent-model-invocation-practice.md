@@ -1,6 +1,6 @@
 # Best practices of model calling for agents
 
-> **tip**
+> **Tip**
 
 > In agent scenarios, if the model performance is not as expected, the task pass rate drops, the output is truncated, or the cache hit rate is abnormally low, we recommend first checking the model calling method. The [recommended practices](https://docs.byteplus.com/en/docs/178/121379#recommended-practice) are as follows:
 
@@ -31,8 +31,8 @@ Supported models:
 |---|---|
 |Dola models |`seed-2-0-pro-260328` |
 |Open\-source models |`deepseek-v4-flash-ga-260731` |
-||`deepseek-v4-1-flash-1214-261214` |
-||`deepseek-v4-1-flash-1214-economy-261214` |
+||`deepseek-v4-1-flash-261214` |
+||`deepseek-v4-1-flash-economy-261214` |
 ||`deepseek-v4-1-flash-261017` |
 ||`deepseek-v4-1-flash-economy-261017` |
 ||`deepseek-v4-1-flash-260910` |
@@ -40,7 +40,7 @@ Supported models:
 
 |Dimension |[Chat API](chat-api.md) |[Responses API](create-model-responses-api.md) |[Messages API](messages-api.md) |
 |---|---|---|---|
-|Original chain\-of\-thought parameter<br><br>> **Instructions**: Add the original chain\-of\-thought back to the next request. |`choices[].message.reasoning_content` |`deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214`: `output[reasoning].content[].text` (element type: `reasoning_text`).<br><br>Other models in the table: `output[reasoning].summary[].text`.<br><br>You can also configure `store: true` and then use `previous_response_id`. |`content[thinking].thinking` |
+|Original chain\-of\-thought parameter<br><br>> **Instructions**: Add the original chain\-of\-thought back to the next request. |`choices[].message.reasoning_content` |`deepseek-v4-1-flash-261214` and `deepseek-v4-1-flash-economy-261214`: `output[reasoning].content[].text` (element type: `reasoning_text`).<br><br>Other models in the table: `output[reasoning].summary[].text`.<br><br>You can also configure `store: true` and then use `previous_response_id`. |`content[thinking].thinking` |
 
 ## Pass back encrypted chain\-of\-thought
 
@@ -53,7 +53,7 @@ Supported models:
 ||`dola-seed-2-1-turbo-260628` |
 ||`seed-2-0-lite-260428` |
 
-> **tip**
+> **Tip**
 
 * > When using supported models, you need to **pass back the encrypted chain\-of\-thought**. For key rules and usage examples for passback, see [key rules](https://docs.byteplus.com/en/docs/178/121379#key-rules) and [example of using encrypted chain\-of\-thought](https://docs.byteplus.com/en/docs/178/121379#encrypted-thinking-block-examples). The content returned by the model call is the encrypted chain\-of\-thought parameter and the summary parameter, not the original chain\-of\-thought. The complete chain\-of\-thought that the model actually uses for reasoning is in the **encrypted parameter**. Passing back only summary parameters such as `reasoning_content` is not the same as passing back the complete chain\-of\-thought, and will directly degrade the model's reasoning performance.
 
@@ -76,7 +76,7 @@ The general parameter configuration is the same for both model types. Configure 
 |Configure the reasoning_effort parameter |`"reasoning_effort": "high"`<br><br>We recommend `high` or higher. |`"reasoning": {"effort": "high"}`<br><br>We recommend `high` or higher. |`"output_config": {"effort": "high"}`<br><br>We recommend `high` or higher. |
 |Configure the temperature / top_p parameters |We recommend `temperature=1` and `top_p=0.95`. |We recommend `temperature=1` and `top_p=0.95`. |We recommend `temperature=1` and `top_p=0.95`. |
 
-> **tip**
+> **Tip**
 
 > Make sure to keep sampling parameters, thinking configuration, tool definitions, and the **system prompt** stable within the same session. Any change during the session will reset context cache. Common operations that invalidate the cache include modifying the **thinking** configuration, **reasoning_effort**, sampling parameters, the **system prompt**, or tool definitions. You can observe cache hits by checking the number of cache\-hit tokens in the response.
 

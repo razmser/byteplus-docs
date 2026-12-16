@@ -26,6 +26,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -278,7 +280,7 @@ Choose the model switching option that matches your configuration method.
 
 ## Extended context
 
-`glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window, which can be used for long sessions involving large codebases. Taking `glm-5.2` as an example, the configuration is as follows:
+`glm-5.2`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1214`, `deepseek-v4-flash`, and `deepseek-v4-pro` support a 1M context window, which can be used for long sessions involving large codebases. Taking `glm-5.2` as an example, the configuration is as follows:
 
 ```JSON
 {

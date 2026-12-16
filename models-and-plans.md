@@ -72,7 +72,7 @@ arkcli docs list
 
 |Flag |Type |Description |
 |---|---|---|
-|`--query` |string |Filter the published catalog locally by title, description, breadcrumbs or route; use this when search is unavailable instead of retrying the query |
+|`--query` |string |Filter the published catalog locally by title, description, breadcrumbs or route; use this for local filtering when search is unavailable instead of repeatedly trying different search terms |
 |`--snapshot` |string |Reuse the snapshot returned by get/list to pin pagination and continuation |
 |`--limit` |int |Documents per page (default 10); accepts 1\-100 |
 |`--offset` |int |Catalog starting index (default 0); public pagination requires a snapshot |
@@ -315,11 +315,11 @@ arkcli models versions <model-name>
 
 ## plans
 
-ModelArk subscription plan management (Agent Plan / Coding Plan, personal + team; full Agent Plan support since arkcli v1.0.66): list holdings, buy, renew, model catalogs, API key rotation; team edition includes full seat management (seat\-list / seat\-assign / rotate\-apikey).
+ModelArk subscription plan management (Agent Plan / Coding Plan, personal + team; full Agent Plan support since arkcli v1.0.66): list current subscriptions, buy, renew, model catalogs, API key rotation; team edition includes full seat management (seat\-list / seat\-assign / rotate\-apikey).
 
 * Purchase parameters are clarified step by step; on `payment_failed` with an Order ID you resume or cancel the existing order instead of re\-buying;
 
-* Distinct from platform profiles: token/resource packages still use the platform profile + `/api/v3` — do not misroute by the word "plan".
+* Do not confuse these subscription plans with token or resource packages; the latter still use the platform profile and `/api/v3`.
 
 ### plans buy
 

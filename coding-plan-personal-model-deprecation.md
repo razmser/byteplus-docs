@@ -6,7 +6,7 @@ When a model has a confirmed deprecation plan, we will notify you through SMS, i
 
 Model availability is subject to what is shown in the console. For the full list, see [Supported models](coding-plan-personal-plan-overview.md#9f209b6d). To switch models in the tool, see [Switch models](https://docs.byteplus.com/en/docs/178/121525#steps-to-switch-models).
 
-# Deprecated models
+## Deprecated models
 
 |Model |Deprecation date |
 |---|---|
@@ -15,11 +15,11 @@ Model availability is subject to what is shown in the console. For the full list
 |GPT\-OSS\-120B |09.23 |
 |ByteDance\-Seed\-Code |09.23 |
 
-# Steps to switch models
+## Steps to switch models
 
 The following methods apply to text generation models.
 
-## Method 1: Use the latest alias (recommended)
+### Method 1: Use the latest alias (recommended)
 
 When configuring the model name, we recommend using the latest alias to avoid the impact of old model deprecation:
 
@@ -35,7 +35,7 @@ When configuring the model name, we recommend using the latest alias to avoid th
 
 > On the BytePlus endpoint, only `ark-code-latest` is routed as a latest alias. Other `*-latest` variants (`glm-latest`, `minimax-latest`, `kimi-latest`, `deepseek-latest`) are not accepted at the coding\-plan endpoint.
 
-## Method 2: Update the configuration file
+### Method 2: Update the configuration file
 
 If your tool is configured with a specific Model Name, update the model information in the configuration file to a currently supported model name before the old model is deprecated. For configuration entry points in different tools, see the following documents:
 

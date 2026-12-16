@@ -22,7 +22,7 @@ AFP deduction coefficients vary by model and harness tier.
 |Text generation (standard) |seed\-2.0\-lite |5 |1 |40 |
 |Text generation (advanced) |dola\-seed\-2.1\-turbo |5 |1 |25 |
 |Text generation (advanced) |deepseek\-v4.1\-flash\-economy |2.4 |0.05 |9.6 |
-|Text generation (advanced) |deepseek\-v4.1\-flash |3 |0.06 |12 |
+|Text generation (advanced) |deepseek\-v4.1\-flash\-1214<br><br>> `deepseek-v4.1-flash` has been upgraded to version 1214. |3 |0.06 |12 |
 |Text generation (advanced) |deepseek\-v4\-pro |13.2 |0.44 |39.6 |
 |Text generation (advanced) |glm\-5.4 |14 |2.6 |44 |
 

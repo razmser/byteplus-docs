@@ -135,6 +135,10 @@ Example `~/.zcode/v2/config.json` with the API format set to **Anthropic Message
         "deepseek-v4.1-flash": {
           "limit": { "context": 1024000, "output": 384000 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "limit": { "context": 1024000, "output": 384000 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
         }
       }
     }
@@ -191,6 +195,10 @@ Example `~/.zcode/v2/config.json` with the API format set to **Chat Completions*
         "deepseek-v4.1-flash": {
           "limit": { "context": 1024000, "output": 384000 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "limit": { "context": 1024000, "output": 384000 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
         }
       }
     }
@@ -245,6 +253,10 @@ Example `~/.zcode/v2/config.json` with the API format set to **Responses**
           "modalities": { "input": ["text"], "output": ["text"] }
         },
         "deepseek-v4.1-flash": {
+          "limit": { "context": 1024000, "output": 384000 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
+        "deepseek-v4.1-flash-1214": {
           "limit": { "context": 1024000, "output": 384000 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
         }

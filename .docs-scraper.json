@@ -74,6 +74,7 @@
     "agent-plan-personal-zcode.md": "https://docs.byteplus.com/docs/en/modelark/agent-plan-personal-zcode.md",
     "answer-cua-invocation-api.md": "https://docs.byteplus.com/docs/en/modelark/answer-cua-invocation-api.md",
     "answer-cua-task-api.md": "https://docs.byteplus.com/docs/en/modelark/answer-cua-task-api.md",
+    "api-key-plaintext-format-change.md": "https://docs.byteplus.com/docs/en/modelark/api-key-plaintext-format-change.md",
     "api-key.md": "https://docs.byteplus.com/docs/en/modelark/api-key.md",
     "api-schema-upgrade-notice.md": "https://docs.byteplus.com/docs/en/modelark/api-schema-upgrade-notice.md",
     "application-layer-encryption-for-inference-session-data.md": "https://docs.byteplus.com/docs/en/modelark/application-layer-encryption-for-inference-session-data.md",

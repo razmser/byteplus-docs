@@ -944,346 +944,327 @@ import (
     "context"
     "encoding/json"
     "fmt"
+    "math"
     "os"
     "strings"
+    "time"
 
     "github.com/volcengine/ark-runtime-go/arkruntime"
     "github.com/volcengine/ark-runtime-go/arkruntime/model/chat"
 )
 
-func main() {
-    client := arkruntime.NewClientWithApiKey(
-        os.Getenv("ARK_API_KEY"),
-        arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
-    )
+type Weather struct {
+    Location     string  `json:"location"`
+    TemperatureC float64 `json:"temperature_c"`
+    Unit         string  `json:"unit"`
+}
 
-    fmt.Println("----- function call multiple rounds request -----")
-    ctx := context.Background()
-    // Step 1: send the conversation and available functions to the model
+const MAX_TURNS = 8 // Application request budget, not an API parameter.
+
+type CompletedCall struct {
+    Name, Arguments, Result string
+}
+
+func getCurrentWeather(location string) Weather {
+    // Replace this local mock with a weather provider in production.
+    return Weather{Location: location, TemperatureC: 8, Unit: "celsius"}
+}
+
+func turnOnHeating() map[string]string {
+    // Simulate an action only; no device or network request is made.
+    fmt.Println("action: simulated turning on the heating")
+    return map[string]string{"status": "simulated_on"}
+}
+
+func executeTool(name, arguments string, weather **Weather) (interface{}, error) {
+    var args map[string]json.RawMessage
+    if err := json.Unmarshal([]byte(arguments), &args); err != nil || args == nil {
+        return nil, fmt.Errorf("Tool arguments must be a JSON object.")
+    }
+    switch name {
+    case "get_current_weather":
+        var location string
+        if len(args) != 1 || json.Unmarshal(args["location"], &location) != nil || strings.TrimSpace(location) == "" {
+            return nil, fmt.Errorf("location must be a non-empty string and must not contain extra parameters.")
+        }
+        result := getCurrentWeather(location)
+        if math.IsNaN(result.TemperatureC) || math.IsInf(result.TemperatureC, 0) || result.Unit != "celsius" {
+            return nil, fmt.Errorf("The weather tool must return a finite numeric temperature_c value and the celsius unit.")
+        }
+        *weather = &result
+        return result, nil
+    case "turn_on_heating":
+        if len(args) != 0 {
+            return nil, fmt.Errorf("The heating tool does not accept arguments.")
+        }
+        if *weather == nil {
+            return nil, fmt.Errorf("Dependency not met: Send back the weather result first, then let the model read it in a subsequent turn before deciding whether to turn on the heating.")
+        }
+        if (*weather).TemperatureC >= 10 {
+            return nil, fmt.Errorf("The temperature is not below 10 degrees Celsius; refusing to turn on the heating.")
+        }
+        return turnOnHeating(), nil
+    default:
+        return nil, fmt.Errorf("Unknown tool: %s", name)
+    }
+}
+
+func encode(value interface{}) string {
+    data, err := json.Marshal(value)
+    if err != nil {
+        panic(err)
+    }
+    return string(data)
+}
+
+func requestMessage(value interface{}) chat.ChatCompletionRequestMessage {
+    // Copy the full message instead of selecting content and tool_calls only.
+    var message chat.ChatCompletionRequestMessage
+    if err := json.Unmarshal([]byte(encode(value)), &message); err != nil {
+        panic(err)
+    }
+    return message
+}
+
+func functionParameters(value map[string]interface{}) chat.OptFunctionObjectParameters {
+    var parameters chat.FunctionObjectParameters
+    if err := json.Unmarshal([]byte(encode(value)), &parameters); err != nil {
+        panic(err)
+    }
+    return chat.NewOptFunctionObjectParameters(parameters)
+}
+
+func run() error {
+    client := arkruntime.NewClientWithApiKey(
+        os.Getenv("ARK_API_KEY"), arkruntime.WithBaseUrl("https://ark.ap-southeast.bytepluses.com/api/v3"),
+    )
+    ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+    defer cancel()
     req := &chat.ChatCompletionRequest{
-        Model: "dola-seed-2-1-turbo-260628", // Replace with Model ID
+        Model: "dola-seed-2-1-turbo-260628",
         Messages: []chat.ChatCompletionRequestMessage{
-            systemMessage("You are an AI assistant."),
-            userMessage("What's the weather like in Shanghai?"),
+            requestMessage(map[string]string{"role": "system", "content": "Query the weather first. Call the turn_on_heating tool only when temperature_c < 10; otherwise, do not turn it on. If a tool returns an error, state it accurately and do not claim that the action succeeded."}),
+            requestMessage(map[string]string{"role": "user", "content": "Check the weather in Beijing. If it is below 10 degrees Celsius, turn on the heating; otherwise, do not turn it on."}),
         },
         Tools: []chat.ChatCompletionTool{
             {
                 Type: chat.ToolTypeFunction,
                 Function: chat.FunctionObject{
                     Name:        "get_current_weather",
-                    Description: chat.NewOptString("Get the current weather in a given location"),
+                    Description: chat.NewOptString("Query the weather for a specified city, and return the numeric temperature_c value and the celsius unit."),
                     Parameters: functionParameters(map[string]interface{}{
                         "type": "object",
                         "properties": map[string]interface{}{
-                            "location": map[string]interface{}{
-                                "type":        "string",
-                                "description": "The city and state, e.g. Beijing",
-                            },
-                            "unit": map[string]interface{}{
-                                "type":        "string",
-                                "description": "Valid values are Celsius, Fahrenheit",
-                            },
+                            "location": map[string]string{"type": "string", "description": "City name, for example, Beijing"},
                         },
-                        "required": []string{
-                            "location",
-                        },
+                        "required": []string{"location"}, "additionalProperties": false,
+                    }),
+                },
+            },
+            {
+                Type: chat.ToolTypeFunction,
+                Function: chat.FunctionObject{
+                    Name:        "turn_on_heating",
+                    Description: chat.NewOptString("Simulate turning on the heating. Call this only when the temperature_c returned by the weather tool is below 10; otherwise, do not call it."),
+                    Parameters: functionParameters(map[string]interface{}{
+                        "type": "object", "properties": map[string]interface{}{}, "additionalProperties": false,
                     }),
                 },
             },
         },
     }
-    resp, err := client.CreateChatCompletion(ctx, req)
-    if err != nil {
-        fmt.Printf("chat error: %v\n", err)
-        return
-    }
-    // extend conversation with assistant's reply
-    req.Messages = append(req.Messages, assistantToolCallMessage(resp.Choices[0].Message))
-
-    // Step 2: check if the model wanted to call a function.
-    // The model can choose to call one or more functions; if so,
-    // the content will be a stringified JSON object adhering to
-    // your custom schema (note: the model may hallucinate parameters).
-    for _, toolCall := range resp.Choices[0].Message.ToolCalls {
-        fmt.Println("calling function")
-        fmt.Println("    id:", toolCall.ID)
-        fmt.Println("    name:", toolCall.Function.Name)
-        fmt.Println("    argument:", toolCall.Function.Arguments)
-        functionResponse, err := CallAvailableFunctions(toolCall.Function.Name, toolCall.Function.Arguments)
+    var weather *Weather
+    completed := map[string]CompletedCall{}
+    for turn := 1; turn <= MAX_TURNS; turn++ {
+        fmt.Printf("========== Turn %d ==========\n", turn)
+        response, err := client.CreateChatCompletion(ctx, req)
         if err != nil {
-            functionResponse = err.Error()
+            return err
         }
-        // extend conversation with function response
-        req.Messages = append(req.Messages,
-            toolMessage(toolCall.ID, functionResponse),
-        )
-    }
-    // get a new response from the model where it can see the function response
-    secondResp, err := client.CreateChatCompletion(ctx, req)
-    if err != nil {
-        fmt.Printf("second chat error: %v\n", err)
-        return
-    }
-    fmt.Println("conversation", MustMarshal(req.Messages))
-    fmt.Println("new message", MustMarshal(secondResp.Choices[0].Message))
-}
-func CallAvailableFunctions(name, arguments string) (string, error) {
-    if name == "get_current_weather" {
-        params := struct {
-            Location string `json:"location"`
-            Unit     string `json:"unit"`
-        }{}
-        if err := json.Unmarshal([]byte(arguments), &params); err != nil {
-            return "", fmt.Errorf("failed to parse function call name=%s arguments=%s", name, arguments)
+        choice := response.Choices[0]
+        if choice.FinishReason == "length" {
+            return fmt.Errorf("Model output was truncated; stopping tool execution.")
         }
-        return GetCurrentWeather(params.Location, params.Unit), nil
-    } else {
-        return "", fmt.Errorf("got unavailable function name=%s arguments=%s", name, arguments)
+        message := choice.Message
+        req.Messages = append(req.Messages, requestMessage(message))
+        if len(message.ToolCalls) == 0 {
+            if choice.FinishReason != "stop" {
+                return fmt.Errorf("The model did not finish normally: %s.", choice.FinishReason)
+            }
+            fmt.Println("assistant [Final Answer]:", message.Content)
+            return nil
+        }
+        // Weather results replace the pointer; keep the state already sent to the model.
+        turnWeather := weather
+        turnIDs := map[string]bool{}
+        for _, call := range message.ToolCalls {
+            if call.ID == "" || turnIDs[call.ID] {
+                return fmt.Errorf("A tool call ID in the same response is missing or duplicated; stopping execution.")
+            }
+            turnIDs[call.ID] = true
+        }
+        for _, call := range message.ToolCalls {
+            name, arguments := call.Function.Name, call.Function.Arguments
+            fmt.Printf("assistant [FC Response]: id=%s, name=%s, args=%s\n", call.ID, name, arguments)
+            record, exists := completed[call.ID]
+            if exists {
+                if record.Name != name || record.Arguments != arguments {
+                    return fmt.Errorf("The name or arguments of a duplicate tool call ID changed.")
+                }
+            } else {
+                toolWeather := &weather
+                if name == "turn_on_heating" {
+                    toolWeather = &turnWeather
+                }
+                value, err := executeTool(name, arguments, toolWeather)
+                if err != nil {
+                    value = map[string]string{"error": err.Error()}
+                }
+                record = CompletedCall{Name: name, Arguments: arguments, Result: encode(value)}
+                completed[call.ID] = record
+            }
+            fmt.Println("tool:", record.Result)
+            req.Messages = append(req.Messages, requestMessage(map[string]string{
+                "role": "tool", "tool_call_id": call.ID, "content": record.Result,
+            }))
+        }
     }
+    return fmt.Errorf("Reached the %d-turn limit; the task is not complete.", MAX_TURNS)
 }
 
-// GetCurrentWeather get the current weather in a given location.
-// Example dummy function hard coded to return the same weather.
-// In production, this could be your backend API or an external API
-func GetCurrentWeather(location, unit string) string {
-    if unit == "" {
-        unit = "celsius"
+func main() {
+    if err := run(); err != nil {
+        fmt.Fprintln(os.Stderr, err)
+        os.Exit(1)
     }
-    weather := map[string]string{
-        "location":    location,
-        "temperature": "unknown",
-        "unit":        unit,
-    }
-    switch strings.ToLower(location) {
-    case "beijing", "Beijing":
-        weather["location"] = "Beijing"
-        weather["temperature"] = "10"
-    case "shanghai", "Shanghai":
-        weather["location"] = "Shanghai"
-        weather["temperature"] = "23"
-    }
-    return MustMarshal(weather)
-}
-func MustMarshal(v interface{}) string {
-    b, _ := json.Marshal(v)
-    return string(b)
-}
-
-func systemMessage(content string) chat.ChatCompletionRequestMessage {
-    return chat.ChatCompletionRequestMessage{
-        OneOf: chat.NewChatCompletionRequestSystemMessageChatCompletionRequestMessageSum(
-            chat.ChatCompletionRequestSystemMessage{
-                Role:    chat.ChatCompletionRequestSystemMessageRoleSystem,
-                Content: chat.NewStringChatCompletionMessageContent(content),
-            },
-        ),
-    }
-}
-
-func toolMessage(toolCallID, content string) chat.ChatCompletionRequestMessage {
-    return chat.ChatCompletionRequestMessage{
-        OneOf: chat.NewChatCompletionRequestToolMessageChatCompletionRequestMessageSum(
-            chat.ChatCompletionRequestToolMessage{
-                Role:       chat.ChatCompletionRequestToolMessageRoleTool,
-                ToolCallID: chat.NewOptNilString(toolCallID),
-                Content:    chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
-            },
-        ),
-    }
-}
-
-func userMessage(content string) chat.ChatCompletionRequestMessage {
-    return chat.ChatCompletionRequestMessage{
-        OneOf: chat.NewChatCompletionRequestUserMessageChatCompletionRequestMessageSum(
-            chat.ChatCompletionRequestUserMessage{
-                Role:    chat.ChatCompletionRequestUserMessageRoleUser,
-                Content: chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(content)),
-            },
-        ),
-    }
-}
-
-func functionParameters(value map[string]interface{}) chat.OptFunctionObjectParameters {
-    encoded, err := json.Marshal(value)
-    if err != nil {
-        panic(err)
-    }
-    var parameters chat.FunctionObjectParameters
-    if err := json.Unmarshal(encoded, &parameters); err != nil {
-        panic(err)
-    }
-    return chat.NewOptFunctionObjectParameters(parameters)
-}
-
-func assistantToolCallMessage(message chat.ChatCompletionResponseMessage) chat.ChatCompletionRequestMessage {
-    return chat.ChatCompletionRequestMessage{
-        OneOf: chat.NewChatCompletionRequestAssistantMessageChatCompletionRequestMessageSum(
-            chat.ChatCompletionRequestAssistantMessage{
-                Role:      chat.ChatCompletionRequestAssistantMessageRoleAssistant,
-                Content:   chat.NewOptNilChatCompletionMessageContent(chat.NewStringChatCompletionMessageContent(message.Content)),
-                ToolCalls: toRequestToolCalls(message.ToolCalls),
-            },
-        ),
-    }
-}
-
-func toRequestToolCalls(
-    toolCalls []chat.ChatCompletionMessageToolCall,
-) []chat.ChatCompletionRequestMessageToolCall {
-    requestToolCalls := make([]chat.ChatCompletionRequestMessageToolCall, 0, len(toolCalls))
-    for _, toolCall := range toolCalls {
-        requestToolCalls = append(requestToolCalls, chat.ChatCompletionRequestMessageToolCall{
-            ID:   chat.NewOptNilString(toolCall.ID),
-            Type: toolCall.Type,
-            Function: chat.ChatCompletionRequestMessageToolCallFunction{
-                Name:      toolCall.Function.Name,
-                Arguments: chat.NewOptString(toolCall.Function.Arguments),
-            },
-        })
-    }
-    return requestToolCalls
 }
 ```
 
 **Python**
 
 ```Python
-import os
 import json
-import time
+import math
+import os
+
 from arkruntime import Ark
 
-# Load API key from environment variable
-api_key = os.getenv('ARK_API_KEY')
+MAX_TURNS = 8  # Application request budget, not an API parameter.
 
-# Initialize Ark client
-client = Ark(
-    base_url="https://ark.ap-southeast.bytepluses.com/api/v3",
-    api_key=api_key,
-)
+def get_current_weather(location):
+    # Replace this local mock with a weather provider in production.
+    return {"location": location, "temperature_c": 8, "unit": "celsius"}
 
-print("=" * 60)
 
-# Initial conversation history with user query
-messages = [
-    {
-        "role": "user",
-        "content": "First query the weather in London. If it is sunny, send a message to Alan via WhatsApp, otherwise send it to Peter",
-    },
-]
+def turn_on_heating():
+    # Simulate an action only; no device or network request is made.
+    print("action: simulate turning on the heating")
+    return {"status": "simulated_on"}
 
-# Tool definitions for function calling
+
+def execute_tool(name, arguments, weather):
+    args = json.loads(arguments)
+    if not isinstance(args, dict):
+        raise ValueError("Tool arguments must be a JSON object.")
+    if name == "get_current_weather":
+        if set(args) != {"location"} or not isinstance(args["location"], str) or not args["location"].strip():
+            raise ValueError("location must be a non-empty string and must not contain extra parameters.")
+        result = get_current_weather(args["location"])
+        temperature = result["temperature_c"]
+        if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not math.isfinite(temperature) or result["unit"] != "celsius":
+            raise ValueError("The weather tool must return a finite numeric temperature_c value and the celsius unit.")
+        weather.clear()
+        weather.update(result)
+        return result
+    if name == "turn_on_heating":
+        if args:
+            raise ValueError("The heating tool does not accept arguments.")
+        if not weather:
+            raise ValueError("Dependency not met: Send back the weather result first, then let the model read it in a subsequent turn before deciding whether to turn on the heating.")
+        if weather["temperature_c"] >= 10:
+            raise ValueError("The temperature is not below 10 degrees Celsius; refusing to turn on the heating.")
+        return turn_on_heating()
+    raise ValueError(f"Unknown tool: {name}")
+
+
 tools = [
     {
         "type": "function",
         "function": {
             "name": "get_current_weather",
-            "description": "",
+            "description": "Query the weather for a specified city, and return the numeric temperature_c value and the celsius unit.",
             "parameters": {
                 "type": "object",
-                "properties": {
-                    "location": {
-                        "type": "string",
-                        "description": "Geographic location, for example, London City",
-                    },
-                    "unit": {"type": "string", "description": "Valid values [Celsius, Fahrenheit]"},
-                },
+                "properties": {"location": {"type": "string", "description": "City name, for example, Beijing"}},
                 "required": ["location"],
+                "additionalProperties": False,
             },
         },
     },
     {
         "type": "function",
         "function": {
-            "name": "SendMessage",
-            "description": "Send a message to the specified user via WhatsApp",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "receiver": {
-                        "type": "string",
-                        "description": "Recipient username",
-                    },
-                    "content": {
-                        "type": "string",
-                        "description": "Message content",
-                    },
-                },
-                "required": ["receiver", "content"],
-            },
+            "name": "turn_on_heating",
+            "description": "Simulate turning on the heating. Call this only when the temperature_c returned by the weather tool is below 10; otherwise, do not call it.",
+            "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
         },
     },
 ]
 
-# Mock function to simulate weather API
-def mock_get_current_weather(location, unit="Celsius"):
-    if unit == "Fahrenheit":
-        return f"{location} today is 68~75 degrees Fahrenheit, weather: showers"
-    else:
-        return f"{location} today is 20~24 degrees Celsius, weather: showers"
 
-# Mock function to simulate message sending
-def mock_send_message(receiver, content):
-    return f"WhatsApp message successfully sent to {receiver}"
+def main():
+    client = Ark(base_url="https://ark.ap-southeast.bytepluses.com/api/v3", api_key=os.environ.get("ARK_API_KEY"))
+    messages = [
+        {"role": "system", "content": "Check the weather first. Call the turn_on_heating tool only when temperature_c < 10; otherwise, do not turn it on. If a tool returns an error, state it accurately and do not claim that the action succeeded."},
+        {"role": "user", "content": "Check the weather in Beijing. If it is below 10 degrees Celsius, turn on the heating; otherwise, do not turn it on."},
+    ]
+    weather = {}
+    completed = {}
+    for turn_number in range(1, MAX_TURNS + 1):
+        print(f"========== Turn {turn_number} ==========")
+        response = client.chat.completions.create(
+            model="dola-seed-2-1-turbo-260628", messages=messages, tools=tools,
+        )
+        choice = response.choices[0]
+        message = choice.message
+        if choice.finish_reason == "length":
+            raise RuntimeError("Model output was truncated; stopping tool execution.")
+        # Preserve the entire assistant message, including reasoning fields.
+        messages.append(message.model_dump(exclude_none=True))
+        if not message.tool_calls:
+            if choice.finish_reason != "stop":
+                raise RuntimeError(f"The model did not finish normally: {choice.finish_reason}.")
+            print(f"assistant [Final Answer]: {message.content}")
+            return
+        # Only weather already sent to the model can authorize this turn's action.
+        turn_weather = weather.copy()
+        turn_ids = set()
+        for call in message.tool_calls:
+            if not call.id or call.id in turn_ids:
+                raise RuntimeError("A tool call ID in the same response is missing or duplicated; stopping execution.")
+            turn_ids.add(call.id)
+        for call in message.tool_calls:
+            name, arguments = call.function.name, call.function.arguments
+            print(f"assistant [FC Response]: id={call.id}, name={name}, args={arguments}")
+            signature = (name, arguments)
+            if call.id in completed:
+                old_signature, result = completed[call.id]
+                if old_signature != signature:
+                    raise RuntimeError("The name or arguments of a duplicate tool call ID changed.")
+            else:
+                try:
+                    tool_weather = turn_weather if name == "turn_on_heating" else weather
+                    result = json.dumps(execute_tool(name, arguments, tool_weather), ensure_ascii=False)
+                except (ValueError, TypeError, KeyError) as error:
+                    result = json.dumps({"error": str(error)}, ensure_ascii=False)
+                completed[call.id] = (signature, result)
+            print(f"tool: {result}")
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+    raise RuntimeError(f"The {MAX_TURNS}-turn limit has been reached, but the task is not complete.")
 
-# Handle tool calls by dispatching to appropriate mock functions
-def handle_tool_call(tool_call):
-    function_name = tool_call.function.name
-    function_args = json.loads(tool_call.function.arguments)
 
-    if function_name == "get_current_weather":
-        return mock_get_current_weather(**function_args)
-    elif function_name == "SendMessage":
-        return mock_send_message(**function_args)
-    else:
-        return f"Unknown function: {function_name}"
-
-round_count = 0
-max_rounds = 10
-user_question_printed = False
-
-while round_count < max_rounds:
-    round_count += 1
-    print(f"\n========== Round {round_count} ==========")
-
-    if round_count == 1 and not user_question_printed:
-        print(f"user: {messages[0]['content']}")
-        user_question_printed = True
-
-    start_time = time.time()
-
-    # Call the model
-    response = client.chat.completions.create(
-        model="seed-2-0-mini-260428",
-        messages=messages,
-        tools=tools
-    )
-    elapsed_time = time.time() - start_time
-
-    assistant_message = response.choices[0].message
-
-    if assistant_message.tool_calls:
-        for tool_call in assistant_message.tool_calls:
-            print(f"assistant [FC Response]: {tool_call.function.name}, args={tool_call.function.arguments}")
-
-            messages.append(assistant_message.model_dump())
-
-            tool_result = handle_tool_call(tool_call)
-            print(f"tool: {tool_result}")
-
-            messages.append({
-                "role": "tool",
-                "tool_call_id": tool_call.id,
-                "content": tool_result,
-                "name": tool_call.function.name,
-            })
-        print(f"Time elapsed: {elapsed_time:.2f} seconds")
-    else:
-        print(f"assistant [Final Answer]: {assistant_message.content}")
-        print(f"Time elapsed: {elapsed_time:.2f} seconds")
-        break
-
-print("\n" + "=" * 60)
+if __name__ == "__main__":
+    main()
 ```
 
 **Java**

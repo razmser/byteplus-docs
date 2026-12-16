@@ -36,7 +36,7 @@ By default, a single agent can have up to 10,000 active sessions at the same tim
 
 * > If you pass a non\-empty `initial_events`, events are delivered immediately after the session is created and the agent loop starts. The create response may be `running`; if you omit `initial_events` or pass an empty array, the session is created as `idle`.
 
-> **tip**
+> **Tip**
 
 > Inline creation and failure handling:
 
@@ -488,7 +488,7 @@ Describes the function and use cases of the custom tool, so the model can determ
 
 Defines the input parameters and constraints for the custom tool.
 
-> **tip**
+> **Tip**
 
 * > When creating an agent, the server verifies that `input_schema.type` is `object` and that `input_schema.properties` is a JSON object, but does not check each property definition.
 
@@ -934,7 +934,7 @@ Describes the function and use cases of the custom tool, so the model can determ
 
 Defines the input parameters and constraints for the custom tool.
 
-> **tip**
+> **Tip**
 
 * > When creating an agent, the server verifies that `input_schema.type` is `object` and that `input_schema.properties` is a JSON object, but does not check each property definition.
 
@@ -2564,7 +2564,7 @@ The time when the session information was last updated, in RFC 3339 format.
 
 The time when the session was first archived, as a UTC timestamp in RFC 3339 format. When the archive API is called, the server changes `idle` sessions to `terminated`.
 
-> **tip**
+> **Tip**
 
 > For historical sessions that were terminated before the archive feature was launched, the server cannot restore the original termination time, so it may not return this parameter.
 

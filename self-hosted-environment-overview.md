@@ -86,13 +86,13 @@ The collaboration process between the ModelArk control plane and the enterprise 
 
 7. After the task ends, the worker cleans up the execution environment and continues polling for the next work item.
 
-   > **tip**
+   > **Tip**
 
    > Tool calls and tool results pass through the ModelArk control plane, and agent orchestration and model inference are still completed on the ModelArk side. Self\-hosting only changes where the primary agent's Bash and file tools are executed. It does not change the executors of web, MCP, multimodal, and custom tools. For details, see [Self\-hosted environment security](self-hosted-environment-security.md).
 
 ## Core objects
 
-|Object |Note |
+|Object |Description |
 |---|---|
 |**Environment** |Agent runtime configuration. When `type` is `self_hosted`, it indicates a self\-hosted environment. Defines the execution location, but does not include configurations for dependency packages, environment variables, or network policies. |
 |**Worker** |A process deployed by the enterprise, responsible for polling the work queue, maintaining heartbeats, and executing the primary agent's Bash and file tools. |
@@ -122,7 +122,7 @@ After the business application starts a task, ModelArk generates a work item. Th
 
 A self\-hosted environment only changes where some tools are executed. Model inference and event processing still take place in the ModelArk control plane. The following are the key data flows:
 
-|Data |Whether it enters the ModelArk control plane |Whether it remains in the enterprise environment |Note |
+|Data |Whether it enters the ModelArk control plane |Whether it remains in the enterprise environment |Description |
 |---|---|---|---|
 |User message |Yes |Optional retention |Messages sent by the business application are persisted in the ModelArk event stream. |
 |Tool call parameters |Yes |Partial |Workers only receive the primary agent's Bash and file tool calls |
@@ -131,7 +131,7 @@ A self\-hosted environment only changes where some tools are executed. Model inf
 |Command execution process |No |Yes |Commands such as Bash are executed by enterprise hosts |
 |Network requests |Depends on the tool type |Determined by the tool type |Requests initiated by Bash are controlled by the enterprise; requests from web, MCP, and multimodal tools are initiated on the ModelArk side. |
 
-> **tip**
+> **Tip**
 
 > Self\-hosting does not mean all business data stays in the enterprise environment. Tool calls and tool results pass through the ModelArk control plane; web, MCP, and multimodal tools are also executed on the ModelArk side. When you need to restrict data from leaving the domain, disable tools that do not meet data boundary requirements, and filter sensitive information in tool results on the worker or business application side. For details, see [Self\-hosted environment security](self-hosted-environment-security.md).
 
@@ -147,7 +147,7 @@ A self\-hosted environment only changes where some tools are executed. Model inf
 
 * **Unclaimed work reclamation**: The `reclaim_older_than_ms` parameter is the claim timeout threshold, in milliseconds. If a worker does not claim the work item within this time after pulling it, another worker can fetch the work item again.
 
-   > **tip**
+   > **Tip**
 
    > This parameter is used only to set the claim timeout threshold for unclaimed work. After a work item is claimed, it is not affected by this parameter. When a worker's heartbeat is interrupted, the server updates the work item status to `stopped` after the lease expires and a 60\-second grace period has elapsed. Besides, it does not automatically assign the work item to another worker. When the original worker that claimed the work item resumes heartbeats using the same non\-empty worker ID as in the ACK, the work item that was stopped due to lease expiration can be restored directly to `active`.
 

@@ -6,13 +6,13 @@ Note:
 
 * Only endpoints in a healthy state support security audits.
 
-* The scope of models supporting security audits: Only applicable to BytePlus's Skylark series models (see [Model releases - 2025](model-release-announcement-2025.md)), not to models from other companies.
+* The scope of models supporting security audits: Only applicable to BytePlus's Skylark series models (see [Model releases](model-release-announcement.md)), not to models from other companies.
 
 On the Inference Endpoint Details page, click the "Security Audit" tab to view the security audit page for the corresponding endpoint.
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/840a1ae861c04f97a183a810ef40b7d9~tplv-goo7wpa0wc-image.image)
 
-# Security Monitoring Dashboard
+## Security Monitoring Dashboard
 
 The Security Monitoring Dashboard allows you to view "Risk Monitoring" and "Security Protection Measures" for the current endpoint.
 
@@ -45,7 +45,7 @@ To view more audit logs, click "View API Documentation" below to understand the 
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4e88d5a9473c47ddb1327116178695e1~tplv-goo7wpa0wc-image.image)
 
-# Inference Security Visualization
+## Inference Security Visualization
 
 The Security Audit page supports two security visualizations: "Model Security" and "Session Data Security," which can be switched via the toggle in the top right corner of the page.
 

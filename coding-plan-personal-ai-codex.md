@@ -28,6 +28,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -62,9 +64,9 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Codex CLI
+## Codex CLI
 
-## Install Codex CLI
+### Install Codex CLI
 
 > **tip**
 
@@ -84,9 +86,9 @@ After the installation is complete, run the following command to check the versi
 codex --version
 ```
 
-## Configure Codex CLI
+### Configure Codex CLI
 
-### Option 1: Automated configuration (recommended)
+#### Option 1: Automated configuration (recommended)
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
@@ -130,7 +132,7 @@ ArkCLI Helper is a coding tool assistant that helps quickly configure the select
 
 After you complete these steps, Codex is configured automatically. No manual installation is required.
 
-### Option 2: Manual configuration
+#### Option 2: Manual configuration
 
 1. Create and open the Codex configuration file. The file path varies by operating system. Locate it as follows:
 
@@ -238,7 +240,7 @@ Codex configuration file path on Windows: `%USERPROFILE%\.codex\config.toml`. Th
          echo $env:ARK_API_KEY
          ```
 
-## Get started
+### Get started
 
 Run the following command to start Codex CLI.
 
@@ -246,15 +248,15 @@ Run the following command to start Codex CLI.
 codex
 ```
 
-# ChatGPT desktop app
+## ChatGPT desktop app
 
-## Install the ChatGPT desktop app
+### Install the ChatGPT desktop app
 
 After an update, OpenAI has removed the standalone Codex app and integrated it into the ChatGPT desktop app as one of its built\-in modes.
 
 Download and install the [ChatGPT desktop app](https://openai.com/chatgpt/download/).
 
-## Configure the ChatGPT desktop app
+### Configure the ChatGPT desktop app
 
 1. Click the toggle in the top\-left corner to switch from **ChatGPT Work** mode to **Codex** mode.
 
@@ -290,10 +292,10 @@ Download and install the [ChatGPT desktop app](https://openai.com/chatgpt/downlo
 
 5. Configure the environment variable: set `ARK_API_KEY` to your [API key](https://ai.byteplus.com/ark/region:ap-southeast-1/apikey). For details, see [Configure Codex CLI](coding-plan-personal-ai-codex.md#method-1-auto-helper).
 
-## Get started
+### Get started
 
 After configuration, we recommend that you quit and restart the ChatGPT desktop app to apply the changes. After restarting, you can use it in the chat interface.
 
-# Error code
+## Error code
 
 When using Coding Plan in coding tools, you may encounter errors. Use the error message to identify the error scenario and diagnose the issue. For details, see [Error codes](error-codes.md).

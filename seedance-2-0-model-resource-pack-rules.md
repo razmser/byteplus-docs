@@ -12,7 +12,7 @@ Go to [Seedance series resource packs](https://console.byteplus.com/common-buy/M
 
 3. > Some resource packs have a minimum purchase quantity. For example, the 1\-million\-token Seedance\-2.0 resource pack requires a minimum purchase of seven packs. The 7\-million\-token Seedance\-2.5\-flash resource pack has no purchase quantity limit. For a higher quota, combine resource packs of different specifications.
 
-# Specifications
+## Specifications
 
 |Model |Resource pack specification |List price (USD) |Purchase quantity |Expires after |Deduction scope |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Go to [Seedance series resource packs](https://console.byteplus.com/common-buy/M
 ||10\-million\-token |21 |A minimum of 2 resource packs is required. |||
 ||100\-million\-token |210 |No limit |||
 
-# Token deduction rules
+## Token deduction rules
 
 Resource packs directly offset model token consumption. Because Seedance\-2.5 and Seedance\-2.0 have different unit prices depending on whether the input includes video, the corresponding deduction ratios also differ.
 
@@ -57,9 +57,9 @@ For video input, 1 resource pack token is deducted for every token consumed at a
 |Seedance\-2.0\-mini |Video input included |480p / 720p |0.0021 |1:1 |1 token consumed = 1 resource pack token deducted |
 ||Video input not included |480p / 720p |0.0035 |1:1.6667 |1 token consumed ≈ 1.6667 resource pack tokens deducted |
 
-# Relationship between model activation, usage, and resource pack purchase
+## Relationship between model activation, usage, and resource pack purchase
 
-## Activation of Seedance\-2.5 series and Seedance\-2.0 series models
+### Activation of Seedance\-2.5 series and Seedance\-2.0 series models
 
 Seedance\-2.5 series and Seedance\-2.0 series models can be activated if any of the following conditions are met:
 
@@ -73,7 +73,7 @@ For detailed activation thresholds and applicable scopes, see [Activate, use, an
 
 After activation, pay\-as\-you\-go usage is enabled for these models.
 
-## Usage of Seedance\-2.5 and Seedance\-2.0 series models
+### Usage of Seedance\-2.5 and Seedance\-2.0 series models
 
 After activation, each call is billed according to the model used. A resource pack can offset consumption only for the corresponding individual model version. For example, a Seedance\-2.0\-fast resource pack cannot offset consumption from Seedance\-2.0, Seedance\-2.5, or Seedance\-2.5\-flash.
 
@@ -87,7 +87,7 @@ Charges are deducted in order from the corresponding model resource pack, the de
 |Seedance\-2.0\-fast |Seedance\-2.0\-fast resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
 |Seedance\-2.0\-mini |Seedance\-2.0\-mini resource pack remaining quota / dedicated decreasing AI Savings Plan balance / BytePlus account balance |
 
-# Instructions
+## Instructions
 
 1. **Activation time**: The resource pack is activated immediately after purchase. No manual activation or binding is required. The validity period is 90 days. After it expires, the remaining tokens in the resource pack will be automatically invalidated.
 
@@ -99,9 +99,9 @@ Charges are deducted in order from the corresponding model resource pack, the de
 
 5. **Exhaustion policy**: If all resource packs expire or their quotas are fully used, any excess consumption will automatically be billed on a pay\-as\-you\-go basis.
 
-# Usage guide
+## Usage guide
 
-## 1. Activate the models
+### 1. Activate the models
 
 After purchasing a resource pack, follow these steps:
 
@@ -111,7 +111,7 @@ After purchasing a resource pack, follow these steps:
 
 * **Deduction logic**: The purchased resource pack **automatically offsets token consumption from online inference requests made to the corresponding model**.
 
-## 2. Management and monitoring
+### 2. Management and monitoring
 
 You can track resource pack usage in real time:
 
@@ -119,7 +119,7 @@ You can track resource pack usage in real time:
 
 * **Function**: View the status and remaining quota of each resource pack instance.
 
-## 3. Related documents
+### 3. Related documents
 
 For more details on model usage, see the following documents:
 
@@ -137,7 +137,7 @@ For more details on model usage, see the following documents:
 
 * [Video generation tutorial](video-generation-tutorial.md): Learn about capabilities and usage common to video generation models.
 
-# Important
+## Important
 
 1. Multiple accounts are considered as the "same user" if they use the same mobile phone number, same ID number, same account ID, or if BytePlus verifies that multiple accounts are controlled by the same actual entity.
 

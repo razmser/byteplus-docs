@@ -191,7 +191,7 @@ The Chat, Responses, and Messages APIs all continue generation by using the last
 
 * **Chat API**: Prefill directly. Some models also require `prefix=true`; `prefix` must be specified in the last assistant message object.
 
-* **Responses API**: You must explicitly set `partial=true`.
+* **Responses API**: Select direct prefill according to the following table, or set `partial=true` in the last `assistant` message.
 
 * **Messages API**: No additional switch is required. Dola models and Kimi\-K3.1\-Pro support prefill\-based response. The DeepSeek\-V4.1\-Flash series and GLM\-5.3\-Flash ignore the prefill and return a complete answer. Do not rely on this behavior for unverified models.
 
@@ -208,8 +208,8 @@ For the entry points and complete parameters of each API, see [Chat API](chat-ap
 |`deepseek-v4-1-flash-261017` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
 |`deepseek-v4-1-flash-260910` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
 |`deepseek-v4-1-flash-economy-261017` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
-|`deepseek-v4-1-flash-1214-261214` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
-|`deepseek-v4-1-flash-1214-economy-261214` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-261214` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
+|`deepseek-v4-1-flash-economy-261214` |Direct prefill + `prefix=true` |Direct prefill + `partial=true` |Not supported |
 
 For other deep reasoning models not listed in the table, if the request ends with only an assistant message, the `thinking` setting becomes ineffective and the model keeps its default reasoning behavior.
 
@@ -224,7 +224,7 @@ A successful request does not mean the result meets expectations. You need to ch
 |Check item |What to check |Expected |Exception or handling method |
 |---|---|---|---|
 |Chat: whether the returned chunk is complete |Compare `messages[-1].content` with `choices[0].message.content`. |The response contains the new chunk after the prefill and does not include the prefill prefix. Concatenate the two when you need the complete text. |If the content is incorrect, adjust the prefill or use a stricter capability. |
-|Responses: whether the returned chunk is complete |`output_text` in the `content` of `type=message` in `output` |The response contains the new chunk after the prefill. Concatenate it with the prefilled content to form the complete text. |If the content is incorrect, adjust the prefill or use structured output. If `partial=true` is not set, continuation is not performed. |
+|Responses: whether the returned chunk is complete |`output_text` in the `content` of `type=message` in `output` |The response contains the new chunk after the prefill. Concatenate it with the prefilled content to form the complete text. |If continuation does not occur, first check whether `partial=true` is required in the [supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models). If the content is incorrect, adjust the prefill or use structured output instead. |
 |Messages: whether continuation is supported |Whether the returned `content[]` continues after the prefill |Dola and Kimi return new chunks. DeepSeek\-V4.1\-Flash and GLM return complete answers. |If a complete answer is returned, the prefill was ignored. Use the Chat API or Responses API instead. |
 |Whether JSON can be parsed |Parsing result from the JSON parser or `json_repair` |The concatenated result is valid JSON. |If parsing fails, apply limited repair. If it still fails, use structured output instead. |
 |Whether to stop overly long output |The `finish_reason`, `usage`, concatenated text, and loop count for each round |Continue when `finish_reason="length"`. Stop when the completion condition, token/length budget, or maximum number of rounds is reached. |Save the existing result. If it is not complete, adjust the limits and do not loop indefinitely. |
@@ -241,7 +241,7 @@ The following diagram shows the order of requests, responses, and concatenation 
 
 1. **The client prepares the request**
 
-   The client combines the user message, assistant prefilled content, and current model, and makes the last message `assistant`. The Chat API uses `messages`. For models that require `prefix=true`, add this parameter. The Responses API uses `input` and sets `partial=true`. The Messages API uses `messages` and does not require an additional switch. Whether it takes effect depends on the model. After the request body passes local validation, it is sent. Each request uses its own message array.
+   The client combines the user message, assistant prefilled content, and current model, and makes the last message `assistant`. Chat API and Messages API use `messages`; Responses API uses `input`. Set the required continuation parameters according to the [supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models). After the request body passes local validation, it is sent. Each request uses its own message array.
 
 2. **The model service generates a continuation chunk**
 
@@ -261,7 +261,7 @@ This section summarizes continuation\-related parameter combinations, configurat
 |---|---|---|---|
 |Chat: direct prefill |The parameter is in the request body. Set the last message to `assistant` and provide non\-empty `content`. |No additional parameters are required. The model treats `content` as the prefix for continued generation. |If the last message is not assistant, the request generates a complete response as a normal conversation. |
 |Chat: models that require `prefix=true` |Set `prefix=true` (boolean) in the last assistant message. |The default is `false`. After it is set to `true`, the message is treated as the prefix to continue from. The DeepSeek\-V4.1\-Flash series and Kimi\-K3.1\-Pro on ModelArk require this configuration. |This cannot replace `role=assistant` and non\-empty `content`. If it is omitted, do not assume that the model will still continue from the prefill. |
-|Responses: direct prefill |Set the last message in `input` to `assistant`, put the prefix content in `content`, and explicitly set `partial=true`. |When `partial=true`, the model continues after the prefilled content, and `output_text` in `output` is the new chunk. |If `partial` is not set, Dola models return `MissingParameter`, and models such as DeepSeek treat it as a normal historical message and do not continue. |
+|Responses: prefill |Set the last message in `input` to `assistant` and provide the starting content in `content`. Set `partial` according to the [supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models). |After continuation succeeds, `output_text` in `output` is the new chunk after the prefill. |For models that require `partial=true`, omitting this parameter may cause `MissingParameter` or fail to trigger continuation. |
 |Messages: direct prefill |Set the last message to `assistant` and put the prefix content in `content`. `prefix` is not required. |Models that support continuation return new chunks in `content[]`, which must be concatenated with the prefilled `content`. |Whether it takes effect depends on the model: Dola and Kimi support it, while DeepSeek\-V4.1\-Flash and GLM do not. |
 |`content="{"` |Prefill a left curly brace. After receiving the returned chunk, concatenate it on the client and run JSON validation. |Guide the model to continue directly with the body of the JSON object, reducing leading explanatory text. |This cannot guarantee valid JSON. If you need a strict format, use [structured output](structured-output-beta.md). |
 
@@ -1171,7 +1171,7 @@ No. It only guides the beginning of the output; you should perform JSON validati
 
 ### Does the current model require additional settings for different APIs?
 
-First, check [supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models). In the Chat API, only some models require `prefix=true`; in the Responses API, all models require `partial=true`; the Messages API does not require an additional switch, but whether assistant prefill takes effect depends on the model: Dola and Kimi support continuation, while DeepSeek\-V4.1\-Flash and GLM do not.
+See the [supported models](https://docs.byteplus.com/en/docs/178/121405#supported-models). Whether `prefix=true` for Chat API and `partial=true` for Responses API need to be set depends on the model. Messages API does not require an additional toggle; whether prefill takes effect depends on the model.
 
 ### How can I avoid unexpected costs when using continuation to generate very long content?
 

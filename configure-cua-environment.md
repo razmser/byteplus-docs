@@ -49,7 +49,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/environments" \
   }'
 ```
 
-> **tip**
+> **Tip**
 
 * > CUA images support only the `2x`, `4x`, and `8x` specifications. The default is `2x`, and `1x` is not supported. The specific available specifications are subject to the options available during actual creation.
 

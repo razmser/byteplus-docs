@@ -52,8 +52,6 @@ For the complete parameter definitions of an agent, including name, model, syste
 
 After you create an agent, the API returns a permanent agent ID and the initial version number `1`. When you create a session later, you can directly reference this agent ID.
 
-A single account can create up to 1000 agents.
-
 The following example creates a trending news agent with a built\-in toolset and a custom skill. The example explicitly configures the enabled state and permission policy for the built\-in tool, and saves the agent ID and current version from the response to environment variables:
 
 > **Tip**
@@ -238,7 +236,7 @@ When updating an agent, we recommend that you follow these rules:
 |Empty array `[]` |Clears the saved configuration of the corresponding parameter. |Explicitly removes all MCP servers, tools, or skills. |
 |Non\-empty array |Replaces the current configuration with the entire array in the request. |Read and merge all entries that need to be retained first. |
 
-> **tip**
+> **Tip**
 
 > To limit the built\-in tool scope of the main agent, explicitly configure the built\-in toolset and disable the default scope. Do not do this by clearing `tools`. For details, see [Check default tool scope](tools.md#tool-defaults-and-boundaries).
 

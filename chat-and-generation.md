@@ -45,7 +45,7 @@ arkcli +chat <prompt>
 
 ## +gen
 
-Generate an asset from a prompt. Images are returned inline; video generation returns a task ID immediately — pass \-\-wait to block until the task is ready. `--modality audio` provides Seed Audio generation, track separation, and video dubbing.
+Generate an asset from a prompt or input assets. Images are returned inline; video generation returns a task ID immediately — pass \-\-wait to block until the task is ready. `--modality audio` provides Seed Audio generation, track separation, and video dubbing.
 
 ```Bash
 arkcli +gen <prompt>
@@ -252,7 +252,7 @@ After a wait timeout, rerun the same gen get to continue polling; do not create 
 
 ### gen list
 
-Page through async content\-generation tasks (video / 3D / future modalities)
+Page through async content\-generation tasks (video / future modalities)
 
 ```Bash
 arkcli gen list
@@ -262,7 +262,7 @@ arkcli gen list
 |---|---|---|
 |`--page-num` |int |1\-indexed page number; server default applies when omitted |
 |`--page-size` |int |Page size; server default applies when omitted |
-|`--status` |string |Filter by task status: succeeded \| failed \| running \| queued \| cancelled |
+|`--status` |string_slice |Filter by task status: succeeded \| failed \| running \| queued \| cancelled; repeat the flag or use comma\-separated values; the current list accepts only one status |
 |`--model` |string |Filter by model name or endpoint ID |
 |`--service-tier` |string |Filter by service tier override |
 |`--task-id` |string_slice |Filter by task ID; repeat for multiple |

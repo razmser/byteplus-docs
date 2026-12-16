@@ -2,7 +2,7 @@
 
 Markdown mirror of [BytePlus ModelArk's documentation](https://docs.byteplus.com/en/docs/ModelArk/).
 
-Contains **507 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
+Contains **508 pages**, discovered from the [page index](https://docs.byteplus.com/docs/en/modelark/llms.txt).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -84,6 +84,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [ZCode](agent-plan-personal-zcode.md)
 - [Answer a CUA invocation](answer-cua-invocation-api.md)
 - [Answer a CUA task](answer-cua-task-api.md)
+- [\[Announcement\] API key plaintext format change](api-key-plaintext-format-change.md)
 - [Obtain and configure an API key](api-key.md)
 - [API schema upgrade notice](api-schema-upgrade-notice.md)
 - [Inferential session data application layer encryption scheme](application-layer-encryption-for-inference-session-data.md)

@@ -2,7 +2,7 @@
 
 WorkBuddy is a desktop AI agent client from Tencent Cloud, designed for the QQ and WeCom ecosystems. This document describes how to configure ModelArk Coding Plan in WorkBuddy.
 
-# Prerequisite steps
+## Prerequisite steps
 
 1. Go to the [ModelArk Coding Plan event](https://www.byteplus.com/en/activity/codingplan) and subscribe to a plan before configuring your coding tool.
 
@@ -29,6 +29,8 @@ The following models are supported:
 * \`glm-5.2\`
 
 * \`deepseek-v4.1-flash\`
+
+* \`deepseek-v4.1-flash-1214\`
 
 * \`deepseek-v4-flash\`
 
@@ -64,7 +66,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Configure WorkBuddy
+## Configure WorkBuddy
 
 1. Start WorkBuddy, click your account avatar in the bottom\-left corner, and select **Settings**.
 
@@ -110,7 +112,7 @@ In addition to adding a custom model via the client UI, you can also directly ed
 
 4. After saving, return to the WorkBuddy main screen.
 
-# Use WorkBuddy
+## Use WorkBuddy
 
 1. In the model dropdown at the top of the main screen, select the model you just added.
 

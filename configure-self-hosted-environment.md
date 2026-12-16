@@ -50,7 +50,7 @@ The following is the end\-to\-end workflow for a self\-hosted environment:
 
 9. The worker completes the work item and continues polling.
 
-   > **tip**
+   > **Tip**
 
    > A self\-hosted environment does not move all tools to the worker. The file and network policies of the enterprise sandbox constrain only the six tools executed by the worker. They do not constrain web, MCP, or multimodal tools executed on the ModelArk side.
 
@@ -107,7 +107,7 @@ export ENVIRONMENT_ID &&
 printf 'Environment ID: %s\n' "$ENVIRONMENT_ID"
 ```
 
-> **tip**
+> **Tip**
 
 > The `type` of the `config` of a self\-hosted environment must be set to `self_hosted`. Dependencies (`packages`), environment variables (`env`), and network policies (`networking`) are managed by the enterprise and are not defined in the environment configuration.
 
@@ -185,7 +185,7 @@ go mod init self-hosted-worker
 go get github.com/volcengine/ark-runtime-go@latest
 ```
 
-> **tip**
+> **Tip**
 
 > Self\-hosted worker is available starting with Ark Runtime Go SDK v0.5.0. If you see an error indicating that the `arkruntime/lib/environments` package does not exist, upgrade to the latest stable version.
 
@@ -200,7 +200,7 @@ python -m pip install -U pip
 python -m pip install --upgrade arkruntime
 ```
 
-> **tip**
+> **Tip**
 
 > Self\-hosted worker is available starting with Ark Runtime Python SDK 0.5.0. If you see `No module named 'arkruntime.selfhosted'`, upgrade to the latest stable version.
 
@@ -216,7 +216,7 @@ Install according to the README in the Java SDK repository by adding the depende
 </dependency>
 ```
 
-> **tip**
+> **Tip**
 
 > Get the latest stable version from [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime), and replace `<VERSION>` with that version number. Self\-hosted worker is available starting with Ark Runtime Java SDK 0.5.0; if you see `package com.volcengine.ark.runtime.selfhosted does not exist`, make sure the version is 0.5.0 or later.
 
@@ -414,7 +414,7 @@ polling work queue...
 
 `EnvironmentWorker` continuously polls the work queue. When the queue is empty, it keeps waiting and does not create sessions. Return to the environment details page in the console. The worker connection status should show "Online".
 
-> **tip**
+> **Tip**
 
 > If the worker still shows "Not connected", first check:
 
@@ -497,7 +497,7 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sessions/$SESSION_ID/ev
   }'
 ```
 
-> **tip**
+> **Tip**
 
 > After the message is sent, the session changes from `idle` to `running`, and ModelArk generates a work item for this execution round and writes it to the environment's work queue. The business application does not create work items directly or call the Work API.
 
@@ -620,6 +620,6 @@ curl --fail-with-body -sS -X DELETE "https://ark.ap-southeast.bytepluses.com/api
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
-> **warning**
+> **Note**
 
 > Only delete resources that were created in this session and for which exact IDs were recorded. Never use fuzzy name matching for bulk deletion: Resources under an enterprise account may be shared by multiple people, and accidental deletion cannot be recovered.

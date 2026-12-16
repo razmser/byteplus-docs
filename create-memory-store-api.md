@@ -28,7 +28,7 @@ This API supports the following authentication method(s). For details, see [Base
 
 A name used to identify and manage the memory store. Memory stores with the same name are allowed under the same account and project. They can be distinguished by their respective memory store IDs.
 
-> **tip**
+> **Tip**
 
 > 1–64 characters in length.
 
@@ -36,7 +36,7 @@ A name used to identify and manage the memory store. Memory stores with the same
 
 Used to describe the purpose and stored content of the memory store.
 
-> **tip**
+> **Tip**
 
 > Must not exceed 2048 bytes after UTF\-8 encoding.
 
@@ -44,7 +44,7 @@ Used to describe the purpose and stored content of the memory store.
 
 Custom key\-value pairs used to tag and classify the memory store.
 
-> **tip**
+> **Tip**
 
 > Can contain up to 64 non\-empty keys. Keys and values must both be strings, and must not exceed 8192 bytes after UTF\-8 serialization.
 

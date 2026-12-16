@@ -216,6 +216,17 @@ The following example configures `ark-code-latest`.
             "input": ["text", "image"],
             "output": ["text"]
           }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214",
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
         }
       }
     }
@@ -326,6 +337,17 @@ The following example configures `ark-code-latest`.
         },
         "deepseek-v4.1-flash": {
           "name": "deepseek-v4.1-flash",
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214",
           "limit": {
             "context": 1024000,
             "output": 65536

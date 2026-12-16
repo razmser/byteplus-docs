@@ -2,7 +2,7 @@
 
 ZCode is a desktop AI coding client from Zhipu (available for macOS / Windows / Linux) that deeply integrates the GLM series and is also compatible with custom OpenAI / Anthropic protocol providers. This document describes how to configure ModelArk Coding Plan in ZCode.
 
-# Prerequisite steps
+## Prerequisite steps
 
 1. Go to the [ModelArk Coding Plan event](https://www.byteplus.com/en/activity/codingplan) and subscribe to a plan before configuring your coding tool.
 
@@ -29,6 +29,8 @@ The following models are supported:
 * \`glm-5.2\`
 
 * \`deepseek-v4.1-flash\`
+
+* \`deepseek-v4.1-flash-1214\`
 
 * \`deepseek-v4-flash\`
 
@@ -64,7 +66,7 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Configure ZCode
+## Configure ZCode
 
 Coding Plan is compatible with both OpenAI and Anthropic API protocols, and ZCode supports both. The following example uses the **OpenAI protocol**; to use the Anthropic protocol, change the API format to **Anthropic** and set the Base URL to `https://ark.ap-southeast.bytepluses.com/api/coding`.
 
@@ -149,6 +151,10 @@ Example `~/.zcode/v2/config.json` when API format is **Anthropic Messages**
           "limit": { "context": 1024000, "output": 393216 },
           "modalities": { "input": ["text"], "output": ["text"] }
         },
+        "deepseek-v4.1-flash-1214": {
+          "limit": { "context": 1024000, "output": 393216 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
         "deepseek-v4.1-flash": {
           "limit": { "context": 1024000, "output": 393216 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
@@ -208,6 +214,10 @@ Example `~/.zcode/v2/config.json` when API format is **Chat Completions**
         "deepseek-v4-pro": {
           "limit": { "context": 1024000, "output": 393216 },
           "modalities": { "input": ["text"], "output": ["text"] }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "limit": { "context": 1024000, "output": 393216 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
         },
         "deepseek-v4.1-flash": {
           "limit": { "context": 1024000, "output": 393216 },
@@ -269,6 +279,10 @@ Example `~/.zcode/v2/config.json` when API format is **Responses**
           "limit": { "context": 1024000, "output": 393216 },
           "modalities": { "input": ["text"], "output": ["text"] }
         },
+        "deepseek-v4.1-flash-1214": {
+          "limit": { "context": 1024000, "output": 393216 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
+        },
         "deepseek-v4.1-flash": {
           "limit": { "context": 1024000, "output": 393216 },
           "modalities": { "input": ["text", "image"], "output": ["text"] }
@@ -292,7 +306,7 @@ Example `~/.zcode/v2/config.json` when API format is **Responses**
 
    ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/zcode4.png)
 
-# Use ZCode
+## Use ZCode
 
 1. In the model dropdown at the top of the ZCode main screen, select the model you just added.
 

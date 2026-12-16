@@ -6,13 +6,13 @@ ModelArk model APIs are largely compatible with the OpenAI SDK. With minimal cod
 
 > Community third\-party SDKs are not maintained by the BytePlus team; this document is for reference only.
 
-# Prerequisites
+## Prerequisites
 
 > **Tip**
 
 > If you're new to ModelArk, see [Quick start](quick-start.md) to get up and running quickly.
 
-# OpenAI SDK
+## OpenAI SDK
 
 * Python version: 3.7 or later.
 
@@ -22,7 +22,7 @@ ModelArk model APIs are largely compatible with the OpenAI SDK. With minimal cod
    pip install --upgrade "openai>=1.0"
    ```
 
-## Quickstart example
+### Quickstart example
 
 ```Python
 from openai import OpenAI
@@ -45,7 +45,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-## Extra field settings
+### Extra field settings
 
 Use the **extra_body** dictionary to pass fields not supported by the OpenAI SDK, such as the **thinking** field to toggle deep reasoning.
 
@@ -76,7 +76,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-## Custom header settings
+### Custom header settings
 
 Use it to carry additional information, such as a configuration ID for log correlation, and to enable data encryption.
 
@@ -103,7 +103,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-# LangChain OpenAI SDK
+## LangChain OpenAI SDK
 
 Install the LangChain OpenAI SDK:
 
@@ -111,7 +111,7 @@ Install the LangChain OpenAI SDK:
 pip install langchain-openai
 ```
 
-## Sample code
+### Sample code
 
 ```Python
 from langchain_openai import ChatOpenAI

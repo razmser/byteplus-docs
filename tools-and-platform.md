@@ -86,7 +86,7 @@ arkcli helper configure <harness>
 
 ### Custom endpoint / BYOK
 
-All products can configure a Harness that supports model/provider settings through a custom endpoint. This mode does not need a Platform / Plan profile and cannot be combined with \-\-profile, \-\-endpoint, or Agent Plan tool flags. \-\-base\-url, \-\-api\-key, and \-\-model are required together. Restart the target Harness after configuration; a successful write does not verify runtime acceptance.
+All products support configuring a Harness with model/provider settings through a custom endpoint. This mode does not need a Platform / Plan profile and cannot be combined with \-\-profile, \-\-endpoint, or Agent Plan tool flags. \-\-base\-url, \-\-api\-key, and \-\-model are required together. Restart the target Harness after configuration; a successful write does not verify runtime acceptance.
 
 ```Bash
 arkcli helper params claude-code
@@ -105,11 +105,17 @@ arkcli helper configure claude-code \
 |`--provider-route` |string |Provider route ID written into the Harness (default: arkcli\-custom) |
 |`--profile-name` |string |Display name for the Claude Desktop gateway profile (default: ArkCLI) |
 |`--model-option` |string_slice |Repeat native model PATH[:TYPE]=VALUE; optional MODEL:: prefix; PATH[]=VALUE appends an array item |
+|`--max-input-tokens` |string_slice |Repeat MODEL=CONTEXT:INPUT:OUTPUT to set model capacity budgets; used only for internal budgets and never written directly to native fields, except for WorkBuddy's native int64 parameter of the same name |
 |`--provider-option` |string_slice |Repeat native provider PATH[:TYPE]=VALUE, for example options.headers.X\-Tenant=team |
 |`--setting-option` |string_slice |Repeat native settings PATH[:TYPE]=VALUE; supports string/int/bool/number/json types |
+|`--disable-native-websearch` |bool |Claude Code, Codex, and DeepSeek Harness only: disable native WebSearch; reset restores the ArkCLI\-managed switch from its ledger |
 |`--additional-model` |string_slice |Repeat to add another model ID; set its fields with \-\-model\-option MODEL::PATH=VALUE |
 |`--allow-insecure-http` |bool |Allow a custom HTTP base URL outside loopback |
 |`--claude-profile` |string |Claude Code only: cli (default) \| desktop \| all; with all, place native options under custom\-config.profiles.cli or .desktop |
+
+ArkCLI owns the native fields controlled by `--disable-native-websearch`. If `--custom-config` or `--setting-option` also writes to the same managed path, configuration reports a conflict so that reset does not overwrite the other input while restoring the field.
+
+For `--max-input-tokens`, the three values are the total context window, input limit, and output limit. Leave an unknown segment empty, for example `--max-input-tokens deepseek-v4.1-flash=1048576::393216`. The entry participates only in helper's internal capacity and compaction budgets. When `--model-option MODEL::__ark_max_input_tokens:int=N` is also provided, the input limits must match or configuration fails. Discover this entry through `extensions.max-input-tokens` in `helper params <harness>` output. WorkBuddy's flag of the same name is a native int64 field; use `helper params workbuddy` for its contract.
 
 `--client` is a hidden compatibility alias for \-\-claude\-profile; conflicting values are rejected. Cursor is a special case: it supports only local model selection with \-\-model, not BYOK, \-\-base\-url, \-\-api\-key, or \-\-custom\-config. Use helper paramsfor each Harness's parameters, types, choices, and required fields.
 
@@ -127,7 +133,7 @@ arkcli helper list
 
 ### helper params
 
-Read the local parameter contract for one Harness, including the custom\-required base\-url/api\-key/model fields, Harness\-specific native parameters, configuration scopes, and reasoning\-effort extensions. This command does not read account data or write files.
+Read the local parameter contract for one Harness, including the base\-url/api\-key/model fields required for custom endpoints, Harness\-specific native parameters, configuration scopes, and reasoning\-effort extensions. This command does not read account data or write files.
 
 ```Bash
 arkcli helper params <harness>
@@ -169,7 +175,7 @@ arkcli helper reset <claude-code|codex|deepseek-harness|pi|opencode|openclaw|her
 |---|---|---|
 |`--claude-profile` |string |Claude Code only: reset requires an explicit cli \| desktop \| all selection |
 |`--client` |string |Hidden compatibility alias for \-\-claude\-profile |
-|`--model-only` |bool |Roll back only the model/provider configuration written by ArkCLI; keep MCP, strong routing, and native WebSearch. Unlike the default full reset |
+|`--model-only` |bool |Roll back the model/provider configuration written by ArkCLI and restore the ArkCLI\-managed native WebSearch switch; retain MCP and strong routing |
 |`--require-custom-ownership` |bool |Claude Code CLI with explicit \-\-claude\-profile cli only: restore recorded custom changes; succeed without changes when history is unavailable |
 |`--codex-config-scope` |string |(Codex only) Removal scope: profile (default, ~/.codex/arkcli.config.toml) \| global (~/.codex/config.toml) |
 |`--codex-profile` |string |(Codex profile mode only) Codex profile name; default: arkcli |
@@ -177,9 +183,11 @@ arkcli helper reset <claude-code|codex|deepseek-harness|pi|opencode|openclaw|her
 |`--dsh-profile` |string |(DSH only) DSH profile name for profile scope |
 
 ```Bash
-# Partial reset: roll back model/provider only; keep MCP, strong routing, and native WebSearch
+# Partial reset: roll back model/provider and restore the ArkCLI-managed native WebSearch switch; retain MCP and strong routing
 arkcli helper reset claude-code --claude-profile cli --model-only
 ```
+
+Ark Connector defaults to model\-only reset. Explicitly pass `--model-only=false` to request a full reset.
 
 \-\-model\-only and \-\-require\-custom\-ownership are independent: the former limits the reset scope, while the latter restricts cleanup to recorded custom ownership for Claude Code CLI.
 
@@ -191,7 +199,7 @@ Upgrade ArkCLI to the latest stable release
 arkcli update
 ```
 
-This command performs an explicit manual upgrade. Automatic updates use a separate policy: `arkcli config set update.mode automatic` allows a supported stable installation to apply a stable patch in the background after an eligible ordinary business command succeeds; `arkcli config set update.mode disabled` disables automatic apply. BytePlus supports automatic staged apply only when update.mode=automatic and the installation and version meet the policy requirements.
+This command performs an explicit manual upgrade. Automatic updates use a separate policy: `arkcli config set update.mode automatic` allows a supported stable installation to apply a stable patch in the background after an eligible regular command succeeds; `arkcli config set update.mode disabled` disables automatic apply. BytePlus supports automatic staged apply only when update.mode=automatic and the installation and version meet the policy requirements.
 
 |Flag |Type |Description |
 |---|---|---|

@@ -8,11 +8,11 @@ The biggest difference from object detection is that it needs to understand natu
 |---|---|---|
 |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/f9a8b28c25ac4d86979de8f52e73def6~tplv-goo7wpa0wc-image.image)<br><br>> Prompt: Draw a bounding box around the head of the wolf cartoon character in the middle and output the coordinates of the bounding box. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/114267ea04e7424a8dc2e168c55b2ae8~tplv-goo7wpa0wc-image.image)<br><br>> Model response: `<bbox>175 98 791 476</bbox>` |‌ |
 
-# Supported models
+## Supported models
 
 See [Capabilities](model-list.md#visual-understanding).
 
-# Procedure
+## Procedure
 
 Now let's dive into the sample code to understand how Grounding works.
 
@@ -20,7 +20,7 @@ Now let's dive into the sample code to understand how Grounding works.
 
 > If you're new to ModelArk, see [Quick start](quick-start.md) to get up and running quickly.
 
-## 1. Complete the configuration
+### 1. Complete the configuration
 
 First, import necessary libraries, set parameters such as model ID, image path, and prompt, and read the API key from environment variables.
 
@@ -48,7 +48,7 @@ client = Ark(
 )
 ```
 
-## 2. Read image and convert to Base64 string
+### 2. Read image and convert to Base64 string
 
 Read the local image file and convert it to Base64 string format for transmission via API.
 
@@ -57,7 +57,7 @@ with open(IMAGE_PATH, "rb") as f:
     base64_image = base64.b64encode(f.read()).decode('utf-8')
 ```
 
-## 3. Call API to generate bounding box
+### 3. Call API to generate bounding box
 
 Send the Base64\-encoded image and text prompt as multimodal input to the Grounding model to get prediction results.
 
@@ -78,7 +78,7 @@ response = client.chat.completions.create(
 bbox_content = response.choices[0].message.content
 ```
 
-## 4. Parse the bounding box coordinates returned by the model
+### 4. Parse the bounding box coordinates returned by the model
 
 Extract the bounding box coordinates from the results returned by the model and verify whether their format meets expectations.
 
@@ -102,7 +102,7 @@ except ValueError as e:
     exit(1)
 ```
 
-## 5. Draw the bounding box on the original image and save it
+### 5. Draw the bounding box on the original image and save it
 
 Convert coordinates: `x_min`, `y_min`, `x_max`, `y_max` are **scaled coordinates normalized to 1000\*1000**, with **the value range of [0, 999]** . After dividing the image width and height into 1000 equal parts, the coordinate system is drawn with the top\-left corner of the image as the origin, corresponding to the coordinate position of the point. The principle is shown in the following figure.
 
@@ -130,13 +130,13 @@ cv2.imwrite(output_path, image)
 print(f"Successfully saved annotated image: {output_path}")
 ```
 
-## Result preview
+### Result preview
 
 Configure and run this sample code to generate a preview of the drawn image at the specified path.
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/114267ea04e7424a8dc2e168c55b2ae8~tplv-goo7wpa0wc-image.image)
 
-# More examples
+## More examples
 
 |Scenario |Prompt keywords |Prompt example |Result example |
 |---|---|---|---|

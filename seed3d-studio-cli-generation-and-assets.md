@@ -4,6 +4,32 @@ Use these commands to view and activate Studio models, generate images and 3D mo
 
 Commands start directly with `s3dcli`. No `studio`, `console`, or `generation` prefix is needed. Check parameters for your installed version with `s3dcli COMMAND --help`.
 
+## Manage your projects
+
+Sign in with your Console account to search, rename, or delete your own projects. Run `s3dcli project --help` to check which commands your installed version supports. In an Agent session, `project show` displays the project attached to that session.
+
+```Bash
+s3dcli project list
+s3dcli project list --keyword <KEYWORD> --limit 20
+s3dcli project list --keyword <KEYWORD> --limit 20 --cursor <NEXT_CURSOR>
+```
+
+Replace each placeholder, including the angle brackets, with its value. `--keyword` matches part of the project title and accepts up to 128 characters. `--limit` defaults to 50 and accepts 1–100. Read the matches from `result.items`. If the response includes `result.next_cursor`, pass it to `--cursor` with the same account and keyword.
+
+Projects can share a title. Copy `project.project_id` from the intended list entry and use that ID for `<PROJECT_ID>` in the following commands.
+
+```Bash
+s3dcli project rename <PROJECT_ID> --title "<NEW_TITLE>"
+```
+
+After trimming leading and trailing whitespace, the new title must contain 1–256 characters and no control characters. On success, `result.project` contains the ID and new title.
+
+```Bash
+s3dcli project delete <PROJECT_ID> --yes
+```
+
+Check the project ID before passing `--yes`. Without it, the CLI does not delete the project. On success, `result.project_id` identifies the deleted project. If a rename or deletion times out, query the project list before retrying.
+
 ## Models and inference endpoints
 
 ### `models list`
@@ -30,6 +56,34 @@ s3dcli models list
 This command does not accept model names or EP IDs and cannot activate just one model. Login, query, and generation commands do not activate models automatically.
 
 Output is also in `result.items`. Exit code `0` or `ok=true` means that the request succeeded, not that every model is available. Check `status`, `endpoint_status`, `model_service_state`, and errors for each item. An `endpoint_id` or binding status of `Success` alone is insufficient to determine readiness. An item can be considered ready when the model service is available, the EP is `Running`, the binding is `Success`, and there are no errors. For intermediate states such as `Creating` or `ModelPending`, continue querying with `models list`. If an activation request times out or its result is unknown, query status before deciding whether to activate again.
+
+### `models bind`
+
+Console users can bind one Studio model to an existing inference endpoint. This command does not create an endpoint or activate the model group. Run `s3dcli models bind --help` to check whether your installed version supports it.
+
+Replace `<PROVIDER_MODEL>` with the exact `provider_model` from `s3dcli models list`. Replace `<ENDPOINT_ID>` with the ID of an endpoint in the same account that serves that model. Start with a read\-only check:
+
+```Bash
+s3dcli models bind --provider-model <PROVIDER_MODEL> --endpoint-id <ENDPOINT_ID> --check-only
+```
+
+Exit code 0 means the check completed. If `result.passed` is `false`, read `result.checks` for the reason. `--check-only` never changes the binding and ignores `--replace`.
+
+If `result.passed` is `true`, use `result.current_endpoint_id` to choose one command. If the field has no value, the model has no current binding (`models list` also shows no `endpoint_id` for that model). To bind it for the first time:
+
+```Bash
+s3dcli models bind --provider-model <PROVIDER_MODEL> --endpoint-id <ENDPOINT_ID>
+```
+
+To replace an existing binding, use the `result.current_endpoint_id` returned by the check in place of `<CURRENT_ENDPOINT_ID>`:
+
+```Bash
+s3dcli models bind --provider-model <PROVIDER_MODEL> --endpoint-id <ENDPOINT_ID> --replace <CURRENT_ENDPOINT_ID>
+```
+
+When binding, failed verification returns `ENDPOINT_VERIFICATION_FAILED`. If the current binding differs from the expected binding, the command returns `MODEL_ENDPOINT_STATE_CONFLICT`. Both errors produce a nonzero exit code and leave the binding unchanged.
+
+Run `s3dcli models list` and check that the model's `endpoint_id` matches the target. If the request times out or reports a conflict, check the current binding before retrying. Previously submitted tasks keep their original endpoint. Replacing a binding does not delete the old endpoint or stop its billing.
 
 ## Image and 3D generation
 

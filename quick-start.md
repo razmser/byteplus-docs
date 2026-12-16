@@ -2,7 +2,7 @@
 
 You can complete your first API call within minutes.
 
-# 1. Obtain and configure an API key
+## 1. Obtain and configure an API key
 
 1. Obtain an API key: Switch to the target project in the lower\-left corner of the console, click [API Keys](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) in the left navigation pane, and create or obtain a ModelArk API key.
 
@@ -34,11 +34,11 @@ setx ARK_API_KEY "your_api_key_here"
 $env:ARK_API_KEY = "your_api_key_here"
 ```
 
-# 2. Activate models
+## 2. Activate models
 
 Go to the [Model activation page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement) to activate the models you need to use.
 
-# 3. Install the SDK
+## 3. Install the SDK
 
 Install the official ModelArk SDK or a third\-party SDK.
 
@@ -92,11 +92,11 @@ Add the following dependency configuration to the `pom.xml` file of your project
 
 > Get the latest stable version from [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime), and replace `<VERSION>` with that version number.
 
-# 4. Initiate an API request
+## 4. Initiate an API request
 
 The following lists typical tasks by input and output category. Select any code sample to try calling the API and experience the capabilities of large models and the ModelArk platform.
 
-## Text generation
+### Text generation
 
 Pass text to the model to perform tasks such as question answering, analysis, rewriting, summarization, programming, and translation, and return text results.
 
@@ -232,7 +232,7 @@ for item in response.output:
 
 * [Chat API](chat-api.md): Recommended for iterating existing services; a widely used API.
 
-## Multimodal understanding
+### Multimodal understanding
 
 Pass images, videos, and PDF files to the model for multimodal understanding tasks such as analysis, content moderation, question answering, and visual grounding, and return text results.
 
@@ -430,7 +430,7 @@ for item in response.output:
 
 * [Files API tutorial](file-api.md): APIs for passing images, videos, and documents.
 
-## Video generation
+### Video generation
 
 Quickly generate high\-quality video content in diverse styles from text descriptions, image assets, and video assets.
 
@@ -645,7 +645,7 @@ func main() {
 
 * [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md): Learn how to write prompts when using video generation models.
 
-## Image generation
+### Image generation
 
 Pass images and text to the model for the following use cases and tasks:
 
@@ -826,7 +826,7 @@ print(imagesResponse.data[0].url)
 
 * [Seedream 4.0-4.5 prompt guide](seedream-4-0-5-0-prompt-guide.md): Learn how to write prompts when using image generation models.
 
-## Audio generation
+### Audio generation
 
 Audio generation models support text\-to\-audio and multimodal reference\-to\-audio generation. They can generate complete audio that includes vocals, ambient sound, sound effects, and background music from text, images, audio, or video. They also support splitting mixed audio into separate tracks, as well as video translation and dubbing.
 
@@ -867,7 +867,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
 
 * [Seed-Audio-1.5 prompt guide](seed-audio-1-5-prompt-guide.md): Learn how to write prompts for audio generation.
 
-## Tool use
+### Tool use
 
 Use tools or plugins to enable the model to read external data and call functions, including:
 
@@ -879,7 +879,7 @@ Use tools or plugins to enable the model to read external data and call function
 
 * [Cloud-deployed MCP / remote MCP](mcp-remote-mcp.md): Learn how to let the model use MCP services.
 
-# 5. Next steps
+## 5. Next steps
 
 Now that you have completed your first API call to the ModelArk models, you can explore more model capabilities, including:
 

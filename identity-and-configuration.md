@@ -104,13 +104,42 @@ Show the current authenticated identity
 arkcli auth whoami
 ```
 
+## init\-bp
+
+Initialize BytePlus ModelArk non\-interactively on a cloud development machine, in a sandbox, or in CI with pre\-injected STS credentials. Use this BytePlus\-only command for automated environments, not as a replacement for the recommended interactive first sign\-in.
+
+```Bash
+arkcli init-bp
+```
+
+The command takes no arguments and does not prompt for input. It creates a platform Profile and selects it by default. The control plane uses STS V4 signing.
+
+|Environment variable |Required |Description |
+|---|---|---|
+|`BYTEPLUS_INIT_STS_ACCESS_KEY` |Yes |STS Access Key |
+|`BYTEPLUS_INIT_STS_SECRET_KEY` |Yes |STS Secret Key |
+|`BYTEPLUS_INIT_STS_SESSION_TOKEN` |Yes |STS session token |
+|`BYTEPLUS_INIT_API_KEY` |No |API Key; when omitted, Ark CLI attempts to retrieve one through the control plane |
+|`BYTEPLUS_INIT_REGION` |No |Region for the initialized Profile |
+|`BYTEPLUS_INIT_PROJECT_NAME` |No |Project for the initialized Profile |
+|`BYTEPLUS_INIT_STS_EXPIRE` |No |Local credential\-expiry timestamp |
+|`BYTEPLUS_INIT_ENV` |No |Control\-plane environment |
+|`BYTEPLUS_INIT_ACCOUNT_ID` |No |Assertion\-only account ID; does not override the server\-resolved identity |
+|`BYTEPLUS_INIT_TRN` |No |Assertion\-only TRN; does not override the server\-resolved identity |
+
+The command exits with an error if any required STS variable is missing. If `BYTEPLUS_INIT_ACCOUNT_ID` or `BYTEPLUS_INIT_TRN` differs from the STS\-resolved identity, the command fails; correct or remove the assertion and rerun `arkcli init-bp`.
+
+Best\-effort Coding Plan discovery can create additional Coding Plan or Coding Plan Team Profiles while the platform Profile remains the default. Discovery failures produce warnings. If no API Key is injected or retrieved, the platform Profile is still created and control\-plane commands remain available; create or inject an API Key and rerun `arkcli init-bp` before data\-plane calls.
+
+An identity initialized by `init-bp` has no refresh token. After the STS credentials expire, inject a fresh STS triple and rerun `arkcli init-bp`.
+
 ## config
 
 Manage local configuration here. Profile creation, inspection, switching, and deletion belong to the `profile` domain.
 
 * Still supported here: `config reset` (wipes all local state, destructive), `config set update.mode automatic|disabled` (update policy), `config set observability.enabled on|off` (observability policy), and `config lang`;
 
-* Profile attribution and legacy YAML troubleshooting belong to the `profile` domain.
+* For profile\-related configuration questions and legacy YAML troubleshooting, see the `profile` domain.
 
 ### config lang get
 
@@ -255,7 +284,7 @@ arkcli profile list
 
 ### profile models list
 
-Show PlanTier + Resources default per modality
+Show the PlanTier and default resources for each modality
 
 ```Bash
 arkcli profile models list
@@ -337,17 +366,17 @@ arkcli profile use [profile]
 
 ## resources
 
-Query live resources and resolve endpoints. Volc and BytePlus also support saved resource queries and local model and endpoint inventory management.
+Query live resources and resolve endpoints. BytePlus also supports saved resource queries and local model and endpoint inventory management.
 
-* The default live mode of `resources list` and `resources resolve` only read cloud resources and do not write `profile.yaml`;
+* By default, `resources list` and `resources resolve` only read cloud resources and do not write `profile.yaml`;
 
-* `resources list --saved` reads the local inventory. `resources sync` manages local state: it writes the local inventory, and Volc can also reconcile Profile credentials and defaults when requested;
+* `resources list --saved` reads the local inventory. `resources sync` manages local state and writes the local inventory;
 
 * Returned model bindings and modalities are the authoritative reference for Skills and the API Explorer.
 
 ### resources list
 
-By default, list resources available to the active profile in real time without using the cache. On Volc and BytePlus, use `--saved` to read the local inventory and defaults instead.
+By default, list resources available to the active profile in real time without using the cache. On BytePlus, use `--saved` to read the local inventory and defaults instead.
 
 ```Bash
 arkcli resources list
@@ -368,7 +397,7 @@ Synchronize local model and endpoint inventories for bound profiles without modi
 arkcli resources sync
 ```
 
-On BytePlus, `resources sync` only refreshes local resource snapshots. Login owns credential discovery, and this command has no additional business flags.
+On BytePlus, `resources sync` only refreshes local resource snapshots. Credential discovery is handled during login, and this command has no additional product\-specific flags.
 
 ### resources resolve
 

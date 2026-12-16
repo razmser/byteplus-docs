@@ -46,7 +46,7 @@ Used to specify the target memory store. It starts with `memstore-`. Pass the fu
 
 The memory entries created in this batch.
 
-> **tip**
+> **Tip**
 
 > A single batch contains 1–100 memories. The `path` values in a batch must not be duplicated; if duplicates exist, the entire request returns 400 `InvalidParameter`.
 
@@ -56,7 +56,7 @@ The memory entries created in this batch.
 
 The body written to the memory file.
 
-> **tip**
+> **Tip**
 
 > Memory content must be valid UTF\-8 text, and the content of each memory must not exceed 102400 bytes (100 KiB).
 
@@ -66,7 +66,7 @@ The body written to the memory file.
 
 The file path of the memory in the memory store.
 
-> **tip**
+> **Tip**
 
 > The path must start with `/` and end with `.md` or `.txt`. It must not exceed 1024 bytes after UTF\-8 encoding, and must not contain control characters, `%`, `;`, or `?`. Path segments must not be empty, `.`, or `..`.
 

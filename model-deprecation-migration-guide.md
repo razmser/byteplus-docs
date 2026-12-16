@@ -14,22 +14,7 @@ This guide compares API parameter behavior before and after migration for the mo
 
 The `thinking` field controls whether deep reasoning is enabled. Valid values are `enabled` (default) and `disabled`. Some models also support `auto`. For details, see [Deep reasoning](deep-thinking.md).
 
-|Retiring model ID |`thinking` support |Migration consideration |
-|---|---|---|
-|`kimi-k2-5-260127` |Not supported |`thinking` is set to `disabled`. |
-|`glm-4-7-251222` |`enabled` (default) / `disabled` |Keep the original `thinking` value. |
-|`glm-5-1-260408` |||
-|`deepseek-v3-2-251201` |||
-|`seed-1-8-251228` |`enabled` (default) / `disabled` / `auto` |Keep the original `thinking` value. |
-|`seed-1-6-250915` |||
-|`seed-1-6-250615` |||
-|`seed-1-6-flash-250615` |||
-|`seed-1-6-flash-250715` |||
-|`seed-1-6-sc-preview` |||
-|`seed-1-6-code-preview` |||
-|`skylark-pro-sc-preview` |||
-|`dola-seed-2-0-lite-260228` |||
-|`dola-seed-2-0-mini-260215` |||
+For example, when migrating from `seed-1-8-251228` to `dola-seed-2-0-lite-260428`, the original model supports `thinking` with `enabled` (default) and `disabled`, and the replacement model supports the same values. An automatic migration preserves the original `thinking` value, so no request code changes are required. If the original model does not support `thinking` (such as `kimi-k2-5-260127`), the migrated endpoint uses `disabled`. If the replacement model does not support `thinking` (such as `dreamina-seedance-2-0-mini-260615`), remove the parameter from the request. For other models, refer to the model catalog, model documentation, and the deprecation notice.
 
 **Migration recommendations:**
 
@@ -43,21 +28,7 @@ The `thinking` field controls whether deep reasoning is enabled. Valid values ar
 
 Use `reasoning_effort` with the Chat API or `reasoning.effort` with the Responses API to adjust chain\-of\-thought length. Valid values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. For details, see [Deep reasoning](deep-thinking.md).
 
-|Retiring model ID |`reasoning_effort` support |Default |Compatibility mapping |`thinking` support |Migration consideration |
-|---|---|---|---|---|---|
-|`deepseek-v3-2-251201` |Not supported |\- |\- |`enabled` (default) / `disabled` |`reasoning_effort` is not applied automatically. |
-|`gpt-oss-120b-250805` |Supported |`medium` |`minimal` turns off reasoning; `none` maps to `minimal`; `xhigh` and `max` map to `high`. |`enabled` (default) |`reasoning_effort` is not applied automatically. Set it manually after migration. |
-|`kimi-k2-5-260127` |Not supported |\- |\- |Not supported |`thinking` is set to `disabled`. `reasoning_effort` is not applied automatically. |
-|`glm-5-1-260408` |Not supported |\- |\- |`enabled` (default) / `disabled` |`reasoning_effort` is not applied automatically. |
-|`glm-4-7-251222` ||||||
-|`seed-1-6-code-preview` ||||||
-|`seed-1-6-sc-preview` ||||||
-|`skylark-pro-sc-preview` ||||||
-|`seed-1-6-flash-250715` ||||||
-|`seed-1-6-flash-250615` ||||||
-|`seed-1-6-250615` ||||||
-|`seed-1-6-250915` |Not supported |\- |\- |`enabled` (default) / `disabled` |`reasoning_effort` is not applied automatically. |
-|`seed-1-8-251228` |Supported |`medium` |`minimal` turns off reasoning; `none` maps to `minimal`; `xhigh` and `max` map to `high`. |`enabled` (default) / `disabled` |`reasoning_effort` is not applied automatically. Set it manually after migration. |
+For example, when migrating from `seed-1-8-251228` to `dola-seed-2-0-lite-260428`, both models support `reasoning_effort` with a default of `medium` and the same compatibility mapping: `minimal` turns off reasoning, `none` maps to `minimal`, and `xhigh` and `max` map to `high`. During an automatic migration, `reasoning_effort` is not applied automatically, so set it manually after migration. If the replacement model does not support `reasoning_effort`, remove the parameter from the request. For other models, refer to the model catalog, model documentation, and the deprecation notice.
 
 **Migration recommendations:**
 
@@ -73,25 +44,7 @@ When thinking summary is enabled, the model returns a summary in `reasoning_cont
 
 > When thinking summary is enabled, return `encrypted_content` to the model as specified for agent scenarios such as multi\-turn tool calls. Omitting the encrypted content can reduce reasoning quality. For the correct request and passback pattern, see [Best practices of model calling for agents](agent-model-invocation-practice.md).
 
-The retiring models do not support thinking summary. Support after migration depends on the recommended replacement:
-
-|Retiring model ID |Thinking summary support |Recommended replacement |Support after migration |
-|---|---|---|---|
-|`seed-1-6-flash-250715` |Not supported |`dola-seed-2-0-mini-260428` |Supported |
-|`seed-1-6-flash-250615` ||`dola-seed-2-0-mini-260428` ||
-|`seed-1-6-250615` ||`dola-seed-2-0-lite-260428` ||
-|`seed-1-6-250915` ||`dola-seed-2-0-lite-260428` ||
-|`seed-1-8-251228` ||`dola-seed-2-0-lite-260428` ||
-|`dola-seed-2-0-mini-260215` ||`dola-seed-2-0-mini-260428` ||
-|`dola-seed-2-0-lite-260228` ||`dola-seed-2-0-lite-260428` ||
-|`gpt-oss-120b-250805` ||`dola-seed-2-0-mini-260428` ||
-|`kimi-k2-5-260127` ||`dola-seed-evolving` ||
-|`glm-5-1-260408` ||`dola-seed-evolving` ||
-|`glm-4-7-251222` ||`dola-seed-evolving` ||
-|`seed-1-6-code-preview` ||`dola-seed-evolving` ||
-|`seed-1-6-sc-preview` ||`dola-seed-sc-260628` |Not supported |
-|`skylark-pro-sc-preview` ||`dola-seed-sc-260628` ||
-|`deepseek-v3-2-251201` ||`deepseek-v4-flash-ga-260731` ||
+For example, when migrating from `seed-1-8-251228` to `dola-seed-2-0-lite-260428`, the retiring model does not support thinking summary, while the recommended replacement supports it. When thinking summary is enabled, the response includes `reasoning_content` and `encrypted_content`, so update your integration and increase the request `timeout` as described in the model documentation. If you migrate to a model that does not support thinking summary (such as `dola-seed-2-0-mini-260428`), the response does not include these summary\-related fields. For other models, refer to the replacement model documentation and the deprecation notice.
 
 **Migration recommendations:**
 
@@ -115,13 +68,7 @@ The `detail` parameter controls how precisely a model understands an image. Pass
 
 ## Recommended model parameter support
 
-|Model ID |`thinking` support |`reasoning_effort` support |Default |Compatibility mapping |Thinking summary support |
-|---|---|---|---|---|---|
-|`dola-seed-evolving` |`enabled` (default) / `disabled` |Supported |`high` |`minimal` turns off reasoning; `none` maps to `minimal`; `xhigh` and `max` map to `high`. |Supported |
-|`deepseek-v4-flash-ga-260731` |`enabled` (default) / `disabled` |Supported |`high` |`none` and `minimal` turn off reasoning; `medium` maps to `low`; `xhigh` maps to `high`. |Not supported |
-|`dola-seed-2-0-lite-260428` |`enabled` (default) / `disabled` |Supported |`medium` |`minimal` turns off reasoning; `none` maps to `minimal`; `xhigh` and `max` map to `high`. |Supported |
-|`dola-seed-2-0-mini-260428` ||||||
-|`dola-seed-sc-260628` |||||Not supported |
+For example, `dola-seed-2-0-lite-260428` supports `thinking` (`enabled` by default / `disabled`), supports `reasoning_effort` with a default of `medium` (compatibility mapping: `minimal` turns off reasoning, `none` maps to `minimal`, and `xhigh` and `max` map to `high`), and supports thinking summary. This is an example, not a complete list. For other models, refer to the model catalog and model documentation.
 
 ## Migration recommendations
 

@@ -1,6 +1,6 @@
 # Ark CLI guide
 
-Ark CLI is the official command\-line tool for BytePlus ModelArk. You can use it in a local terminal to quickly authenticate and manage resources. You can also install its capabilities in commonly used AI agents and use natural language to invoke models, manage inference endpoints, generate content, and query usage and billing information.
+Ark CLI is the official command\-line tool for BytePlus ModelArk. You can use it in a local terminal to quickly authenticate and manage resources. You can also integrate it with commonly used AI agents by installing the Ark CLI skills and use natural language to invoke models, manage inference endpoints, generate content, and query usage and billing information.
 
 ## Get started
 
@@ -80,13 +80,27 @@ arkcli dashboard
 
 The dashboard only reads local state and does not make network requests. Non\-interactive sessions still print command help. Set `ARKCLI_NO_DASHBOARD=1` to prevent a bare `arkcli` invocation from opening the dashboard automatically; this does not affect an explicit `arkcli dashboard` command.
 
+### 4. Initialize non\-interactively in CI
+
+On a cloud development machine, in a sandbox, or in CI with pre\-injected BytePlus STS credentials, use the BytePlus\-only `arkcli init-bp` command for non\-interactive initialization. This is intended for automated environments, not as a replacement for the recommended interactive first sign\-in.
+
+Set the required `BYTEPLUS_INIT_STS_ACCESS_KEY`, `BYTEPLUS_INIT_STS_SECRET_KEY`, and `BYTEPLUS_INIT_STS_SESSION_TOKEN` environment variables, then run:
+
+```bash
+arkcli init-bp
+```
+
+The command takes no arguments and does not prompt for input. It creates a platform Profile and selects it by default; if any required STS variable is missing, it exits with an error. `BYTEPLUS_INIT_API_KEY`, `BYTEPLUS_INIT_REGION`, `BYTEPLUS_INIT_PROJECT_NAME`, `BYTEPLUS_INIT_STS_EXPIRE`, and `BYTEPLUS_INIT_ENV` are optional. When no API Key is injected, Ark CLI attempts to retrieve one through the control plane.
+
+An identity initialized by `init-bp` has no refresh token. After the STS credentials expire, inject a fresh STS triple and rerun `arkcli init-bp`. For the full environment contract, see [BytePlus non-interactive initialization](identity-and-configuration.md#init-bp-command).
+
 ## Core capabilities
 
 |Domain |Capabilities |Command |
 |---|---|---|
 |Authentication and identity |Sign in to ModelArk, check authentication status and the current identity, generate and switch API Keys, and switch between and manage multiple profiles. |`arkcli auth`, `arkcli profile` |
 |Chat and inference |Use multimodal and multi\-turn chat, stream output, and configure thinking\-related parameters. |`arkcli +chat` |
-|Image and video generation |Generate images or videos from text, images, or reference assets. |`arkcli +gen` |
+|Image / video / audio generation |Generate images, videos, or audio from text, images, or reference assets; audio support includes Seed Audio generation, track separation, and video dubbing. |`arkcli +gen` |
 |Multimodal understanding |Understand inputs such as images, documents, videos, and audio. |`arkcli +understand` |
 |Model discovery |List and search foundation models, view model details and supported parameters, and check available resources. |`arkcli models` |
 |Inference resources and deployment |Create, query, update, start, and stop inference endpoints, or quickly deploy an inference endpoint for a specified model. |`arkcli infer`, `arkcli +deploy` |

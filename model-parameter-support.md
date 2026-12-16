@@ -4,7 +4,7 @@ This topic introduces the `thinking`, `reasoning_effort`, and `service_tier` par
 
 Managed Agents validates `thinking`, `reasoning_effort`, and `service_tier` separately based on the target model version. Before creating an agent, updating an agent, or temporarily overriding session model parameters, you must first confirm whether the target model version supports the corresponding value.
 
-> **tip**
+> **Tip**
 
 > The model support scope may change as models are upgraded. The actual supported values and default values of each parameter depend on the target model version. During calls, if you pass a value that the current model does not support, Managed Agents returns 400 `InvalidParameter`.
 
@@ -27,7 +27,7 @@ Managed Agents validates `thinking`, `reasoning_effort`, and `service_tier` sepa
 
 * If no default value is configured in the model metadata, Managed Agents does not pass the corresponding parameter to the underlying model call. The underlying model service handles it according to its default policy.
 
-> **tip**
+> **Tip**
 
 > Seedance Managed Agent does not use the model default value of `reasoning_effort`. When you create a Seedance Managed Agent, if `reasoning_effort` is omitted, the server fills it in as `high`; if it is explicitly specified, it can only be set to `high`. Other values return 400 `InvalidParameter`. Select a model from the models displayed on the Seedance Managed Agent creation page in the console, and confirm that the model supports `high`.
 
@@ -37,25 +37,18 @@ Values marked with "default" in the table indicate the default values of this mo
 
 |Model ID |`thinking` |`reasoning_effort` |`service_tier` |
 |---|---|---|---|
-|`dola-seed-2-1-turbo-260628` |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default), fast |
-|`seed-2-0-lite-260428` |enabled (default), disabled |low, medium (default), high, minimal |auto, default (default), fast |
+|`dola-seed-2-1-turbo-260628` |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default) |
+|`seed-2-0-lite-260428` |enabled (default), disabled |low, medium (default), high, minimal |auto, default (default) |
+|`deepseek-v4-flash-260425` |enabled (default), disabled |high (default), max |auto (default), default |
 |`deepseek-v4-pro-ga-260813` |enabled (default), disabled |none, low, high (default), max, minimal |auto, default (default) |
 |`deepseek-v4-flash-ga-260731` |enabled (default), disabled |none, low, high (default), max, minimal |auto, default (default) |
-|`glm-5-2-260617` |enabled (default), disabled |none, minimal, high, max (default) |auto, default (default) |
+|`glm-5-2-260617` |enabled (default), disabled |none, minimal, low, medium, high, xhigh, max (default) |auto (default), default |
+|`glm-5-3-flash-260828` |enabled (default) |low, high, max (default) |auto, default (default) |
+|`deepseek-v4-1-flash-260910` |enabled (default), disabled |none, low, high (default), max |auto, default (default) |
+|`deepseek-v4-1-flash-261017` |enabled (default), disabled |none, low, high (default), max |auto, default (default) |
+|`deepseek-v4-1-flash-economy-261017` |enabled (default), disabled |none, low, high (default), max |auto, default (default) |
 
-## Models that support fast service tier
-
-The following model versions support `service_tier: "fast"`:
-
-* `dola-seed-2-1-turbo-260628`
-
-* `seed-2-0-lite-260428`
-
-Other model versions currently support `auto` and `default`, with the default value being `default`.
-
-> **tip**
-
-> `service_tier: "fast"` only means requesting the fast service tier. It does not change the capability boundaries of the model itself. Before configuring the fast tier, you should confirm that your business can accept the capability boundaries and inference parameter limits of the corresponding model version.
+In the table, `glm-5-2-260617` accepts `low`, `medium`, and `xhigh`: `low` and `medium` are mapped to `high`, `xhigh` is mapped to `max`, and `none` and `minimal` disable reasoning.
 
 ## Configuration examples
 

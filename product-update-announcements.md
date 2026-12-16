@@ -2,11 +2,11 @@
 
 This document describes the key feature updates of the ModelArk platform.
 
-> For more information, see [Model releases - 2025](model-release-announcement-2025.md).
+> For more information, see [Model releases](model-release-announcement.md).
 
 > For previously released features, see [Previous releases.](product-update-announcement-2025.md)
 
-# Release note \- 202611
+## Release note \- 202611
 
 |Module |Description |
 |---|---|
@@ -17,7 +17,7 @@ This document describes the key feature updates of the ModelArk platform.
 |Fine\-tuning |* The dashboard supports filtering and aggregating [fine-tuning metrics](https://ai.byteplus.com/ark/region:ap-southeast-1/finetune) by file or validation set. It also supports saving existing multi\-task comparison views and managing experiments.<br><br>* [Fine-tuning charts](https://ai.byteplus.com/ark/region:ap-southeast-1/finetune) now support regular expression filters, curve smoothing, linked views, and custom axes. This update also improves chart performance and adds resizing, full\-screen viewing, and export. |
 |Playground |* The Model Playground supports audio generation with [Dola-Seed-Audio-1.5](seed-audio-1-5.md) and chat with [GLM-5.4](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=glm-5-4).<br><br>* The maximum output image size for [Dola-Seedream-5.5](seedream-5-5.md#output-specifications) increased to 8.2944M pixels.<br><br>* The [Model Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-5-260628) now offers Dreamina\-Seedance\-2.5\-flash and supports 4K video generation with Dreamina\-Seedance\-2.5. |
 
-# Release note \- 202610
+## Release note \- 202610
 
 |Module |Description |
 |---|---|
@@ -28,7 +28,7 @@ This document describes the key feature updates of the ModelArk platform.
 |Usage |* Supports querying usage by request and asynchronous task. See [Query single request usage](get-inference-request-usage-api.md) and [Query asynchronous task usage](get-inference-task-usage-api.md).<br><br>* Call data can be split by model, inference endpoint, and API Key, with further usage detail available. See [IAM API Key best practices](iam-api-key-best-practices.md). |
 |Managed Agents |* Supports [Webhook notifications](receive-webhook-events.md), which can be subscribed to as needed for key events such as session lifecycle, Agent, and resource changes.<br><br>* Supports [asynchronous tool execution](background-tool-tasks.md).<br><br>* When a task has ended, supports [archiving the Session](manage-session.md) to release runtime resources while retaining the configuration and history for querying.<br><br>* The Session API supports returning [usage information](manage-session.md).<br><br>* Supports configuring [automatic context compaction](context-compaction.md).<br><br>* Adds `session.usage` usage statistics. See [Manage Session](manage-session.md). |
 
-# Release note \- 202609
+## Release note \- 202609
 
 |Module |Description |
 |---|---|
@@ -39,7 +39,7 @@ This document describes the key feature updates of the ModelArk platform.
 |Gallery |[Gallery](https://ai.byteplus.com/ark/region:ap-southeast-1/gallery) is now available, allowing you to browse high\-quality Seedance film and TV works, as well as information on select open\-source productions. |
 |API |[API compatibility enhancements](api-schema-upgrade-notice.md). |
 
-# Release note \- 202608
+## Release note \- 202608
 
 |Module |Description |
 |---|---|
@@ -48,7 +48,7 @@ This document describes the key feature updates of the ModelArk platform.
 |Activation |Added support for [deactivating the Managed Agents service](https://console.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=manageAgent). |
 |API |* Added support for downloading Managed Agents [session artifacts](search-files-api.md) via the Files API.<br><br>* [Error Code](error-codes.md) optimization for Managed Agents: errors are now distinguished between the HTTP phase and the SSE phase based on the delivery channel.<br><br>* The [Session Query](get-session-api.md) API endpoint now returns the configuration snapshot of each sub\-agent invoked within a session.<br><br>* The Chat and Responses APIs support the [reasoning_effort parameter with compatibility handling](deep-thinking.md#fc5eac89). Values outside the supported range of the current model or API are processed according to compatibility logic. |
 
-# Release note \- 202607
+## Release note \- 202607
 
 |Module |Description |
 |---|---|
@@ -57,13 +57,13 @@ This document describes the key feature updates of the ModelArk platform.
 |Model Generations Quality Diagnostics |Launched [Model Generations Quality Diagnostics](model-diagnostic-service-acknowledgement.md). Once users enable this feature, the platform will retain input and output data to track and diagnose issues related to generation quality. Task data is retained for 3 days by default, and data retention will cease immediately after the feature is disabled. |
 |Copyright Commercialization |Enabled copyright library capability. |
 
-# Release note \- 202606
+## Release note \- 202606
 
 |Module |Description |
 |---|---|
 |API |Added support for 4K resolution in [Dreamina-Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0&_vtm_=a78999.b69280.0_0.0_0.auth_login_signup-42.41_7652373917182445061). |
 
-# Release note \- 202605
+## Release note \- 202605
 
 |Module |Description |
 |---|---|
@@ -71,7 +71,7 @@ This document describes the key feature updates of the ModelArk platform.
 |Coding Plan |* Supports the DeepSeek\-V4 model family.<br><br>* Supports the [Responses API](create-model-responses-api.md).<br><br>* Supports [integration with the latest Codex CLI](coding-plan-personal-ai-codex.md). |
 |API |* The [Video generation API](create-video-generation-task-api.md) now includes a `priority` field, which lets you set request\-level task priority within the same inference endpoint.<br><br>* [Seedance-2.0 series models](create-video-generation-task-api.md) now support `heic` and `heif` input image formats. |
 
-# Release note \- 202604
+## Release note \- 202604
 
 |Module |Description |Document/link |
 |---|---|---|
@@ -81,14 +81,14 @@ This document describes the key feature updates of the ModelArk platform.
 |API |* The input image size limit for the Image Generation API has been increased from 10MB to 30MB. |[Image generation](image-generation-api.md) |
 |API Key Management |* Support billing at the API Key level. |[Monitoring](usage-statistics.md) |
 
-# Release note \- 202603
+## Release note \- 202603
 
 |Module |Description |Document/link |
 |---|---|---|
 |Starter apps |Support long Video Understanding, with models including Dola\-Seed\-2.0\-lite and Dola\-Seed\-2.0\-mini. |[Starter apps](https://ai.byteplus.com/ark/region:ap-southeast-1/application) |
 |API |* Responses API Prefill mode now supports context caching<br><br>* The thinking summary is enabled by default for the Seed pro and lite models of version 260328 and later. When it is enabled, the summary of the model's thinking content (choices.message.reasoning_content) and the encrypted thinking content (choices.message.encrypted_content) will be returned instead of the thinking content. |[Prefill-based response](responses-api-text-generation.md#a1384090)<br><br>[Output-thinking-summary](deep-thinking.md#8cfd447b) |
 
-# Release note \- 202602
+## Release note \- 202602
 
 |Module |Description |Document/link |
 |---|---|---|
@@ -96,7 +96,7 @@ This document describes the key feature updates of the ModelArk platform.
 |Model Inference |* SNS integration is available, supporting user subscription to model unit notifications and batch inference alerts.<br><br>* Video generation models support monitoring alert configuration via VMP. |[Online Inference](manage-inference-endpoints.md#86e82076)<br><br>[Batch Inference](batch-inference-via-console.md#75759432) |
 |API |* Seed\-2.0\-mini model error code updates: when requests are sent to the ModelArk platform excessively fast, the error code will be updated from **ServerOverloaded** to **RequestBurstTooFast**. The new models up from 2.0 will follow this rule. Please note that in scenarios such as the platform having reached an excessively high load percentage or accessing an endpoint that has not been used for a long time, the error code will still return **ServerOverloaded**. For models before Seed\-2.0, the error code will remain **ServerOverloaded** as before.<br><br>* Seed\-2.0 upgraded image/video understanding capabilities<br><br>* For security moderation scenarios, new error codes have been added to vision models.<br><br>* ByteDance\-Seedream\-5.0\-lite/260128 API has been fully released. |[API](api-key.md) |
 
-# Release note \- 202601
+## Release note \- 202601
 
 |Module |Description |Document/link |
 |---|---|---|

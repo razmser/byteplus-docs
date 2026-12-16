@@ -2,17 +2,17 @@
 
 Vision language models can understand visual information in videos, and complete vision\-related tasks such as describing objects in the video and analyzing action logic. They can be used for automated video content review, intelligent monitoring analysis, etc., which greatly reduces labor costs, and are applicable to fields such as intelligent security, sports event analysis, and media content management. This tutorial helps you complete various tasks with video input through APIs.
 
-# Supported models
+## Supported models
 
 See [Capabilities](model-list.md#visual-understanding).
 
-# APIs
+## APIs
 
 * [Responses API](create-model-responses-api.md): Supports video as input for analysis. Accepts File ID as an input for video understanding. For instructions, see [Upload via Files API (recommended)](video-understanding.md#35d3ebc5).
 
 * [Chat API](chat-api.md): Supports video as input for analysis. Accepts File ID as an input for video understanding. For instructions, see [Upload via Files API (recommended)](video-understanding.md#35d3ebc5).
 
-# Video input methods
+## Video input methods
 
 The supported video input methods are as follows:
 
@@ -22,7 +22,7 @@ The supported video input methods are as follows:
 
 * [Pass video URL](video-understanding.md#8e3a48ed): Applicable to scenarios where the file already has a publicly accessible URL. The video file size cannot exceed 50 MB.
 
-## Upload via Files API (recommended)
+### Upload via Files API (recommended)
 
 We recommend using the Files API first to upload local files. In this method, when files are stored in the default storage space managed by ModelArk, file uploads of up to 512 MB are supported. When files are stored in a BytePlus TOS Bucket, video file uploads of up to 2 GB are supported, fully meeting large\-file processing needs. This also avoids repeatedly uploading content during requests, reduces preprocessing latency, and lets files be reused across multiple requests, saving public network download time.
 
@@ -36,7 +36,7 @@ After the upload succeeds and the file status changes to `active`, both the Resp
 
 If the TOS parameter is not passed, the file is stored in the default managed storage space of ModelArk by default. Code samples:
 
-### Responses API code sample (default storage)
+#### Responses API code sample (default storage)
 
 **Curl**
 
@@ -295,7 +295,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code sample (default storage)
+#### Chat API code sample (default storage)
 
 **Curl**
 
@@ -515,7 +515,7 @@ public class Main {
 
 If the TOS parameter is passed, the file is stored in the BytePlus TOS Bucket specified by the user. Video files up to 2 GB can be uploaded. Code samples:
 
-### Responses API code sample (TOS storage)
+#### Responses API code sample (TOS storage)
 
 **Curl**
 
@@ -673,7 +673,7 @@ public class demo {
 }
 ```
 
-### Chat API code sample (TOS storage)
+#### Chat API code sample (TOS storage)
 
 **Curl**
 
@@ -773,7 +773,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-## Pass Base64 string
+### Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for videos smaller than 50 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
 
@@ -785,7 +785,7 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 
 * > `{base64_data}`: The Base64 encoded string of the file.
 
-### Responses API code samples
+#### Responses API code samples
 
 **Curl**
 
@@ -984,7 +984,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 **Curl**
 
@@ -1203,11 +1203,11 @@ public class Sample {
 }
 ```
 
-## Pass video URL
+### Pass video URL
 
 If the video already has a publicly accessible URL, you can directly fill in the public URL of the video in the request. A single video cannot exceed 50 MB. (Supported by both Responses API and Chat API.)
 
-### Responses API code samples
+#### Responses API code samples
 
 **Curl**
 
@@ -1374,7 +1374,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 For code samples, see [Precision control of video understanding](video-understanding.md#bf4d9224).
 
@@ -1415,9 +1415,9 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-# Use cases
+## Use cases
 
-## Precision control of video understanding
+### Precision control of video understanding
 
 You can use the **fps** parameter to control the frequency of sampling images from the video. The default value is 1, which means one frame is sampled from the video per second and input to the model for visual understanding. You can also use the **fps** parameter to control the model's sensitivity to image changes in the video.
 
@@ -1604,7 +1604,7 @@ public class VideoSample {
 }
 ```
 
-## Video temporal perception
+### Video temporal perception
 
 Video understanding can interpret the relationship between video time and images, such as answering time\-related questions like when an event occurs, at which timestamps a specific event happens, etc. For the working principle, see [How video understanding works](video-understanding.md#b5f696d3).
 
@@ -1792,7 +1792,7 @@ Response preview
 According to the video description, the referee appears around **3.7 seconds**. At that moment, the two boxers in the frame (the one on the left wears a black T-shirt and red shorts, the one on the right wears a white T-shirt and black shorts) were in a confrontation. Then the referee (wearing a black suit and white gloves) stood between the two, as if preparing to start the match or pause the current round, while the audience continued cheering in the background.
 ```
 
-## Streaming output
+### Streaming output
 
 Streaming output supports dynamic real\-time content presentation. It can not only ease users' waiting anxiety, but also avoid client timeout failures caused by long inference time for complex tasks, ensuring the smooth request process.
 
@@ -2128,19 +2128,19 @@ for event in response:
         print("\nResponse Completed. Usage = " + event.response.usage.model_dump_json())
 ```
 
-# Instructions
+## Instructions
 
 > **Tip**
 
 > Processed images and videos will be deleted from the ModelArk server. ModelArk will not retain user data such as images, videos, and text information you submit for model training.
 
-## Temporal information
+### Temporal information
 
 Video keyframes are obtained through FPS\-based frame sampling, then temporal information is marked by concatenating `timestamp + image`. The model achieves complete understanding of the video based on the timing marks and image content in the request, including content changes, movement logic, temporal correlation, etc.
 
 For how it works, see [How video understanding works](video-understanding.md#b5f696d3).
 
-## Supported video formats
+### Supported video formats
 
 |**Video format** |**File extension** |**Content Type** |
 |---|---|---|
@@ -2160,7 +2160,7 @@ For how it works, see [How video understanding works](video-understanding.md#b5f
 
 * > Video formats must be in lowercase.
 
-## About video size
+### About video size
 
 * When passing videos via URL, a single video cannot exceed 50 MB.
 
@@ -2168,11 +2168,11 @@ For how it works, see [How video understanding works](video-understanding.md#b5f
 
 * When files are uploaded via Files API and stored in the default managed storage space of ModelArk, files up to 512 MB can be uploaded. When files are stored in the TOS buckets, video files up to 2 GB can be uploaded to meet the needs for large files.
 
-## **Audio understanding support**
+### **Audio understanding support**
 
 Some models support understanding audio information in video files. For details, see [Audio input embedded in videos](audio-understanding.md#0a9900d2).
 
-## **Frame sampling strategy**
+### **Frame sampling strategy**
 
 About token usage: The maximum token usage for a single video is 80K. The maximum token amount for a single request video is also limited by the model's maximum context window and maximum input length (when deep thinking is enabled). If the limit is exceeded, you need to adjust the number or duration of input videos.
 
@@ -2195,7 +2195,7 @@ Different models have different frame sampling strategies, as detailed below:
 |Frame sampling scheme |Description<br><br><br>* It is recommended to evaluate the output quality and adjust the fps parameter configuration or video duration as needed.<br><br>* If the video binary data does not contain frame count encoding information, frames will be evenly sampled according to fps. If the maximum token amount of video in a single request exceeds the model's maximum input length, an error will be reported. If it does not exceed the limit, no error will be reported, but the tokens of the video input may exceed 80K. |
 | |* If the fps is too high or the video duration is too long, and the number of processed frame images exceeds 1280 frames, 1280 frames will be evenly sampled at a time interval of `video duration / 1280` with 64 tokens per frame image.<br><br>* If the fps is too low or the video duration is too short, and the number of processed frame images is less than 16, the sampling scheme is as follows:<br><br>   * If the total number of video frames \>= 16, evenly sample 16 frames.<br><br>   * If the total number of video frames < 16, sample all frames of the video. |
 
-# How video understanding works
+## How video understanding works
 
 The core method of video processing is "structured concatenation of frames and timestamps", with the following specific rules:
 
@@ -2207,7 +2207,7 @@ The core method of video processing is "structured concatenation of frames and t
 
 * After concatenation, an ordered sequence of "timestamp + image" is formed, and the model understands the temporal logic and content changes of the video through this sequence.
 
-## Examples of frame sampling
+### Examples of frame sampling
 
 | |FPS 1 |FPS 0.5 |FPS 2 |
 |---|---|---|---|
@@ -2235,7 +2235,7 @@ The core method of video processing is "structured concatenation of frames and t
 |Video frame | | |`<IMAGE>` |
 | |*Total 6 frames* |*Total 3 frames* |*Total 11 frames* |
 
-## Equivalent multi\-image request
+### Equivalent multi\-image request
 
 A video understanding request is equivalent to the multi\-image understanding request shown in the example below.
 

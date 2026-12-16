@@ -24,6 +24,8 @@ The following models are supported:
 
 * \`deepseek-v4.1-flash\`
 
+* \`deepseek-v4.1-flash-1214\`
+
 * \`deepseek-v4-flash\`
 
 * \`deepseek-v4-pro\`
@@ -58,13 +60,13 @@ The Base URL differs by tool depending on the protocol it is compatible with:
 
 > You can create an API key in the [console](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
-# Prerequisites
+## Prerequisites
 
 Hermes Agent can be installed on macOS, Linux, and Windows systems.
 
-# Install and configure
+## Install and configure
 
-## Install
+### Install
 
 Run the following command based on your operating system to install Hermes Agent. During installation, dependencies such as uv, Python, Node.js, ripgrep, and ffmpeg will be detected and installed. Reload your shell or terminal after installation completes. For more installation instructions, see the [Hermes Agent official documentation](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
 
@@ -92,9 +94,9 @@ Run the following command based on your operating system to install Hermes Agent
 
 2. After installation completes, reopen the PowerShell window, or run `. $PROFILE` to reload the environment variables.
 
-## Configure
+### Configure
 
-### Method 1: Automated configuration (recommended)
+#### Method 1: Automated configuration (recommended)
 
 ArkCLI Helper is a coding tool assistant that helps quickly configure the selected tool to connect to Coding Plan. Install and run it, then follow the on\-screen prompts to complete the tool configuration automatically, reducing manual setup time and the risk of errors.
 
@@ -138,7 +140,7 @@ ArkCLI Helper is a coding tool assistant that helps quickly configure the select
 
 After you complete these steps, Hermes Agent is configured automatically. No manual installation is required.
 
-### Method 2: Configure manually
+#### Method 2: Configure manually
 
 Coding Plan is compatible with the OpenAI interface protocol and supports both Responses API and Chat API. The Responses API configuration is recommended for better reasoning quality.
 
@@ -202,7 +204,7 @@ model:
 
 * > If a model supports 1M context but Hermes Agent does not detect it correctly, manually add or edit the `context_length` field for the corresponding model in `~/.hermes/config.yaml`: `context_length: 1048576`.
 
-## Get started
+### Get started
 
 1. Run the following command to turn on Hermes Agent.
 
@@ -214,9 +216,9 @@ model:
 
 2. Get started with Hermes Agent. For supported CLI Interface, see [Documentation](https://hermes-agent.nousresearch.com/docs/user-guide/cli).
 
-# Additional operations
+## Additional operations
 
-## Switch model
+### Switch model
 
 You can switch the **text generation model** at any time.
 
@@ -224,7 +226,7 @@ You can switch the **text generation model** at any time.
 |---|---|---|
 |Switch model |1. Refer to [Configure](coding-plan-personal-ai-hermes-agent.md#14207659) and set the model name to `ark-code-latest`.<br><br>2. On the [subscription management page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=subscribe), select the model to use. The switch takes effect within 3\-5 minutes. |Refer to [Configure](coding-plan-personal-ai-hermes-agent.md#14207659) and set the model name to the target model. |
 
-# Integrate Feishu bot
+## Integrate Feishu bot
 
 > **tip**
 

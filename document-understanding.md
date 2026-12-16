@@ -2,17 +2,17 @@
 
 Some models support processing PDF documents and use visual capabilities to understand the context of the entire document. When a PDF document is passed in, the large model paginates the file into multiple images, then analyzes and interprets the corresponding text, images, and other information, and combines this information to complete document understanding tasks.
 
-# Supported models
+## Supported models
 
 See [Capabilities](model-list.md#visual-understanding).
 
-# APIs
+## APIs
 
 * [Responses API](create-model-responses-api.md): Supports PDF files as input for analysis. Document understanding through `file_id` is supported. For usage, see [Upload via Files API (recommended)](document-understanding.md#d6d033c5).
 
 * [Chat API](chat-api.md): Supports PDF files as input for analysis. Document understanding through `file_id` is supported. For usage, see [Upload via Files API (recommended)](document-understanding.md#d6d033c5).
 
-# Document input methods
+## Document input methods
 
 The supported document input methods are as follows:
 
@@ -22,7 +22,7 @@ The supported document input methods are as follows:
 
 * [Pass document URL](document-understanding.md#69145d66): Applicable to scenarios where the file already has a publicly accessible URL. The file size cannot exceed 50 MB.
 
-## Upload via Files API (recommended)
+### Upload via Files API (recommended)
 
 It is recommended that you prioritize using the Files API to upload local files. It not only supports processing files up to 512 MB, but also avoids re\-uploading content when making requests, reducing latency caused by preprocessing. Besides, public network download latency can be reduced because files can be reused across multiple requests. After the upload succeeds and the file status changes to `active`, both the Responses API and Chat API support passing PDF documents through `file_id`. For how file preprocessing works, see [Appendix: file preprocessing](document-understanding.md#dbf9c161).
 
@@ -30,7 +30,7 @@ It is recommended that you prioritize using the Files API to upload local files.
 
 > * If you need to obtain analysis in real time or avoid client timeout failures caused by complex tasks, you can use the streaming output. For examples, see [Streaming output](document-understanding.md#8e18e610).
 
-### Responses API code samples
+#### Responses API code samples
 
 **Curl**
 
@@ -295,7 +295,7 @@ Output example:
 }
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 **Curl**
 
@@ -504,7 +504,7 @@ public class Main {
 }
 ```
 
-## Pass Base64 string
+### Pass Base64 string
 
 Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for documents smaller than 50 MB, and the request body cannot exceed 64 MB.
 
@@ -516,7 +516,7 @@ Convert the local file to a Base64 encoded string and submit it to the large mod
 
 * > `{base64_data}`: The Base64 encoded string of the file.
 
-### Responses API code samples
+#### Responses API code samples
 
 **Curl**
 
@@ -733,7 +733,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 **Curl**
 
@@ -929,11 +929,11 @@ public class demo {
 }
 ```
 
-## Pass document URL
+### Pass document URL
 
 If the document already has a publicly accessible URL, you can directly enter the document's public URL in the Responses API or Chat API request. The file cannot exceed 50 MB.
 
-### Responses API code samples
+#### Responses API code samples
 
 **Curl**
 
@@ -1109,7 +1109,7 @@ response = client.responses.create(
 print(response)
 ```
 
-### Chat API code samples
+#### Chat API code samples
 
 **Curl**
 
@@ -1272,7 +1272,7 @@ public class demo {
 }
 ```
 
-# Streaming output
+## Streaming output
 
 Streaming output supports dynamic real\-time content presentation. It can not only ease users' waiting anxiety, but also avoid client timeout failures caused by long inference time for complex tasks, ensuring the smooth request process.
 
@@ -1585,6 +1585,6 @@ for event in response:
         print("\nResponse Completed. Usage = " + event.response.usage.model_dump_json())
 ```
 
-# Appendix: file preprocessing
+## Appendix: file preprocessing
 
 PDF files are processed page by page into multiple images. During preprocessing, the split images are not scaled in resolution, so that the original information in the PDF file can be preserved completely and clearly. When used as input, it is automatically scaled according to the `auto` behavior of the model's **input.content.detail** parameter.

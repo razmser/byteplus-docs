@@ -2,7 +2,7 @@
 
 Dola\-Seedream\-5.0\-pro and Dola\-Seedream\-5.0\-flash support text\-to\-image generation and image\-to\-image generation with one or multiple reference images. Both models also support interactive editing through coordinates and free\-form markings, and can decompose one image into a base image and multiple layers. This tutorial introduces the capabilities of both models and helps you quickly get started with the [Image generation API](image-generation-api.md).
 
-# Featured capabilities
+## Featured capabilities
 
 Seedream\-5.0\-pro and Seedream\-5.0\-flash support the following featured capabilities:
 
@@ -12,7 +12,7 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash support the following featured capab
 |[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) |Automatically decompose subjects, backgrounds, text, decorative elements, and other content in one image into one base image and up to 16 independent layers with alpha channels for further editing, such as moving, scaling, replacing, or recoloring elements. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
 |Native multilingual generation |Natively generate text in 14 additional languages: Russian, Arabic, Filipino, Thai, Turkish, Korean, Malay, Spanish, Portuguese, Indonesian, French, German, Vietnamese, and Japanese. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
 
-# Capability overview
+## Capability overview
 
 Seedream\-5.0\-pro and Seedream\-5.0\-flash both support precise image editing by specifying edit locations with coordinates, bounding boxes, arrows, and other markers; decomposing a single image into one base image and up to 16 independent layers; and native multilingual generation. The models differ as follows:
 
@@ -34,7 +34,7 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash both support precise image editing b
 ||Generation count |Supports generating one image or multiple layers (one base image and up to 16 layers) |Supports generating one image or multiple layers (one base image and up to 16 layers) |
 |IPM rate limit (images/minute) ||500 |500 |
 
-# Basic usage
+## Basic usage
 
 The basic usage of Seedream\-5.0\-pro and Seedream\-5.0\-flash, including text\-to\-image, image\-to\-image, and multi\-image blending, is the same as other Seedream models. Set the `model` parameter to the corresponding Model ID:
 
@@ -50,7 +50,7 @@ For detailed code examples and instructions, see:
 
 * [Multi-image blending](image-generation-tutorial.md#4a35e28f)
 
-# Interactive editing
+## Interactive editing
 
 Seedream\-5.0\-pro and Seedream\-5.0\-flash support specifying edit positions by using **bounding boxes, points, arrows, annotation boxes, coordinates**, and other methods to precisely generate or modify local areas. For detailed instructions, see [Dola-Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
@@ -58,7 +58,7 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash support specifying edit positions by
 
 > The Java examples use `CreateImageGenerationRequestImage`, which requires `com.volcengine:ark-runtime` 0.6.0 or later. If your IDE cannot resolve this type or reports an `image` argument type mismatch, upgrade to the latest stable version available from [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) and reload the project dependencies.
 
-## Example: Freeform marking
+### Example: Freeform marking
 
 Use freehand sketches, doodles, circles, or other markings on the reference image to specify the edit region. The model recognizes the marked area and generates or replaces content within it, while blending the result naturally into the original scene.
 
@@ -226,7 +226,7 @@ imagesResponse = client.images.generate(
 print(imagesResponse.data[0].url)
 ```
 
-## Example: Coordinate positioning
+### Example: Coordinate positioning
 
 Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a cross\-image edit area and position the subject. For complete steps and parameter descriptions, see [Dola-Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md).
 
@@ -234,7 +234,7 @@ Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a c
 |---|---|---|
 |`Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_input_combined.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg) |
 
-## Usage instructions
+### Usage instructions
 
 Interactive editing requires the following inputs: **the image to edit** and a **prompt** that contains location information and editing instructions. Depending on the location method, interactive editing supports the following two forms:
 
@@ -244,21 +244,21 @@ Interactive editing requires the following inputs: **the image to edit** and a *
 
 After preparing the inputs, pass **the image to edit** and the **prompt** to the API to generate the image editing result.
 
-# Layer decomposition
+## Layer decomposition
 
 Seedream\-5.0\-pro and Seedream\-5.0\-flash can automatically decompose subjects, backgrounds, text, decorative elements, and other content in one input image into one base image and up to 16 independently editable layers. Each layer is a PNG image with an alpha channel. The model also returns the position, stacking order, and content description of each layer, allowing you to move, scale, replace, recolor, and recompose the layers in design tools or frontend canvases.
 
-## Workflow
+### Workflow
 
 The following diagram shows the layer decomposition workflow:
 
 ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/new-202608111128.svg)
 
-## Decompose an image
+### Decompose an image
 
 Set `layer_decomposition` to `true` to enable layer decomposition mode. In this mode, `image` is required and supports only one input image. `prompt` is optional and can specify the elements to decompose.
 
-### Prompt tips
+#### Prompt tips
 
 The following prompt methods are recommended:
 
@@ -268,7 +268,7 @@ The following prompt methods are recommended:
 |Specify elements to decompose |Describe the elements in natural language, for example, "Decompose the person, title text, and decorative icon in the lower\-right corner." You can also mark the elements in the input image with doodles or selections to help the model locate them. |
 |Specify exact regions |Use normalized `<bbox>` coordinate tags in `prompt` to specify the regions to decompose. For details about obtaining coordinates, see [Seedream-5.0-pro / flash interactive editing guide](seedream-5-0-pro-editing-guide.md#key-steps). |
 
-### Example: Automatically decompose all main elements
+#### Example: Automatically decompose all main elements
 
 To let the model identify and decompose the main elements automatically, provide the image to decompose and set `layer_decomposition` to `true`. With cURL, Java, or Go, omit `prompt`. The Python and OpenAI SDKs require `prompt`, so their examples use a general decomposition instruction.
 
@@ -439,7 +439,7 @@ for item in imagesResponse.data:
     print(item)
 ```
 
-### Example: Specify exact regions to decompose
+#### Example: Specify exact regions to decompose
 
 To precisely specify regions for decomposition, use normalized `<bbox>` coordinates to locate each element.
 
@@ -622,7 +622,7 @@ for item in imagesResponse.data:
     print(item)
 ```
 
-### About the returned response
+#### About the returned response
 
 In layer decomposition mode, the `data` array contains the base image and all generated layers. Download each output through its `url`, use `z_index` to distinguish the base image from the layers and determine their stacking order, and use `bounding_box` and `z_index` to restore, edit, or recompose the layers.
 
@@ -681,11 +681,11 @@ In layer decomposition mode, the `data` array contains the base image and all ge
 }
 ```
 
-## Use decomposed layers
+### Use decomposed layers
 
 After obtaining the base image and layers, you can restore the layers to their original positions or adjust their positions, sizes, and stacking order. You can also edit an individual layer to change an element's color, style, or details.
 
-### Restore and recompose layers
+#### Restore and recompose layers
 
 Process the response as follows:
 
@@ -737,7 +737,7 @@ Scale the layer to `w × h`, and then place it at `(x, y)` on the target canvas.
 
 For the complete definition of `bounding_box` and coordinate examples, see [Image generation API](image-generation-api.md).
 
-### Edit a transparent layer
+#### Edit a transparent layer
 
 Layers returned by layer decomposition are PNG images with alpha channels. You can use an output layer as the input image in another Seedream request to edit it independently, for example, to recolor it, change its style, or add details.
 
@@ -881,7 +881,7 @@ public class ImageGenerationsExample {
 }
 ```
 
-# Configure faster image generation
+## Configure faster image generation
 
 To increase image generation speed, set `optimize_prompt_options.mode` to select a faster prompt optimization mode. **For latency\-sensitive applications, use Seedream\-5.0\-pro in ** **`fast`** ** mode or use Seedream\-5.0\-flash for faster image generation.**
 
@@ -897,7 +897,7 @@ To increase image generation speed, set `optimize_prompt_options.mode` to select
 }
 ```
 
-# Customize image output specifications
+## Customize image output specifications
 
 You can configure the following parameters to control image output specifications:
 
@@ -911,11 +911,11 @@ You can configure the following parameters to control image output specification
 
 * **watermark**: Specifies whether to add a watermark to the output image.
 
-## Image output size
+### Image output size
 
 The supported values and default value of `size` differ between image generation and layer decomposition. Select a value based on your scenario.
 
-### Image generation
+#### Image generation
 
 The following size specification methods are supported. Do not use the two methods at the same time.
 
@@ -978,7 +978,7 @@ When you use Method 1 and describe a specific aspect ratio in the prompt, the ac
 |---|---|
 |```JSON```<br>```{```<br>```    "prompt": "Generate a set of four cohesive illustrations with a 3:2 aspect ratio, centered on the seasonal transformation of the same corner of a courtyard, using a unified style to present the distinct colors, elements, and atmosphere of each season.",```<br>```    "size": "2K"```<br>```}```<br> |```JSON```<br>```{```<br>```    "prompt": "Generate a series of 4 coherent illustrations focusing on the same corner of a courtyard across the four seasons, presented in a unified style that captures the unique colors, elements, and atmosphere of each season.",```<br>```    "size": "2048x2048"```<br>```}```<br> |
 
-### Layer decomposition
+#### Layer decomposition
 
 Only resolution tiers are supported. The output resolution follows these rules:
 
@@ -1004,7 +1004,7 @@ Default and valid values:
 
 For common width and height mappings, see the [resolution mapping table for image generation](https://docs.byteplus.com/en/docs/178/121396#pro-output-spec).
 
-## Image output method
+### Image output method
 
 Set `response_format` to specify how generated image data is returned:
 
@@ -1018,7 +1018,7 @@ Set `response_format` to specify how generated image data is returned:
 }
 ```
 
-## Image file format
+### Image file format
 
 Set `output_format` to specify the generated image file format:
 
@@ -1036,7 +1036,7 @@ Set `output_format` to specify the generated image file format:
 
 > In layer decomposition, `output_format` controls only the base image format. Layers are always returned in `png` format.
 
-## Transparent background
+### Transparent background
 
 Set `background` to control whether the generated image has an alpha channel:
 
@@ -1058,7 +1058,7 @@ Set `background` to control whether the generated image has an alpha channel:
 
 * > If the input image uses a format that does not support an alpha channel, such as `jpeg`, the request returns an error.
 
-## Add a watermark to images
+### Add a watermark to images
 
 Use `watermark` to control whether to add a watermark to the generated image.
 
@@ -1072,7 +1072,7 @@ Use `watermark` to control whether to add a watermark to the generated image.
 }
 ```
 
-# Limits
+## Limits
 
 **SDK version upgrade**
 

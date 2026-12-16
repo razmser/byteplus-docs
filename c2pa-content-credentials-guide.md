@@ -57,9 +57,9 @@ Content Credentials Verify is a official public verification tool provided by th
 
 4. Expand the panel to view the fields in the Manifest, such as issuer, AI tool, and action history.
 
-> **tip**
+   > **tip**
 
-> **Recommendation:** To obtain complete and stable verification results, upload the **original generated output file**, meaning the file returned directly by BytePlus ModelArk and not secondarily compressed, re\-encoded, or transcoded by a social platform. After secondary processing, the Content Credential may remain readable, may be removed or damaged, or may fail integrity verification depending on the processing method.
+   > **Recommendation:** To obtain complete and stable verification results, upload the **original generated output file**, meaning the file returned directly by BytePlus ModelArk and not secondarily compressed, re\-encoded, or transcoded by a social platform. After secondary processing, the Content Credential may remain readable, may be removed or damaged, or may fail integrity verification depending on the processing method.
 
 # Verification Result
 

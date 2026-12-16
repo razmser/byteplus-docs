@@ -8,7 +8,7 @@ This document describes how to implement point\-based and bounding\-box\-based i
 |---|---|
 |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br><br><br> <br><br>> Convert the target area selected by the user into spatial coordinates, and assemble them into a prompt that the model can understand.<br><br>> <br><br>> Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg)<br><br> <br><br>> Generate the edited image based on the assembled prompt and the reference image. |
 
-# Key step: Convert the target area into normalized coordinates
+## Key step: Convert the target area into normalized coordinates
 
 The model requires two key inputs: **the image to edit** and a **prompt** that contains normalized coordinates and editing instructions. Normalized coordinates map the point or bounding box selected on the image to a **1000 \* 1000 proportional coordinate system with values in the range [0,999]** . After the image width and height are divided into 1000 units, the top\-left corner of the image is `0,0`, and the bottom\-right corner is `999,999`.
 
@@ -46,7 +46,7 @@ The model requires two key inputs: **the image to edit** and a **prompt** that c
 
       Convert `x1_px, y1_px, x2_px, y2_px` by using the same rule to obtain `x1 y1 x2 y2`.
 
-# Scenarios
+## Scenarios
 
 > **Tip**
 
@@ -58,31 +58,31 @@ The model requires two key inputs: **the image to edit** and a **prompt** that c
 |Edit an object in a specified area |Bounding\-box |`Replace the area <bbox>120 180 640 760</bbox> in Image 1 with a garden.` |
 |Cross\-image editing |Point selection and bounding\-box |`Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position of Image 2 <bbox>118 331 933 871</bbox>, and replace the object at Image 2 <point>50 50</point> with a crown.` |
 
-# Demo and flow overview
+## Demo and flow overview
 
-## Demo project
+### Demo project
 
 You can download the [TouchEdit demo](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/image-generation/touch_edit_demo_arkruntime-20260909.zip) to try interactive editing.
 
 After extracting the package, install its dependencies with `python3 -m pip install -r requirements.txt`, set `ARK_API_KEY`, and run `bash run.sh`.
 
-## Flow overview
+### Flow overview
 
 The following flowchart shows the complete process for implementing interactive editing based on the code example.
 
 ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/new-202607111020.svg)
 
-# Implementation
+## Implementation
 
 > **tip**
 
 > This document provides code snippets that demonstrate the key logic. The following snippets alone are not sufficient to implement the complete workflow. For the complete implementation, see [Demo project](https://docs.byteplus.com/en/docs/178/121397#demo-project).
 
-## 0. Upload and place the image on the canvas
+### 0. Upload and place the image on the canvas
 
 This step is mainly used to obtain the information of the image(s). In this example, the images uploaded by the user are converted into operable objects on the canvas. In addition to saving the image file itself, you must record the position, displayed size, original size of the images, and the total image count. This information provides the basis for subsequent point selection, bounding\-box selection, and model calls.
 
-### Key logic
+#### Key logic
 
 ```JavaScript
 function addImageFromFile(file, dataUrl) {
@@ -113,11 +113,11 @@ function addImageFromFile(file, dataUrl) {
 }
 ```
 
-## 1. Convert the target area into normalized coordinates
+### 1. Convert the target area into normalized coordinates
 
 This step converts the point selection or bounding\-box selection performed by the user on the canvas into coordinate location markers that can be used in the Seedream\-5.0\-pro prompt.
 
-### How it works
+#### How it works
 
 The area selected by a point or bounding box on the image must be converted into normalized coordinates.
 
@@ -146,7 +146,7 @@ Replace the area <bbox>120 180 640 760</bbox> in Image 1 with a garden.
 
       * Bounding\-box selection mode: Generate `<bbox> x1 y1 x2 y2</bbox>`.
 
-### Key logic
+#### Key logic
 
 * Coordinate conversion
 
@@ -202,11 +202,11 @@ Replace the area <bbox>120 180 640 760</bbox> in Image 1 with a garden.
    }
    ```
 
-## 2. Assemble the prompt
+### 2. Assemble the prompt
 
 This step combines the user's natural\-language input with the spatial coordinates generated from point selection or bounding\-box selection to form the final prompt that Seedream\-5.0\-pro can understand.
 
-### Prompt suggestions
+#### Prompt suggestions
 
 |Scenario |Reference format |
 |---|---|
@@ -214,7 +214,7 @@ This step combines the user's natural\-language input with the spatial coordinat
 |Edit an object in a specified area |`Replace the area of Image 1 <bbox>120 180 640 760</bbox> with a garden.` |
 |Cross\-image editing |`Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position of Image 2 <bbox>118 331 933 871</bbox>.` |
 
-### Key logic
+#### Key logic
 
 ```JavaScript
 // Build the final prompt from the editor and collect the images to submit.
@@ -272,11 +272,11 @@ function buildModelInputFromPrompt() {
 }
 ```
 
-## 3. Generate an image
+### 3. Generate an image
 
 This step calls the Image Generation API based on the assembled prompt and input images, and returns the generated result to the frontend for display.
 
-### Key logic
+#### Key logic
 
 * The frontend submits an image generation request
 
@@ -342,13 +342,13 @@ This step calls the Image Generation API based on the assembled prompt and input
    )
    ```
 
-### Output preview
+#### Output preview
 
 |Input image |Preview |
 |---|---|
 |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_input_combined.png)<br><br>> Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg) |
 
-# Tips for specifying the subject
+## Tips for specifying the subject
 
 In multi\-subject scenarios, you can use the following approaches to specify the target object more clearly.
 
@@ -364,7 +364,7 @@ In multi\-subject scenarios, you can use the following approaches to specify the
 
    Example: `Replace the area Image 1 <bbox>120 180 640 760</bbox> with a garden, and keep the area Image 1 <bbox>700 120 920 360</bbox> unchanged.`
 
-# Related documents
+## Related documents
 
 * [Dola-Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
 

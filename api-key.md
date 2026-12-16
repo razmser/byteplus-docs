@@ -2,10 +2,6 @@
 
 Before calling models on ModelArk, you need an API key for authentication. Because the API key is sensitive, a leaked API key may allow others to consume your model quota and result in your financial losses. Therefore, we provide a method for configuring the API key in environment variables so that you can use the API key properly and securely.
 
-> **API key plaintext format change**
-
-> ModelArk API keys created after September 17, 2026, 12:00 (UTC+8) will use the new plaintext format. This adjustment only affects the API key format and does not affect the API authentication method. API keys created before this time remain valid and do not need to be regenerated.
-
 ## Get an API key
 
 1. Sign in to the console.

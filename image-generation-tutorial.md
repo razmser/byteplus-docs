@@ -8,7 +8,7 @@ The Dola\-Seedream model series supports text, single\-image, and multi\-image i
 
 > For its specialized capabilities and examples, see [Dola\-Seedream\-5.5 tutorial](seedream-5-5.md).
 
-# Showcases
+## Showcases
 
 For more examples, see [Showcases](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0).
 
@@ -19,7 +19,7 @@ For more examples, see [Showcases](https://ai.byteplus.com/ark/region:ap-southea
 |Multi\-reference image\-to\-image generation<br><br> <br><br>\> Input multiple images as reference, blend styles and elements to generate new images |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/2198d4bef000400bbfea18025850ed82~tplv-goo7wpa0wc-image.image)<br><br>Replace the clothing in image 1 with the outfit from image 2. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/94fa391195e248fbb709691892ea7eb9~tplv-goo7wpa0wc-image.image) |
 |Image sequence generation<br><br>\> Seedream\-5.0\-lite / 4.5 / 4.0 can generate a set of content\-related images from user\-provided text and images. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/a215e8241dd94f50901948790da121e1~tplv-goo7wpa0wc-image.image)<br><br>Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-sequence-output.jpeg) |
 
-# Model capabilities
+## Model capabilities
 
 The following table compares the capabilities and parameters of each Seedream model version to help you choose the model that best fits your business needs.
 
@@ -42,21 +42,21 @@ The following table compares the capabilities and parameters of each Seedream mo
 ||Number of generated images |Single image; layer decomposition supports up to one base image and 99 layers |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Number of input reference images + number of generated images ≤ 15. | | |
 ||Maximum output image count<br><br>> Layer decomposition<br><br><br> |2\-100 images, including the base image |◯ |◯ |◯ |◯ |◯ |
 
-# Prerequisites
+## Prerequisites
 
 > **Tip**
 
 > If you're new to ModelArk, see [Quick start](quick-start.md) to get up and running quickly.
 
-# Quick start
+## Quick start
 
 You can try the image generation feature on the ModelArk platform using [API Explorer](https://api.byteplus.com/api-explorer/?action=ImageGenerations&groupName=Image%20Generation%20API&serviceCode=ark&version=2024-01-01). It supports custom parameters configuration (e.g. watermark settings, output image size), and effect & performance evaluation.
 
 ![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/2eea8e183d5d424cbd1f707bef9351d1~tplv-goo7wpa0wc-image.image)
 
-# Basic usage
+## Basic usage
 
-## Text\-to\-image (Text input, single\-image output)
+### Text\-to\-image (Text input, single\-image output)
 
 Provide clear and accurate text instructions to the model to quickly generate a high\-quality image that matches the description.
 
@@ -225,7 +225,7 @@ imagesResponse = client.images.generate(
 print(imagesResponse.data[0].url)
 ```
 
-## Image\-to\-image (single\-image input, single\-image output)
+### Image\-to\-image (single\-image input, single\-image output)
 
 Edit an existing image using text instructions, including adding or removing elements, changing style or texture, adjusting color tone, and modifying the background, perspective, or size.
 
@@ -399,7 +399,7 @@ imagesResponse = client.images.generate(
 print(imagesResponse.data[0].url)
 ```
 
-## Multi\-image blending (multi\-image input, single\-image output)
+### Multi\-image blending (multi\-image input, single\-image output)
 
 Generate a new image by blending styles and visual elements from your prompt and multiple reference images. For example, you can merge clothing, shoes, and accessories with model photos to create outfit images, or combine people with landscapes to produce portrait scenes.
 
@@ -577,7 +577,7 @@ imagesResponse = client.images.generate(
 print(imagesResponse.data[0].url)
 ```
 
-## Batch image output
+### Batch image output
 
 > Seedream\-5.5, Seedream\-5.0\-pro and Seedream\-5.0\-flash do not support this capability.
 
@@ -585,7 +585,7 @@ Generate a set of thematically related images—such as comic storyboards or bra
 
 Specify the parameter **sequential_image_generation** as `auto`.
 
-### Text\-to\-batch\-image (text input, batch\-image output)
+#### Text\-to\-batch\-image (text input, batch\-image output)
 
 |Prompt |Output (four pictures will be generated) |
 |---|---|
@@ -803,7 +803,7 @@ for image in imagesResponse.data:
     print(f"URL: {image.url}, Size: {image.size}")
 ```
 
-### Image\-to\-batch\-image (single\-image input, batch\-image output)
+#### Image\-to\-batch\-image (single\-image input, batch\-image output)
 
 |Prompt |Input image |Output (four pictures will be generated) |
 |---|---|---|
@@ -1027,7 +1027,7 @@ for image in imagesResponse.data:
     print(f"URL: {image.url}, Size: {image.size}")
 ```
 
-### Multi\-image\-to\-batch\-image (multi\-image input, batch\-image output)
+#### Multi\-image\-to\-batch\-image (multi\-image input, batch\-image output)
 
 |Prompt |Input image 1 |Input image 2 |Output (three images will be generated) |
 |---|---|---|---|
@@ -1258,15 +1258,15 @@ for image in imagesResponse.data:
     print(f"URL: {image.url}, Size: {image.size}")
 ```
 
-## **Prompt recommendations**
+### **Prompt recommendations**
 
 * Use coherent natural language to describe the **subject + action + environment**. If aesthetics matter, include descriptors of **style,**  **color,**  **lighting,**  or **composition**. For details, see [Seedream-4.0-5.0 prompt guide](seedream-4-0-5-0-prompt-guide.md).
 
 * Keep text prompts under 600 English words. Very long prompts may scatter the information, causing the model to overlook details and focus only on key points, which can result in missing elements in the generated image.
 
-# Advanced usage
+## Advanced usage
 
-## Streaming output
+### Streaming output
 
 > Seedream\-5.5, Seedream\-5.0\-pro, and Seedream\-5.0\-flash do not support this capability.
 
@@ -1536,7 +1536,7 @@ if __name__ == "__main__":
                 print("recv.Usage:", event.usage)
 ```
 
-## Configure faster image generation
+### Configure faster image generation
 
 Set **optimize_prompt_options.mode** to choose between `standard` and `fast` based on your image quality and generation speed requirements.
 
@@ -1745,7 +1745,7 @@ for image in imagesResponse.data:
     print(f"URL: {image.url}, Size: {image.size}")
 ```
 
-## Customize image output
+### Customize image output
 
 The following parameters control image output specifications. Available values and defaults vary by model and scenario. For complete field definitions, see [Image generation API](image-generation-api.md).
 
@@ -1757,7 +1757,7 @@ The following parameters control image output specifications. Available values a
 |`background` |Controls whether the generated image has a transparent background. |Supported for image generation only by Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash. See [Image background type](https://docs.byteplus.com/en/docs/178/123529#image-background). |
 |`watermark` |Controls whether generated images include a watermark. |Supported by all models. See [Add a watermark to the image](https://docs.byteplus.com/en/docs/178/123529#6be7edc7). |
 
-### Image output dimensions
+#### Image output dimensions
 
 The `size` parameter specifies output image dimensions. Different models and scenarios support resolution presets or explicit width and height in pixels.
 
@@ -1886,7 +1886,7 @@ In `auto` mode, the model outputs the base image and each layer based on their o
 
 * If the original size of the base image and each layer in the input image is larger than 2K, the base image and each layer are output at 2K.
 
-### Image output methods
+#### Image output methods
 
 The `response_format` parameter specifies how generated images are returned.
 
@@ -1898,7 +1898,7 @@ The `response_format` parameter specifies how generated images are returned.
 |---|---|---|
 |All Seedream models |`url`, `b64_json` |`url` |
 
-### Image output format
+#### Image output format
 
 The `output_format` parameter specifies the generated image file format.
 
@@ -1916,7 +1916,7 @@ The `output_format` parameter specifies the generated image file format.
 
 > In layer decomposition scenarios, `output_format` controls only the output format of the base image. Layers are always output in PNG format.
 
-### Image background type
+#### Image background type
 
 The `background` parameter controls whether a generated image has an alpha channel. It applies only to image generation scenarios.
 
@@ -1940,7 +1940,7 @@ The `background` parameter controls whether a generated image has an alpha chann
 
 * > Layer decomposition automatically generates transparent PNG layers. Do not pass `background` in this scenario; doing so returns an error.
 
-### Add a watermark to the image
+#### Add a watermark to the image
 
 Control whether to add a watermark to the generated image by setting the **watermark** parameter.
 
@@ -1952,7 +1952,7 @@ Control whether to add a watermark to the generated image by setting the **water
 |---|---|---|
 |All Seedream models |`false`, `true` |`true` |
 
-# Usage limitations
+## Usage limitations
 
 **SDK version upgrade**
 

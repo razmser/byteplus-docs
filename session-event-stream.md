@@ -2,6 +2,10 @@
 
 Communication with Managed Agents is based on events. During integration, first establish SSE and wait for `: ready`, then send events and receive complete events, and finally determine the result based on `stop_reason`. If you need to display usage or perform billing, read the cumulative usage snapshot. After the connection is interrupted, establish a new stream first, and then use the historical events API to fill in the interruption window.
 
+> **Tip**
+
+> When you need to generate an analysis report based on session records, use session analysis. For details, see {{link: session\-analysis}}. Session analysis is not part of the event stream and is not returned through the SSE described on this page.
+
 ## Prerequisites
 
 Before you start, you need:
@@ -34,7 +38,7 @@ The following flow applies to business applications in cloud and self\-hosted en
 
 If you need to display usage or perform billing, read the `session.usage` cumulative usage snapshot returned before `session.status_idle`. `session.usage` is not a condition for determining that the current turn is complete.
 
-> **tip**
+> **Tip**
 
 > **Do not send a message before establishing SSE.** SSE only pushes events generated after the connection is established. If you send a message before establishing SSE, you will miss real\-time events generated before the connection is established, and the client will also need to query historical events to fill the gap.
 
@@ -346,7 +350,7 @@ When you need to update the UI before the complete message is generated, specify
 
 Multiple values can be passed in multiple times, such as `?event_deltas=agent.message&event_deltas=agent.thinking`, or passed as a comma\-separated list, such as `?event_deltas=agent.message,agent.thinking`.
 
-> **tip**
+> **Tip**
 
 > The parameter name must be `event_deltas`, not `event_deltas[]`. The server ignores unknown parameter names and unsupported event types, and continues to return HTTP 200. The client should determine whether the preview subscription has taken effect based on whether the corresponding `event_start` and `event_delta` are received.
 

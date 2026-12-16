@@ -15,7 +15,7 @@ After you use a deployment, a recurring task is split into a configuration, star
 |Session |Carries one actual execution. View model outputs, tool calls, task status, and artifacts in the session and its events. |
 |Initial events |The first set of events received by each new session. Currently, only `user.message` is supported. |
 
-> **tip**
+> **Tip**
 
 > Deployment runs only cover the startup stage, not subsequent agent execution. After the API returns `session_id`, continue querying session details and the event stream to confirm model outputs, tool calls, and task status. Do not determine that the business task is complete based only on a successful run.
 
@@ -59,7 +59,7 @@ The day\-of\-week field supports numbers `0-7` (`0` and `7` both indicate Sunday
 
 `schedule.timezone` must be a valid IANA time zone, such as `Asia/Shanghai`, `UTC`, or `America/New_York`.
 
-> **tip**
+> **Tip**
 
 > cron does not support seconds, years, shortcuts such as `@daily`, or extended syntax such as `L`, `W`, `#`, and `?`. Passing a six\-field expression returns a parameter error.
 
@@ -120,7 +120,7 @@ After you call the create API, the platform only saves this configuration and do
 
 After you create a schedule, you can usually wait for the platform to trigger it automatically at the scheduled time. Running immediately is mainly used in two scenarios: after creating or updating a deployment, first confirm that the agent, environment, resources, and initial events can start successfully; or run a one\-off catch\-up task outside the schedule.
 
-> **tip**
+> **Tip**
 
 > The run\-immediately API is not idempotent. Each time it is called, the platform creates a new deployment run and session. If the request times out or returns a server error, first query the latest manual runs for the deployment and confirm that no run or session has already been accepted before deciding whether to retry.
 
@@ -164,7 +164,7 @@ export DEPLOYMENT_RUN_ID="<DEPLOYMENT_RUN_ID>"
 export SESSION_ID="<SESSION_ID>"
 ```
 
-> **tip**
+> **Tip**
 
 > If an error occurs during the startup stage, the API returns an HTTP error and does not return a successful `deployment_run` object. The error message contains the run ID that has already been created. After recording this ID, call the run details API to view the failure reason. The platform does not automatically retry this startup.
 
@@ -304,7 +304,7 @@ curl -sS --fail-with-body -X POST "https://ark.ap-southeast.bytepluses.com/api/v
 
 Archiving stops subsequent triggers. After archiving, the deployment cannot be updated, resumed, or run manually, but you can still query the deployment, historical runs, and associated sessions.
 
-> **warning**
+> **Note**
 
 > Archiving cannot be undone. Archive only after you confirm that the deployment will no longer run, and verify the exact deployment ID before the operation.
 

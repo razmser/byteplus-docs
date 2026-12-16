@@ -10,7 +10,7 @@ This topic explains how to implement batch inference tasks using APIs. If you pr
 
 > This topic doesn't cover batch video generation. For more information on batch video generation, see the **Offline inference** section in [Video generation tutorial](video-generation-tutorial.md#a0badaae).
 
-# Supported models
+## Supported models
 
 See available models in the [Console](https://ai.byteplus.com/ark/region:ap-southeast-1/batchInference/create).
 
@@ -20,7 +20,7 @@ See available models in the [Console](https://ai.byteplus.com/ark/region:ap-sout
 
 > For models with thinking summary enabled by default (see [Pass encrypted thinking content back](deep-thinking.md#8cfd447b)), batch inference **does not return thinking content**: the response does not include `choices.message.reasoning_content` (the thinking content summary) and contains only the answer content (`choices.message.content`). If you need thinking content in batch inference, please submit [a ticket](https://console.byteplus.com/workorder/create).
 
-# Select a request method
+## Select a request method
 
 ModelArk provides you with two ways to invoke the batch inference service. You can select the appropriate method according to your business needs.
 
@@ -41,7 +41,7 @@ ModelArk provides you with two ways to invoke the batch inference service. You c
 
 * > **Note: Models released after Dola\-Seed\-2.1 no longer support the Batch Chat API.**
 
-# Quota description
+## Quota description
 
 * Batch inference quota TPD calculation logic:
 
@@ -59,7 +59,7 @@ ModelArk provides you with two ways to invoke the batch inference service. You c
 
 * Account quota: by default, each model has a quota of 10B tokens/day. You can apply for a quota increase through [a ticket](https://console.byteplus.com/workorder/create).
 
-# Batch chat tutorial
+## Batch chat tutorial
 
 > **Note: The Batch Chat API is marked for deprecation.**  For new workloads, it is recommended that you use the Chat API and set `service_tier=flex` in the request (that is, [Online inference (Flex)](online-inference-flex.md)) for batch data processing. Existing workloads should plan the migration as soon as possible.
 
@@ -67,7 +67,7 @@ If you want to migrate your business from online inference to batch inference at
 
 > For the detailed description of the interface fields, see [Batch inference (Chat)](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/batch-chat-api).
 
-## Prerequisites
+### Prerequisites
 
 * You have [obtained the API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey?apikey=%7B%7D).
 
@@ -79,7 +79,7 @@ If you want to migrate your business from online inference to batch inference at
 
 * You have installed or upgraded to the latest SDK for ModelArk. See [Install the Python SDK](install-and-upgrade-sdk.md) for details.
 
-## Quick start
+### Quick start
 
 You can use the minimal sample code to quickly initiate a batch inference request.
 
@@ -106,13 +106,13 @@ completion = client.batch.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-## Instructions
+### Instructions
 
 After creating the batch inference endpoint, you can call the batch inference service through the SDKs for Python, Go, Java, and other languages. If you want to take full advantage of the high throughput of batch inference, pay attention to core configurations such as **timeouts** and **concurrency policies**. Here are some suggestions.
 
 > View the full range of languages [sample code](batch-inference.md#batch-chat-examples).
 
-### Increase task request completion rate
+#### Increase task request completion rate
 
 To improve the task completion rate and avoid timeouts when many requests are queued under high server load, we recommend manually configuring a long timeout period (from 1 hour to 72 hours). **Recommended configuration: 24 hours to 72 hours.**  **You do not need to manually configure a retry policy.**  ModelArk will intelligently schedule tasks to improve completion rates.
 
@@ -131,7 +131,7 @@ client = AsyncArk(
 ...
 ```
 
-### Configure concurrency policy to fully utilize quota
+#### Configure concurrency policy to fully utilize quota
 
 ModelArk provides a quota of at least 10B tokens/day for each master account, and you can submit a large number of tasks to the ModelArk platform by configuring concurrency and the number of replicas. The ModelArk platform will intelligently schedule and execute tasks for you based on business load, and even provide you with processing power beyond the base quota when the load is low.
 
@@ -161,11 +161,11 @@ When configuring `workerNum`, consider factors such as expected peak traffic, av
 
 * > Number of concurrent requests `workerNum` (set on each replica): `server limit * average request latency = 1000 * 5 = 5000`.
 
-### Other instructions and suggestions
+#### Other instructions and suggestions
 
 > For example, the `StartBatchWorker` method in the Go SDK client creates `workerNum` goroutines. This helps avoid the overhead caused by repeatedly creating a large number of goroutines.
 
-## Sample code
+### Sample code
 
 **Python asynchronous implementation (recommended)**
 
@@ -598,11 +598,11 @@ You need to upgrade the latest SDK and pay attention to the changes in the sampl
    }
    ```
 
-# Batch job development tutorial
+## Batch job development tutorial
 
 To create batch inference tasks through the console, see [Create batch inference tasks](batch-inference-via-console.md).
 
-## Prerequisites
+### Prerequisites
 
 * You have [enabled the specified model service](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&OpenTokenDrawer=false).
 
@@ -612,11 +612,11 @@ To create batch inference tasks through the console, see [Create batch inference
 
 * You have [obtained an Access Key](https://console.byteplus.com/iam/keymanage).
 
-## Quick start
+### Quick start
 
 You can create, query, and download results for batch inference tasks using the Quick Start sample code.
 
-### Prepare batch inference task files
+#### Prepare batch inference task files
 
 Refer to [Input/output format](batch-inference-via-console.md) and prepare a data file in `jsonl` format, where each line contains the details of one API request.
 
@@ -633,7 +633,7 @@ Please note:
 
 * Each input file can contain only requests for a single model.
 
-### Upload task files to TOS
+#### Upload task files to TOS
 
 You need to upload the task file to the TOS bucket, and the subsequent ModelArk platform will read the request information in the file for batch inference. Here is a simple script to upload a file.
 
@@ -662,7 +662,7 @@ client = tos.TosClientV2(ak, sk, endpoint, region)
 client.put_object_from_file(bucket_name, object_key, file_name)
 ```
 
-### Create a batch inference task
+#### Create a batch inference task
 
 You can call the [Create a batch inference task](create-batch-inference-job-api.md) interface to configure and create batch inference tasks, including the input file path, output path, and model to use.
 
@@ -745,7 +745,7 @@ Returns the ID of the created batch inference task.
 Batch inference task created, task ID: bi-20250305220634-****
 ```
 
-### Query batch inference task status
+#### Query batch inference task status
 
 You can check the task status at any time, including filtering by task ID, model, and running status. See [List batch inference tasks](list-batch-inference-jobs-api.md) for the available filters.
 
@@ -823,7 +823,7 @@ The batch inference task states are as follows:
 |Terminated |The task has been stopped. |
 |Failed |Task execution failed, possibly due to timeout or other reasons. |
 
-### Download batch inference task results
+#### Download batch inference task results
 
 After the batch inference task is completed, you can download the result files through the interface. The task produces two files:
 
@@ -879,9 +879,9 @@ You can find the batch inference task result files under the configured `local_o
 {"id":"02174118707871600000000000000000000ffffac152003cadb62","custom_id":"request-2","error":null,"response":{"request_id":"02174118707871600000000000000000000ffffac152003cadb62","status_code":200,"body":{"id":"02174118707871600000000000000000000ffffac152003cadb62","object":"chat.completion","created":1741187249,"model":"Skylark-***","choices":[{"index":0,"message":{"role":"assistant","content":"I don't want to explain this problem to you properly. What does it matter to me whether the sky is blue or not? You figure it out yourself."},"finish_reason":"stop"}],"usage":{"prompt_tokens":25,"completion_tokens":24,"total_tokens":49,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}},"HttpHeader":{"X-Client-Request-Id":["202503052304380000BACD2ADACB18921B"],"Vary":["Accept-Encoding"],"Server":["hertz"],"Date":["Wed, 05 Mar 2025 15:07:29 GMT"],"Content-Type":["application/json; charset=utf-8"],"X-Request-Id":["02174118707871600000000000000000000ffffac152003cadb62"]}}}}
 ```
 
-## Instructions
+### Instructions
 
-### Increase the limit
+#### Increase the limit
 
 If you have a lot of business processing tasks, you can apply for a quota increase as needed.
 
@@ -891,7 +891,7 @@ If you have a lot of business processing tasks, you can apply for a quota increa
 
 * Single task file size: the default is 5GiB . If necessary, you can apply for an increase through [a ticket](https://console.byteplus.com/workorder/create).
 
-## Related documents
+### Related documents
 
 * [Create a batch inference task](create-batch-inference-job-api.md): View the interface used to create batch inference tasks and the meaning of each field.
 

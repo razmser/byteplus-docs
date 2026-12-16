@@ -6,7 +6,7 @@ Generate coherent and clear text content based on the prompt.
 
 > If you're new to ModelArk, see [Quick start](quick-start.md) to get up and running quickly.
 
-# Quick start
+## Quick start
 
 The following example shows how to send a prompt to the model using the Chat API and retrieve the generated text.
 
@@ -147,7 +147,7 @@ public class ChatCompletionsExample {
 
 > For an example of using the Responses API to implement a single\-turn conversation, see [Quick start](responses-api-text-generation.md#17377051).
 
-# Models and APIs
+## Models and APIs
 
 Supported models: [Text and code generation](model-list.md#text-and-code)
 
@@ -159,9 +159,9 @@ Supported APIs:
 
 * [Messages API](messages-api.md): Compatible with the Anthropic Messages API protocol and can be used to integrate tools such as Claude Code.
 
-# Example
+## Example
 
-## Multi\-turn conversation
+### Multi\-turn conversation
 
 To implement a multi\-turn conversation, combine the conversation history that includes system messages, assistant messages, and user messages into a list, so that the model can understand the context and continue the previous topic for Q&A.
 
@@ -198,7 +198,7 @@ To implement a multi\-turn conversation, combine the conversation history that i
 
 > For more information and complete examples, see [Context management](context-management.md).
 
-## Streaming output
+### Streaming output
 
 |Demo |Advantages |
 |---|---|
@@ -218,7 +218,7 @@ Enable streaming output by setting **stream** to `true`.
 
 > For complete examples and more information, see [Streaming output](streaming-output.md).
 
-## Set maximum response length
+### Set maximum response length
 
 To control costs or response time, you can limit the model's response length. When the response is long, such as when translating long text, you can set `max_tokens` to a larger value to avoid truncation.
 
@@ -238,7 +238,7 @@ To control costs or response time, you can limit the model's response length. Wh
 
 > For the complete code sample, see [Control response length](context-management.md#c7fbdbe3).
 
-## Asynchronous output
+### Asynchronous output
 
 For complex tasks or scenarios with multiple concurrent tasks, you can use the Asyncio API to make concurrent calls, improving program efficiency and user experience.
 
@@ -324,23 +324,23 @@ For complex tasks or scenarios with multiple concurrent tasks, you can use the A
        asyncio.run(main())
    ```
 
-# More usage
+## More usage
 
-## Deep reasoning
+### Deep reasoning
 
 Before generating a response, the model first conducts systematic analysis and logical decomposition of the input question, then generates the response based on the decomposition results.
 
 This can significantly improve response quality, but increases token consumption. For details, see [Deep reasoning](deep-thinking.md).
 
-## Prompt engineering
+### Prompt engineering
 
 Designing and writing prompts correctly, such as providing instructions, examples, and good specifications, can improve the quality and accuracy of model output. The work of optimizing prompts is also called prompt engineering. For details, see [Prompt engineering](prompt-engineering.md).
 
-## Tool calling
+### Tool calling
 
 By integrating custom tools or connecting to remote MCP servers, you can extend the model's capabilities so it can better answer questions or perform tasks.
 
-## Prefill\-based response
+### Prefill\-based response
 
 By prefilling part of the **assistant** role's content, you can guide and control the model to continue generating from existing text chunks, and control the model to maintain consistency in role\-playing scenarios.
 
@@ -348,7 +348,7 @@ By prefilling part of the **assistant** role's content, you can guide and contro
 
 * [Prefill-based response](responses-api-text-generation.md#a1384090): Use the [Responses API](create-model-responses-api.md) to implement prefill\-based response.
 
-## Structured output (beta)
+### Structured output (beta)
 
 Control the model to output standard formats that programs can process (mainly JSON) instead of natural language, making standardized processing or display easier.
 
@@ -358,11 +358,11 @@ Control the model to output standard formats that programs can process (mainly J
 
 * [Structured output (beta)](structured-output-beta.md): Use the [Messages API](messages-api.md) to implement structured output.
 
-## Batch inference
+### Batch inference
 
 ModelArk provides batch inference capabilities. When you have large\-scale data processing tasks, you can use batch inference to achieve higher throughput and lower costs. For details and usage, see [Batch inference](batch-inference.md).
 
-## Exception handling
+### Exception handling
 
 Add exception handling for diagnosis.
 
@@ -540,11 +540,11 @@ public class ChatCompletionsExample {
 }
 ```
 
-## Conversation encryption
+### Conversation encryption
 
 In addition to default network\-layer encryption, ModelArk also provides free application\-layer encryption to offer stronger security protection for your inference session data. You only need to add one line of code to enable it. For the complete code sample, see [Encrypt data](sdk-common-examples.md#23274b89); for more information about how it works, see [Inferential session data application layer encryption scheme](application-layer-encryption-for-inference-session-data.md).
 
-# Usage instructions
+## Usage instructions
 
 * Key model limits:
 
@@ -566,6 +566,6 @@ In addition to default network\-layer encryption, ModelArk also provides free ap
 
    * Token usage by account/project/endpoint: You can view it on the [Usage](https://ai.byteplus.com/ark/region:ap-southeast-1/usageTracking) page.
 
-# FAQs
+## FAQs
 
 [FAQs](modelark-faq.md) \- [Online inference](modelark-faq.md#aa45e6c0): FAQs about online inference. If you encounter an error, you can try finding a solution here.

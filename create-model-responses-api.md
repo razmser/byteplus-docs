@@ -110,7 +110,7 @@ File ID.
 
 Pixel range of the image input to the model. If it is not within this range, the image will be scaled proportionally to fit this range.
 
-> **tip**
+> **Tip**
 
 > The image pixel value must fall in the range of `[196, 36000000]` px; otherwise, an error will be reported.
 
@@ -384,7 +384,7 @@ Input element type identifier.
 
 Value is fixed to `message`.
 
-> **tip**
+> **Tip**
 
 > When `role` is set to `assistant` and `content` contains an `output_text` content block, `"type": "message"` must be passed explicitly.
 
@@ -532,7 +532,7 @@ File ID.
 
 Pixel range of the image input to the model. If it is not within this range, the image will be scaled proportionally to fit this range.
 
-> **tip**
+> **Tip**
 
 > The image pixel value must fall in the range of `[196, 36000000]` px; otherwise, an error will be reported.
 
@@ -1040,7 +1040,7 @@ The model ID called by this request, used to specify the model that processes th
 
 Whether to enable context caching for this request.
 
-> **tip**
+> **Tip**
 
 > Cannot be used with the instructions parameter or the tools parameter (except for custom function calling).
 
@@ -1166,7 +1166,7 @@ An edit policy for clearing chain\-of\-thought content.
 
 Keep policy, which configures the content range to retain after clearing the chain\-of\-thought.
 
-> **tip**
+> **Tip**
 
 > Choose one of *ClearThinkingKeep*: set *all* to `"all"` to keep everything, or use *thinking_turn_params* to keep specified turns.
 
@@ -1232,7 +1232,7 @@ It is inserted into the model context as a system message or developer instructi
 
 > When used with `previous_response_id`, instructions from the previous response are not carried over to the next response.
 
-> **tip**
+> **Tip**
 
 > Cannot be used with caching. After the instructions parameter is configured, the current request cannot write to or use the cache:
 
@@ -1246,7 +1246,7 @@ Controls the maximum length of the model output for this response (in tokens), i
 
 > **Tip**
 
-* > For `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, and `deepseek-v4-1-flash-1214-economy-261214`, the default value of this parameter is 131072 (128K).
+* > For the following models, the default value of this parameter is 131072 (128K): `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-economy-261214`.
 
 * > The total model output length is also limited by the model's context length. The actual available upper limit is subject to the model list.
 
@@ -1256,7 +1256,7 @@ Controls the maximum length of the model output for this response (in tokens), i
 
 Maximum number of tool call rounds (no limit on the number of calls in a round). After tool calls reach this limit, prompt the model to stop making more tool calls and respond.
 
-> **tip**
+> **Tip**
 
 * > This parameter uses a best effort mechanism. Success is not guaranteed. The final number of calls is affected by factors such as model reasoning performance and the validity of tool return results.
 
@@ -1314,7 +1314,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **tip**
+> **Tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -1346,9 +1346,11 @@ When the model encounters the string specified by the `stop` parameter, it will 
 
 * Kimi series (not available for BytePlus users) models support up to `5` stop words.
 
-* DeepSeek V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
+> **Tip**
 
-* Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop` parameter only when deep reasoning is disabled.
+* > DeepSeek V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
+
+* > Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop` parameter only when deep reasoning is disabled.
 
 Example: `["hello", "weather"]`.
 
@@ -1378,9 +1380,9 @@ The sampling temperature that controls the degree of smoothing applied to the pr
 
 * Higher values (e.g., 0.8) make the output more random, while lower values (e.g., 0.2) make the output more focused and deterministic.
 
-> **tip**
+> **Tip**
 
-* > For the `seed-2-0-pro-260328` model, the **temperature** parameter is fixed as `1.0`, and manually specified parameter values are ignored.
+* > For `seed-2-0-pro-260328`, the **temperature** parameter is fixed as `1.0`, and manually specified parameter values are ignored.
 
 * > For `deepseek-v4-1-flash` series models, the **temperature** parameter does not take effect in reasoning mode.
 
@@ -1402,7 +1404,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **tip**
+> **Tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -1418,7 +1420,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **tip**
+> **Tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -1434,7 +1436,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **tip**
+> **Tip**
 
 > Only takes effect when *type* is `json_schema`.
 
@@ -1634,13 +1636,13 @@ Nucleus sampling probability threshold. The model only considers tokens whose cu
 
 > It is generally recommended to adjust either `temperature` or `top_p`, while modifying both is not advised.
 
-> **tip**
+> **Tip**
 
-* > For the `seed-2-0-pro-260328` model, the top_p parameter is fixed as `0.95`, and manually specified parameter values are ignored.
+* > For `seed-2-0-pro-260328` models, the top_p parameter value is fixed as `0.95`, and manually specified parameter values are ignored.
 
 * > For the `glm-5-4-261123` and `glm-5-3-flash-260828` models, the default value is 0.95.
 
-* > For `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214`, the rules for `top_p` parameter values are as follows:
+* > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-260910`, and `deepseek-v4-1-flash-economy-261017`, and `deepseek-v4-1-flash-economy-261214` models, the top_p parameter value rules are as follows:
 
    * > Reasoning mode: The parameter takes effect. If this parameter is not passed, the default value is 0.95 when using a tool, and 1 in other cases.
 
@@ -2370,7 +2372,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **tip**
+> **Tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](responses-api-deep-thinking.md#dc4c1547).
 
@@ -2412,7 +2414,7 @@ Text output format definition.
 
 Output format type. Options: `text`, `json_schema`, `json_object`.
 
-> **tip**
+> **Tip**
 
 > `json_object` / `json_schema` capabilities are still in beta. Use them with caution in production environments.
 
@@ -2428,7 +2430,7 @@ Format description information.
 
 Format name, used as the identifier for the JSON Schema output format.
 
-> **tip**
+> **Tip**
 
 > This parameter is required only when *type* is `json_schema`.
 
@@ -2444,7 +2446,7 @@ JSON Schema definition. Required when *type* is `json_schema`.
 
 Whether to validate the model output strictly against the JSON Schema.
 
-> **tip**
+> **Tip**
 
 > Only takes effect when *type* is `json_schema`.
 

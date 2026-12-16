@@ -2,7 +2,7 @@
 
 ArkClaw is a cloud AI agent service provided by BytePlus, enabling you to deploy OpenClaw to the cloud with one click. It eliminates complex configuration, offers 24/7 online access, and allows you to use OpenClaw with zero barriers. You can seamlessly use your subscribed ModelArk Coding Plan and say goodbye to pay\-as\-you\-go billing anxiety.
 
-# Key benefits
+## Key benefits
 
 ModelArk **Coding Plan Pro package**: Enjoy the services provided by ArkClaw, unlock a dedicated virtual machine on the cloud, and stay online 24/7. When your **Coding Plan Pro** expires, the ArkClaw you created will be deleted, and its data will be **retained for 24 hours** for you.
 
@@ -12,11 +12,11 @@ ModelArk **Coding Plan Pro package**: Enjoy the services provided by ArkClaw, un
 
 * > In the Model Playground, each primary account can activate only one ArkClaw instance. Sub\-accounts under the same primary account share data records.
 
-# Step 1: Subscribe to the ModelArk Coding Plan
+## Step 1: Subscribe to the ModelArk Coding Plan
 
 Visit the [ModelArk Coding Plan page](https://www.byteplus.com/en/activity/codingplan) and click the subscription button to complete the subscription. For details about Coding Plan, see [Coding Plan](coding-plan-personal-plan-overview.md).
 
-# Step 2: Create and use ArkClaw
+## Step 2: Create and use ArkClaw
 
 1. Log in to ModelArk [Model Playground](https://ai.byteplus.com/ark/region:ap-southeast-1/experience).
 
@@ -36,7 +36,7 @@ Visit the [ModelArk Coding Plan page](https://www.byteplus.com/en/activity/codin
 
    > To perform personalized configuration and management for ArkClaw, such as configuring message channels, switching the model in use, defining tool personas, configuring Skills, setting scheduled tasks, and managing the ArkClaw service, refer to the tips listed below.
 
-# Tips
+## Tips
 
 See [this](https://docs.byteplus.com/en/docs/ecs/One-click_integration_with_ArkClaw) tutorial for how to complete the following tasks:
 
@@ -52,6 +52,6 @@ See [this](https://docs.byteplus.com/en/docs/ecs/One-click_integration_with_ArkC
 
 * [Manage ArkClaw](https://docs.byteplus.com/en/docs/ecs/One-click_integration_with_ArkClaw?lang=en#sMdwUjY6): Adjust the inference model, restart, or reinitialize the ArkClaw service, and more.
 
-# Service rules
+## Service rules
 
 [ArkClaw Service Rules](2229122.md)

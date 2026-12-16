@@ -2,11 +2,11 @@
 
 The Seedance models have excellent semantic understanding capabilities and can quickly generate high\-quality video clips from multimodal input such as text, images, videos, and audio. This tutorial introduces the general capabilities of video generation models and helps you quickly call the [Create a video generation task API](create-video-generation-task-api.md). For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
 
-# Demo
+## Demo
 
 Visit the [model card](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) to view more demos.
 
-# Getting started
+## Getting started
 
 > **Tip**
 
@@ -26,7 +26,7 @@ Video generation is an asynchronous process:
 
 3. After the task is completed, you can download the final generated MP4 file from the content.**video_url** parameter.
 
-## Step 1: Create a video generation task
+### Step 1: Create a video generation task
 
 Create a video generation task via `POST /contents/generations/tasks`.
 
@@ -239,7 +239,7 @@ After the request is successful, the system will return a task ID.
 }
 ```
 
-## Step 2: Query video generation task
+### Step 2: Query video generation task
 
 Use the ID returned from the video generation task to query the detailed task status and result. This API returns the current task status (such as `queued`, `running`, and `succeeded`) and information related to the generated video, such as the video download link, resolution, and duration.
 
@@ -374,7 +374,7 @@ After the task status changes to succeeded, you can download the final generated
 }
 ```
 
-# Model capabilities
+## Model capabilities
 
 This table lists the capabilities supported by all Seedance models to help you compare and select a model. For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
 
@@ -400,9 +400,9 @@ This table lists the capabilities supported by all Seedance models to help you c
 | |Output format |MP4, MOV |MP4, MOV |MP4 |MP4 |MP4 |MP4 |MP4 |
 |[Offline inference](video-generation-tutorial.md#a0badaae) | |◯ |◯ |◯ |◯ |◯ |◉ |◉ |
 
-# Basic usage
+## Basic usage
 
-## Text to video
+### Text to video
 
 Generates videos based on the prompts entered by users. The output is highly random, and can be used as a source of inspiration.
 
@@ -637,7 +637,7 @@ func main() {
 }
 ```
 
-## Image to video – based on the first frame (`with audio`)
+### Image to video – based on the first frame (`with audio`)
 
 By specifying the first frame image of the video, the model can generate video content that is related to and visually coherent with the image.
 
@@ -897,7 +897,7 @@ func main() {
 }
 ```
 
-## Image to video – based on the first and last frames (`with audio`)
+### Image to video – based on the first and last frames (`with audio`)
 
 By specifying the starting and ending images of the video, the model can generate a video that smoothly connects the first and last frames, achieving natural and coherent transition effects between scenes.
 
@@ -1190,9 +1190,9 @@ func main() {
 }
 ```
 
-## Manage video tasks
+### Manage video tasks
 
-### Query video generation task list
+#### Query video generation task list
 
 This API supports passing filter parameters to query the list of video generation tasks that meet the specified conditions.
 
@@ -1302,7 +1302,7 @@ func int32Pointer(value int32) *int32 { return &value }
 func taskStatusPointer(value model.TaskStatus) *model.TaskStatus { return &value }
 ```
 
-### Delete or cancel video generation tasks
+#### Delete or cancel video generation tasks
 
 Cancel queued video generation tasks, or delete video generation task records.
 
@@ -1403,7 +1403,7 @@ func main() {
 }
 ```
 
-## Set video output specifications
+### Set video output specifications
 
 Use API parameters to control output video specifications, including resolution, aspect ratio, duration, and whether to include a watermark.
 
@@ -1443,7 +1443,7 @@ Use API parameters to control output video specifications, including resolution,
 }
 ```
 
-### Resolution and aspect ratio
+#### Resolution and aspect ratio
 
 Use the following parameters to control the output video resolution and aspect ratio. Together, they determine the final video dimensions.
 
@@ -1491,7 +1491,7 @@ The pixel dimensions of output videos for each model are listed below:
 ||9:16 |2160×3840 |2160×3840 |\- |
 ||21:9 |4398×1886 |4398×1886 |\- |
 
-### Video duration
+#### Video duration
 
 Use the `duration` parameter to control the generated video length, in whole seconds:
 
@@ -1527,7 +1527,7 @@ Seedance\-1.0 models also support the `frames` parameter, which lets you specify
 }
 ```
 
-### Add a watermark to the video
+#### Add a watermark to the video
 
 Use the `watermark` parameter to control whether an AI\-generated watermark is added to the output video.
 
@@ -1541,7 +1541,7 @@ Use the `watermark` parameter to control whether an AI\-generated watermark is a
 }
 ```
 
-## Prompt engineering techniques
+### Prompt engineering techniques
 
 * **Prompt = subject + motion, background + motion, camera + motion ...**
 
@@ -1557,9 +1557,9 @@ Use the `watermark` parameter to control whether an AI\-generated watermark is a
 
 * For more prompt usage tips, see [Dreamina-Seedance-2.0 series prompt guide](seedance-2-0-prompt-guide.md).
 
-# Advanced usage
+## Advanced usage
 
-## Offline inference
+### Offline inference
 
 > Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models are not supported.
 
@@ -1821,7 +1821,7 @@ func main() {
 }
 ```
 
-## Draft mode
+### Draft mode
 
 Draft mode is a two\-step video generation method that lets you preview the result before generating a high\-quality final video. After you enable this feature, you can generate a low\-resolution preview video to validate key elements such as the scene structure, shot scheduling, subject motion, and prompt intent. After confirming that the result meets expectations, use the Draft video task ID to generate a high\-quality final video.
 
@@ -1833,7 +1833,7 @@ Video task IDs have a validity period, measured from the `created_at` timestamp.
 
 Currently, only Dreamina\-Seedance\-2.5 supports Draft mode. Dreamina\-Seedance\-2.5\-flash does not support it. For parameter restrictions, billing, and instructions, see [Dreamina-Seedance-2.5 Draft mode](seedance-2-5.md#2.5_draft_mode).
 
-## Generate multiple consecutive videos
+### Generate multiple consecutive videos
 
 Use the last frame of the previously generated video as the first frame of the next video task, and generate multiple consecutive videos in a loop.
 
@@ -1956,7 +1956,7 @@ if __name__ == "__main__":
         print(f"Video {i+1}: {url}")
 ```
 
-## Use webhook notifications
+### Use webhook notifications
 
 You can specify a callback notification address via the **callback_url** parameter. When the status of a video generation task changes, ModelArk will send a POST request to this address, so you can get the latest status of the task in time. The request content structure is consistent with the response body of the [Retrieve a video generation task](get-video-generation-task-api.md) API.
 
@@ -2094,9 +2094,9 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=False)
 ```
 
-# Limitations
+## Limitations
 
-## Omni reference input
+### Omni reference input
 
 > **tip**
 
@@ -2140,11 +2140,9 @@ if __name__ == '__main__':
 
    * Dreamina\-Seedance\-2.5 series:
 
-      * Non\-video\-editing tasks: Each video must be 2–30 seconds long.
+      * Each video must be 2–30 seconds long. The total duration of all videos must not exceed 30 seconds.
 
-      * [Video editing tasks](seedance-2-5.md#2.5_task_type_intro): Each video must be 4–30 seconds long.
-
-      * The total duration of all videos must not exceed 30 seconds.
+      * In [video editing tasks](seedance-2-5.md#2.5_task_type_intro), the video identified by the model as the video to edit must be 4–30 seconds long.
 
    * Dreamina\-Seedance\-2.0 series: Each video must be 2–15 seconds long. The total duration of all videos must not exceed 15 seconds.
 
@@ -2199,7 +2197,7 @@ if __name__ == '__main__':
 
 * Size: Each audio file must not exceed 15 MB, and the request body size must not exceed 64 MB. Do not use Base64 encoding for large files.
 
-## Retention period
+### Retention period
 
 * Video task IDs have a validity period, measured from the `created_at` timestamp. An ID automatically becomes invalid when this period expires.
 
@@ -2209,11 +2207,11 @@ if __name__ == '__main__':
 
 * Video URLs are retained for 24 hours and can be downloaded up to 100 times. Download or transfer generated videos before the URL expires.
 
-## Rate limits
+### Rate limits
 
 Under the same primary account, requests to the same model, regardless of model version, are subject to the following limits. Requests that exceed the applicable limit return a `429: 'Too Many Requests'` error.
 
-### Model\-level rate limits
+#### Model\-level rate limits
 
 **Online inference**
 
@@ -2229,7 +2227,7 @@ Under the same primary account, requests to the same model, regardless of model 
 
 * **TPD (tokens per day)** : The maximum number of tokens that can be processed per day.
 
-### Non\-inference API request rate limits
+#### Non\-inference API request rate limits
 
 * **QPS (queries per second)** : The maximum number of requests allowed per second. If this limit is exceeded, the request fails due to rate limiting.
 
@@ -2239,7 +2237,7 @@ Under the same primary account, requests to the same model, regardless of model 
 |List video generation tasks |1 |
 |Cancel or delete a video generation task |20 |
 
-## Image cropping rules
+### Image cropping rules
 
 **For image\-to\-video tasks using Seedance series models, you can set the aspect ratio of the generated video.**  When the selected video aspect ratio is inconsistent with the aspect ratio of your uploaded image, ModelArk will crop your image, and the cropping will be centered. The detailed rules are as follows:
 

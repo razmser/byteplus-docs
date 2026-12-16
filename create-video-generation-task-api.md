@@ -4,6 +4,10 @@
 
 This topic describes the input and output parameters of the API for creating video generation tasks. The model generates a video based on the input text, images, audio, videos, or sample task ID. After generation is complete, you can query the task and obtain the generated video.
 
+> **Model information published**
+
+> Information about Dreamina Seedance 2.6 and Dreamina Seedance 2.6 flash is now available. Visit the model details pages for [Dreamina Seedance 2.6](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) and [Dreamina Seedance 2.6 flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6-flash) to learn more. Online model trials and API access are coming soon. Stay tuned.
+
 > **tip**
 
 > Must\-read before use: Dreamina\-Seedance\-2.5 and Dreamina\-Seedance\-2.5\-flash (collectively referred to as the Dreamina\-Seedance\-2.5 series) are now fully available. You can call the API and try the models online on the BytePlus ModelArk platform. Before calling a model, **carefully read**[**Must\-read before use**](seedance-2-5.md#2.5_compatibility)**to ensure that you correctly set the task type and configure parameters**.
@@ -310,11 +314,9 @@ Video URL or asset ID.
 
    * > **Dreamina\-Seedance\-2.5 series:**
 
-      * > Non\-video\-editing tasks: Each video must be 2–30 seconds long.
+      * > Each video must be 2–30 seconds long. The total duration of all videos must not exceed 30 seconds.
 
-      * > [Video editing tasks](seedance-2-5.md#2.5_task_type_intro): Each video must be 4–30 seconds long.
-
-      * > The total duration of all videos must not exceed 30 seconds.
+      * > In [video editing tasks](seedance-2-5.md#2.5_task_type_intro), the video identified by the model as the video to edit must be 4–30 seconds long.
 
    * > **Dreamina\-Seedance\-2.0 series:** Each video must be 2–15 seconds long. The total duration of all videos must not exceed 15 seconds.
 
@@ -483,7 +485,7 @@ Dreamina\-Seedance\-2.5 series **omni reference\-to\-video tasks** include three
 
 * `reference`: A reference\-to\-video task that generates a new video based on reference images, reference videos, or reference audio. When set to `reference`, `ratio` and `duration` have no special constraints.
 
-* `edit`: A video editing task that edits the visuals or audio of an original video. When set to `edit`, `content` must contain at least one `reference_video`, the video must be 4–30 seconds long, `ratio` must be `adaptive`, and `duration` must be `-1`.
+* `edit`: A video editing task that edits the visuals or audio of an original video. When set to `edit`, `content` must contain at least one `reference_video`, the video identified by the model as the video to edit must be 4–30 seconds long, `ratio` must be `adaptive`, and `duration` must be `-1`.
 
 * `extend`: A video extension task that extends an original video forward or backward. When set to `extend`, `content` must contain at least one `reference_video`, and `ratio` must be `adaptive`.
 

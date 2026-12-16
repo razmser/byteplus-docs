@@ -29,7 +29,7 @@ The trust boundary of a self\-hosted environment lies between the ModelArk contr
 
 * **ModelArk\-side tools**: Web, MCP, and multimodal tools are executed on the ModelArk side and are not constrained by the file and network policies of the enterprise sandbox.
 
-> **tip**
+> **Tip**
 
 > Self\-hosting does not mean all business data stays in the enterprise environment. Tool calls and tool results pass through the ModelArk control plane; web, MCP, and multimodal tools are also executed on the ModelArk side. When you need to restrict data from leaving the domain, disable tools that do not meet data boundary requirements, and filter sensitive information in tool results on the worker or business application side.
 
@@ -56,7 +56,7 @@ Business applications and workers currently both use standard ModelArk API keys.
 |Business application API key |Create sessions, send messages, and subscribe to events |Business application |Depends on the account, project, and credential policy associated with the API key |
 |Worker API Key |Poll and process work items |Worker host |Depends on the account, project, and credential policy associated with the API key, and is not automatically restricted to a single environment. |
 
-> **warning**
+> **Note**
 
 > Worker API keys are not environment\-specific credentials. `MA_ENVIRONMENT_ID` is used only to identify the work queue and does not narrow the authorization scope of the API key. If an API key is leaked, an attacker may access other ModelArk resources that the credential is authorized to operate on. Do not place any API key in the agent working directory, tool process environment, or logs.
 
@@ -136,7 +136,7 @@ A self\-hosted worker only needs outbound access to the ModelArk API and does no
 
 * Do not directly expose database administration credentials to the agent's tool calls.
 
-> **Note**
+> **Tip**
 
 > Enterprise network policies only constrain requests initiated by the worker and sandbox. `web_fetch`, `web_search`, MCP, and multimodal tools are executed on the ModelArk side and do not use the network egress of the enterprise sandbox. When reviewing data egress risks, separately check the inputs, credentials, and results of these tools.
 
@@ -156,7 +156,7 @@ The worker executes the primary agent's `bash`, `read`, `write`, `edit`, `glob`,
 
 * Clear environment variables that contain credentials before executing agent tools.
 
-> **tip**
+> **Tip**
 
 * > **Server\-side idempotency boundary**: the server's idempotent handling of tool results applies only when results are returned, and cannot prevent the worker from executing local tools again. The worker must save the tool call ID and the "in progress" status before execution, and save the result after execution; when it receives a duplicate call, it should reuse the existing result directly.
 
@@ -208,7 +208,7 @@ The server does not automatically assign claimed work items to other workers. If
 
 `reclaim_older_than_ms` is the claim timeout threshold for work, in milliseconds. When calling the Poll API, use this parameter to set how long a work item waits to be claimed after it is fetched. The worker must call the claim work API within this period; if it is not claimed before the timeout, the work item remains `queued` and other workers can fetch it again.
 
-> **tip**
+> **Tip**
 
 > Claimed work is not affected by `reclaim_older_than_ms`. After a worker's heartbeats are interrupted, the server does not assign the work item to another worker based on this parameter. The worker should check `state` and `lease_extended` in each Heartbeat response. Continue execution only when the response is `active` and `lease_extended` is `true`; otherwise, stop immediately and release local resources.
 

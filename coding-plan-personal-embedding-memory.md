@@ -4,7 +4,7 @@ ModelArk Coding Plan provides embedding models that enable tools to generate sem
 
 Compared with traditional keyword matching, embedding\-based retrieval is more accurate in scenarios with large information volumes, long conversations, and scattered materials, significantly reducing misses and false matches. In addition, embeddings provide a unified semantic retrieval layer for memory retrieval, knowledge\-base Q&A, and tool calling, helping tools improve cross\-turn context tracking and overall quality without increasing the main model's inference cost.
 
-# Core configuration
+## Core configuration
 
 The following core configuration is required when using embedding models in Coding Plan:
 
@@ -18,13 +18,13 @@ The following core configuration is required when using embedding models in Codi
 
 > We recommend using the same version of the embedding model consistently. Do not mix different versions.
 
-# Configure
+## Configure
 
 > **tip**
 
 > As with other models, the Embedding model consumes plan quota based on the number of model calls.
 
-## OpenClaw
+### OpenClaw
 
 OpenClaw supports configuring embedding models to solve the problems of limited native memory in large models, hallucinations, and inability to adapt to private data, thereby improving the model's accuracy and reliability when handling complex tasks.
 

@@ -40,7 +40,7 @@ Used to specify the memory store to which the memory belongs. It starts with `me
 
 Used to replace the existing content of the memory. If omitted, the existing content remains unchanged.
 
-> **tip**
+> **Tip**
 
 > Memory content must be valid UTF\-8 text, and the content must not exceed 102400 bytes (100 KiB). Provide at least one of `content` and `path`.
 
@@ -48,7 +48,7 @@ Used to replace the existing content of the memory. If omitted, the existing con
 
 The file path used to rename the memory. If omitted, the existing path remains unchanged.
 
-> **tip**
+> **Tip**
 
 > The path must start with `/` and end with `.md` or `.txt`. It must not exceed 1024 bytes after UTF\-8 encoding, and must not contain control characters, `%`, `;`, or `?`. Path segments must not be empty, `.`, or `..`. Provide at least one of `content` and `path`.
 

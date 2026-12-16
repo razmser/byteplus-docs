@@ -123,7 +123,7 @@ printf 'Output Memory Store ID: %s\n' "$OUTPUT_MEMORY_STORE_ID"
 
 The script records `DREAM_ID` and `OUTPUT_MEMORY_STORE_ID` from the response. Subsequent examples continue to use these two variables.
 
-> **tip**
+> **Tip**
 
 > The creation response returns `OUTPUT_MEMORY_STORE_ID`, which only means that the server has allocated an output memory store for this task. When Dream is in the `pending` or `running` state, this store cannot be read, modified, or mounted. After the task finishes, follow the instructions of [Verify the output](https://docs.byteplus.com/en/docs/178/126443#verify-output).
 

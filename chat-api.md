@@ -94,7 +94,7 @@ Pixel range of the image input to the model. If it is not within this range, the
 
 * Default rule: If **image_pixel_limit** is not set, the **min_pixels** / **max_pixels** value corresponding to the value configured in **detail** will be used.
 
-> **tip**
+> **Tip**
 
 > The image pixel value must fall in the range of [196, 36000000] px; otherwise, an error will be reported.
 
@@ -190,7 +190,7 @@ Audios.
 
 Content of the audio modality. Audio input supports three parameters: **file_id / url / data**. You must pass one of them. For specific usage, see [Audio understanding](audio-understanding.md).
 
-> **tip**
+> **Tip**
 
 * > File size cannot exceed 25 MB.
 
@@ -380,7 +380,7 @@ Pixel range of the image input to the model. If it is not within this range, the
 
 * Default rule: If **image_pixel_limit** is not set, the **min_pixels** / **max_pixels** value corresponding to the value configured in **detail** will be used.
 
-> **tip**
+> **Tip**
 
 > The image pixel value must fall in the range of [196, 36000000] px; otherwise, an error will be reported.
 
@@ -476,7 +476,7 @@ Audios.
 
 Content of the audio modality. Audio input supports three parameters: **file_id / url / data**. You must pass one of them. For specific usage, see [Audio understanding](audio-understanding.md).
 
-> **tip**
+> **Tip**
 
 * > File size cannot exceed 25 MB.
 
@@ -608,7 +608,7 @@ Related documents:
 
 * [Examples of returning encrypted reasoning content blocks](agent-model-invocation-practice.md#encrypted-thinking-block-examples)
 
-> **tip**
+> **Tip**
 
 * > The returned `encrypted_content` must be valid. If it is tampered with or cannot be restored, the error `Invalid signature` is returned.
 
@@ -764,7 +764,7 @@ Pixel range of the image input to the model. If it is not within this range, the
 
 * Default rule: If **image_pixel_limit** is not set, the **min_pixels** / **max_pixels** value corresponding to the value configured in **detail** will be used.
 
-> **tip**
+> **Tip**
 
 > The image pixel value must fall in the range of [196, 36000000] px; otherwise, an error will be reported.
 
@@ -860,7 +860,7 @@ Audios.
 
 Content of the audio modality. Audio input supports three parameters: **file_id / url / data**. You must pass one of them. For specific usage, see [Audio understanding](audio-understanding.md).
 
-> **tip**
+> **Tip**
 
 * > File size cannot exceed 25 MB.
 
@@ -976,7 +976,7 @@ For scenarios with multiple applications and fine\-grained management, we recomm
 
 If the value is positive, new tokens are penalized based on their frequency of occurrence in the text, reducing the possibility of the model repeating word for word.
 
-> **tip**
+> **Tip**
 
 * > Dola\-Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
 
@@ -998,7 +998,7 @@ Adjusts the probability of specified tokens appearing in the model's output, mak
 
 Example: `{"<Token_ID>": -100}`. The actual effect of this parameter may vary by model.
 
-> **tip**
+> **Tip**
 
 > Models with deep reasoning capabilities do not support this parameter. For the list of these models, see [Model list](model-list.md#text-and-code) and find the models with "Deep reasoning" in the Capabilities column.
 
@@ -1012,9 +1012,9 @@ Whether to return the log probabilities of output tokens.
 
 * `true`: Returns the log probability of each output token in the message content.
 
-> **tip**
+> **Tip**
 
-> Most [models with deep reasoning capabilities](model-list.md) do not support this parameter, except the following ones:`deepseek-v4-flash-ga-260731`, `deepseek-v4-pro-ga-260813`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, `deepseek-v4-1-flash-1214-economy-261214`.
+> Most [models with deep reasoning capabilities](model-list.md) do not support this parameter, except the following ones:`deepseek-v4-flash-ga-260731`, `deepseek-v4-pro-ga-260813`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261214`.
 
 **max_completion_tokens** `integer`  |  Maximum output length
 
@@ -1024,9 +1024,9 @@ After configuring this parameter, the model can output ultra\-long content, the 
 
 Cannot be set while `max_tokens` parameter is set.
 
-> **tip**
+> **Tip**
 
-> For `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, and `deepseek-v4-1-flash-1214-economy-261214`, the default value of this parameter is 131072 (128K). For models that support this parameter and usage instructions, see [Deep reasoning](deep-thinking.md).
+* > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-261017`, and `deepseek-v4-1-flash-economy-261214` models, the default value of this parameter is 131072 (128K). For models that support this parameter and usage instructions, see [Deep reasoning](deep-thinking.md).
 
 **Range**: `[1, 65536]`
 
@@ -1036,7 +1036,7 @@ Maximum length of the model's answer (unit: token). The value range varies by mo
 
 > **Tip**
 
-* > `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, `deepseek-v4-1-flash-1214-economy-261214`: `max_tokens` controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
+* > `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261214`: `max_tokens` controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
 
 * > Models other than the preceding model: `max_tokens` controls the length of the model's answer and does not include chain\-of\-thought content. Model answer = model output \- model chain\-of\-thought (if any).
 
@@ -1054,7 +1054,7 @@ Specifies whether the model is allowed to return multiple tools to be called for
 
 If the value is positive, new tokens are penalized based on whether they have appeared in the text so far, increasing the possibility of the model discussing new topics.
 
-> **tip**
+> **Tip**
 
 * > Dola\-Seed\-2.0 and later series, DeepSeek\-V4.1\-Flash, and GLM\-5.4 do not support this parameter.
 
@@ -1096,7 +1096,9 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
 
-> **tip**
+* `ultra`: Maps to the highest reasoning level supported by the model.
+
+> **Tip**
 
 > For models that support this parameter, default values, parameter compatibility mapping rules, and the relationship with the `thinking.type` parameter, see [Deep reasoning](deep-thinking.md).
 
@@ -1104,7 +1106,7 @@ Limits the amount of reasoning work. Reducing the reasoning depth can increase s
 
 Specifies the format of the model's answer. Default: `{"type": "text"}`
 
-> **tip**
+> **Tip**
 
 * > For models that support this parameter, see [documentation](structured-output-beta.md#3aae5325).
 
@@ -1178,9 +1180,11 @@ When the model encounters the string specified by the `stop` parameter, it will 
 
 * Kimi series (not available for BytePlus users) models support up to `5` stop words.
 
-* DeepSeek\-V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
+> **Tip**
 
-* Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop` parameter only when deep reasoning is disabled.
+* > DeepSeek\-V4, Kimi, and GLM series models support the `stop` parameter regardless of whether deep reasoning is enabled.
+
+* > Other [models with deep reasoning capabilities](model-list.md#text-and-code) support the `stop` parameter only when deep reasoning is disabled.
 
 Example: `["hello", "weather"]`.
 
@@ -1216,9 +1220,9 @@ Whether to output the token usage information of this request before the end of 
 
 * `false`: No chunk is used to return token usage information before the end of output.
 
-> **tip**
+> **Tip**
 
-> `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214` do not support using this parameter to control how usage information is returned. The models above return the `usage` information for this request in the chunk that contains `finish_reason`, and do not return an additional standalone usage information chunk.
+> `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261017`, and `deepseek-v4-1-flash-economy-261214` models do not support using this parameter to control how usage information is returned. The models above return the `usage` information for this request in the chunk that contains `finish_reason`, and do not return an additional standalone usage information chunk.
 
 **temperature** `number` `Default 1.0`  |  Sampling temperature
 
@@ -1228,9 +1232,9 @@ Higher values (e.g., 0.8) make the output more random, while lower values (e.g.,
 
 It is generally recommended to adjust either `temperature` or `top_p`, while modifying both is not advised.
 
-> **tip**
+> **Tip**
 
-* > For the `seed-2-0-pro-260328` model, the **temperature** parameter is fixed as `1.0`, and manually specified parameter values are ignored.
+* > For `seed-2-0-pro-260328`, the **temperature** parameter is fixed as `1.0`, and manually specified parameter values are ignored.
 
 * > For `DeepSeek-V4.1-Flash` series models, the **temperature** parameter does not take effect in reasoning mode.
 
@@ -1240,7 +1244,7 @@ It is generally recommended to adjust either `temperature` or `top_p`, while mod
 
 Whether deep reasoning is enabled for the model.
 
-> **tip**
+> **Tip**
 
 > Support and default values vary by model. For details, see [documentation](deep-thinking.md#14b5c6db).
 
@@ -1354,11 +1358,11 @@ Type of the tool. In this case, set it to `function`.
 
 Specifies the most probable number of tokens to return for each output token position, each with an associated log probability.
 
-> **tip**
+> **Tip**
 
 * > This parameter can be set only when `logprobs=true`.
 
-* > Most [models with deep reasoning capabilities](model-list.md) do not support this parameter, except the following ones:`deepseek-v4-flash-ga-260731`, `deepseek-v4-pro-ga-260813`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214`, `deepseek-v4-1-flash-1214-economy-261214`.
+* > Most [models with deep reasoning capabilities](model-list.md) do not support this parameter, except the following ones:`deepseek-v4-flash-ga-260731`, `deepseek-v4-pro-ga-260813`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261214`.
 
 **Range**: `[0, 20]`
 
@@ -1370,13 +1374,13 @@ When the value is 0, the model only considers the token with the highest log pro
 
 It is generally recommended to adjust either `temperature` or `top_p`, while modifying both is not advised.
 
-> **tip**
+> **Tip**
 
-* > For the `seed-2-0-pro-260328` model, the top_p parameter is fixed as `0.95`, and manually specified parameter values are ignored.
+* > For `seed-2-0-pro-260328` models, the top_p parameter value is fixed as `0.95`, and manually specified parameter values are ignored.
 
 * > For the `glm-5-4-261123` and `glm-5-3-flash-260828` models, the default value is `0.95`.
 
-* > For `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214`, the rules for `top_p` parameter values are as follows:
+* > For the `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-260910`, and `deepseek-v4-1-flash-economy-261017`, and `deepseek-v4-1-flash-economy-261214` models, the top_p parameter value rules are as follows:
 
    * > Reasoning mode: The parameter takes effect. If this parameter is not passed, the default value is 0.95 when using a tool, and 1 in other cases.
 
@@ -1570,7 +1574,7 @@ When the model output text contains sensitive information, the risk classificati
 
 * `violence`: The model output text involves radical behavior.
 
-> **tip**
+> **Tip**
 
 > Note: Currently only [visual understanding models](image-understanding.md#f8d6cc48) support returning this parameter. The risk classification tag will only be returned when ModerationStrategy is set to basic in the [endpoint creation page](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint/create?customModelId=) of the ModelArk console or the CreateEndpoint API.
 
@@ -1726,7 +1730,7 @@ Original text of the reasoning content.
 
 Starting from version `seed-2-0-lite-260428`, this parameter is used to return the summary of reasoning content.
 
-> **tip**
+> **Tip**
 
 > For time\-consuming scenarios such as long text generation and deep reasoning, it is recommended to appropriately increase the first token timeout (TTFT) and per\-token generation timeout (TPOT) to prevent requests from being interrupted due to timeout.
 
@@ -1876,7 +1880,7 @@ When the model output text contains sensitive information, the risk classificati
 
 * `violence`: The model output text involves radical behavior.
 
-> **tip**
+> **Tip**
 
 > Note: Currently only [visual understanding models](image-understanding.md#f8d6cc48) support returning this parameter. The risk classification tag will only be returned when ModerationStrategy is set to basic in the [endpoint creation page](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint/create?customModelId=) of the ModelArk console or the CreateEndpoint API.
 
@@ -1934,7 +1938,7 @@ Token usage of this request.
 
 Default behavior:
 
-* Some models return the token usage information for this request by default before the output ends. Applicable models: `glm-5-4-261123`, `glm-5-3-flash-260828`, `glm-5-2-260617`, `deepseek-v4-1-flash-1214-261214`, `deepseek-v4-1-flash-1214-economy-261214`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-pro-ga-260813`, and `deepseek-v4-flash-ga-260731`. Among them, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-1214-261214` and `deepseek-v4-1-flash-1214-economy-261214` return the token usage information for this request by default in the chunk that contains `finish_reason`.
+* Some models return the token usage information for this request by default before the output ends. Applicable models: `glm-5-4-261123`, `glm-5-3-flash-260828`, `glm-5-2-260617`, `deepseek-v4-1-flash-261214`, `deepseek-v4-1-flash-economy-261214`, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-260910`, `deepseek-v4-1-flash-economy-260910`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-pro-ga-260813`, and `deepseek-v4-flash-ga-260731`. Among them, `deepseek-v4-1-flash-261017`, `deepseek-v4-1-flash-economy-261017`, `deepseek-v4-1-flash-261214` and `deepseek-v4-1-flash-economy-261214` return the token usage information for this request by default in the chunk that contains `finish_reason`.
 
 * Other models: By default, token usage information is not calculated, and the return value is `null`. If you need to count token usage, set `stream_options.include_usage` to `true`.
 

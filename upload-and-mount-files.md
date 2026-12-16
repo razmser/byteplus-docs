@@ -4,7 +4,7 @@ This topic describes how to upload and mount input files in ModelArk Managed Age
 
 Managed Agents supports mounting files uploaded through [Files API tutorial](file-api.md) or [TOS](https://docs.byteplus.com/en/docs/tos/docs-what-is-tos), and then mounting them as session resources into a sandbox environment directory. Agents can read these input files and write final artifacts to `/mnt/session/outputs/`.
 
-> **tip**
+> **Tip**
 
 > Before mounting TOS files, make sure TOS and Managed Agents are under the same BytePlus account.
 
@@ -37,7 +37,7 @@ You can use the Files API or TOS to upload files that need to be read by agents.
 
 When creating a session, declare the files to mount in the `resources` array.
 
-> **tip**
+> **Tip**
 
 > If a session is bound to a dedicated sandbox instance, `resources` cannot include the TOS type. When you need to access TOS in the instance, configure it through `config_overrides.mounts` when creating the instance. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts). Resources of the `file` and `memory_store` types can still be used.
 

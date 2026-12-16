@@ -1,14 +1,14 @@
 # Knowledge base billing
 
-# Billing instructions
+## Billing instructions
 
 This document outlines the billing instructions for the Knowledge Base product, including **billing methods**, **billing cycles**, and **billing items**.
 
-## Billing methods
+### Billing methods
 
 Pay\-as\-you\-go (Post\-payment): You use the service first and pay later. Fees are included in the bill, and you can settle the payment after the bill is issued.
 
-## Billing cycles
+### Billing cycles
 
 Pay\-as\-you\-go
 
@@ -18,7 +18,7 @@ The Knowledge Base calculates the usage of all billing items and generates bills
 
 * Deleting documents does not affect the occupation of computing resources. If you no longer need to use the Knowledge Base, please delete it proactively.
 
-## Billing items
+### Billing items
 
 Pay\-as\-you\-go
 

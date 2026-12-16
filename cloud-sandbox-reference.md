@@ -26,7 +26,7 @@ The `browser` template includes the basic capabilities of the `base` template an
 |Document and media processing |Command\-line tools for audio and video, images, Office documents, PDFs, OCR, and LaTeX, as well as Chinese and English fonts, are preinstalled. |Same as `base`. |
 |Browser runtime dependencies |Not preinstalled. |Chromium, Playwright, `playwright-cli`, browser system dependencies, and common Chinese fonts are preinstalled. |
 
-> **tip**
+> **Tip**
 
 > The template does not include business code dependencies, private source dependencies, or large resources. If a task depends on these items, fixed\-version tools, or other browser automation frameworks, install them by using `config.packages` or `config.build_script`.
 
@@ -103,7 +103,7 @@ Multiple categories of commonly used tools are built in, covering scenarios such
 |`pdflatex`, `xelatex`, `latexmk` |Compile Chinese and English LaTeX documents. |
 |Noto CJK, DejaVu, Liberation |Provide commonly used Chinese and English fonts for document conversion, typesetting, and image rendering. |
 
-> **tip**
+> **Tip**
 
 > Document conversion tools run in command\-line or headless mode. The sandbox does not provide a desktop environment. ImageMagick retains PDF and PostScript security restrictions. When you need to extract PDF text or convert pages to images, use Poppler tools. The sandbox does not preinstall the Docker CLI or Docker daemon.
 
@@ -131,7 +131,7 @@ When creating a cloud environment, you can select CPU and memory specifications 
 
 The file system of the cloud sandbox is divided by purpose into three categories: **workspace**, **mount directory**, and **temporary directory**. Under the mount directory `/mnt`, read\-only knowledge and resources (memory, skills, uploaded files) are further separated from read/write outputs and storage (outputs, storage). The agent accesses these directories through standard file tools, and permissions are enforced by the platform.
 
-> **tip**
+> **Tip**
 
 > When no dedicated sandbox instance is bound, a session can use `/mnt/session/uploads` and `/mnt/session/storage` through `resources`. After a dedicated instance is bound, `/mnt/session/storage` is no longer provided by session `resources`; the TOS mount path is determined by the instance's `mount_path`. For details, see [Configure instance\-level TOS mounts](sandbox-instance-overview.md#configure-instance-tos-mounts).
 

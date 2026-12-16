@@ -10,7 +10,7 @@ This document explains how to use IAM to manage ModelArk resources and console p
 
 > To manage model invocation permissions, configure API key permissions. For details, see [Manage API Keys](manage-api-keys.md).
 
-# IAM basics
+## IAM basics
 
 |Concept |Description |
 |---|---|
@@ -19,7 +19,7 @@ This document explains how to use IAM to manage ModelArk resources and console p
 |User group |A user group is an IAM identity that classifies and authorizes IAM users with the same responsibilities to efficiently manage IAM users and their permissions.<br><br><br>* When the responsibilities of an IAM user change, you can move it to the user group corresponding to its new responsibilities without affecting other IAM users.<br><br>* When the permissions of a user group change, you can modify the permission policy for the user group and apply the policy to all IAM users.<br><br>> For more information, refer to [User Group Management](https://docs.byteplus.com/en/docs/byteplus-platform/docs-managing-user-groups). |
 |Role |An IAM role is a virtual user that can be granted a set of permission policies. Unlike IAM users, IAM roles do not have permanent credentials such as login passwords and access keys and need to be used by a trusted entity. In this case, the trusted entity receives a security token as a temporary identity certificate of the IAM role, which allows the entity to play the IAM role to access authorized resources.<br><br>> For more information, refer to [Managing Roles](https://docs.byteplus.com/en/docs/byteplus-platform/docs-managing-roles). |
 
-# Permission policy
+## Permission policy
 
 A policy describes permissions by explicitly defining the authorized resources, permitted actions, and applicable conditions. IAM users, user groups, and roles obtain permissions by associating policies. IAM provides two types of policies:
 
@@ -27,41 +27,41 @@ A policy describes permissions by explicitly defining the authorized resources, 
 
 * **User custom policies** are fully managed by users, who are responsible for policy versioning and lifecycle management, including creation, updates, and deletion.
 
-## ModelArk system default policies
+### ModelArk system default policies
 
-### ArkFullAccess
+#### ArkFullAccess
 
 The permission for ModelArk administrators to access ModelArk services. They can view and configure all resources. This permission is suitable for roles such as algorithm or R&D personnel. The main account or account administrator can view policy details by going to [Policy management > ArkFullAccess](https://console.byteplus.com/iam/policymanage/System/ArkFullAccess?tab=content).
 
-### ArkStandardGlobalAccess
+#### ArkStandardGlobalAccess
 
 The permission to use the basic features of ModelArk. Users can view and configure all resources except model activation. The main account or account administrator can view policy details by going to [Policy management > ArkStandardGlobalAccess](https://console.byteplus.com/iam/policymanage/System/ArkStandardGlobalAccess?tab=content).
 
-### ArkReadOnlyAccess
+#### ArkReadOnlyAccess
 
 The permission for ModelArk read\-only users to read ModelArk services. They can view all resources, including fine\-tuning tasks, models in the model repository, and inference endpoints. This permission is suitable for roles such as product or operations personnel. The main account or account administrator can view policy details by going to [Policy management > ArkReadOnlyAccess](https://console.byteplus.com/iam/policymanage/System/ArkReadOnlyAccess?tab=content).
 
-### ArkExperienceAccess
+#### ArkExperienceAccess
 
 The permission to access the ModelArk experience center. Users can view and experience models in the model square. This permission is suitable for users who experience ModelArk and model capabilities in the early stage. The main account or account administrator can view policy details by going to [Policy management > ArkExperienceAccess](https://console.byteplus.com/iam/policymanage/System/ArkExperienceAccess?tab=content).
 
-### ArkGlobalInitAccess
+#### ArkGlobalInitAccess
 
 Provides the basic permissions required for project\-level isolation and is designed to be used in combination with standard policies to implement project\-based access control. This is suitable for users who require permission isolation by project.
 
 The root account or account administrators can view the policy details via the link below: [Policy management > ArkGlobalInitAccess](https://console.byteplus.com/iam/policymanage/System/ArkGlobalInitAccess?tab=content).
 
-### ServiceRoleForArk (service\-associated role policy)
+#### ServiceRoleForArk (service\-associated role policy)
 
 The permission for service\-associated roles to access service resources under your account by using ModelArk. The main account or account administrator can view the trust policy details by going to [Role > ServiceRoleForArk](https://console.byteplus.com/iam/identitymanage/role/ServiceRoleForArk/).
 
-## Custom permission policy
+### Custom permission policy
 
 If system policies do not meet your requirements, you can create custom policies to grant permissions as needed. Custom policies enable fine\-grained access control and are an effective way to enhance the security of resource access.
 
 **Note**: You are responsible for maintaining and updating versions of custom policies.
 
-### **Scenario 1: Model Invocation and Management Permissions**
+#### **Scenario 1: Model Invocation and Management Permissions**
 
 This example demonstrates how to create a policy that grants permissions for model access, suspension, deletion, editing, and API invocation.
 
@@ -107,7 +107,7 @@ If you need to limit the scope of use, you can modify the value of the Resource 
                 ]
 ```
 
-### **Scenario 2: Managing Account Permissions by Resource Project**
+#### **Scenario 2: Managing Account Permissions by Resource Project**
 
 BytePlus provides Resource Projects and tagging capabilities to help you manage account permissions on a per\-resource basis.
 
@@ -120,11 +120,11 @@ The `ArkGlobalInitAccess` policy includes the basic permissions required to enab
 |ArkGlobalInitAccess |ArkStandardGlobalAccess |Permission to use basic features of ModelArk. Users can view and configure all resources except model activation **within the project**. |
 |ArkGlobalInitAccess |ArkFullAccess |The administrator permission of ModelArk. Administrators can view and manage all resources **within the project**. |
 
-# Resource management
+## Resource management
 
 You can use Resource Projects and tags to group and label resources, enabling fine\-grained permission management.
 
-## Resource project management
+### Resource project management
 
 Resource Projects allow you to group cloud resources based on dimensions such as purpose, permissions, and ownership, supporting hierarchical resource management within an organization.
 
@@ -134,13 +134,13 @@ By performing IAM authorization at the project level, you can maintain resource 
 
 For more information on cost allocation, see the [Byteplus Resource Management](https://docs.byteplus.com/en/docs/resourcemanagement/Tag_Overview) documentation.
 
-## Tag management
+### Tag management
 
 Resource tags consist of key–value (KV) pairs. You can use tags to classify and manage cloud resources from multiple dimensions, enabling scenarios such as tag\-based authorization and cost allocation.
 
 You can go to [Billing center > Bill management > Cost tag](https://console.byteplus.com/finance/bill/tag/) and enable the cost tag `sys:ark:createdBy`. The cost tag is displayed in the Tag column of the bill details. For more information about tag management, refer to [Tag Management](https://docs.byteplus.com/en/docs/resourcemanagement/Manage_Tags_and_Resources).
 
-# Example procedure
+## Example procedure
 
 The following example shows how to configure the `ArkFullAccess` permission of `default (default project)` for a user.
 

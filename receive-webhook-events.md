@@ -25,7 +25,7 @@ Webhooks support subscribing to the business events in the following table. For 
 |Vaults and credentials |`vault.created`, `vault.deleted`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed` |Detect credential changes and refresh failures |
 |Output files |`output_file.created`, `output_file.updated`, `output_file.deleted` |Detect artifact creation, updates, and deletion |
 
-> **tip**
+> **Tip**
 
 > Webhook event queries return frozen event envelopes associated with the endpoint from the last 7 days, along with delivery information for the event for the current endpoint (delivery status, number of attempts, latest failure error code, and delivery creation and completion times). You can use this information to determine whether the event was delivered successfully. The query does not provide per\-retry details or event replay. The receiver should still persist events and processing results itself. If you find that notifications are missing, call the query API for the corresponding resource to check its current status. The session events query API is not a webhook history API.
 
@@ -67,7 +67,7 @@ Before you begin, complete the following preparations:
 
 This guide uses `/webhooks/managed-agents` as the callback path. The Python example depends only on the standard library and uses `HTTPServer` to listen on `0.0.0.0:8000`.
 
-> **tip**
+> **Tip**
 
 > The standard library `HTTPServer` example demonstrates protocol handling. It does not include TLS, access log desensitization, rate limiting, multi\-process concurrency, or persistent storage. In production, run the receiving service behind a reverse proxy or API gateway, and configure the callback URL to use HTTPS.
 
@@ -100,11 +100,11 @@ export WEBHOOK_ENDPOINT_ID="<WEBHOOK_ENDPOINT_ID>"
 export WEBHOOK_SIGNING_SECRET="<SIGNING_SECRET>"
 ```
 
-> **warning**
+> **Note**
 
 > Before closing the creation response, write `signing_secret` to the secret management service. The list and detail APIs will not return this secret again. In production, do not commit secrets to code repositories, images, logs, or shell history.
 
-> **tip**
+> **Tip**
 
 > You can create up to 20 endpoints in the same region, account, and project. Both enabled and disabled endpoints count toward the quota. The callback URL must be unique within the same project. The management API does not support `Idempotency-Key`. After a create request times out, query the endpoint list by URL first. Do not create it again directly.
 
@@ -357,7 +357,7 @@ Process the request in the following order:
 
 8. After you reliably save the event or business processing result, return HTTP 2xx.
 
-   > **tip**
+   > **Tip**
 
    > Do not parse JSON first and then reserialize the body for signature verification. Changes in spaces, parameter order, or escaping will change the byte sequence, causing signature verification to fail for valid requests.
 
@@ -513,7 +513,7 @@ If you need to continuously receive business notifications, do not directly foll
 
 5. **Remove the old secret**: Keep the old secret for at least the signature time window allowed by the receiver. The example in this guide uses 5 minutes. Then remove the old secret and exit rotation mode.
 
-   > **warning**
+   > **Note**
 
    > The platform does not sign with both the new and old secrets at the same time. If the receiver has not loaded the new secret, requests with the new signature will fail verification with the old secret. After the receiver removes the old secret, old signed requests that have already been sent will also fail verification. Return 503 for requests whose signatures temporarily cannot be verified only after explicitly entering controlled rotation mode. During normal operation, you should still return 401 to prevent attack requests from triggering platform retries.
 
@@ -537,6 +537,6 @@ unset WEBHOOK_ENDPOINT_ID
 unset WEBHOOK_EVENT_ID
 ```
 
-> **warning**
+> **Note**
 
 > A deleted webhook endpoint cannot be restored. Delete only the endpoint created in this procedure for which you recorded the exact ID. Do not bulk delete endpoints by fuzzy matching on name or callback URL.
