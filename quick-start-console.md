@@ -115,4 +115,4 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions \
   }'
 ```
 
-After you get the returned `session_id`, you can use the Events API to send messages to the session and receive agent response events in streaming mode through SSE. For details, see [Session event stream](session-event-stream.md).
+After you get the returned `session_id`, you can use the Events API to send messages to the session and receive agent response events in streaming mode through SSE. For details, see {{link: session\-event\-stream}}.

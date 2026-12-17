@@ -2,7 +2,7 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances`
 
-List standalone sandbox instances in the current account and project, sorted by creation time in descending order. Supports filtering by status and paginated queries. The query operation does not affect instance runtime status. Paused instances still appear in the list.
+List sandbox instances in the current account and project, sorted by creation time in descending order. Supports filtering by status and paginated queries. The query operation does not affect instance runtime status. Paused instances still appear in the list.
 
 > **Tip**
 
@@ -52,21 +52,21 @@ Valid values:
 
 * `restoring`: The instance is being restored.
 
-* `creating`: The checkpoint is being created.
+* `creating`
 
-* `ready`: The checkpoint is ready.
+* `ready`
 
 * `error`: The instance is in an error state.
 
-* `deleting`: The checkpoint is being deleted.
+* `deleting`
 
-* `deleted`: The instance has been deleted.
+* `deleted`
 
 ## Response parameters
 
 **data** `object[]`  |  Instance list
 
-The list of sandbox instances on the current page. An empty array is returned if there are no results. Each element contains the complete information of a standalone sandbox instance.
+The list of sandbox instances on the current page. An empty array is returned if there are no results. Each element contains the complete information of a sandbox instance.
 
 **config_snapshot** `object`  |  Configuration snapshot
 
@@ -96,7 +96,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `data.config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 
@@ -312,7 +312,7 @@ Physical runtime status. Valid values:
 
 * `deleting`: The delete operation is in progress.
 
-* `deleted`: The instance has been deleted.
+* `deleted`
 
 **status** `string`  |  Lifecycle status
 

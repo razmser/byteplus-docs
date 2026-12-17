@@ -2,7 +2,7 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots/{id}/restore`
 
-Creates a new standalone sandbox instance from the specified snapshot. Restoring always creates a new instance and does not modify the old instance that the snapshot was created from.
+Creates a new sandbox instance from the specified snapshot. Restoring always creates a new instance and does not modify the old instance that the snapshot was created from.
 
 > **Tip**
 
@@ -90,7 +90,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 
@@ -292,7 +292,7 @@ Physical runtime status. Valid values:
 
 * `deleting`: The delete operation is in progress.
 
-* `deleted`: The instance has been deleted.
+* `deleted`
 
 **status** `string`  |  Lifecycle status
 

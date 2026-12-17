@@ -2,7 +2,7 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots`
 
-Lists standalone snapshots under the current account and project. Supports filtering by status, environment configuration, or sandbox instance, sorted by creation time in descending order.
+Lists snapshots under the current account and project. Supports filtering by status, environment configuration, or sandbox instance, sorted by creation time in descending order.
 
 > **Tip**
 
@@ -96,7 +96,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `data.config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 

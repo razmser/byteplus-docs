@@ -432,7 +432,7 @@ In addition, the platform supports controlling token usage by controlling the le
 
 Supported models: large language models released on 250528 and later. Unless otherwise specified, this parameter is supported by default. For the list of large language models on the ModelArk platform, see [Text and code generation](model-list.md#text-and-code).
 
-> The doubao\-seed\-translation\-250915 model (not available for BytePlus users) does not support this parameter.
+> The seed\-translation\-250915 model does not support this parameter.
 
 **Curl**
 
@@ -597,7 +597,7 @@ public class ChatCompletionsExample {
 
 > **Tip**
 
-> `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
+> DeepSeek\-V4.1\-Flash: `max_tokens` controls the length of the model response and chain\-of\-thought content. No error is reported if the length is exceeded.
 
 **Curl**
 
@@ -755,7 +755,7 @@ public class ChatCompletionsExample {
 
 ### Control chain\-of\-thought length
 
-Set **reasoning_effort** to adjust the degree of deep reasoning and indirectly control the length of chain\-of\-thought content. Currently, seven levels are available:
+Set **reasoning_effort** to adjust the degree of deep reasoning and indirectly control the length of chain\-of\-thought content. The following values are currently available:
 
 * `none`: Turn off reasoning.
 
@@ -770,6 +770,8 @@ Set **reasoning_effort** to adjust the degree of deep reasoning and indirectly c
 * `xhigh`: Higher level of reasoning.
 
 * `max`: Maximum level of reasoning, suitable for highly difficult reasoning tasks.
+
+* `ultra` (supported only by Chat API): Maps to the highest reasoning level supported by the model.
 
 Relationship with **thinking.type**:
 

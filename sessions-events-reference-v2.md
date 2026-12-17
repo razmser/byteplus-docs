@@ -6,7 +6,7 @@ Managed agent sessions use events to implement bidirectional communication betwe
 
 * > **Client event submission**: Submit events through the [Send session events](send-event-api.md) API. Server events can be consumed in real time through [Stream session events](stream-events-api.md), or queried from history through [List session events](list-events-api.md). Preview frames appear only in the streaming API.
 
-* > **Event stream usage**: To send events, receive events in real time, or retrieve missed events after a disconnection, see [Session event stream](session-event-stream.md).
+* > **Event stream usage**: To send events, receive events in real time, or retrieve missed events after a disconnection, see {{link: session\-event\-stream text="Session event stream"}}.
 
 * > When the client sends an event, common parameters such as `id` and `processed_at` are generated in by the server. The client only needs to fill in the event type (`type`) and the corresponding business parameters.
 

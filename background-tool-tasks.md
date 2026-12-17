@@ -180,7 +180,7 @@ When a background task completes, the platform sends a result notification to th
 
 6. When a task's `state` is `unknown`, retain `task_id` and query it later. This status may recover to `running` or an actual terminal state and cannot be used as evidence of success.
 
-For details about the subscription order for session events and how to backfill after disconnection, see [Session event stream](session-event-stream.md).
+For details about the subscription order for session events and how to backfill after disconnection, see {{link: session\-event\-stream}}.
 
 ## Limitations
 
@@ -202,8 +202,8 @@ For details about the subscription order for session events and how to backfill 
 
 * **Start a session**: [Start session](start-session.md)
 
-* **Manage sessions**: [Manage session](manage-session.md)
+* **Manage sessions**: {{link: manage\-session}}
 
-* **Session event stream**: [Session event stream](session-event-stream.md)
+* **Session event stream**: {{link: session\-event\-stream}}
 
 * **Tools**: [Tools](tools.md)

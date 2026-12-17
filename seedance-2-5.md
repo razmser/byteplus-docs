@@ -214,65 +214,41 @@ You can replace `reference_image_url`, `reference_video_url`, and `reference_aud
 
 ## Latest capabilities
 
-**Card**
+The following table summarizes the 5 capability upgrades in the Seedance\-2.5 series. Click **View details** to view detailed usage.
 
-[Double the generated video duration](https://docs.byteplus.com/en/docs/178/121388#2.5_30s_video)
-
-* The maximum generated video duration is extended from 15 seconds to 30 seconds.
-
-**Card**
-
-[More reference assets](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference)
-
-* The maximum number of reference images increases from 9 to 30 for Seedance\-2.5 and 10 for Seedance\-2.5\-flash.
-
-* The maximum number of reference audio or video assets increases from 3 to 10 for Seedance\-2.5 and 5 for Seedance\-2.5\-flash.
-
-* The maximum total duration of reference audio or video assets increases from 15 seconds to 30 seconds.
-
-**Card**
-
-[Smarter aspect ratio and duration control](https://docs.byteplus.com/en/docs/178/121388#2.5_smart_ratio_duration)
-
-* For video editing, the output video retains the input video's aspect ratio and duration.
-
-* For video extension and first\-frame/first\-last\-frame video generation, the output video retains the aspect ratio of the input video or image.
-
-**Card**
-
-[New mov output format](https://docs.byteplus.com/en/docs/178/121388#2.5_output_format)
-
-* The new mov output format uses H.264 video encoding, yuv444p chroma sampling, and PCM audio encoding to improve color fidelity and audiovisual consistency for video editing and extension.
-
-**Card**
-
-[Native multilingual support](https://docs.byteplus.com/en/docs/178/121388#2.5_multi_language)
-
-* Supports 11 languages: Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese, and Korean.
+|Capability upgrade |Highlights |Learn more |
+|---|---|---|
+|**Double the generated video duration** |The maximum generated video duration is extended from 15 seconds to **30 seconds**. |[View details](https://docs.byteplus.com/en/docs/178/121388#2.5_30s_video) |
+|**More reference assets** |Reference images: 9 → **30** (Seedance\-2.5) / **10** (Seedance\-2.5\-flash)<br><br>Reference audio or video assets: 3 → **10** (Seedance\-2.5) / **5** (Seedance\-2.5\-flash)<br><br>Total duration of reference audio or video assets: 15 seconds → **30 seconds** |[View details](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference) |
+|**Smarter aspect ratio and duration control** |For video editing, the output video automatically retains the aspect ratio and duration of the input video; for video extension and first\-frame/first\-last\-frame video generation, the output video automatically retains the aspect ratio of the input video or image. |[View details](https://docs.byteplus.com/en/docs/178/121388#2.5_smart_ratio_duration) |
+|**New mov output format** |The new mov output format uses H.264 video encoding, yuv444p chroma sampling, and PCM audio encoding to improve color fidelity and audiovisual consistency for video editing and extension. |[View details](https://docs.byteplus.com/en/docs/178/121388#2.5_output_format) |
+|**Native multilingual support** |Supports **11 languages**: Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese, and Korean. |[View details](https://docs.byteplus.com/en/docs/178/121388#2.5_multi_language) |
 
 ## Capabilities overview
 
-|Model name | |[Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |[Seedance-2.5-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |[Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
-|---|---|---|---|---|---|---|
-|Model ID | |`dreamina-seedance-2-5-260628` |`dreamina-seedance-2-5-flash-261115` |`dreamina-seedance-2-0-260128` |`dreamina-seedance-2-0-fast-260128` |`dreamina-seedance-2-0-mini-260615` |
-|[Text-to-video](video-generation-tutorial.md#4e74bcee) | |◉ |◉ |◉ |◉ |◉ |
-|[First-frame-to-video](video-generation-tutorial.md#979b2d28) | |◉ |◉ |◉ |◉ |◉ |
-|[First-last-frame-to-video](video-generation-tutorial.md#0d55ca07) | |◉ |◉ |◉ |◉ |◉ |
-|[Omni reference](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference) |Image reference |◉ |◉ |◉ |◉ |◉ |
-||Video reference |◉ |◉ |◉ |◉ |◉ |
-||Audio reference |◉ |◉ |◐ (requires image/video) |◐ (requires image/video) |◐ (requires image/video) |
-||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |◉ |◉ |◉ |◉ |◉ |
-|[Edit video](https://docs.byteplus.com/en/docs/178/121388#2.5_edit) | |◉ |◉ |◉ |◉ |◉ |
-|[Extend video](https://docs.byteplus.com/en/docs/178/121388#2.5_extend) | |◉ |◉ |◉ |◉ |◉ |
-|[Generate video with audio](https://docs.byteplus.com/en/docs/178/121388#2.5_multi_language) | |◉ |◉ |◉ |◉ |◉ |
-|Maximum number of reference assets | |50 (30 images + 10 videos + 10 audios) |20 (10 images + 5 videos + 5 audios) |15 (9 images + 3 videos + 3 audios) |15 (9 images + 3 videos + 3 audios) |15 (9 images + 3 videos + 3 audios) |
-|[Draft mode](https://docs.byteplus.com/en/docs/178/121388#2.5_draft_mode) | |◉ |◯ |◯ |◯ |◯ |
-|[Return last frame](video-generation-tutorial.md#141cf7fa) | |◉ |◉ |◉ |◉ |◉ |
-|[Output video specifications](https://docs.byteplus.com/en/docs/178/121388#2.5_video_output_specs) |[Output resolution](https://docs.byteplus.com/en/docs/178/121388#2.5_resolution) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth)<br><br>* 1080p (10\-bit color depth)<br><br>* 4k (10\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth)<br><br>* 1080p (8\-bit color depth)<br><br>* 4k (10\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |
-||[Output aspect ratio](https://docs.byteplus.com/en/docs/178/121388#2.5_ratio) |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |
-||[Output duration](https://docs.byteplus.com/en/docs/178/121388#2.5_duration) |4–30 seconds; \-1 (the model automatically selects the optimal duration within the valid duration range) |4–30 seconds; \-1 (the model automatically selects the optimal duration within the valid duration range) |4–15 seconds; \-1 (the model automatically selects the optimal duration within the valid duration range) |4–15 seconds; \-1 (the model automatically selects the optimal duration within the valid duration range) |4–15 seconds; \-1 (the model automatically selects the optimal duration within the valid duration range) |
-||[Output video format](https://docs.byteplus.com/en/docs/178/121388#2.5_output_format) |mp4, mov |mp4, mov |mp4 |mp4 |mp4 |
-|[Offline inference](video-generation-tutorial.md#a0badaae) | |◯ |◯ |◯ |◯ |◯ |
+|Model / capability |[Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |[Seedance-2.5-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |[Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
+|---|---|---|---|---|---|
+|**Model ID** |`dreamina-seedance-2-5-260628` |`dreamina-seedance-2-5-flash-261115` |`dreamina-seedance-2-0-260128` |`dreamina-seedance-2-0-fast-260128` |`dreamina-seedance-2-0-mini-260615` |
+|[Text-to-video](video-generation-tutorial.md#4e74bcee) |◉ |◉ |◉ |◉ |◉ |
+|[First-frame-to-video](video-generation-tutorial.md#979b2d28) |◉ |◉ |◉ |◉ |◉ |
+|[First-last-frame-to-video](video-generation-tutorial.md#0d55ca07) |◉ |◉ |◉ |◉ |◉ |
+|[Omni reference](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference)<br><br> **↳ Image reference** |◉ |◉ |◉ |◉ |◉ |
+|[Omni reference](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference)<br><br> **↳ Video reference** |◉ |◉ |◉ |◉ |◉ |
+|[Omni reference](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference)<br><br> **↳ Audio reference** |◉ |◉ |◐ |◐ |◐ |
+|[Omni reference](https://docs.byteplus.com/en/docs/178/121388#2.5_50_reference)<br><br> **↳ Combined reference** |◉ |◉ |◉ |◉ |◉ |
+|[Edit video](https://docs.byteplus.com/en/docs/178/121388#2.5_edit) |◉ |◉ |◉ |◉ |◉ |
+|[Extend video](https://docs.byteplus.com/en/docs/178/121388#2.5_extend) |◉ |◉ |◉ |◉ |◉ |
+|[Native multilingual video](https://docs.byteplus.com/en/docs/178/121388#2.5_multi_language) |◉ |◉ |◉ |◉ |◉ |
+|**Maximum number of reference assets** |50<br><br><br>* 30 images<br><br>* 10 videos<br><br>* 10 audios |20<br><br><br>* 10 images<br><br>* 5 videos<br><br>* 5 audios |15<br><br><br>* 9 images<br><br>* 3 videos<br><br>* 3 audios |15<br><br><br>* 9 images<br><br>* 3 videos<br><br>* 3 audios |15<br><br><br>* 9 images<br><br>* 3 videos<br><br>* 3 audios |
+|[Draft mode](https://docs.byteplus.com/en/docs/178/121388#2.5_draft_mode) |◉ |◯ |◯ |◯ |◯ |
+|[Return last frame](video-generation-tutorial.md#141cf7fa) |◉ |◉ |◉ |◉ |◉ |
+|[Output video specifications](https://docs.byteplus.com/en/docs/178/121388#2.5_video_output_specs)<br><br> **↳ ** [Resolution](https://docs.byteplus.com/en/docs/178/121388#2.5_resolution) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (10\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (8\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |
+|[Output video specifications](https://docs.byteplus.com/en/docs/178/121388#2.5_video_output_specs)<br><br> **↳ ** [Aspect ratio](https://docs.byteplus.com/en/docs/178/121388#2.5_ratio) |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |
+|[Output video specifications](https://docs.byteplus.com/en/docs/178/121388#2.5_video_output_specs)<br><br> **↳ ** [Duration](https://docs.byteplus.com/en/docs/178/121388#2.5_duration) |4–30 seconds;<br><br>\-1 |4–30 seconds;<br><br>\-1 |4–15 seconds;<br><br>\-1 |4–15 seconds;<br><br>\-1 |4–15 seconds;<br><br>\-1 |
+|[Output video specifications](https://docs.byteplus.com/en/docs/178/121388#2.5_video_output_specs)<br><br> **↳ ** [Video format](https://docs.byteplus.com/en/docs/178/121388#2.5_output_format) |mp4<br><br>mov |mp4<br><br>mov |mp4 |mp4 |mp4 |
+|[Offline inference](video-generation-tutorial.md#a0badaae) |◯ |◯ |◯ |◯ |◯ |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 ## Key capabilities
 

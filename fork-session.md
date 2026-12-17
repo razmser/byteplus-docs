@@ -54,7 +54,7 @@ There are two ways to get `turn_id`:
 
 Select any event with `turn_id` from the target turn and copy its value as the fork parameter.
 
-> For turn boundaries and event ordering, see [Session event stream](session-event-stream.md). For the structure of the `turn_id` parameter, see [Session event structure reference](sessions-events-reference-v2.md).
+> For turn boundaries and event ordering, see {{link: session\-event\-stream text="Session event stream"}}. For the structure of the `turn_id` parameter, see [Session event structure reference](sessions-events-reference-v2.md).
 
 ### Fork position
 

@@ -78,7 +78,7 @@ The response returns the full session record. The `id` parameter (in a format su
 }
 ```
 
-In the response, `status` is `idle`, indicating that the session is ready and waiting for the first event. Valid values of status include `initializing`, `idle`, `running`, `rescheduling`, `upgrading`, `failed`, and `terminated`. After a normal turn ends, the session returns to `idle`. When it enters `idle`, the platform saves a snapshot of the sandbox state for subsequent recovery. For details about the state machine and sandbox state retention period, see [Data retention and deletion impact](manage-session.md#checkpoint-retention).
+In the response, `status` is `idle`, indicating that the session is ready and waiting for the first event. Valid values of status include `initializing`, `idle`, `running`, `rescheduling`, `upgrading`, `failed`, and `terminated`. After a normal turn ends, the session returns to `idle`. When it enters `idle`, the platform saves a snapshot of the sandbox state for subsequent recovery. For details about the state machine and sandbox state retention period, see {{link: manage\-session#checkpoint\-retention}}.
 
 ### Lock an agent version (canary release scenario)
 
@@ -784,4 +784,4 @@ run_session_turn \
 
 ### Response model and next steps
 
-After the event is sent, the session enters the `running` state. The example above receives messages, tool calls, and status events over the established SSE stream, and stops listening after the session enters `idle` or `terminated`. For event parameters and how to resume after a disconnection, see [Session event stream](session-event-stream.md); if you only need to poll the status, you can periodically get session details. For details, see [Manage session](manage-session.md).
+After the event is sent, the session enters the `running` state. The example above receives messages, tool calls, and status events over the established SSE stream, and stops listening after the session enters `idle` or `terminated`. For event parameters and how to resume after a disconnection, see {{link: session\-event\-stream}}; if you only need to poll the status, you can periodically get session details. For details, see {{link: manage\-session}}.

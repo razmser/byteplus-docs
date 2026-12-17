@@ -2,7 +2,7 @@
 
 `GET https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots/{id}`
 
-Query details of a single standalone snapshot by snapshot ID, including its status, source, configuration snapshot, and expiration time. You can obtain the snapshot ID from the response to creating a snapshot or listing snapshots.
+Query details of a single snapshot by snapshot ID, including its status, source, configuration snapshot, and expiration time. You can obtain the snapshot ID from the response to creating a snapshot or listing snapshots.
 
 > **Tip**
 
@@ -56,7 +56,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 

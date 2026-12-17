@@ -2,7 +2,7 @@
 
 `DELETE https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots/{id}`
 
-Delete the specified independent snapshot. Deletion is irreversible. After a snapshot is deleted, it can no longer be used to restore an instance.
+Delete the specified snapshot. Deletion is irreversible. After a snapshot is deleted, it can no longer be used to restore an instance.
 
 > **Tip**
 
@@ -54,7 +54,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 

@@ -2,9 +2,9 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/{id}/resume`
 
-Resume a paused standalone sandbox instance. After the instance is resumed, the runtime service is restarted and disk files are retained, but the original processes and memory are not restored. The original command does not continue running, and old connections must be reestablished. Returns 202 while the instance is being resumed, and 200 if the instance is already running.
+Resume a paused sandbox instance. After the instance is resumed, the runtime service is restarted and disk files are retained, but the original processes and memory are not restored. The original command does not continue running, and old connections must be reestablished. Returns 202 while the instance is being resumed, and 200 if the instance is already running.
 
-Resume a paused standalone sandbox instance. Returns 202 while the instance is being resumed, and 200 if the instance is already running. Use the instance only after you query its runtime status and it is `running`.
+Resume a paused sandbox instance. Returns 202 while the instance is being resumed, and 200 if the instance is already running. Use the instance only after you query its runtime status and it is `running`.
 
 > **Tip**
 
@@ -74,7 +74,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 
@@ -272,7 +272,7 @@ Physical runtime status. Valid values:
 
 * `deleting`: The delete operation is in progress.
 
-* `deleted`: The instance has been deleted.
+* `deleted`
 
 **status** `string`  |  Lifecycle status
 

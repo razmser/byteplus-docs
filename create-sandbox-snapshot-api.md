@@ -2,7 +2,7 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots`
 
-Create an independent snapshot. When created from a sandbox instance, it saves the instance disk and platform uploads/outputs content; when an environment configuration ID is provided, the platform builds the snapshot based on that environment configuration. A snapshot is an independent resource that does not depend on a business session. You can create a new instance by using [Restore an instance from a snapshot](restore-sandbox-snapshot-api.md).
+Create a snapshot. When created from a sandbox instance, it saves the instance disk and platform uploads/outputs content; when an environment configuration ID is provided, the platform builds the snapshot based on that environment configuration. A snapshot is an independent resource that does not depend on a business session. You can create a new instance by using [Restore an instance from a snapshot](restore-sandbox-snapshot-api.md).
 
 > **Tip**
 
@@ -86,7 +86,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 

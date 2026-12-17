@@ -78,9 +78,9 @@ When you use ModelArk to initiate the OAuth authorization flow, configure the ca
 
 ModelArk uses fixed callback URLs by channel and credential type. The application does not need to provide a custom callback URL.
 
-> **tip**
+> **Tip**
 
-> Callback URL boundaries：\* Register the exact full URL from the table in the third\-party OAuth application. Do not use a wildcard for the entire console or `ark-agent` domain.
+> Callback URL boundaries: \* In the third\-party OAuth application, register the complete URL from the table exactly. Do not use a wildcard for the entire console or `ark-agent` domain.
 
 * > MCP OAuth and environment OAuth use different callback URLs and are not interchangeable.
 
@@ -164,7 +164,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/vaults/vlt-20260701120000-pq
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "display_name": "MCP Service Fixed API Key",
+    "display_name": "Fixed API key for MCP service",
     "auth": {
       "type": "mcp_static",
       "mcp_server_url": "https://mcp.example.com/mcp",
@@ -209,7 +209,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/vaults/vlt-20260701120000-pq
   }'
 ```
 
-> **tip**
+> **Tip**
 
 > **Replacement is for outbound only.** If the client uses a stored key to exchange for a temporary access token, the returned token enters the runtime environment without redaction. For these flows, token exchange and storage should be managed on the application side.
 
@@ -259,7 +259,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/vaults/vlt-20260701120000-pq
   }'
 ```
 
-> **tip**
+> **Tip**
 
 * > **When enabling automatic refresh, provide both****`expires_at`****and the complete****`refresh`****object.** Without `expires_at`, the platform cannot determine when to refresh; without `refresh`, the platform will not call the OAuth token endpoint.
 
@@ -311,7 +311,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/sessions \
 
 * **Multi\-agent credential scope**: In [multi-agent](multi-agent.md), vault credentials take effect **per thread**; if an agent's own definition declares a matching MCP server, the agent uses these credentials for authentication.
 
-> **tip**
+> **Tip**
 
 > A vault is bound through the session's `vault_ids` and is not part of the sandbox instance configuration. Multiple sessions do not automatically share a vault or its credentials even if they are bound to the same sandbox instance. For details about resource ownership in a shared instance, see [Resource boundaries when multiple sessions share an instance](sandbox-instance-overview.md#shared-sandbox-resource-boundaries).
 

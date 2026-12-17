@@ -2,9 +2,9 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances`
 
-Create a standalone sandbox instance from an environment. Each instance has an independent runtime environment, file system, and lifecycle, and does not depend on a business session. After creation succeeds, the instance ID is returned. It starts with `sbi-` and can be used to bind a session to the sandbox instance.
+Create a sandbox instance from an environment. Each instance has an independent runtime environment, file system, and lifecycle, and does not depend on a business session. After creation succeeds, the instance ID is returned. It starts with `sbi-` and can be used to bind a session to the sandbox instance.
 
-The lifecycle of a standalone sandbox instance is controlled by `ttl_seconds` and `expiration_policy`: After the specified duration of continuous inactivity with no active sessions is reached, `pause` pauses the instance and preserves the disk, and `delete` deletes the instance and shared files.
+The lifecycle of a sandbox instance is controlled by `ttl_seconds` and `expiration_policy`: After the specified duration of continuous inactivity with no active sessions is reached, `pause` pauses the instance and preserves the disk, and `delete` deletes the instance and shared files.
 
 > **Tip**
 
@@ -212,7 +212,7 @@ Environment variables injected when the container starts, in key\-value pair for
 
 `config_snapshot.mounts`
 
-The currently effective mount specifications for the standalone instance. An empty list indicates that no customer TOS is mounted.
+The mount configuration currently in effect for the sandbox instance. An empty list indicates that no customer TOS is mounted.
 
 **access** `string`  |  Access permissions
 
@@ -414,7 +414,7 @@ Physical runtime status. Valid values:
 
 * `deleting`: The delete operation is in progress.
 
-* `deleted`: The instance has been deleted.
+* `deleted`
 
 **status** `string`  |  Lifecycle status
 

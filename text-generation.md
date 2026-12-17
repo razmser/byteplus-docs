@@ -159,7 +159,7 @@ Supported APIs:
 
 * [Messages API](messages-api.md): Compatible with the Anthropic Messages API protocol and can be used to integrate tools such as Claude Code.
 
-## Example
+## Usage examples
 
 ### Multi\-turn conversation
 
@@ -224,7 +224,7 @@ To control costs or response time, you can limit the model's response length. Wh
 
 > **Tip**
 
-> `max_tokens` of DeepSeek\-V4.1\-Flash: controls the length of the model's answer and chain\-of\-thought content. No error is reported if the length is exceeded. The default value is 131072 (128K).
+> DeepSeek\-V4.1\-Flash: `max_tokens` controls the length of the model response and chain\-of\-thought content. No error is reported if the length is exceeded.
 
 ```JSON
 ...
@@ -566,6 +566,6 @@ In addition to default network\-layer encryption, ModelArk also provides free ap
 
    * Token usage by account/project/endpoint: You can view it on the [Usage](https://ai.byteplus.com/ark/region:ap-southeast-1/usageTracking) page.
 
-## FAQs
+## Common issues
 
-[FAQs](modelark-faq.md) \- [Online inference](modelark-faq.md#aa45e6c0): FAQs about online inference. If you encounter an error, you can try finding a solution here.
+[FAQs](modelark-faq.md)\-[Online inference](modelark-faq.md#aa45e6c0): FAQs about online inference. If you encounter an error, you can try finding a solution here.

@@ -59,6 +59,7 @@ Next, follow the [generation and assets guide](seed3d-studio-cli-generation-and-
 |Log in, check status, verify access, and log out |`auth login`, `auth status`, `auth verify`, `auth logout` |[Authentication and configuration](seed3d-studio-cli-auth-and-configuration.md) |
 |View help and version |`help`, `version` |[Authentication and configuration](seed3d-studio-cli-auth-and-configuration.md) |
 |List models, activate the group or bind one model to an existing endpoint |`models list`, `models activate`, `models bind` |[Generation and assets](seed3d-studio-cli-generation-and-assets.md) |
+|Search, rename or delete your projects |`project list`, `project rename`, `project delete` |[Manage your projects](seed3d-studio-cli-generation-and-assets.md#project-management) |
 |Generate images from text or reference images |`image submit` |[Image generation example](seed3d-studio-cli-generation-and-assets.md#image-submit) |
 |Generate a 3D model from one image, or a Seed3D\-3.0 model from multiple views of the same object |`3d submit` |[Single-image and multiview input examples](seed3d-studio-cli-generation-and-assets.md#3d-submit) |
 |Submit image, 3D, or SimReady tasks in batches |`batch submit` |[Batch submission](seed3d-studio-cli-batch.md) |

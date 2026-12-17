@@ -2,7 +2,7 @@
 
 `POST https://ark.ap-southeast.bytepluses.com/api/v3/agents`
 
-Create a reusable, versioned managed agent. After creation succeeds, the agent ID is returned and can be used to create a session. A single account can create up to 1000 agents.
+Create a reusable, versioned managed agent. After creation succeeds, the agent ID is returned and can be used to create a session. A single account can create up to 10000 agents.
 
 ## Authentication
 
