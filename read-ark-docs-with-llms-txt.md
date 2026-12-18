@@ -68,13 +68,3 @@ and locate relevant documents by title and
 summary, then fetch their Markdown links. Base the answer on the latest
 official documentation instead of prior knowledge alone.
 ```
-
-## Related documents
-
-* Connect to the documentation MCP. See [Documentation MCP](tutorials-mcp.md).
-
-* Compare all retrieval methods. See [Choose a retrieval method](read-docs-with-ai-agents.md).
-
-* Read a Markdown mirror or an HTML page directly. See [From URLs](read-docs-from-urls.md).
-
-* Install the documentation retrieval Skill. See [ark-docs-reader](ark-document-skills.md#ark-docs-reader).

@@ -166,9 +166,3 @@ curl -sS --fail-with-body \
 Archiving only changes the availability of the environment configuration on the ModelArk side. ModelArk still retains the configuration for queries. Enterprise\-side workers, sandboxes, files, logs, and artifacts are not copied, migrated, or backed up, and the archive operation does not stop workers or clean up enterprise\-side resources.
 
 After archiving, the environment can no longer be updated or used to create new sessions, but existing sessions continue to use the environment configuration saved when they were created and complete tasks according to the original worker protocol. Before deleting an environment, you must delete all associated sessions.
-
-## Next step
-
-* **Configure and run a self\-hosted environment**: [Configure and run a self-hosted environment](configure-self-hosted-environment.md); choose the Go, Python, or Java SDK to start a worker and complete one session tool execution.
-
-* **Self\-hosted environment security notes**: Read [Self-hosted environment security notes](self-hosted-environment-security.md) to learn about trust boundaries, credential management, and sandbox isolation.

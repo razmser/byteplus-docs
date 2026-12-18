@@ -149,21 +149,3 @@ Note the following:
 * Do not write one\-off task descriptions into a skill. A skill defines capabilities, while specific tasks should be passed in through session events.
 
 * Before uploading, we recommend checking the path relationships between `SKILL.md`, scripts, and dependency files locally to avoid reference failures after upload.
-
-## Related documents
-
-**Agent**
-
-An agent is a configuration template that contains basic information, system prompt, and extended capabilities.
-
-**MCP**
-
-MCP (Model Context Protocol) is used to connect tools and data sources from third\-party systems to an agent.
-
-**Tools**
-
-Tools determine which execution capabilities an agent can call in a session.
-
-**Tool permission policies**
-
-Tool permission policies are used to control whether tool calls initiated by an agent are executed automatically or paused for confirmation from business applications.

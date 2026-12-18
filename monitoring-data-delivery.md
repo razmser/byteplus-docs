@@ -68,7 +68,3 @@ ModelArk online inference uses [Vital Managed Service for Prometheus](https://do
 * **Metrics with a valid ** **`project`** ** label**: The label value determines the project. Metrics are delivered only to that project's delivery workspace. If no workspace is specified for the project, metrics are delivered to the account's default workspace.
 
 * **Metrics without a ** **`project`** ** label**: These are treated as metrics that are not specific to a project and are delivered to the union of all configured project workspaces under the account.
-
-## Related documentation
-
-* **Monitoring and alerts**: For details on enabling monitoring, monitoring metrics, and alert configuration, see [Manage inference endpoints](manage-inference-endpoints.md).

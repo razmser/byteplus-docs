@@ -64,13 +64,3 @@ The current site documentation URL prefix is https://ai.byteplus.com/ark/region:
 4. When the target slug is known, use Quick start as an example and fetch [Quick start Markdown](quick-start.md).
 
 5. If the Markdown mirror is unavailable, fetch the [Quick start HTML page](quick-start.md) and retain only the article body.
-
-## Related documents
-
-* Connect to the documentation MCP. See [Documentation MCP](tutorials-mcp.md).
-
-* Discover pages or retrieve a section or the full site. See [llms.txt](read-ark-docs-with-llms-txt.md).
-
-* Read a Markdown mirror or an HTML page directly. See [From URLs](read-docs-from-urls.md).
-
-* Install capabilities provided with the documentation. See [Documentation Skills](ark-document-skills.md).

@@ -26,10 +26,10 @@ The service type. See the table below for the values that correspond to each pro
 
 > **tip**
 
-> |Product or service in the console |`ResourceType` |`ResourceNames` |
+> |Product or service in the console |**ResourceType** |**ResourceNames** |
 > |---|---|---|
-> |Managed Agents |`DataManagedAgentSum` |* `sandbox`: Agent runtime<br><br>* `web_search`: Doubao web search. The console submits both values when you activate the service. |
-> |Application component library \> Official Production Verification |`OfficialVerifySum` |* `seedance_watermark`: Official Production Verification. |
+> |Managed Agents |`DataManagedAgentSum` |`sandbox`: Agent runtime<br><br>`web_search`: Doubao web search. The console submits both values when you activate the service. |
+> |Application component library \> Official Production Verification |`OfficialVerifySum` |`seedance_watermark`: Official Production Verification. |
 
 **DryRun** `boolean`  |  Dry run
 

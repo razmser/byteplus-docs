@@ -581,7 +581,7 @@ Behavior when `duration` is `-1`
 
 When `duration` is set to `-1`, obtain the generated video duration from the `duration` field returned by the [Retrieve a video generation task API](get-video-generation-task-api.md). Video duration affects billing, so set this parameter carefully.
 
-|Model |Behavior when `duration` is `-1` |
+|Model |Behavior when **duration** is `-1` |
 |---|---|
 |Dreamina\-Seedance\-2.0 series |The model selects an appropriate whole\-second video length within the valid `duration` range. |
 |Dreamina\-Seedance\-2.5 series (video editing) |The model selects the video to edit based on the prompt intent, then automatically keeps the output duration approximately the same as the selected video; you cannot specify another duration.<br><br>> The output duration may be a non\-integer number of seconds.<br><br>> The output may be about 0.4 seconds shorter than the selected video. |

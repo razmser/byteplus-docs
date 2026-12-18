@@ -64,11 +64,3 @@ A primary account supports creating up to 50 API Keys.
 To increase quota, select **System Settings** \> **Project Configuration** \> **Quota Management** \> **Other** in the lower\-left menu of the console.
 
 **Note**: This action requires permissions to operate the quota center.
-
-## Next step
-
-After obtaining your API Key, you can:
-
-* [Quick start](quick-start.md): Complete your first end\-to\-end call to verify that the API Key works.
-
-* [Text generation](text-generation.md): Learn the full capabilities of the Chat Completions API.

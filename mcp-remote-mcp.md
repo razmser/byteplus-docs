@@ -683,7 +683,3 @@ for chunk in second_response:
 ## Billing
 
 It consumes tokens like the model. No additional fee is charged for MCP tool calls.
-
-## Related references
-
-* [Create a model response](create-model-responses-api.md)

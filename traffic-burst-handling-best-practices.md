@@ -56,7 +56,7 @@ The TPM chart is shown below:
 
 |Burst Traffic Example |Description |
 |---|---|
-|![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**Common patterns**<br><br><br>* Increased request frequency<br><br>* Sudden spikes in input or output length<br><br><br>**Monitoring metrics (TPM, RPM)** <br><br><br>* In the console, go to [Online Inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint) \> **View details** \> **Monitoring** |
+|![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**Common patterns**<br><br>Increased request frequency<br><br>Sudden spikes in input or output length<br><br>**Monitoring metrics (TPM, RPM)** <br><br>In the console, go to [Online Inference](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint) \> **View details** \> **Monitoring** |
 
 ## Platform handling strategy
 

@@ -107,7 +107,7 @@ To use Agent Plan Team, call the video and image generation APIs with a dedicate
 
       |Video generation API |Image generation API |
       |---|---|
-      |* [Create a video generation task](create-video-generation-task-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks`<br><br>* [Retrieve a video generation task](get-video-generation-task-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks/{id}`<br><br>* [List video generation tasks](list-video-generation-tasks-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks?page_num={page_num}&page_size={page_size}&filter.status={filter.status}&filter.task_ids={filter.task_ids}&filter.model={filter.model}`<br><br>* [Cancel or delete a video generation task](cancel-or-delete-video-generation-tasks-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks/{id}` |[Image generation](image-generation-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/images/generations` |
+      |[Create a video generation task](create-video-generation-task-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks`<br><br>[Retrieve a video generation task](get-video-generation-task-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks/{id}`<br><br>[List video generation tasks](list-video-generation-tasks-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks?page_num={page_num}&page_size={page_size}&filter.status={filter.status}&filter.task_ids={filter.task_ids}&filter.model={filter.model}`<br><br>[Cancel or delete a video generation task](cancel-or-delete-video-generation-tasks-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/tasks/{id}` |[Image generation](image-generation-api.md): `https://ark.ap-southeast.bytepluses.com/api/plan/v3/images/generations` |
 
    * SDK:
 
@@ -444,7 +444,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -487,18 +487,18 @@ print(imagesResponse.data[0].url)
 |Multimodal reference |Image reference |◉ |◉ |
 ||Video reference |◉ |◉ |
 ||Audio reference |◉ |◉ |
-||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |◉ |◉ |
+||Combined reference<br><br>Image + audio<br><br>Image + video<br><br>Video + audio<br><br>Image + video + audio |◉ |◉ |
 |Video editing | |◉ |◉ |
 |Video extension | |◉ |◉ |
 |Video generation with audio | |◉ |◉ |
 |Maximum reference assets | |50 (30 images + 10 videos + 10 audio files) |20 (10 images + 5 videos + 5 audio files) |
 |Draft mode | |◉ |◯ |
 |Return the last\-frame image of the generated video | |◉ |◉ |
-|Output video specifications |Output resolution |* 480p (8\-bit depth)<br><br>* 720p (8\-bit depth)<br><br>* 1080p (10\-bit depth)<br><br>* 4K (10\-bit depth) |* 480p (8\-bit depth)<br><br>* 720p (8\-bit depth) |
+|Output video specifications |Output resolution |480p (8\-bit depth)<br><br>720p (8\-bit depth)<br><br>1080p (10\-bit depth)<br><br>4K (10\-bit depth) |480p (8\-bit depth)<br><br>720p (8\-bit depth) |
 ||Output aspect ratio |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |21:9, 16:9, 4:3,<br><br>1:1, 3:4, 9:16, adaptive |
 ||Output duration |4~30 seconds; \-1 (the model automatically selects the optimal duration within the valid range) |4~30 seconds; \-1 (the model automatically selects the optimal duration within the valid range) |
 ||Output video format |mp4, mov |mp4, mov |
-|Deduction coefficient | |* Output video resolution: 480p or 720p<br><br>   * Input includes video: 64<br><br>   * Input does not include video: 107<br><br>* Output video resolution: 1080p<br><br>   * Input includes video: 70<br><br>   * Input does not include video: 117 |* Output video resolution: 480p or 720p<br><br>   * Input includes video: 43<br><br>   * Input does not include video: 70 |
+|Deduction coefficient | |Output video resolution: 480p or 720p<br><br><br>* Input includes video: 64<br><br>* Input does not include video: 107<br><br>   Output video resolution: 1080p<br><br>* Input includes video: 70<br><br>* Input does not include video: 117 |Output video resolution: 480p or 720p<br><br><br>* Input includes video: 43<br><br>* Input does not include video: 70 |
 
 ### Image generation models
 
@@ -512,10 +512,10 @@ print(imagesResponse.data[0].url)
 ||Image\-to\-image |◉, up to 10 reference images; input images do not need an alpha channel |◉, only 1 PNG reference image with an alpha channel |◉, only 1 PNG reference image with an alpha channel |
 |Maximum output image count<br><br>> Layer decomposition ||◉, specify 2–100 images, including the base image and layers |◯ |◯ |
 |Rich text OCR ||◉ |◯ |◯ |
-|Model parameters |Resolution<br><br>> Image generation<br><br><br> |* Method 1: Specify a resolution tier: `1K`, `1.5K`, `2K`<br><br>* Method 2: Specify width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Specify a resolution tier: `1K`, `1.5K`, `2K`<br><br>* Method 2: Specify width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Specify a resolution tier: `1K`, `1.5K`, `2K`<br><br>* Method 2: Specify width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
+|Model parameters |Resolution<br><br>> Image generation<br><br><br> |Method 1: Specify a resolution tier: `1K`, `1.5K`, `2K`<br><br>Method 2: Specify width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |Method 1: Specify a resolution tier: `1K`, `1.5K`, `2K`<br><br>Method 2: Specify width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |Method 1: Specify a resolution tier: `1K`, `1.5K`, `2K`<br><br>Method 2: Specify width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
 ||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |
 ||Image file format |png (default), jpeg |png, jpeg (default) |png, jpeg (default) |
 ||Background type<br><br>> Image generation<br><br><br> |auto (default), transparent, opaque |transparent, opaque (default) |transparent, opaque (default) |
 ||Prompt optimization mode |Standard mode (default) |Standard mode (default), fast mode |Standard mode (default) |
-|Deduction coefficient |Input image |8 |* First image: free<br><br>* From the second image: 3 |◯ |
-||Output image |* ≤ 2.61M pixels: 20<br><br>* 2.61M < pixels ≤ 4.63M: 35 |* Single\-image generation:<br><br>   * ≤ 2.61M pixels: 45<br><br>   * \> 2.61M pixels: 90<br><br>* Layer decomposition:<br><br>   * ≤ 2.61M pixels: 22.5<br><br>   * \> 2.61M pixels: 45 |20 |
+|Deduction coefficient |Input image |8 |First image: free<br><br>From the second image: 3 |◯ |
+||Output image |≤ 2.61M pixels: 20<br><br>2.61M < pixels ≤ 4.63M: 35 |Single\-image generation:<br><br><br>* ≤ 2.61M pixels: 45<br><br>* \> 2.61M pixels: 90<br><br>   Layer decomposition:<br><br>* ≤ 2.61M pixels: 22.5<br><br>* \> 2.61M pixels: 45 |20 |

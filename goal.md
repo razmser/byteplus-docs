@@ -198,7 +198,7 @@ Content of **`agent.tool_result`** `content[0].text`:
 
 **Source and action mapping**:
 
-|source |action |When emitted |
+|**source** |**action** |When emitted |
 |---|---|---|
 |`user` |`create` / `update` / `pause` / `resume` / `clear` |After the user's goal XML instruction is processed, an additional pair is emitted before the response. |
 |`model` |`complete` / `blocked` |The model calls `update_goal`; action is the status provided by the model. |

@@ -441,7 +441,3 @@ Archiving only changes the availability of the environment configuration. It doe
 ## Preinstalled runtimes
 
 Cloud sandboxes include common language runtimes, databases, and tools by default. To confirm the specific built\-in versions, directory purposes, or full list, see [Cloud sandbox reference](cloud-sandbox-reference.md).
-
-## Next step
-
-After the environment is configured, pass `environment_id` when creating a session to run the agent (see [Start session](start-session.md)). If you need to manage the sandbox lifecycle yourself, share files across multiple sessions, or restore from a snapshot, create a standalone sandbox instance. For details, see [Configure sandbox instances](sandbox-instance-overview.md).

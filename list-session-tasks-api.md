@@ -124,7 +124,7 @@ Valid values:
 
 * `cancelled`
 
-* `unknown`: The task status cannot currently be determined. Keep the `task_id` and query again later. The status may return to `running` or change to the actual final status, so do not treat this status as success.
+* `unknown`Keep the `task_id` and query again later. The status may return to `running` or change to the actual final status, so do not treat this status as success.
 
 **task_id** `string`  |  Task ID
 

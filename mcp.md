@@ -145,21 +145,3 @@ For details about how to create vaults, credential types such as `mcp_oauth` / `
 * **High\-risk tools**: For high\-risk MCP tools, we recommend using `always_ask` together with [Tool permission policy](tool-permission-policy.md).
 
 * **Overly long results**: When an MCP tool in the cloud environment returns overly long plain text, it is handled the same way as built\-in tools, provided that the session has sandbox read and write capabilities; if it does not, the event retains the full result. The client displays `content` from the event; when a task depends on omitted content, the agent continues reading based on the summary. For the complete boundaries, see [Read oversized tool results](tools.md#large-tool-results).
-
-## Related documents
-
-**Agent**
-
-An agent is a configuration template that contains basic information, system prompt, and extended capabilities.
-
-**Skills**
-
-Skills are used to add domain knowledge, operation processes, and best practices to an agent.
-
-**Tools**
-
-Tools determine which execution capabilities an agent can call in a session.
-
-**Tool permission policies**
-
-Tool permission policies are used to control whether tool calls initiated by an agent are executed automatically or paused for confirmation from business applications.

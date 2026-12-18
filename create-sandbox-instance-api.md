@@ -10,11 +10,11 @@ The lifecycle of a sandbox instance is controlled by `ttl_seconds` and `expirati
 
 * > When creating an instance, you must provide either `environment_id` or `template_id`. They are mutually exclusive, and you must provide exactly one of them.
 
-* > For new integrations, we recommend using `environment_id`. You can view the preset environment ID on the Environment \> Preset environments tab of the Environments page in the console.
+* > For new integrations, we recommend using `environment_id`. You can view the preset environment ID on the [Environments](https://ai.byteplus.com/ark/region:ap-southeast-1/managed-agents/environments) page (Environment \> Preset environments tab) in the console.
 
 * > You can use `config_overrides` to override the source environment's environment variables, network policy, runtime specifications, and mount configuration during creation.
 
-* > A sandbox binding is fixed when the session is created. Existing sessions cannot switch to another sandbox instance. To bind a sandbox, specify it when creating the session.
+* > A sandbox binding is fixed when the session is created. Existing sessions cannot switch to another sandbox instance. To bind a sandbox, specify it when [creating the session](create-session-api.md).
 
 * > The `Idempotency-Key` in the create request ensures idempotency. Reusing the same idempotency key returns the instance created by the first request and does not create another one. If you use the same idempotency key but pass different request parameters, the server returns 409 `Conflict`.
 
@@ -168,7 +168,15 @@ Custom metadata, passed as string key\-value pairs to help associate and manage 
 
 **runtime** `string`  |  Runtime type
 
-The sandbox runtime type. If omitted, the default runtime `loop` is used.
+The sandbox runtime type. Valid values:
+
+* `loop` (default): A sandbox instance of the platform's built\-in engine, corresponding to the general agent.
+
+* `codex`: A sandbox instance for Codex Agent.
+
+* `dsh`: A sandbox instance for DeepSeek Harness Agent.
+
+Select a value based on the agent type of the agent. The session bound to the instance must match the agent type of the agent. If omitted, the default is `loop`.
 
 **template_id** `string`  |  Template ID
 
@@ -472,7 +480,15 @@ Pause reason. Returned only when the instance is pausing or paused. Valid values
 
 **runtime** `string`  |  Runtime type
 
-The sandbox runtime type.`loop` is the default runtime; this parameter may not be returned for legacy instances that do not record the runtime type.
+The sandbox runtime type. Valid values:
+
+* `loop` (default): A sandbox instance of the platform's built\-in engine, corresponding to the general agent.
+
+* `codex`: A sandbox instance for Codex Agent.
+
+* `dsh`: A sandbox instance for DeepSeek Harness Agent.
+
+This parameter may not be returned for legacy instances whose runtime type was not recorded.
 
 **template_id** `string`  |  Template ID
 

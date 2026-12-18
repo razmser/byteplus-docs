@@ -51,9 +51,3 @@ If <DOC_URL>.md is unavailable, fetch <DOC_URL> for the HTML page.
 For HTML pages, retain only the article title and body, and ignore navigation,
 scripts, styles, the footer, and interactive controls.
 ```
-
-## Related documents
-
-* Compare all retrieval methods. See [Choose a retrieval method](read-docs-with-ai-agents.md).
-
-* Discover documents through the index. See [llms.txt](read-ark-docs-with-llms-txt.md).

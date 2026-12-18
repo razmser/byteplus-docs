@@ -276,7 +276,7 @@ Choose the model switching option that matches your configuration method.
 
 |Configuration method |`ark-code-latest` |Configured the **Model Name** directly |
 |---|---|---|
-|How to switch |1. On the [enablement/management](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=subscribe) page, select the model you want to use. The change takes effect in **3–5 minutes**.<br><br>2. After launching **Claude Code** in a terminal, run `/status` to confirm the model status. |* **At startup**: Run `claude --model <Model_Name>` to specify the model.<br><br>* **During a session**: Run `/model <Model_Name>` to switch models. |
+|How to switch |1. On the [enablement/management](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=subscribe) page, select the model you want to use. The change takes effect in **3–5 minutes**.<br><br>2. After launching **Claude Code** in a terminal, run `/status` to confirm the model status. |**At startup**: Run `claude --model <Model_Name>` to specify the model.<br><br>**During a session**: Run `/model <Model_Name>` to switch models. |
 
 ## Extended context
 

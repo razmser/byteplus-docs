@@ -124,13 +124,3 @@ When compaction actually occurs, the session event stream returns an `agent.thre
 * Agent updates affect only sessions created later and do not modify the configuration snapshots of existing sessions.
 
 * Session upgrade does not support modifying `context_management`. To use a new policy, update the agent and then create a new session.
-
-## Related documents
-
-* **Define an agent**: [Agent](define-agent.md)
-
-* **Start a session**: [Start session](start-session.md)
-
-* **Persistent memory**: [Persistent memory](persistent-memory.md)
-
-* **Context caching**: [Context cache](context-cache.md)

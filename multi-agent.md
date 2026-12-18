@@ -996,17 +996,3 @@ The command does not delete member agents or the environment.
 > **Note**
 
 > Deleted sessions or agents cannot be restored. Use only the exact IDs recorded on this page. Do not use fuzzy name matching or batch\-delete shared resources.
-
-**Related documents**
-
-* **Agent tools**: see [Tools](tools.md).
-
-* **MCP**: see [MCP](mcp.md).
-
-* **Skills**: see [Skills](skills.md).
-
-* **Session and thread events**: see [Session event stream](session-event-stream.md).
-
-* **Query threads**: see [List threads](list-threads-api.md).
-
-* **Upgrade a session**: see [Upgrade session](upgrade-session-api.md).

@@ -70,7 +70,7 @@ Enter the [Model activation page](https://ai.byteplus.com/ark/region:ap-southeas
 
 Service will be automatically suspended when the free quota is exceeded. The following error code and information will be returned:
 
-|HTTP Error Code |Type |Code |Message |Description |
+|HTTP Error Code |**Type** |**Code** |**Message** |Description |
 |---|---|---|---|---|
 |429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set inference limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the "Free Tokens Only Mode".<br><br>Request ID: {id} |The current account [%s] inference quota for [%s] model has been consumed. If you want to continue calling, please go to the ModelArk console to open the management page and turn off the "Free Tokens Only Mode" option. |
 

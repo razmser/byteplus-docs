@@ -120,7 +120,7 @@ The following are the basic and optional resource specifications of the cloud sa
 
 When creating a cloud environment, you can select CPU and memory specifications through `config.spec`. If this parameter is not configured, `1x` is used by default.
 
-|`config.spec` |CPU |Memory |
+|**config.spec** |CPU |Memory |
 |---|---|---|
 |`1x` |2 vCPU |4 GiB |
 |`2x` |4 vCPU |8 GiB |
@@ -194,9 +194,3 @@ When reading and writing files in the sandbox, the agent should follow these rul
 * **Read\-only mounts**: Do not modify `/mnt/memory`, `/mnt/skills`, or `/mnt/session/uploads`; these directories hold the agent's memory, capabilities, and user input resources.
 
 * **Report artifact paths**: If final deliverable files are generated, tell the user the corresponding file paths in the final response.
-
-## Next step
-
-* **Preset environments**: For preset environments that can be used directly to create sandbox instances, see the preset environment list in [Use preset environments](configure-cloud-environment.md#use-preset-environment).
-
-* **Sandbox instance usage**: To create and manage sandbox instances, see [Configure sandbox instances](sandbox-instance-overview.md).

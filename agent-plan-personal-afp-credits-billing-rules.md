@@ -52,7 +52,7 @@ AFP deduction coefficients vary by model and harness tier.
 |dola\-seedream\-5.0\-flash |Free |Successfully generated images |20 |
 |dola\-seedream\-5.5 |8 |≤ 2.61M pixels |20 |
 |||2.61M < pixels ≤ 4.63M |35 |
-|dola\-seedream\-5.0\-pro |* First image: Free<br><br>* Starting from the second image: 3 |Single\-image generation: ≤ 2.61M pixels |45 |
+|dola\-seedream\-5.0\-pro |First image: Free<br><br>Starting from the second image: 3 |Single\-image generation: ≤ 2.61M pixels |45 |
 |||Single\-image generation: \> 2.61M pixels |90 |
 |||Layer separation: ≤ 2.61M pixels |22.5 |
 |||Layer separation: \> 2.61M pixels |45 |

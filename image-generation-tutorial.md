@@ -14,33 +14,35 @@ For more examples, see [Showcases](https://ai.byteplus.com/ark/region:ap-southea
 
 |Use cases |Input |Output |
 |---|---|---|
-|Layer decomposition<br><br> <br><br>\> Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash can decompose elements into independently editable layers for fine\-grained editing such as dragging, scaling, and recomposition. The following image shows layer decomposition with Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br>Precisely decompose the image into layers. The text coordinates to separate are `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`. The parrot coordinates are `<bbox>347 305 642 997</bbox>`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
-|Interactive editing<br><br> <br><br>\> Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash let you specify the edit region with markers. The model recognizes the marked area and generates content that blends naturally into the original scene. The following image shows editing with Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png)<br><br>Edit the image based on the hand\-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_output2.png) |
-|Multi\-reference image\-to\-image generation<br><br> <br><br>\> Input multiple images as reference, blend styles and elements to generate new images |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/2198d4bef000400bbfea18025850ed82~tplv-goo7wpa0wc-image.image)<br><br>Replace the clothing in image 1 with the outfit from image 2. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/94fa391195e248fbb709691892ea7eb9~tplv-goo7wpa0wc-image.image) |
-|Image sequence generation<br><br>\> Seedream\-5.0\-lite / 4.5 / 4.0 can generate a set of content\-related images from user\-provided text and images. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/a215e8241dd94f50901948790da121e1~tplv-goo7wpa0wc-image.image)<br><br>Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-sequence-output.jpeg) |
+|Layer decomposition<br><br>> Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash can decompose elements into independently editable layers for fine\-grained editing such as dragging, scaling, and recomposition. The following image shows layer decomposition with Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png) Precisely decompose the image into layers. The text coordinates to separate are `180 64 812 198`, `757 210 939 280`, `63 212 320 282`, `178 714 826 810`, `814 819 949 894`, and `326 824 669 930`. The parrot coordinates are `347 305 642 997`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
+|Interactive editing<br><br>> Dola\-Seedream\-5.5 and Seedream\-5.0\-pro / flash let you specify the edit region with markers. The model recognizes the marked area and generates content that blends naturally into the original scene. The following image shows editing with Seedream\-5.0\-pro. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png) Edit the image based on the hand\-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_output2.png) |
+|Multi\-reference image\-to\-image generation<br><br>> Input multiple images as reference, blend styles and elements to generate new images |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/2198d4bef000400bbfea18025850ed82~tplv-goo7wpa0wc-image.image) Replace the clothing in image 1 with the outfit from image 2. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/94fa391195e248fbb709691892ea7eb9~tplv-goo7wpa0wc-image.image) |
+|Image sequence generation<br><br>> Seedream\-5.0\-lite / 4.5 / 4.0 can generate a set of content\-related images from user\-provided text and images. |![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/a215e8241dd94f50901948790da121e1~tplv-goo7wpa0wc-image.image) Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-sequence-output.jpeg) |
 
 ## Model capabilities
 
 The following table compares the capabilities and parameters of each Seedream model version to help you choose the model that best fits your business needs.
 
-|Model Name | |[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |[Seedream-5.0-lite](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0) |[Seedream-4.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |[Seedream-4.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |
+|**Model Name** | |[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |[Seedream-5.0-lite](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0) |[Seedream-4.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |[Seedream-4.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |
 |---|---|---|---|---|---|---|---|
-|Model ID | |dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |seedream\-5\-0\-260128 (also supports: seedream\-5\-0\-lite\-260128) |seedream\-4\-5\-251128 |seedream\-4\-0\-250828 |
+|**Model ID** | |dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |seedream\-5\-0\-260128 (also supports: seedream\-5\-0\-lite\-260128) |seedream\-4\-5\-251128 |seedream\-4\-0\-250828 |
 |[Text-to-image](image-generation-tutorial.md#9695d195) | |◉ |◉ |◉ |◉ |◉ |◉ |
 |[Text-to-multiple images](image-generation-tutorial.md#ec79cfda) | |◯ |◯ |◯ |◉ |◉ |◉ |
-|[Single/multiple images to image](image-generation-tutorial.md#8bc49063) | |◉, up to 10 reference images |◉, up to 10 reference images |◉, up to 10 reference images |◉, up to 14 reference images |◉, up to 14 reference images |◉, up to 14 reference images |
+|[Single/multiple images to image](image-generation-tutorial.md#8bc49063) | |◉ |◉ |◉ |◉ |◉ |◉ |
 |[Single/multiple images to multiple images](image-generation-tutorial.md#fc9f85e4) | |◯ |◯ |◯ |◉ |◉ |◉ |
 |[Interactive editing](https://docs.byteplus.com/en/docs/178/123529#interactive_edit) | |◉ |◉ |◉ |◯ |◯ |◯ |
 |[Layer decomposition](seedream-5-0-pro.md#layer-decomposition) | |◉ |◉ |◉ |◯ |◯ |◯ |
-|[Native RGBA images](seedream-5-5.md#native-rgba) | |◉, text\-to\-image and image\-to\-image |◉, single transparent PNG image\-to\-image only |◉, single transparent PNG image\-to\-image only |◯ |◯ |◯ |
+|[Native RGBA images](seedream-5-5.md#native-rgba) | |◉ |◉ |◉ |◯ |◯ |◯ |
 |[Rich-text OCR](seedream-5-5.md#rich-text-ocr) | |◉ |◯ |◯ |◯ |◯ |◯ |
 |[Streaming output](image-generation-tutorial.md#e5bef0d7) | |◯ |◯ |◯ |◉ |◉ |◉ |
-|Model parameters |Resolution<br><br>> Image generation<br><br><br> |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `2K`, `3K`, `4K`<br><br>* Method 2: Width and height in pixels: [`1920x1920`, `4096x4096`] |* Method 1: Resolution preset: `2K`, `4K`<br><br>* Method 2: Width and height in pixels: [`1920x1920`, `4096x4096`] |* Method 1: Resolution preset: `1K`, `2K`, `4K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `4096x4096`] |
-||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |◯ |◯ |◯ |
-||Output format |png, jpeg |png, jpeg |png, jpeg |png, jpeg |jpeg |jpeg |
-||Prompt optimization mode |standard mode |standard mode, fast mode |standard mode |standard mode |standard mode |standard mode, fast mode |
-||Number of generated images |Single image; layer decomposition supports up to one base image and 99 layers |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Number of input reference images + number of generated images ≤ 15. | | |
-||Maximum output image count<br><br>> Layer decomposition<br><br><br> |2\-100 images, including the base image |◯ |◯ |◯ |◯ |◯ |
+|**Model parameters** |**Resolution**<br><br>> Image generation<br><br><br> |Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |Method 1: Resolution preset: `2K`, `3K`, `4K`<br><br>Method 2: Width and height in pixels: [`1920x1920`, `4096x4096`] |Method 1: Resolution preset: `2K`, `4K`<br><br>Method 2: Width and height in pixels: [`1920x1920`, `4096x4096`] |Method 1: Resolution preset: `1K`, `2K`, `4K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `4096x4096`] |
+||**Resolution**<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |1K, 1.5K, 2K, auto |◯ |◯ |◯ |
+||**Output format** |png, jpeg |png, jpeg |png, jpeg |png, jpeg |jpeg |jpeg |
+||**Prompt optimization mode** |standard mode |standard mode, fast mode |standard mode |standard mode |standard mode |standard mode, fast mode |
+||**Number of generated images** |Single image; layer decomposition supports up to one base image and 99 layers |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Supports single\-image and multi\-layer image generation (one base image + 16 layers) |Number of input reference images + number of generated images ≤ 15. | | |
+||**Maximum output image count**<br><br>> Layer decomposition<br><br><br> |2\-100 images, including the base image |◯ |◯ |◯ |◯ |◯ |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 ## Prerequisites
 
@@ -197,7 +199,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -371,7 +373,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -549,7 +551,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -769,7 +771,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -992,7 +994,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -1223,7 +1225,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -1494,7 +1496,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -1715,7 +1717,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -1865,7 +1867,7 @@ The following examples show the two size configuration methods:
 
 This scenario supports only a resolution preset or `auto`; explicit pixel dimensions are not supported.
 
-|Model |Available `size` values |
+|Model |Available **size** values |
 |---|---|
 |Dola\-Seedream\-5.5, Seedream\-5.0\-pro / flash |`1K`, `1.5K`, `2K`, `auto` |
 |Seedream\-5.0\-lite / 4.5 / 4.0 |Layer decomposition is not supported. |
@@ -1894,7 +1896,7 @@ The `response_format` parameter specifies how generated images are returned.
 
 * `b64_json`: Returns Base64\-encoded image data in the `b64_json` response field.
 
-|Model |Available `response_format` values |Default |
+|Model |Available **response_format** values |Default |
 |---|---|---|
 |All Seedream models |`url`, `b64_json` |`url` |
 
@@ -1906,7 +1908,7 @@ The `output_format` parameter specifies the generated image file format.
 
 * `jpeg`: JPEG format, which does not preserve the alpha channel.
 
-|Model |Available `output_format` values |Default |
+|Model |Available **output_format** values |Default |
 |---|---|---|
 |Dola\-Seedream\-5.5 |`png`, `jpeg` |`png` |
 |Seedream\-5.0\-pro / flash / lite |`png`, `jpeg` |`jpeg` |
@@ -1926,7 +1928,7 @@ The `background` parameter controls whether a generated image has an alpha chann
 
 * `opaque`: Generates an RGB image without an alpha channel.
 
-|Model |Available `background` values |Default |
+|Model |Available **background** values |Default |
 |---|---|---|
 |Dola\-Seedream\-5.5 |`auto`, `transparent`, `opaque` |`auto` |
 |Seedream\-5.0\-pro / flash |`transparent`, `opaque` |`opaque` |
@@ -1948,7 +1950,7 @@ Control whether to add a watermark to the generated image by setting the **water
 
 * `true`: Add an "AI generated" watermark on the bottom\-right corner of the image.
 
-|Model |Available `watermark` values |Default |
+|Model |Available **watermark** values |Default |
 |---|---|---|
 |All Seedream models |`false`, `true` |`true` |
 

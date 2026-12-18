@@ -35,7 +35,7 @@
 |Release Date |Description |Help Document |
 |---|---|---|
 |04.22 |Newly supported models: `dola-seed-2.0-code`, `glm-5.1`. |[Supported models](coding-plan-personal-plan-overview.md#9f209b6d) |
-|04.02 |\* **Newly supported embedding model**: `skylark-embedding-vision`, which provides semantic vector capabilities for tools. |[Memory enhancement - embedding model](coding-plan-personal-embedding-memory.md) |
+|04.02 |**Newly supported embedding model**: `skylark-embedding-vision`, which provides semantic vector capabilities for tools. |[Memory enhancement - embedding model](coding-plan-personal-embedding-memory.md) |
 
 ## 202603
 

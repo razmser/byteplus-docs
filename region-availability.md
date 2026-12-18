@@ -111,11 +111,3 @@ For the full supported model list, see [Model catalog](model-list.md).
 |Network configuration |◉ | |
 |Tokenizer tool |◉ | |
 |Project configuration |◉ |◉ |
-
-## Related documents
-
-* [Quick start](quick-start.md)
-
-* [BytePlus ModelArk Data Processing](BytePlus_ModelArk_Data_Processing.md)
-
-* [International Availability for BytePlus Model Service](availability.md)

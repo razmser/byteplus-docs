@@ -34,6 +34,8 @@ An agent is a versioned and reusable intelligent agent configuration asset. It d
 
 Go to the [ModelArk console](https://ai.byteplus.com/ark/region:ap-southeast-1/managed-agents/agents?projectName=default) and enter the **Managed Agents** module. On the **agents** page, click **Create Agent** and follow the UI guide to fill in the following information:
 
+* **Agent type**: Select a general agent, Codex Agent, or DeepSeek Harness Agent based on the task type.
+
 * **Model configuration and system prompt**: Select a **model** and write a **system prompt** to define the agent's role, working style, and work principles.
 
 * **Skills**: Add a preset **skill** from **BytePlus SkillHub**, or upload a custom **skill** locally to extend the agent's capabilities.

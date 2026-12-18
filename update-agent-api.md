@@ -40,6 +40,654 @@ The server checks whether this value matches the current version. If it does not
 
 * **If it does not match the current version of the agent**: returns 400 `InvalidParameter`, with the error message `version: conflict`.
 
+**base_agent_runtime** `object`  |  Runtime configuration
+
+Applies only to the `codex` and `deepseek-harness` runtimes, and its structure is determined by the value of `base_agent`:
+
+* `codex`: The JSON structure for Codex configuration. Keys and values follow the [Codex configuration rules](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md). Unsupported keys return a 400 error.
+
+* `deepseek-harness`: The configuration structure for DeepSeek Harness, used to select presets and adjust orchestration and tool switches. For the meaning of each configuration item, see the [DeepSeek Harness reference documentation](https://deepseek-harness.github.io/deepseek-harness/reference/).
+
+> **Tip**
+
+> When `base_agent=codex`, the entire `base_agent_runtime` must be no larger than 16 KiB after serialization.
+
+Codex runtime configuration `object`
+
+This is the configuration structure used when `base_agent` is `codex`. It is the JSON structure of the Codex `config.toml`.
+
+The following table lists the platform extension keys and commonly used configuration items. Other native Codex keys take effect according to the Codex 0.162.1 configuration rules. For the full list, see [Codex configuration documentation](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md).
+
+**approval_policy** `string / object`  |  Approval policy
+
+`base_agent_runtime.approval_policy`
+
+This is the approval policy for tool execution. The default is `never`. Options: `never` / `on-request`.
+
+String policy `string`
+
+`never` (default): Codex built\-in tools are always allowed to run.
+
+`on-request`: Pauses and waits for user confirmation when a dangerous command is run, a prompt rule is matched, or additional permissions are required.
+
+Fine\-grained policy `object`
+
+Fine\-grained control over elicitation types, in the form `{"granular": {...}}`.
+
+**granular** `object` `Required`  |  Fine\-grained approval
+
+`base_agent_runtime.approval_policy.granular`
+
+Fine\-grained approval switches.
+
+**mcp_elicitations** `boolean` `Required`  |  MCP elicitation
+
+`base_agent_runtime.approval_policy.granular.mcp_elicitations`
+
+Whether to allow MCP elicitation prompts.
+
+**rules** `boolean` `Required`  |  Rule approval
+
+`base_agent_runtime.approval_policy.granular.rules`
+
+Whether to allow approval requests triggered by matched command rules.
+
+**sandbox_approval** `boolean` `Required`  |  Sandbox approval
+
+`base_agent_runtime.approval_policy.granular.sandbox_approval`
+
+Whether to allow sandbox command approval requests.
+
+**request_permissions** `boolean` `Default false`  |  Permission request approval
+
+`base_agent_runtime.approval_policy.granular.request_permissions`
+
+Whether to allow approval requests triggered by the permission request tool. Defaults to `false`.
+
+**skill_approval** `boolean` `Default false`  |  Skill approval
+
+`base_agent_runtime.approval_policy.granular.skill_approval`
+
+Whether to allow approval requests triggered by skill script execution. Defaults to `false`.
+
+**compact_prompt** `string`  |  Compaction prompt
+
+`base_agent_runtime.compact_prompt`
+
+This is the native Codex compaction prompt. It replaces the built\-in summary prompt in full.
+
+**features** `object`  |  Feature switches
+
+`base_agent_runtime.features`
+
+These are native Codex feature switches. Only the three subkeys `memories`, `sleep_tool`, and `multi_agent_v2` are supported.
+
+**memories** `boolean`  |  Memory switch
+
+`base_agent_runtime.features.memories`
+
+Codex\-native memory switch. Defaults to `true`.
+
+**multi_agent_v2** `boolean / object`  |  Native subagent
+
+`base_agent_runtime.features.multi_agent_v2`
+
+Codex\-native subagent switch and configuration.
+
+Boolean switch `boolean`
+
+`true` enables Codex\-native subagents; `false` disables them.
+
+Configuration table `object`
+
+Configuration table form. The following subkeys are commonly used; other Codex\-native subkeys take effect according to Codex configuration rules.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.features.multi_agent_v2.enabled`
+
+Whether to enable Codex\-native subagents.
+
+**max_concurrent_threads_per_session** `integer`  |  Maximum concurrent threads
+
+`base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
+
+Maximum number of concurrent threads per session, including the main thread. Valid values: 2–8.
+
+**Range**: `[2, 8]`
+
+**multi_agent_mode_hint_text** `string`  |  Usage hint
+
+`base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
+
+Usage hint injected into the model for subagents. Must not exceed 4096 bytes.
+
+**sleep_tool** `boolean / object`  |  Sleep tool
+
+`base_agent_runtime.features.sleep_tool`
+
+Sleep tool switch.
+
+Boolean switch `boolean`
+
+`true` enables the sleep tool; `false` disables it.
+
+Configuration table `object`
+
+Configuration table form.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.features.sleep_tool.enabled`
+
+Whether to enable the sleep tool.
+
+**mode** `string`  |  Selection method
+
+`base_agent_runtime.features.sleep_tool.mode`
+
+Selection method for the sleep tool: `model_driven` (uses the default behavior from the model and legacy clock configuration) or `always_on` (enabled regardless of the model and legacy clock configuration).
+
+**mcp_servers** `object`  |  In\-session MCP services
+
+`base_agent_runtime.mcp_servers`
+
+This is an MCP service table keyed by service name, used for MCP (including stdio) in the Codex process. Remote MCP should be configured in the agent's top\-level `mcp_servers`. The parameters are consistent with the native Codex configuration. Specific constraints are subject to the Codex configuration rules.
+
+**args** `array`  |  Launch arguments
+
+`base_agent_runtime.mcp_servers.args`
+
+The launch arguments for the stdio MCP service.
+
+**command** `string`  |  Launch command
+
+`base_agent_runtime.mcp_servers.command`
+
+The launch command for the stdio MCP service.
+
+**default_tools_approval_mode** `string`  |  Default approval mode
+
+`base_agent_runtime.mcp_servers.default_tools_approval_mode`
+
+The default tool approval mode. When `approval_policy` is not `never`, the approval mode for stdio MCP tools can only be `approve`. Options: `auto` / `prompt` / `writes` / `approve`.
+
+**disabled_tools** `array`  |  Disabled tools
+
+`base_agent_runtime.mcp_servers.disabled_tools`
+
+List of tool names that are not allowed.
+
+**enabled_tools** `array`  |  Enabled tools
+
+`base_agent_runtime.mcp_servers.enabled_tools`
+
+List of allowed tool names.
+
+**env** `object`  |  Environment variable
+
+`base_agent_runtime.mcp_servers.env`
+
+The environment variables for the stdio MCP service.
+
+**url** `string`  |  Service address
+
+`base_agent_runtime.mcp_servers.url`
+
+The access address of the HTTP MCP service.
+
+**memories** `object`  |  Memory configuration
+
+`base_agent_runtime.memories`
+
+This is the native Codex memory configuration. Only the `generate_memories` subkey is supported. `features.memories` can disable memory entirely.
+
+**generate_memories** `boolean`  |  Memory auto\-extraction
+
+`base_agent_runtime.memories.generate_memories`
+
+Memory auto\-extraction switch. Defaults to `false`; defaults to `true` for shared sandbox instances.
+
+**model_alias** `object`  |  Model alias mapping
+
+`base_agent_runtime.model_alias`
+
+This maps model names to Codex built\-in model identifiers (slugs), with up to 16 entries. Keys are the actual model names being called (1–128 bytes, excluding whitespace and control characters); values are slugs in the Codex built\-in model catalog, consisting of lowercase letters, digits, periods, hyphens, and underscores, for example `{"es1_grape_g60": "gpt-6-astra"}`. After configuration, the model can reuse the metadata of the corresponding built\-in model (system prompt, `apply_patch`, context truncation, and so on).
+
+**model_auto_compact_token_limit** `integer`  |  Auto\-compaction threshold
+
+`base_agent_runtime.model_auto_compact_token_limit`
+
+This is the native Codex auto\-compaction threshold, in tokens. The value must be 1–10,000,000 and no greater than `model_context_window`. When configured together with the agent common parameter `context_management[].compact_threshold`, the values must be equal.
+
+**Range**: `[1, 10000000]`
+
+**model_context_window** `integer`  |  Model context window
+
+`base_agent_runtime.model_context_window`
+
+This declares the model context window, in tokens. The value must be 1–10,000,000.
+
+**Range**: `[1, 10000000]`
+
+**model_image_compaction** `object`  |  Model image compression configuration
+
+`base_agent_runtime.model_image_compaction`
+
+This maps actual model names to image compression parameters. When a match is found, it takes precedence over the platform's default list and compresses image input according to the model's capabilities. The key rules are the same as `model_alias`.
+
+**threshold** `integer` `Required`  |  Image compression threshold
+
+`base_agent_runtime.model_image_compaction.threshold`
+
+This is the image compression trigger threshold. It must be a positive integer and no greater than `upstream_max_images`.
+
+**upstream_max_images** `integer`  |  Maximum model images
+
+`base_agent_runtime.model_image_compaction.upstream_max_images`
+
+Maximum number of model images. Defaults to 50 if omitted.
+
+**Min**: `1`
+
+**model_vendor** `object`  |  Model vendor mapping
+
+`base_agent_runtime.model_vendor`
+
+This maps model names to model vendors, with up to 16 entries, so that the gateway can rewrite the request body in the vendor\-specific format. The value can be `openai` (GPT series, forwards requests unchanged), `google` (Gemini series, adjusts continuation and history entry handling), or `other` (other models such as DeepSeek; also used to prevent models whose names look like GPT/Gemini from being misclassified by prefix). The key rules are the same as `model_alias`.
+
+**skills** `object`  |  In\-session skills configuration
+
+`base_agent_runtime.skills`
+
+This is the native Codex skills configuration. Use `skills.config` to enable or disable skills. Platform skills are still mounted through the agent's `skills` parameter. The two serve different purposes.
+
+**config** `object[]`  |  Skill configuration
+
+`base_agent_runtime.skills.config`
+
+List of skill enablement configurations.
+
+**enabled** `boolean` `Required`  |  Whether enabled
+
+`base_agent_runtime.skills.config.enabled`
+
+Whether to enable this skill.
+
+**name** `string`  |  Skill name
+
+`base_agent_runtime.skills.config.name`
+
+Matches by skill name, including system skills built into Codex. Mutually exclusive with `path`.
+
+**path** `string`  |  Skill path
+
+`base_agent_runtime.skills.config.path`
+
+The absolute path of `SKILL.md` in the sandbox. Mutually exclusive with `name`.
+
+**system_prompt_placement** `string` `Default developer`  |  System prompt injection level
+
+`base_agent_runtime.system_prompt_placement`
+
+Controls the level at which the agent's `system` prompt is injected into Codex instructions.
+
+* `developer` (default): Placed in the developer instruction layer and concatenated with the built\-in Codex system prompt. After you modify `system`, you must create a new thread for the change to take full effect.
+
+* `base`: Used in full as the base instructions, replacing the built\-in Codex system prompt. After you modify `system`, it takes effect in the existing thread and preserves the context.
+
+**tool_output_token_limit** `integer`  |  Tool result limit
+
+`base_agent_runtime.tool_output_token_limit`
+
+This is the limit for a single tool result, in tokens. The value must be 1–10,000,000.
+
+**Range**: `[1, 10000000]`
+
+**tools** `object`  |  Tool switches
+
+`base_agent_runtime.tools`
+
+These are native Codex tool switches. Only the two subkeys `experimental_request_user_input` and `update_plan` are supported.
+
+**experimental_request_user_input** `object`  |  Ask\-user tool
+
+`base_agent_runtime.tools.experimental_request_user_input`
+
+Codex built\-in tool for asking the user questions.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.tools.experimental_request_user_input.enabled`
+
+Whether to enable the ask\-user tool.
+
+**update_plan** `object`  |  To\-do list tool
+
+`base_agent_runtime.tools.update_plan`
+
+To\-do list tool. Enabled by default.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.tools.update_plan.enabled`
+
+Whether to enable the to\-do list tool. Defaults to `true`.
+
+DeepSeek Harness runtime configuration `object`
+
+This is the configuration structure used when `base_agent` is `deepseek-harness`. It is the strongly typed configuration for DeepSeek Harness. Only the configuration items listed below are supported.
+
+**allow_runtime_plugin_manager** `boolean` `Default false`  |  Allow runtime plugin management
+
+`base_agent_runtime.allow_runtime_plugin_manager`
+
+Specifies whether the agent is allowed to dynamically install, enable, disable, and reload plugins while a session is running. The `minimal` preset does not support runtime plugin management.
+
+**approval_policy** `string` `Default never`  |  Approval policy
+
+`base_agent_runtime.approval_policy`
+
+Fixed as `never` (this is also the default): The session sandbox is the isolation boundary, and tool calls are not approved individually.
+
+**orchestration** `object`  |  Orchestration configuration
+
+`base_agent_runtime.orchestration`
+
+This configures orchestration capability switches and parameters.
+
+**agent_team** `object`  |  Multi\-role collaboration team
+
+`base_agent_runtime.orchestration.agent_team`
+
+Multi\-role collaboration team. Currently not supported (only `enabled=false` is accepted).
+
+**enabled** `boolean` `Default false`  |  Switch
+
+`base_agent_runtime.orchestration.agent_team.enabled`
+
+Only `false` is accepted.
+
+**goal** `object`  |  Goal
+
+`base_agent_runtime.orchestration.goal`
+
+Goal settings.
+
+**defaultMaxGoalRounds** `integer`  |  Default maximum continuation rounds
+
+`base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
+
+Maximum number of continuation rounds for goals when `max_goal_rounds` is not specified. Uses the DSH default if omitted.
+
+**Min**: `1`
+
+**enabled** `boolean` `Default true`  |  Switch
+
+`base_agent_runtime.orchestration.goal.enabled`
+
+Whether to enable goals. Defaults to `true`.
+
+**plan** `object`  |  Plan mode
+
+`base_agent_runtime.orchestration.plan`
+
+Plan mode settings.
+
+**enabled** `boolean` `Default true`  |  Switch
+
+`base_agent_runtime.orchestration.plan.enabled`
+
+Whether to enable plan mode. Defaults to `true`.
+
+**ralph** `object`  |  Ralph loop
+
+`base_agent_runtime.orchestration.ralph`
+
+Settings for the Ralph loop.
+
+**enabled** `boolean` `Default false`  |  Switch
+
+`base_agent_runtime.orchestration.ralph.enabled`
+
+Whether to enable the Ralph loop. Defaults to `false`.
+
+**maxRounds** `integer` `Default 64`  |  Maximum turns
+
+`base_agent_runtime.orchestration.ralph.maxRounds`
+
+Maximum number of loop turns. Defaults to `64`.
+
+**Min**: `1`
+
+**subagent** `object`  |  Sub\-agent
+
+`base_agent_runtime.orchestration.subagent`
+
+Settings for DSH built\-in subagents.
+
+**enabled** `boolean` `Default true`  |  Switch
+
+`base_agent_runtime.orchestration.subagent.enabled`
+
+Whether to provide the model with subagent capabilities. Defaults to `true`.
+
+**maxActiveSubagents** `integer` `Default 8`  |  Maximum active subagents
+
+`base_agent_runtime.orchestration.subagent.maxActiveSubagents`
+
+Maximum number of subagents running at the same time. Defaults to `8`.
+
+**Min**: `1`
+
+**maxDepth** `integer` `Default 1`  |  Maximum spawn depth
+
+`base_agent_runtime.orchestration.subagent.maxDepth`
+
+Maximum spawn depth. `0` means subagents cannot spawn further subagents. Defaults to `1`.
+
+**Min**: `0`
+
+**modelSelection** `boolean` `Default true`  |  Model routing selection
+
+`base_agent_runtime.orchestration.subagent.modelSelection`
+
+Whether to allow the model to choose model routing for subagents. Defaults to `true`.
+
+**workflow** `object`  |  Workflow orchestration
+
+`base_agent_runtime.orchestration.workflow`
+
+Workflow orchestration. Currently not supported (only `enabled=false` is accepted).
+
+**enabled** `boolean` `Default false`  |  Switch
+
+`base_agent_runtime.orchestration.workflow.enabled`
+
+Only `false` is accepted.
+
+**permission_mode** `string` `Default danger-full-access`  |  Permission mode
+
+`base_agent_runtime.permission_mode`
+
+Fixed as `danger-full-access` (this is also the default): The session sandbox is the isolation boundary, and tool calls are not approved individually.
+
+**plugins** `object[]`  |  Plugin list
+
+`base_agent_runtime.plugins`
+
+These are user\-defined DSH plugins that are installed in order. Each item can be installed from an npm registry by package name, or by specifying the http(s) URL of an npm package tarball.
+
+**package** `string` `Required`  |  npm package name
+
+`base_agent_runtime.plugins.package`
+
+npm package installation syntax. A version can be included (for example, `@my-org/dsh-plugin-audit@1.2.0`); when `url` is provided, only the bare package name can be specified.
+
+**config** `object`  |  Plugin configuration
+
+`base_agent_runtime.plugins.config`
+
+The configuration passed to the plugin can be any JSON object; if left empty, it is saved as `{}`.
+
+**disabled** `boolean` `Default false`  |  Whether to disable
+
+`base_agent_runtime.plugins.disabled`
+
+When set to `true`, it is installed but not enabled. Defaults to `false`.
+
+**id** `string`  |  Plugin instance ID
+
+`base_agent_runtime.plugins.id`
+
+The plugin ID in the DSH configuration tree. Defaults to `user-<package_name>`; must be unique within the same configuration.
+
+**url** `string`  |  Package URL
+
+`base_agent_runtime.plugins.url`
+
+The HTTP(S) address of the npm package tarball. Maximum length: 4096 characters. Must not include user information or fragments.
+
+**preset** `string` `Default standard`  |  Runtime preset
+
+`base_agent_runtime.preset`
+
+This is the runtime preset, which determines the set of tools available to the model. The default is `standard`. Value:
+
+* `standard` (standard mode): Handles code, files, and reference materials, and is suitable for most tasks. The agent uses tools such as retrieval, editing, and terminal as needed.
+
+* `ptc` (PTC mode): Includes all capabilities of standard mode. The model sees only `run_code` and calls other tools in the program. Suitable for batch tool calls and for filtering, organizing, deduplicating, counting, or summarizing the results.
+
+* `minimal` (minimal mode): The agent uses terminal and image\-reading tools and supports context compaction. Suitable for testing and comparing baseline performance. It does not support sub\-agents, goals, plan mode, asking users questions, or runtime plugin management.
+
+* `cordis` (creative mode): Extends standard mode and lets you customize DSH through conversation by writing plugins, adding new features or interfaces, and combining tools and prompts to create your own modes.
+
+**tools** `object`  |  Tool configuration
+
+`base_agent_runtime.tools`
+
+This configures tool switches and parameters.
+
+**apply_patch** `boolean` `Default false`  |  apply_patch
+
+`base_agent_runtime.tools.apply_patch`
+
+Whether the file tool includes `apply_patch`. Defaults to `false`.
+
+**ask_user** `object`  |  Ask the user
+
+`base_agent_runtime.tools.ask_user`
+
+Tool for asking the user questions.
+
+**enabled** `boolean` `Default true`  |  Switch
+
+`base_agent_runtime.tools.ask_user.enabled`
+
+Whether to enable asking the user questions. Defaults to `true`.
+
+**mode** `string`  |  Question mode
+
+`base_agent_runtime.tools.ask_user.mode`
+
+Fixed as `legacy`: Asking a question pauses execution and waits for the user's answer.
+
+**timeout** `integer`  |  Timeout
+
+`base_agent_runtime.tools.ask_user.timeout`
+
+Question timeout, in seconds. Minimum: 1. Uses the DSH default if omitted.
+
+**Min**: `1`
+
+**get_plan** `object`  |  `get_plan` tool
+
+`base_agent_runtime.tools.get_plan`
+
+Read\-only `get_plan` tool.
+
+**enabled** `boolean` `Default true`  |  Switch
+
+`base_agent_runtime.tools.get_plan.enabled`
+
+Whether to enable the `get_plan` tool. Defaults to `true`; it does not take effect in minimal mode (`preset=minimal`).
+
+**jobs** `object`  |  Background jobs
+
+`base_agent_runtime.tools.jobs`
+
+Background jobs.
+
+**completionDelivery** `string` `Default wakeup`  |  Completion notification method
+
+`base_agent_runtime.tools.jobs.completionDelivery`
+
+Notification method for background job completion: `wakeup` (wakes up a new round when the main agent is idle; default) or `quiet`.
+
+**maxConcurrentJobsPerOwner** `integer`  |  Concurrent job limit
+
+`base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
+
+Maximum number of background jobs that can run concurrently per agent. Minimum: 1. Uses the DSH default if omitted.
+
+**Min**: `1`
+
+**maxConsecutiveWakes** `integer`  |  Consecutive wake\-up limit
+
+`base_agent_runtime.tools.jobs.maxConsecutiveWakes`
+
+Maximum number of consecutive wake\-up rounds. Minimum: 1. Unlimited if omitted.
+
+**Min**: `1`
+
+**lsp** `object`  |  LSP
+
+`base_agent_runtime.tools.lsp`
+
+LSP language server.
+
+**servers** `object`  |  Language server list
+
+`base_agent_runtime.tools.lsp.servers`
+
+Table of LSP language servers keyed by service ID. At least one is required.
+
+**command** `string` `Required`  |  Launch command
+
+`base_agent_runtime.tools.lsp.servers.command`
+
+Command for launching the LSP language server.
+
+**extensionToLanguage** `object` `Required`  |  Extension\-to\-language mapping
+
+`base_agent_runtime.tools.lsp.servers.extensionToLanguage`
+
+Mapping from file extensions to language IDs, for example `{".ts": "typescript"}`.
+
+**web** `object`  |  Web tools
+
+`base_agent_runtime.tools.web`
+
+Switches for DSH built\-in web search and fetch.
+
+**fetch** `boolean` `Default true`  |  Web fetching
+
+`base_agent_runtime.tools.web.fetch`
+
+Whether to enable web fetching. Defaults to `true`.
+
+**search** `boolean` `Default true`  |  Web search
+
+`base_agent_runtime.tools.web.search`
+
+Whether to enable web search. Defaults to `true`.
+
+**type** `string`  |  Configuration type
+
+`base_agent_runtime.type`
+
+This is fixed as `deepseek-harness`.
+
 **context_management** `object[]`  |  Context management
 
 Updates the agent's custom context management policy. You can pass at most one item.
@@ -590,13 +1238,665 @@ Version number of the updated agent configuration.
 
 Time when the agent was first archived, in UTC in RFC 3339 format. This parameter is not returned when the agent is not archived.
 
-**base_agent** `string`  |  Base agent type
+**base_agent** `string`  |  Agent type
 
-Base agent type specified when creating an agent. This parameter cannot be modified through the update API.
+The agent type specified when creating an agent. This parameter cannot be modified through the update API.
 
 Valid values:
 
 * `ark_agent_preview`: a general agent.
+
+* `codex`: an agent executed by Codex.
+
+* `deepseek-harness`: an agent executed by DeepSeek Harness.
+
+**base_agent_runtime** `object`  |  Runtime configuration
+
+Applies only to the `codex` and `deepseek-harness` runtimes, and its structure is determined by the value of `base_agent`:
+
+* `codex`: The JSON structure for Codex configuration. Keys and values follow the [Codex configuration rules](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md). Unsupported keys return a 400 error.
+
+* `deepseek-harness`: The configuration structure for DeepSeek Harness, used to select presets and adjust orchestration and tool switches. For the meaning of each configuration item, see the [DeepSeek Harness reference documentation](https://deepseek-harness.github.io/deepseek-harness/reference/).
+
+> **Tip**
+
+> When `base_agent=codex`, the entire `base_agent_runtime` must be no larger than 16 KiB after serialization.
+
+Codex runtime configuration `object`
+
+This is the configuration structure used when `base_agent` is `codex`. It is the JSON structure of the Codex `config.toml`.
+
+The following table lists the platform extension keys and commonly used configuration items. Other native Codex keys take effect according to the Codex 0.162.1 configuration rules. For the full list, see [Codex configuration documentation](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md).
+
+**approval_policy** `string / object`  |  Approval policy
+
+`base_agent_runtime.approval_policy`
+
+This is the approval policy for tool execution. The default is `never`. Options: `never` / `on-request`.
+
+String policy `string`
+
+`never` (default): Codex built\-in tools are always allowed to run.
+
+`on-request`: Pauses and waits for user confirmation when a dangerous command is run, a prompt rule is matched, or additional permissions are required.
+
+Fine\-grained policy `object`
+
+Fine\-grained control over elicitation types, in the form `{"granular": {...}}`.
+
+**granular** `object`  |  Fine\-grained approval
+
+`base_agent_runtime.approval_policy.granular`
+
+Fine\-grained approval switches.
+
+**mcp_elicitations** `boolean`  |  MCP elicitation
+
+`base_agent_runtime.approval_policy.granular.mcp_elicitations`
+
+Whether to allow MCP elicitation prompts.
+
+**rules** `boolean`  |  Rule approval
+
+`base_agent_runtime.approval_policy.granular.rules`
+
+Whether to allow approval requests triggered by matched command rules.
+
+**sandbox_approval** `boolean`  |  Sandbox approval
+
+`base_agent_runtime.approval_policy.granular.sandbox_approval`
+
+Whether to allow sandbox command approval requests.
+
+**request_permissions** `boolean`  |  Permission request approval
+
+`base_agent_runtime.approval_policy.granular.request_permissions`
+
+Whether to allow approval requests triggered by the permission request tool. Defaults to `false`.
+
+**skill_approval** `boolean`  |  Skill approval
+
+`base_agent_runtime.approval_policy.granular.skill_approval`
+
+Whether to allow approval requests triggered by skill script execution. Defaults to `false`.
+
+**compact_prompt** `string`  |  Compaction prompt
+
+`base_agent_runtime.compact_prompt`
+
+This is the native Codex compaction prompt. It replaces the built\-in summary prompt in full.
+
+**features** `object`  |  Feature switches
+
+`base_agent_runtime.features`
+
+These are native Codex feature switches. Only the three subkeys `memories`, `sleep_tool`, and `multi_agent_v2` are supported.
+
+**memories** `boolean`  |  Memory switch
+
+`base_agent_runtime.features.memories`
+
+Codex\-native memory switch. Defaults to `true`.
+
+**multi_agent_v2** `boolean / object`  |  Native subagent
+
+`base_agent_runtime.features.multi_agent_v2`
+
+Codex\-native subagent switch and configuration.
+
+Boolean switch `boolean`
+
+`true` enables Codex\-native subagents; `false` disables them.
+
+Configuration table `object`
+
+Configuration table form. The following subkeys are commonly used; other Codex\-native subkeys take effect according to Codex configuration rules.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.features.multi_agent_v2.enabled`
+
+Whether to enable Codex\-native subagents.
+
+**max_concurrent_threads_per_session** `integer`  |  Maximum concurrent threads
+
+`base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
+
+Maximum number of concurrent threads per session, including the main thread. Valid values: 2–8.
+
+**Range**: `[2, 8]`
+
+**multi_agent_mode_hint_text** `string`  |  Usage hint
+
+`base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
+
+Usage hint injected into the model for subagents. Must not exceed 4096 bytes.
+
+**sleep_tool** `boolean / object`  |  Sleep tool
+
+`base_agent_runtime.features.sleep_tool`
+
+Sleep tool switch.
+
+Boolean switch `boolean`
+
+`true` enables the sleep tool; `false` disables it.
+
+Configuration table `object`
+
+Configuration table form.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.features.sleep_tool.enabled`
+
+Whether to enable the sleep tool.
+
+**mode** `string`  |  Selection method
+
+`base_agent_runtime.features.sleep_tool.mode`
+
+Selection method for the sleep tool: `model_driven` (uses the default behavior from the model and legacy clock configuration) or `always_on` (enabled regardless of the model and legacy clock configuration).
+
+**mcp_servers** `object`  |  In\-session MCP services
+
+`base_agent_runtime.mcp_servers`
+
+This is an MCP service table keyed by service name, used for MCP (including stdio) in the Codex process. Remote MCP should be configured in the agent's top\-level `mcp_servers`. The parameters are consistent with the native Codex configuration. Specific constraints are subject to the Codex configuration rules.
+
+**args** `array`  |  Launch arguments
+
+`base_agent_runtime.mcp_servers.args`
+
+The launch arguments for the stdio MCP service.
+
+**command** `string`  |  Launch command
+
+`base_agent_runtime.mcp_servers.command`
+
+The launch command for the stdio MCP service.
+
+**default_tools_approval_mode** `string`  |  Default approval mode
+
+`base_agent_runtime.mcp_servers.default_tools_approval_mode`
+
+The default tool approval mode. When `approval_policy` is not `never`, the approval mode for stdio MCP tools can only be `approve`. Options: `auto` / `prompt` / `writes` / `approve`.
+
+**disabled_tools** `array`  |  Disabled tools
+
+`base_agent_runtime.mcp_servers.disabled_tools`
+
+List of tool names that are not allowed.
+
+**enabled_tools** `array`  |  Enabled tools
+
+`base_agent_runtime.mcp_servers.enabled_tools`
+
+List of allowed tool names.
+
+**env** `object`  |  Environment variable
+
+`base_agent_runtime.mcp_servers.env`
+
+The environment variables for the stdio MCP service.
+
+**url** `string`  |  Service address
+
+`base_agent_runtime.mcp_servers.url`
+
+The access address of the HTTP MCP service.
+
+**memories** `object`  |  Memory configuration
+
+`base_agent_runtime.memories`
+
+This is the native Codex memory configuration. Only the `generate_memories` subkey is supported. `features.memories` can disable memory entirely.
+
+**generate_memories** `boolean`  |  Memory auto\-extraction
+
+`base_agent_runtime.memories.generate_memories`
+
+Memory auto\-extraction switch. Defaults to `false`; defaults to `true` for shared sandbox instances.
+
+**model_alias** `object`  |  Model alias mapping
+
+`base_agent_runtime.model_alias`
+
+This maps model names to Codex built\-in model identifiers (slugs), with up to 16 entries. Keys are the actual model names being called (1–128 bytes, excluding whitespace and control characters); values are slugs in the Codex built\-in model catalog, consisting of lowercase letters, digits, periods, hyphens, and underscores, for example `{"es1_grape_g60": "gpt-6-astra"}`. After configuration, the model can reuse the metadata of the corresponding built\-in model (system prompt, `apply_patch`, context truncation, and so on).
+
+**model_auto_compact_token_limit** `integer`  |  Auto\-compaction threshold
+
+`base_agent_runtime.model_auto_compact_token_limit`
+
+This is the native Codex auto\-compaction threshold, in tokens. The value must be 1–10,000,000 and no greater than `model_context_window`. When configured together with the agent common parameter `context_management[].compact_threshold`, the values must be equal.
+
+**Range**: `[1, 10000000]`
+
+**model_context_window** `integer`  |  Model context window
+
+`base_agent_runtime.model_context_window`
+
+This declares the model context window, in tokens. The value must be 1–10,000,000.
+
+**Range**: `[1, 10000000]`
+
+**model_image_compaction** `object`  |  Model image compression configuration
+
+`base_agent_runtime.model_image_compaction`
+
+This maps actual model names to image compression parameters. When a match is found, it takes precedence over the platform's default list and compresses image input according to the model's capabilities. The key rules are the same as `model_alias`.
+
+**threshold** `integer`  |  Image compression threshold
+
+`base_agent_runtime.model_image_compaction.threshold`
+
+This is the image compression trigger threshold. It must be a positive integer and no greater than `upstream_max_images`.
+
+**upstream_max_images** `integer`  |  Maximum model images
+
+`base_agent_runtime.model_image_compaction.upstream_max_images`
+
+Maximum number of model images. Defaults to 50 if omitted.
+
+**Min**: `1`
+
+**model_vendor** `object`  |  Model vendor mapping
+
+`base_agent_runtime.model_vendor`
+
+This maps model names to model vendors, with up to 16 entries, so that the gateway can rewrite the request body in the vendor\-specific format. The value can be `openai` (GPT series, forwards requests unchanged), `google` (Gemini series, adjusts continuation and history entry handling), or `other` (other models such as DeepSeek; also used to prevent models whose names look like GPT/Gemini from being misclassified by prefix). The key rules are the same as `model_alias`.
+
+**skills** `object`  |  In\-session skills configuration
+
+`base_agent_runtime.skills`
+
+This is the native Codex skills configuration. Use `skills.config` to enable or disable skills. Platform skills are still mounted through the agent's `skills` parameter. The two serve different purposes.
+
+**config** `object[]`  |  Skill configuration
+
+`base_agent_runtime.skills.config`
+
+List of skill enablement configurations.
+
+**enabled** `boolean`  |  Whether enabled
+
+`base_agent_runtime.skills.config.enabled`
+
+Whether to enable this skill.
+
+**name** `string`  |  Skill name
+
+`base_agent_runtime.skills.config.name`
+
+Matches by skill name, including system skills built into Codex. Mutually exclusive with `path`.
+
+**path** `string`  |  Skill path
+
+`base_agent_runtime.skills.config.path`
+
+The absolute path of `SKILL.md` in the sandbox. Mutually exclusive with `name`.
+
+**system_prompt_placement** `string` `Default developer`  |  System prompt injection level
+
+`base_agent_runtime.system_prompt_placement`
+
+Controls the level at which the agent's `system` prompt is injected into Codex instructions.
+
+* `developer` (default): Placed in the developer instruction layer and concatenated with the built\-in Codex system prompt. After you modify `system`, you must create a new thread for the change to take full effect.
+
+* `base`: Used in full as the base instructions, replacing the built\-in Codex system prompt. After you modify `system`, it takes effect in the existing thread and preserves the context.
+
+**tool_output_token_limit** `integer`  |  Tool result limit
+
+`base_agent_runtime.tool_output_token_limit`
+
+This is the limit for a single tool result, in tokens. The value must be 1–10,000,000.
+
+**Range**: `[1, 10000000]`
+
+**tools** `object`  |  Tool switches
+
+`base_agent_runtime.tools`
+
+These are native Codex tool switches. Only the two subkeys `experimental_request_user_input` and `update_plan` are supported.
+
+**experimental_request_user_input** `object`  |  Ask\-user tool
+
+`base_agent_runtime.tools.experimental_request_user_input`
+
+Codex built\-in tool for asking the user questions.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.tools.experimental_request_user_input.enabled`
+
+Whether to enable the ask\-user tool.
+
+**update_plan** `object`  |  To\-do list tool
+
+`base_agent_runtime.tools.update_plan`
+
+To\-do list tool. Enabled by default.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.tools.update_plan.enabled`
+
+Whether to enable the to\-do list tool. Defaults to `true`.
+
+DeepSeek Harness runtime configuration `object`
+
+This is the configuration structure used when `base_agent` is `deepseek-harness`. It is the strongly typed configuration for DeepSeek Harness. Only the configuration items listed below are supported.
+
+**allow_runtime_plugin_manager** `boolean`  |  Allow runtime plugin management
+
+`base_agent_runtime.allow_runtime_plugin_manager`
+
+Specifies whether the agent is allowed to dynamically install, enable, disable, and reload plugins while a session is running. The `minimal` preset does not support runtime plugin management.
+
+**approval_policy** `string` `Default never`  |  Approval policy
+
+`base_agent_runtime.approval_policy`
+
+Fixed as `never` (this is also the default): The session sandbox is the isolation boundary, and tool calls are not approved individually.
+
+**orchestration** `object`  |  Orchestration configuration
+
+`base_agent_runtime.orchestration`
+
+This configures orchestration capability switches and parameters.
+
+**agent_team** `object`  |  Multi\-role collaboration team
+
+`base_agent_runtime.orchestration.agent_team`
+
+Multi\-role collaboration team. Currently not supported (only `enabled=false` is accepted).
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.orchestration.agent_team.enabled`
+
+Only `false` is accepted.
+
+**goal** `object`  |  Goal
+
+`base_agent_runtime.orchestration.goal`
+
+Goal settings.
+
+**defaultMaxGoalRounds** `integer`  |  Default maximum continuation rounds
+
+`base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
+
+Maximum number of continuation rounds for goals when `max_goal_rounds` is not specified. Uses the DSH default if omitted.
+
+**Min**: `1`
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.orchestration.goal.enabled`
+
+Whether to enable goals. Defaults to `true`.
+
+**plan** `object`  |  Plan mode
+
+`base_agent_runtime.orchestration.plan`
+
+Plan mode settings.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.orchestration.plan.enabled`
+
+Whether to enable plan mode. Defaults to `true`.
+
+**ralph** `object`  |  Ralph loop
+
+`base_agent_runtime.orchestration.ralph`
+
+Settings for the Ralph loop.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.orchestration.ralph.enabled`
+
+Whether to enable the Ralph loop. Defaults to `false`.
+
+**maxRounds** `integer`  |  Maximum turns
+
+`base_agent_runtime.orchestration.ralph.maxRounds`
+
+Maximum number of loop turns. Defaults to `64`.
+
+**Min**: `1`
+
+**subagent** `object`  |  Sub\-agent
+
+`base_agent_runtime.orchestration.subagent`
+
+Settings for DSH built\-in subagents.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.orchestration.subagent.enabled`
+
+Whether to provide the model with subagent capabilities. Defaults to `true`.
+
+**maxActiveSubagents** `integer`  |  Maximum active subagents
+
+`base_agent_runtime.orchestration.subagent.maxActiveSubagents`
+
+Maximum number of subagents running at the same time. Defaults to `8`.
+
+**Min**: `1`
+
+**maxDepth** `integer`  |  Maximum spawn depth
+
+`base_agent_runtime.orchestration.subagent.maxDepth`
+
+Maximum spawn depth. `0` means subagents cannot spawn further subagents. Defaults to `1`.
+
+**Min**: `0`
+
+**modelSelection** `boolean`  |  Model routing selection
+
+`base_agent_runtime.orchestration.subagent.modelSelection`
+
+Whether to allow the model to choose model routing for subagents. Defaults to `true`.
+
+**workflow** `object`  |  Workflow orchestration
+
+`base_agent_runtime.orchestration.workflow`
+
+Workflow orchestration. Currently not supported (only `enabled=false` is accepted).
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.orchestration.workflow.enabled`
+
+Only `false` is accepted.
+
+**permission_mode** `string` `Default danger-full-access`  |  Permission mode
+
+`base_agent_runtime.permission_mode`
+
+Fixed as `danger-full-access` (this is also the default): The session sandbox is the isolation boundary, and tool calls are not approved individually.
+
+**plugins** `object[]`  |  Plugin list
+
+`base_agent_runtime.plugins`
+
+These are user\-defined DSH plugins that are installed in order. Each item can be installed from an npm registry by package name, or by specifying the http(s) URL of an npm package tarball.
+
+**package** `string`  |  npm package name
+
+`base_agent_runtime.plugins.package`
+
+npm package installation syntax. A version can be included (for example, `@my-org/dsh-plugin-audit@1.2.0`); when `url` is provided, only the bare package name can be specified.
+
+**config** `object`  |  Plugin configuration
+
+`base_agent_runtime.plugins.config`
+
+The configuration passed to the plugin can be any JSON object; if left empty, it is saved as `{}`.
+
+**disabled** `boolean`  |  Whether to disable
+
+`base_agent_runtime.plugins.disabled`
+
+When set to `true`, it is installed but not enabled. Defaults to `false`.
+
+**id** `string`  |  Plugin instance ID
+
+`base_agent_runtime.plugins.id`
+
+The plugin ID in the DSH configuration tree. Defaults to `user-<package_name>`; must be unique within the same configuration.
+
+**url** `string`  |  Package URL
+
+`base_agent_runtime.plugins.url`
+
+The HTTP(S) address of the npm package tarball. Maximum length: 4096 characters. Must not include user information or fragments.
+
+**preset** `string` `Default standard`  |  Runtime preset
+
+`base_agent_runtime.preset`
+
+This is the runtime preset, which determines the set of tools available to the model. The default is `standard`. Value:
+
+* `standard` (standard mode): Handles code, files, and reference materials, and is suitable for most tasks. The agent uses tools such as retrieval, editing, and terminal as needed.
+
+* `ptc` (PTC mode): Includes all capabilities of standard mode. The model sees only `run_code` and calls other tools in the program. Suitable for batch tool calls and for filtering, organizing, deduplicating, counting, or summarizing the results.
+
+* `minimal` (minimal mode): The agent uses terminal and image\-reading tools and supports context compaction. Suitable for testing and comparing baseline performance. It does not support sub\-agents, goals, plan mode, asking users questions, or runtime plugin management.
+
+* `cordis` (creative mode): Extends standard mode and lets you customize DSH through conversation by writing plugins, adding new features or interfaces, and combining tools and prompts to create your own modes.
+
+**tools** `object`  |  Tool configuration
+
+`base_agent_runtime.tools`
+
+This configures tool switches and parameters.
+
+**apply_patch** `boolean`  |  apply_patch
+
+`base_agent_runtime.tools.apply_patch`
+
+Whether the file tool includes `apply_patch`. Defaults to `false`.
+
+**ask_user** `object`  |  Ask the user
+
+`base_agent_runtime.tools.ask_user`
+
+Tool for asking the user questions.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.tools.ask_user.enabled`
+
+Whether to enable asking the user questions. Defaults to `true`.
+
+**mode** `string`  |  Question mode
+
+`base_agent_runtime.tools.ask_user.mode`
+
+Fixed as `legacy`: Asking a question pauses execution and waits for the user's answer.
+
+**timeout** `integer`  |  Timeout
+
+`base_agent_runtime.tools.ask_user.timeout`
+
+Question timeout, in seconds. Minimum: 1. Uses the DSH default if omitted.
+
+**Min**: `1`
+
+**get_plan** `object`  |  `get_plan` tool
+
+`base_agent_runtime.tools.get_plan`
+
+Read\-only `get_plan` tool.
+
+**enabled** `boolean`  |  Switch
+
+`base_agent_runtime.tools.get_plan.enabled`
+
+Whether to enable the `get_plan` tool. Defaults to `true`; it does not take effect in minimal mode (`preset=minimal`).
+
+**jobs** `object`  |  Background jobs
+
+`base_agent_runtime.tools.jobs`
+
+Background jobs.
+
+**completionDelivery** `string` `Default wakeup`  |  Completion notification method
+
+`base_agent_runtime.tools.jobs.completionDelivery`
+
+Notification method for background job completion: `wakeup` (wakes up a new round when the main agent is idle; default) or `quiet`.
+
+**maxConcurrentJobsPerOwner** `integer`  |  Concurrent job limit
+
+`base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
+
+Maximum number of background jobs that can run concurrently per agent. Minimum: 1. Uses the DSH default if omitted.
+
+**Min**: `1`
+
+**maxConsecutiveWakes** `integer`  |  Consecutive wake\-up limit
+
+`base_agent_runtime.tools.jobs.maxConsecutiveWakes`
+
+Maximum number of consecutive wake\-up rounds. Minimum: 1. Unlimited if omitted.
+
+**Min**: `1`
+
+**lsp** `object`  |  LSP
+
+`base_agent_runtime.tools.lsp`
+
+LSP language server.
+
+**servers** `object`  |  Language server list
+
+`base_agent_runtime.tools.lsp.servers`
+
+Table of LSP language servers keyed by service ID. At least one is required.
+
+**command** `string`  |  Launch command
+
+`base_agent_runtime.tools.lsp.servers.command`
+
+Command for launching the LSP language server.
+
+**extensionToLanguage** `object`  |  Extension\-to\-language mapping
+
+`base_agent_runtime.tools.lsp.servers.extensionToLanguage`
+
+Mapping from file extensions to language IDs, for example `{".ts": "typescript"}`.
+
+**web** `object`  |  Web tools
+
+`base_agent_runtime.tools.web`
+
+Switches for DSH built\-in web search and fetch.
+
+**fetch** `boolean`  |  Web fetching
+
+`base_agent_runtime.tools.web.fetch`
+
+Whether to enable web fetching. Defaults to `true`.
+
+**search** `boolean`  |  Web search
+
+`base_agent_runtime.tools.web.search`
+
+Whether to enable web search. Defaults to `true`.
+
+**type** `string`  |  Configuration type
+
+`base_agent_runtime.type`
+
+This is fixed as `deepseek-harness`.
 
 **context_management** `object[]`  |  Context management
 

@@ -416,15 +416,3 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances/$SAND
 ```
 
 After the change, subsequent tasks that do not specify `model_ref` use the new default model. Updating an instance does not affect the environment configuration.
-
-## Next step
-
-* Return to sandbox instance configuration. See [Configure sandbox instances](sandbox-instance-overview.md)
-
-* Bind a CUA instance in a session. See [Start a session](start-session.md)
-
-* Call through the E2B SDK. See [E2B SDK compatibility](e2b-compatibility.md)
-
-* Return to the overall cloud environment configuration. See [Configure a cloud environment](configure-cloud-environment.md)
-
-* CUA API reference: [Submit a task](submit-cua-task-api.md), [Wait for a task](wait-cua-task-api.md), [Get results](get-cua-task-result-api.md), [Download artifacts](download-cua-task-artifact-api.md), [Contexts](create-cua-context-api.md), [Standalone invocations](invoke-cua-api.md), [Desktop MCP](call-desktop-mcp-api.md)

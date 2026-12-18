@@ -31,7 +31,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
   }'
 ```
 
-* Replace the model ID as needed. To query the model ID, see [Model list](model-list.md).
+* Replace the model ID as needed. To look up the model ID, see [model catalog](model-list.md).
 
 **Python**
 
@@ -153,7 +153,7 @@ Supported models: [Text and code generation](model-list.md#text-and-code)
 
 Supported APIs:
 
-* [Responses API](create-model-responses-api.md): A newly launched API with simplified context management, enhanced tool calling capabilities, and caching capabilities to reduce costs. Recommended for new businesses and users.
+* [Responses API](create-model-responses-api.md): A newly released API that simplifies context management, enhances tool calling capabilities, and uses caching to reduce costs. Recommended for new projects and users.
 
 * [Chat API](chat-api.md): A widely used API with low migration costs for existing businesses.
 
@@ -202,7 +202,7 @@ To implement a multi\-turn conversation, combine the conversation history that i
 
 |Demo |Advantages |
 |---|---|
-|[video](https://p9-arcosite.byteimg.com/obj/tos-cn-i-goo7wpa0wc/0b0ed47ec1b94b20a4f4966aa80130e6)<br> |* **Improved waiting experience**: You can process in\-progress content immediately without waiting for the full content to be generated.<br><br>* **Real\-time feedback**: In multi\-turn interactions, you can track the current processing stage of the task in real time.<br><br>* **Higher fault tolerance**: If an error occurs midway, you can still obtain the generated content, avoiding the case where non\-streaming output fails and returns nothing.<br><br>* **Simplified timeout management**: Keeps the client–server connection active and reduces timeouts for long\-running or complex tasks. |
+|[video](https://p9-arcosite.byteimg.com/obj/tos-cn-i-goo7wpa0wc/0b0ed47ec1b94b20a4f4966aa80130e6)<br> |**Improved waiting experience**: You can process in\-progress content immediately without waiting for the full content to be generated.<br><br>**Real\-time feedback**: In multi\-turn interactions, you can track the current processing stage of the task in real time.<br><br>**Higher fault tolerance**: If an error occurs midway, you can still obtain the generated content, avoiding the case where non\-streaming output fails and returns nothing.<br><br>**Simplified timeout management**: Keeps the client–server connection active and reduces timeouts for long\-running or complex tasks. |
 
 Enable streaming output by setting **stream** to `true`.
 

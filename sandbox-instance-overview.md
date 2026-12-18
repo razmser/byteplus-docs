@@ -105,6 +105,18 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_instances" \
   }'
 ```
 
+### Select a sandbox runtime
+
+When creating a sandbox instance, you can specify the sandbox runtime with `runtime`. If omitted, the default is `loop`:
+
+|`runtime` |Corresponding agent type |Description |
+|---|---|---|
+|`loop` (default) |general agent |A sandbox instance executed by the platform's built\-in engine. |
+|`codex` |Codex Agent |A sandbox instance that runs Codex. |
+|`dsh` |DeepSeek Harness Agent |A sandbox instance that runs DeepSeek Harness. |
+
+For a session bound to an independent sandbox instance, the agent type of its agent must match the instance's `runtime`: General agents bind to `loop`, Codex Agents bind to `codex`, and DeepSeek Harness Agents bind to `dsh`.
+
 ### Configure instance\-level TOS mounts
 
 To share the same set of TOS data across multiple sessions, mount a TOS directory through `config_overrides.mounts` when you create the sandbox instance. The mount belongs to the instance, and all sessions bound to the instance can access it.
@@ -357,17 +369,3 @@ curl -sS "https://ark.ap-southeast.bytepluses.com/api/v3/sandbox_snapshots/$SNAP
 **After binding an instance, can I still mount TOS through session resources?**  No. After you bind an independent sandbox instance, `resources` cannot include the TOS type. You must configure it through `config_overrides.mounts` when creating the instance. `file` and `memory_store` types can still be used.
 
 **When multiple sessions share an instance, are skills and vaults shared?**  No. Skills are installed according to the agent configuration used by each session, and vaults are bound according to each session's `vault_ids`. What is shared is the instance file system and instance\-level TOS mounts.
-
-## Next step
-
-* **Call with the E2B SDK**: If you use the E2B SDK, see [E2B SDK compatibility](e2b-compatibility.md).
-
-* **Upload and mount files**: See [Upload and mount files](upload-and-mount-files.md).
-
-* **Configure skills**: See [Skills](skills.md).
-
-* **Use vaults to manage credentials**: See [Use Vaults authentication](use-vaults-authentication.md).
-
-* **Configure the environment**: See [Configure the cloud environment](configure-cloud-environment.md).
-
-* **API parameters**: See [Create an independent sandbox instance](create-sandbox-instance-api.md), [Update a sandbox instance](update-sandbox-instance-api.md), [Query sandbox metrics](list-sandbox-metrics-api.md), and [Create a sandbox snapshot](create-sandbox-snapshot-api.md).

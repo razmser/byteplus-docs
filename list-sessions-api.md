@@ -174,13 +174,17 @@ The time when the agent configuration was last updated, in RFC 3339 format.
 
 The agent version number snapshot created when the session was created.
 
-**base_agent** `string`  |  Base agent type
+**base_agent** `string`  |  Agent type
 
 `data.agent.base_agent`
 
-Base agent type currently used by the session.
+The type of the agent currently used by the session.
 
 * `ark_agent_preview`: a general agent.
+
+* `codex`: an agent executed by Codex.
+
+* `deepseek-harness`: an agent executed by DeepSeek Harness.
 
 **context_management** `object[]`  |  Context management
 

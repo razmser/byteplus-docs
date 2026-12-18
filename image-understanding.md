@@ -8,7 +8,7 @@ Experiment with the following Responses API code samples, and have a glance at h
 
 |Input |Output preview |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row is Earth in? |* Thought: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of 8 planets. Earth is in the 3rd data row.<br><br>* Answer: The table lists 8 planets. Earth is in the 3rd data row; if the header is counted as row 1, Earth is in row 4. |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row is Earth in? |Thought: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of 8 planets. Earth is in the 3rd data row.<br><br>Answer: The table lists 8 planets. Earth is in the 3rd data row; if the header is counted as row 1, Earth is in row 4. |
 
 **Curl**
 
@@ -212,9 +212,9 @@ The supported image input methods are as follows:
 
 * [Upload via Files API (recommended)](image-understanding.md#2c38c01b): Upload image files through the Files API. The file size cannot exceed 512 MB.
 
-* [Pass Base64 string](image-understanding.md#477e51ce): Suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB.
+* [Pass Base64 string](image-understanding.md#477e51ce): Suitable for smaller image files.
 
-* [Passing image URL](image-understanding.md#d86010f4): Suitable for scenarios where the image file already has a publicly accessible URL. A single image must be smaller than 10 MB.
+* [Passing image URL](image-understanding.md#d86010f4): Suitable for images with publicly accessible URLs.
 
 > **Tip**
 
@@ -558,7 +558,7 @@ public class Main {
 
 ### Pass Base64 string
 
-Convert the local file to a Base64 encoded string and submit it to the large model. This method is suitable for images smaller than 10 MB, and the request body cannot exceed 64 MB. (Supported by both Responses API and Chat API.)
+Convert the local image to a Base64 string, and then pass it through the Responses API or Chat API. For image size and request limits for each model, see [Image file size](https://docs.byteplus.com/en/docs/178/121384#3d62f9e9).
 
 > **Tip**
 
@@ -1005,7 +1005,7 @@ public class Sample {
 
 ### Passing image URL
 
-If the image already has a publicly accessible URL, you can directly fill in the public URL of the image in the request. A single image cannot exceed 10 MB. (Supported by both Responses API and Chat API.)
+If the image already has a publicly accessible URL, you can pass the URL directly in a Responses API or Chat API request. For image size and request limits for each model, see [Image file size](https://docs.byteplus.com/en/docs/178/121384#3d62f9e9).
 
 > **Tip**
 
@@ -1544,14 +1544,14 @@ Control the precision of the model's image understanding via the `detail` parame
 
 > **Tip**
 
-> The default value of detail for Seed 2.0 and later models is `high`, with a fixed 1280 tokens per image, consuming fewer tokens without losing quality.
+> The default value of `detail` for the models listed in the following table is `high`, and this option uses 1280 tokens per image.
 
-|Detail options |Dola\-Seed\-2.0 and later models | |
-|---|---|---|
-| |Token range per image |Image pixel range |
-|low |[1, 1280] |[1764, 2257920] |
-|high |1280 |2257920 |
-|xhigh |[1280, 5120] |[2257920, 9031680] |
+|**detail** options |Dola\-Seed\-2.0 models | |Coze\-2.2\-turbo, Doubao\-Seed\-2.2 | |
+|---|---|---|---|---|
+| |Token range per image |Image pixel range |Estimated token range per image |Image pixel range |
+|low |[1, 1280] |[1764, 2257920] |[4, 1280] |[16384, 5242880] |
+|high |1280 |2257920 |1280 |5242880 |
+|xhigh |[1280, 5120] |[2257920, 9031680] |[1280, 2205] |[5242880, 9031680] |
 
 * When detail is `low`, the image processing speed increases. It is suitable for scenarios where the image itself has few details, or only the general information of the image needs to be understood by the model, or where speed is a requirement.
 
@@ -1563,7 +1563,7 @@ Control the precision of the model's image understanding via the `detail` parame
 
 The detail options and scaling rules supported by DeepSeek\-V4.1\-Flash for image understanding are as follows:
 
-|Detail options |Image pixel range |Chat API |Responses API |Messages API |
+|**detail** options |Image pixel range |Chat API |Responses API |Messages API |
 |---|---|---|---|---|
 |low |262144 |Images are automatically scaled to 512 × 512 while preserving the aspect ratio. |Images are automatically scaled to 512 × 512 while preserving the aspect ratio. |Images are automatically scaled while preserving the aspect ratio, to a size between 544 × 544 and 1300 × 1300. |
 |high |[295936, 1690000] |Images are automatically scaled while maintaining their aspect ratio, from 544 × 544 to 1300 × 1300. |Images are automatically scaled while maintaining their aspect ratio, from 544 × 544 to 1300 × 1300. ||
@@ -2542,21 +2542,27 @@ public class MultiImageSample {
 
 ### About image token usage
 
-Token usage is calculated based on the width and height pixels of the image. The logic for estimating image token usage for different models is as follows. For the token range of a single image, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
+Image input token usage can be estimated based on width and height. `max_image_tokens` is the per\-image token limit for the selected `detail` level. For details, see the [detail level table](https://docs.byteplus.com/en/docs/178/121384#885d96dc).
 
-How to estimate for Seed 2.0 and later models:
+* **Dola\-Seed\-2.0 models**
 
-```Text
-min(image_width * image_height ÷ 1764, max_image_tokens)
-```
+   ```Text
+   min(image_width * image_height ÷ 1764, max_image_tokens)
+   ```
 
-Taking the maximum token count of 1280 for a single image passed to the bytedance\-seed\-2.0 model as an example, the logic for calculating the number of tokens consumed by an image is as follows:
+   Taking the maximum token count of 1280 for a single image passed to the Dola\-Seed\-2.0 model as an example, the logic for calculating the number of tokens consumed by an image is as follows:
 
-* Image of `1280 px × 960 px`: The tokens consumed to understand this image are `1280×960÷1764=697`, which is less than 1280. According to the formula, the number of tokens consumed is 697.
+   * Image of `1280 px × 960 px`: The tokens consumed to understand this image are `1280×960÷1764=697`, which is less than 1280. According to the formula, the number of tokens consumed is 697.
 
-* Image of `2560 px × 1440 px`: The tokens consumed to understand this image are `2560×1440÷1764=2090`, which is greater than 1280. According to the formula, the number of tokens consumed is 1280.
+   * Image of `2560 px × 1440 px`: The tokens consumed to understand this image are `2560×1440÷1764=2090`, which is greater than 1280. According to the formula, the number of tokens consumed is 1280.
 
-   In this case, the image will be compressed, meaning some details will be lost. For example, in images with very small text, the model may not be able to recognize the text.
+      In this case, the image will be compressed, meaning some details will be lost. For example, in images with very small text, the model may not be able to recognize the text.
+
+* **Coze\-2.2\-turbo, Doubao\-Seed\-2.2**
+
+   ```Text
+   min(image_width * image_height ÷ 4096, max_image_tokens)
+   ```
 
 ### About image quantity
 
@@ -2576,15 +2582,18 @@ The number of images passed in a single request is limited by the model's contex
 
 ### About image size
 
-* The **usage limits** for image files for models other than the DeepSeek V4.1 Flash series are as follows:
+**Non\-DeepSeek\-V4.1\-Flash series models**
 
-   * When passing images via URL, a single image cannot exceed 10 MB.
+|Limit |Dola\-Seed\-2.0 models |Coze\-2.2\-turbo, Doubao\-Seed\-2.2 |GLM\-5.4 models |
+|---|---|---|---|
+|URL input |Each image must be no larger than 10 MB. |Each image must be no larger than 50 MB.<br><br>The request body must be no larger than 200 MB. |Each image must be no larger than 5 MB. |
+|Base64 string input |Each image must be no larger than 10 MB.<br><br>The request body must be no larger than 64 MB. |Each image in a single request must be no larger than 50 MB.<br><br>The request body must be no larger than 64 MB. |Each image must be no larger than 5 MB.<br><br>The request body must be no larger than 64 MB. |
+|Upload via Files API |Each image must be no larger than 512 MB. |Each image must be no larger than 512 MB. |Each image must be no larger than 512 MB. |
+|Number of images per request |Up to 3600 images. Also limited by the model's context window. |Up to 3600 images. Also limited by the model's context window. |Limited by the model's context window. |
 
-   * When passing images via Base64 strings, a single image cannot exceed 10 MB, and the request body cannot exceed 64 MB.
+**DeepSeek\-V4.1\-Flash series models**
 
-   * When passing images via filepath, the image cannot exceed 512 MB.
-
-* For the **usage limits** of image files for the DeepSeek V4.1 Flash series, see [Use the detail parameter (image understanding)](image-understanding.md#885d96dc).
+For usage limits, see [Using the detail parameter (image understanding)](https://docs.byteplus.com/en/docs/178/121384#885d96dc).
 
 ### Supported image formats
 

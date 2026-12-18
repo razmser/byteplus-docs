@@ -20,19 +20,21 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash both support precise image editing b
 
 * **Seedream\-5.0\-flash**: Generates images faster and costs less, making it suitable for latency\- and cost\-sensitive scenarios.
 
-|Model name ||[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
+|**Model name** ||[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 |---|---|---|---|
-|Model ID ||dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
+|**Model ID** ||dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
 |[Text-to-image](image-generation-tutorial.md#9695d195) ||◉ |◉ |
 |[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||◉ |◉ |
 |[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||◉ |◉ |
 |[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||◉ |◉ |
-|Native multilingual generation ||◉ |◉ |
-|Model parameters |Resolution |1K, 1.5K, 2K |1K, 1.5K, 2K |
-||Output format |png, jpeg |png, jpeg |
-||Prompt optimization mode |Standard mode, fast mode |Standard mode |
-||Generation count |Supports generating one image or multiple layers (one base image and up to 16 layers) |Supports generating one image or multiple layers (one base image and up to 16 layers) |
-|IPM rate limit (images/minute) ||500 |500 |
+|**Native multilingual generation** ||◉ |◉ |
+|**Model parameters** |**Resolution** |1K, 1.5K, 2K |1K, 1.5K, 2K |
+||**Output format** |png, jpeg |png, jpeg |
+||**Prompt optimization mode** |Standard mode, fast mode |Standard mode |
+||**Generation count** |Supports generating one image or multiple layers (one base image and up to 16 layers) |Supports generating one image or multiple layers (one base image and up to 16 layers) |
+|**IPM rate limit (images/minute)**  ||500 |500 |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 ## Basic usage
 
@@ -198,7 +200,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -262,7 +264,7 @@ Set `layer_decomposition` to `true` to enable layer decomposition mode. In this 
 
 The following prompt methods are recommended:
 
-|Goal |`prompt` |
+|Goal |**prompt** |
 |---|---|
 |Automatically decompose the main elements |With cURL, Java, or Go, omit `prompt`. The model identifies the main subjects, text, background, decorative elements, and other content, and then decomposes them into independent layers. The Python and OpenAI SDKs require `prompt`; use a general instruction to decompose the main visual elements. |
 |Specify elements to decompose |Describe the elements in natural language, for example, "Decompose the person, title text, and decorative icon in the lower\-right corner." You can also mark the elements in the input image with doodles or selections to help the model locate them. |
@@ -272,7 +274,7 @@ The following prompt methods are recommended:
 
 To let the model identify and decompose the main elements automatically, provide the image to decompose and set `layer_decomposition` to `true`. With cURL, Java, or Go, omit `prompt`. The Python and OpenAI SDKs require `prompt`, so their examples use a general decomposition instruction.
 
-|One input image (without `prompt`) |Base image |Layers |||
+|One input image (without **prompt**) |Base image |Layers |||
 |---|---|---|---|---|
 |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_0_base.jpeg) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_1.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_2.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_3.png) |
 |||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_4.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_5.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_6.png) |
@@ -410,7 +412,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -445,7 +447,7 @@ To precisely specify regions for decomposition, use normalized `<bbox>` coordina
 
 |One input image and a prompt with normalized coordinates |Base image |Layers ||
 |---|---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br> <br><br>> Decompose the image into seven layers, including six text groups at:<br><br>> `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`;<br><br>> and one parrot at `<bbox>347 305 642 997</bbox>`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_0.jpeg) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_1.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png) |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br>> Decompose the image into seven layers, including six text groups at: `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`; and one parrot at `<bbox>347 305 642 997</bbox>`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_0.jpeg) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_1.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png) |
 |||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_2.png) ||
 |||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_3.png) ||
 |||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_6.png) ||
@@ -592,7 +594,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os

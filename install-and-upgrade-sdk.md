@@ -235,7 +235,3 @@ Same as installing the Java SDK; just specify the version number to upgrade to.
 # Third\-party SDK
 
 The ModelArk model calling API is compatible with the OpenAI API protocol. You can use community SDKs of different programming languages that are compatible with the OpenAI API protocol to call ModelArk large models or applications. You can easily migrate model services to the ModelArk platform and the Dola models. For detailed instructions, see [Compatible with OpenAI API](compatible-with-openai-sdk.md).
-
-# Related documents
-
-[Common SDK usage examples](sdk-common-examples.md): Contains common SDK usage examples.

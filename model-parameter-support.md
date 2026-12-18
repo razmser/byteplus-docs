@@ -35,7 +35,7 @@ Managed Agents validates `thinking`, `reasoning_effort`, and `service_tier` sepa
 
 Values marked with "default" in the table indicate the default values of this model version.
 
-|Model ID |`thinking` |`reasoning_effort` |`service_tier` |
+|Model ID |**thinking** |**reasoning_effort** |**service_tier** |
 |---|---|---|---|
 |`dola-seed-2-1-turbo-260628` |enabled (default), disabled |low, medium, high (default), minimal |auto, default (default) |
 |`seed-2-0-lite-260428` |enabled (default), disabled |low, medium (default), high, minimal |auto, default (default) |

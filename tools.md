@@ -500,21 +500,3 @@ After fixing the MCP configuration, update the agent and create a new session or
 > **Tip**
 
 > Disabling `write`, `edit`, `web_fetch`, or `web_search` does not mean strong isolation is in place. `read`, `glob`, and `grep` may still access sensitive files; if the agent can still use `bash`, or the environment allows unrestricted network access, commands may still read or modify files and access the network. When strong isolation is required, also restrict the basic tools, environment file and network policies, and external credential permissions.
-
-## Related documents
-
-**Agent**
-
-An agent is a configuration template that contains basic information, system prompt, and extended capabilities.
-
-**Skills**
-
-Skills are used to add domain knowledge, operation processes, and best practices to an agent.
-
-**MCP**
-
-MCP (Model Context Protocol) is used to connect tools and data sources from third\-party systems to an agent.
-
-**Tool permission policies**
-
-Tool permission policies are used to control whether tool calls initiated by an agent are executed automatically or paused for confirmation from business applications.

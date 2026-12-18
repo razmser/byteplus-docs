@@ -1,8 +1,6 @@
 # Agent
 
-ModelArk Managed Agents is a fully managed agent service launched by ModelArk, providing an out\-of\-the\-box agent experience. An agent, the basic component of ModelArk Managed Agents, is a configuration template that includes basic information, system prompt, and extended capabilities such as skills, tools, and MCP. It can be reused by any session and supports version management. This document explains how to define an agent.
-
-## Agent definition parameters
+ModelArk Managed Agents is a fully managed agent service launched by ModelArk, providing an out\-of\-the\-box agent experience. An agent, the basic component of ModelArk Managed Agents, is a configuration template that includes basic information, system prompt, and extended capabilities such as skills, tools, and MCP. It can be reused by any session and supports version management.
 
 For the complete parameter definitions of an agent, including name, model, system prompt, skills, tools, MCP, multi\-agent collaboration, context compression, metadata, and more, see [Create agent](create-agent-api.md).
 
@@ -48,11 +46,47 @@ For the complete parameter definitions of an agent, including name, model, syste
 
    Go to the [Model activation page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement) to activate the model service.
 
+## Choose an agent type
+
+An agent uses the `base_agent` parameter to select the agent type. Different agent types are executed by different runtime engines. The same set of common agent parameters, such as model, system prompt, skills, tools, and MCP, can be configured for different agent types.
+
+Values of `base_agent` and their use cases:
+
+|`base_agent` |Agent type |Runtime engine |Supported use cases |
+|---|---|---|---|
+|`ark_agent_preview` |General\-purpose agent |Built\-in platform engine |Suitable for general\-purpose tasks such as code execution, content retrieval, and document processing. |
+|`codex` |Codex Agent |Codex |It fully replicates Codex's native agent loop and built\-in tools, providing an out\-of\-the\-box native experience for coding, terminal debugging, and multi\-step engineering fixes. |
+|`deepseek-harness` |DeepSeek Harness Agent |DeepSeek Harness |It fully replicates the native architecture of the open\-source DeepSeek Harness, retaining its plugin mechanism and tool\-calling logic. It is suitable for complex development and custom orchestration tasks. |
+
+Here, `ark_agent_preview` is run by the platform's built\-in engine; `codex` and `deepseek-harness` are run by Codex and DeepSeek Harness, respectively. The mapping is shown in the following diagram:
+
+![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/runtime-architecture-v3.svg)
+
+`base_agent` is frozen when the agent is created and cannot be modified after creation. When you need to switch the agent type, you must create a new agent.
+
+### Capability differences
+
+General\-purpose agents, Codex Agent, and DeepSeek Harness Agent all support remote MCP and custom tools. For other capabilities and configuration requirements, see the following table.
+
+|Capability or configuration |General\-purpose agent |Codex Agent |DeepSeek Harness Agent |
+|---|---|---|---|
+|Multimodal tools |Supported |Supported |Supported |
+|Subagent orchestration |Supported (platform multi\-agent) |Supported (mapped to native Codex subagents; delegated members must be Codex Agent instances) |Supported (mapped to DSH subagent presets) |
+|Context compression |Supports a compression threshold and custom compression prompts |Supports a compression threshold and custom compression prompts |Supports a compression threshold; compression prompts use the built\-in version. |
+|Self\-hosted environment |Supported |Not supported |Not supported |
+|Platform memory store resources |Supported |Not supported |Not supported |
+|Dream assets and outputs |Supported |Not supported |Not supported |
+|Independent sandbox instance |Supported; set `runtime` to `loop` |Supported; set `runtime` to `codex` |Supported; set `runtime` to `dsh` |
+
+Platform memory store refers to memory store resources mounted to a session through `resources`. Codex's own native memory (such as `features.memories`) is stored by Codex itself and does not read from or write to the platform memory store; the two use different mechanisms.
+
+The dedicated configurations for `codex` and `deepseek-harness` are stored in `base_agent_runtime` (the former is the JSON structure of Codex `config.toml`, and the latter is a strongly typed configuration structure). For parameter types, enums, default values, and configuration descriptions, see the `base_agent_runtime` section in [Create agent](create-agent-api.md).
+
 ## Create an agent
 
 After you create an agent, the API returns a permanent agent ID and the initial version number `1`. When you create a session later, you can directly reference this agent ID.
 
-The following example creates a trending news agent with a built\-in toolset and a custom skill. The example explicitly configures the enabled state and permission policy for the built\-in tool, and saves the agent ID and current version from the response to environment variables:
+The following example uses a general\-purpose agent to create a trending news agent with built\-in toolsets and a custom skill, explicitly configures the enabled status and permission policy of the built\-in tools, and saves the agent ID and current version from the response to environment variables:
 
 > **Tip**
 
@@ -230,7 +264,7 @@ When updating an agent, we recommend that you follow these rules:
 
 * If you only want to add or adjust one item, first query the latest configuration of the agent, locally merge the entries that need to be retained, and then write back the complete array together with the current `version`.
 
-|Value |How `mcp_servers`, `tools`, and `skills` are handled |Supported use cases |
+|Value |How **mcp_servers**, **tools**, and **skills** are handled |Supported use cases |
 |---|---|---|
 |Omitted or `null` |Retains the current configuration of the corresponding parameter. |Only updates other parameters. |
 |Empty array `[]` |Clears the saved configuration of the corresponding parameter. |Explicitly removes all MCP servers, tools, or skills. |
@@ -265,21 +299,3 @@ If you are sure you no longer need to retain the agent and its historical versio
 * When you need external system capabilities, use MCP first.
 
 * When you need to reuse domain knowledge or execution specifications, mount skills first instead of putting long operation manuals directly into `system`.
-
-## Related documents
-
-**Skills**
-
-Skills are used to add domain knowledge, operation processes, and best practices to an agent.
-
-**MCP**
-
-MCP (Model Context Protocol) is used to connect tools and data sources from third\-party systems to an agent.
-
-**Tools**
-
-Tools determine which execution capabilities an agent can call in a session.
-
-**Tool permission policies**
-
-Tool permission policies are used to control whether tool calls initiated by an agent are executed automatically or paused for confirmation from business applications.

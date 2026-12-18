@@ -172,7 +172,7 @@ You can switch text\-generation models through the console, command parameters, 
 
 |Configuration method |Through the console |Through command parameters |Modify the configuration file |
 |---|---|---|---|
-|Switch model |1. Set the model name to `ark-code-latest` in the configuration file.<br><br>2. On the [Agent Plan Team console](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine) page, click the **Use configuration** tab, select a model, then wait 3 to 5 minutes for the change to take effect.<br><br>3. After starting Claude Code, enter `/status` to confirm model status. |* At startup: Run `claude --model <MODEL_NAME>` to specify the model for this conversation.<br><br>* During a session: Run `/model <MODEL_NAME>` to switch models. |Update the model name to the model you want to use in the configuration file. |
+|Switch model |1. Set the model name to `ark-code-latest` in the configuration file.<br><br>2. On the [Agent Plan Team console](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine) page, click the **Use configuration** tab, select a model, then wait 3 to 5 minutes for the change to take effect.<br><br>3. After starting Claude Code, enter `/status` to confirm model status. |At startup: Run `claude --model <MODEL_NAME>` to specify the model for this conversation.<br><br>During a session: Run `/model <MODEL_NAME>` to switch models. |Update the model name to the model you want to use in the configuration file. |
 
 ## Extended context
 

@@ -81,7 +81,7 @@ When forking, some content is carried over to the new session and some is not:
 
    * **Main thread and child thread context**: Thread IDs and turn IDs are all regenerated, but the content remains unchanged.
 
-   * **Agent snapshot of the source session**: Fully inherited if `agent` is not passed. If `agent` is passed, you can override the model.
+   * **Source session agent snapshot**: If `agent` is not passed, it is fully inherited, including `base_agent_runtime`; if `agent` is passed, only the model can be overridden.
 
    * **Environment of the source session**: The new session environment is created from the checkpoint of the source session's current environment. If no environment parameter is passed, the new session's `environment_id` keeps the source value.
 
@@ -139,7 +139,7 @@ curl -sS --fail-with-body "https://ark.ap-southeast.bytepluses.com/api/v3/sessio
 
 * **`title`** (string, optional): The title of the new session. If omitted, the source session title is used with a suffix.
 
-* **`agent`** (object, optional): Agent configuration overrides. Only model\-related parameters can be overridden: `model`, `speed`, `thinking`, `reasoning_effort`, and `service_tier`. Passing non\-model parameters such as `system` or `tools` returns 400.
+* **`agent`** (object, optional): Agent configuration overrides. Only model parameters can be overridden (`model`, `speed`, `thinking`, `reasoning_effort`, and `service_tier`); passing non\-model parameters such as `system`, `tools`, or `base_agent_runtime` returns 400.
 
 * **`environment_id`** (string, optional): Directly use an existing environment ID. Mutually exclusive with `environment`.
 

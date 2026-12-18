@@ -104,28 +104,32 @@ The Seedance\-2.0 series models currently include Dreamina\-Seedance\-2.0 (herei
 
 * For the best cost performance, use Seedance\-2.0\-mini.
 
-|Model Name | |[Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
+|**Model Name** | |[Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
 |---|---|---|---|---|
-|Model ID | |dreamina\-seedance\-2\-0\-260128 |dreamina\-seedance\-2\-0\-fast\-260128 |dreamina\-seedance\-2\-0\-mini\-260615 |
+|**Model ID** | |dreamina\-seedance\-2\-0\-260128 |dreamina\-seedance\-2\-0\-fast\-260128 |dreamina\-seedance\-2\-0\-mini\-260615 |
 |[Text to video](video-generation-tutorial.md#4e74bcee) | |◉ |◉ |◉ |
 |[Image to video (first frame)](video-generation-tutorial.md#979b2d28) | |◉ |◉ |◉ |
 |[Image to video (first and last frames)](video-generation-tutorial.md#0d55ca07) | |◉ |◉ |◉ |
-|[Omni reference](seedance-2-0.md#50e1b4ea) [New] |Image reference |◉ |◉ |◉ |
-||Video reference |◉ |◉ |◉ |
-||Combined reference<br><br><br>* Image + audio<br><br>* Image + video<br><br>* Video + audio<br><br>* Image + video + audio |◉ |◉ |◉ |
+|[Omni reference](seedance-2-0.md#50e1b4ea) [New] | **↳ Image reference** |◉ |◉ |◉ |
+|| **↳ Video reference** |◉ |◉ |◉ |
+|| **↳ Audio reference** |◐ |◐ |◐ |
+|| **↳ Combined reference** |◉ |◉ |◉ |
+|**Maximum number of reference assets** | |15<br><br>9 images<br><br>3 videos<br><br>3 audios |15<br><br>9 images<br><br>3 videos<br><br>3 audios |15<br><br>9 images<br><br>3 videos<br><br>3 audios |
 |[Edit video](seedance-2-0.md#75a28782) [New] | |◉ |◉ |◉ |
 |[Extend video](seedance-2-0.md#46d77653) [New] | |◉ |◉ |◉ |
 |[Generate videos with audio](video-generation-tutorial.md#979b2d28)<br><br>> "generate_audio": "true" | |◉ |◉ |◉ |
 |[Draft mode](video-generation-tutorial.md#5acd28c8) | |◯ |◯ |◯ |
 |[Return the last frame of the generated video](video-generation-tutorial.md#141cf7fa)<br><br>> "return_last_frame": "true" | |◉ |◉ |◉ |
-|[Output video specifications](video-generation-tutorial.md#9fe4cce0) |Resolution<br><br>> "resolution": "720p" |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth)<br><br>* 1080p (8\-bit color depth)<br><br>* 4k (10\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |* 480p (8\-bit color depth)<br><br>* 720p (8\-bit color depth) |
-||Aspect ratio<br><br>> "ratio":"16:9" |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |
-||Duration<br><br>> "duration": 5 |4–15 seconds |4–15 seconds |4–15 seconds |
-||Video format |mp4 |mp4 |mp4 |
+|[Output video specifications](video-generation-tutorial.md#9fe4cce0) | **↳ Resolution**<br><br>> "resolution": "720p"<br><br><br> |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (8\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |
+|| **↳ Aspect ratio**<br><br>> "ratio":"16:9" |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |
+|| **↳ Duration**<br><br>> "duration": 5 |4–15 seconds |4–15 seconds |4–15 seconds |
+|| **↳ Video format** |mp4 |mp4 |mp4 |
 |[Offline inference](video-generation-tutorial.md#a0badaae)<br><br>> "service_tier": "flex" | |◯ |◯ |◯ |
-|Online inference rate limits |Max. RPM |**Non\-4K**:<br><br><br>* Enterprise users: 600<br><br>* Individual users: 180<br><br>   **4K**:<br><br>* Enterprise users: 15<br><br>* Individual users: 15 |* Enterprise users: 600<br><br>* Individual users: 180 |* Enterprise users: 600<br><br>* Individual users: 180 |
-||Max. concurrency |**Non\-4K**:<br><br><br>* Enterprise users: 10<br><br>* Individual users: 3<br><br>   **4K**:<br><br>* Enterprise users: 1<br><br>* Individual users: 1 |* Enterprise users: 10<br><br>* Individual users: 3 |* Enterprise users: 10<br><br>* Individual users: 3 |
-|Offline inference rate limits |Max. TPD |◯ |◯ |◯ |
+|**Online inference rate limits** |Max. RPM |**Non\-4K**:<br><br>Enterprise users: 600<br><br>Individual users: 180<br><br>**4K**:<br><br>Enterprise users: 15<br><br>Individual users: 15 |Enterprise users: 600<br><br>Individual users: 180 |Enterprise users: 600<br><br>Individual users: 180 |
+||Max. concurrency |**Non\-4K**:<br><br>Enterprise users: 10<br><br>Individual users: 3<br><br>**4K**:<br><br>Enterprise users: 1<br><br>Individual users: 1 |Enterprise users: 10<br><br>Individual users: 3 |Enterprise users: 10<br><br>Individual users: 3 |
+|**Offline inference rate limits** |Max. TPD |◯ |◯ |◯ |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 ## Basic usage
 
@@ -1635,7 +1639,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <Tabs>
-<Tab zoneid="ctyk36j6fd" title="Browser">
+<Tab zoneid="kJpdJOcbvA" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1649,7 +1653,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="qfTkaoZHwI" title="Player">
+<Tab zoneid="L1FnjELJHq" title="Player">
 <TabTitle>Player</TabTitle>
 
 
@@ -1676,7 +1680,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 <Tabs>
-<Tab zoneid="ZlKWESGK5M" title="Browser">
+<Tab zoneid="b2t18nVGG7" title="Browser">
 <TabTitle>Browser</TabTitle>
 
 
@@ -1691,7 +1695,7 @@ The following compatibility test results cover playback of videos with 10\-bit c
 
 
 </Tab>
-<Tab zoneid="sBnTF1cBA2" title="Player">
+<Tab zoneid="MWPGE6lpa7" title="Player">
 <TabTitle>Player</TabTitle>
 
 

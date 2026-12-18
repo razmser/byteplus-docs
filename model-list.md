@@ -218,18 +218,18 @@ API documentation: [Generate images](image-generation-api.md)
 
 |Model ID |Interactive editing |Layer decomposition |Single\-image generation |Batch\-image generation |
 |---|---|---|---|---|
-|[dola-seedream-5-5-261028](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |◉ |1 base image + up to 99 layers (rich\-text OCR supported) |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported for all three task types. |◯ |
-|[dola-seedream-5-0-flash-260915](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |◉ |1 base image + up to 16 layers |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported only for single\-reference image\-to\-image. |◯ |
-|[dola-seedream-5-0-pro-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |◉ |1 base image + up to 16 layers |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Native RGBA images are supported only for single\-reference image\-to\-image. |◯ |
-|[seedream-5-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0)<br><br>Also supports `seedream-5-0-lite-260128` |◯ |◯ |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image<br><br>* Web search supported. |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
-|[seedream-4-5-251128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |◯ |◯ |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
-|[seedream-4-0-250828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |◯ |◯ |* Text\-to\-image<br><br>* Single\-reference image\-to\-image<br><br>* Multi\-reference image\-to\-image |* Text\-to\-multiple images<br><br>* Single\-reference image\-to\-multiple images<br><br>* Multi\-reference image\-to\-multiple images |
+|[dola-seedream-5-5-261028](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |◉ |1 base image + up to 99 layers (rich\-text OCR supported) |Text\-to\-image<br><br>Single\-reference image\-to\-image<br><br>Multi\-reference image\-to\-image<br><br>Native RGBA images are supported for all three task types. |◯ |
+|[dola-seedream-5-0-flash-260915](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |◉ |1 base image + up to 16 layers |Text\-to\-image<br><br>Single\-reference image\-to\-image<br><br>Multi\-reference image\-to\-image<br><br>Native RGBA images are supported only for single\-reference image\-to\-image. |◯ |
+|[dola-seedream-5-0-pro-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |◉ |1 base image + up to 16 layers |Text\-to\-image<br><br>Single\-reference image\-to\-image<br><br>Multi\-reference image\-to\-image<br><br>Native RGBA images are supported only for single\-reference image\-to\-image. |◯ |
+|[seedream-5-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0)<br><br>Also supports `seedream-5-0-lite-260128` |◯ |◯ |Text\-to\-image<br><br>Single\-reference image\-to\-image<br><br>Multi\-reference image\-to\-image<br><br>Web search supported. |Text\-to\-multiple images<br><br>Single\-reference image\-to\-multiple images<br><br>Multi\-reference image\-to\-multiple images |
+|[seedream-4-5-251128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) |◯ |◯ |Text\-to\-image<br><br>Single\-reference image\-to\-image<br><br>Multi\-reference image\-to\-image |Text\-to\-multiple images<br><br>Single\-reference image\-to\-multiple images<br><br>Multi\-reference image\-to\-multiple images |
+|[seedream-4-0-250828](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) |◯ |◯ |Text\-to\-image<br><br>Single\-reference image\-to\-image<br><br>Multi\-reference image\-to\-image |Text\-to\-multiple images<br><br>Single\-reference image\-to\-multiple images<br><br>Multi\-reference image\-to\-multiple images |
 
 ### Limits
 
 |Model ID |Max IPM |
 |---|---|
-|[dola-seedream-5-5-261028](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |50<br><br>> **Rate limit adjustment**<br><br><br>> All times below are in UTC+8.<br><br><br><br>* > **Accounts with this model enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM.<br><br><br>* > **Accounts with this model enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM.<br> |
+|[dola-seedream-5-5-261028](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |50<br><br>> **Rate limit adjustment**<br><br><br>> All times below are in UTC+8.<br><br><br>> **Accounts with this model enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM.<br><br><br>> **Accounts with this model enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM.<br> |
 |[dola-seedream-5-0-flash-260915](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |500 |
 |[dola-seedream-5-0-pro-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |500 |
 |[seedream-5-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0)<br><br>Also supports `seedream-5-0-lite-260128` |500 |
@@ -246,7 +246,7 @@ API documentation: [Audio generation API](generate-audio-api.md)
 
 |Model ID |Input |Tasks |Output |
 |---|---|---|---|
-|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |* Video<br><br>* Image<br><br>* Audio<br><br>* Text |* Text\-to\-audio<br><br>* Multimodal reference\-to\-audio<br><br>* Audio track separation<br><br>* Video translation and dubbing |* Audio<br><br>* Video |
+|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |Video<br><br>Image<br><br>Audio<br><br>Text |Text\-to\-audio<br><br>Multimodal reference\-to\-audio<br><br>Audio track separation<br><br>Video translation and dubbing |Audio<br><br>Video |
 
 Input and output combinations depend on the task. See the audio generation API for supported combinations.
 
@@ -254,7 +254,7 @@ Input and output combinations depend on the task. See the audio generation API f
 
 |Model ID |Audio format |Sample rates (kHz) |Default sample rate (kHz) |Subtitle formats |
 |---|---|---|---|---|
-|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |.mp3 |8, 16, 24, 32, 44.1, 48 |44.1 |* .srt<br><br>* .jsonl |
+|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |.mp3 |8, 16, 24, 32, 44.1, 48 |44.1 |.srt<br><br>.jsonl |
 ||.wav |8, 16, 24, 32, 44.1, 48 |44.1 ||
 ||.pcm |8, 16, 24, 32, 44.1, 48 |44.1 ||
 ||.ogg (Opus) |48 (fixed) |48 ||
@@ -265,7 +265,7 @@ Subtitle output is optional for text\-to\-audio, multimodal reference\-to\-audio
 
 |Model ID |Max RPM |Max Concurrency |Maximum output duration |
 |---|---|---|---|
-|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |120 |5 |* Audio: 6 min<br><br>* Video (optional): 6 min |
+|[dola-seed-audio-1-5-261128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) |120 |5 |Audio: 6 min<br><br>Video (optional): 6 min |
 
 ## 3D generation
 

@@ -540,12 +540,12 @@ The following table lists the models that support adjusting chain\-of\-thought l
 
 |Supported models |Default value |Compatibility mapping |
 |---|---|---|
-|\* `dola-seed-2-1-turbo-260628` | | |
-|* `seed-2-0-lite-260428`<br><br>* `seed-2-0-mini-260428`<br><br>* `seed-2-0-pro-260328`<br><br>* `seed-2-0-code-preview-260328`<br><br>   `glm-5-4-261123`<br><br>   `glm-5-3-flash-260828` |`medium`<br><br>`max` |* If `minimal` is passed: Reasoning will be turned off.<br><br>* If `none` is passed: It will be mapped to `minimal`.<br><br>* If `xhigh` / `max` is passed: it will be mapped to `high`.<br><br>* If `none` / `minimal` / `low` is passed: It will be mapped to `low`.<br><br>* If `medium` / `high` is passed: It will be mapped to `high`.<br><br>* If `xhigh` / `max` is passed: It will be mapped to `max`. |
-|`glm-5-2-260617` |`max` |* If `none` / `minimal` is passed: Reasoning will be turned off.<br><br>* If `low` / `medium` is passed: It will be mapped to `high`.<br><br>* If `xhigh` is passed: It will be mapped to `max`. |
-|* `deepseek-v4-1-flash-261017`<br><br>* `deepseek-v4-1-flash-260910`<br><br>* `deepseek-v4-1-flash-economy-261017`<br><br>* `deepseek-v4-1-flash-261214`<br><br>* `deepseek-v4-1-flash-economy-261214` |`high` |* If `none` is passed: Reasoning will be turned off.<br><br>* If `minimal` is passed: It will be mapped to `low`.<br><br>* If `medium` / `xhigh` is passed: It will be mapped to `high`. |
-|* `deepseek-v4-pro-ga-260813`<br><br>* `deepseek-v4-flash-ga-260731` |`high` |* If `none` / `minimal` is passed: Reasoning will be turned off.<br><br>* If `medium` is passed: It will be mapped to `low`<br><br>* If `xhigh` is passed: It will be mapped to `high` |
-|\* `deepseek-v4-pro-260425` |`high` |\* If `minimal` is passed: Reasoning will be turned off. |
+|`dola-seed-2-1-turbo-260628` | | |
+|`seed-2-0-lite-260428`<br><br>`seed-2-0-mini-260428`<br><br>`seed-2-0-pro-260328`<br><br>`seed-2-0-code-preview-260328`<br><br>`glm-5-4-261123`<br><br>`glm-5-3-flash-260828` |`medium`<br><br>`max` |If `minimal` is passed: Reasoning will be turned off.<br><br>If `none` is passed: It will be mapped to `minimal`.<br><br>If `xhigh` / `max` is passed: it will be mapped to `high`.<br><br>If `none` / `minimal` / `low` is passed: It will be mapped to `low`.<br><br>If `medium` / `high` is passed: It will be mapped to `high`.<br><br>If `xhigh` / `max` is passed: It will be mapped to `max`. |
+|`glm-5-2-260617` |`max` |If `none` / `minimal` is passed: Reasoning will be turned off.<br><br>If `low` / `medium` is passed: It will be mapped to `high`.<br><br>If `xhigh` is passed: It will be mapped to `max`. |
+|`deepseek-v4-1-flash-261017`<br><br>`deepseek-v4-1-flash-260910`<br><br>`deepseek-v4-1-flash-economy-261017`<br><br>`deepseek-v4-1-flash-261214`<br><br>`deepseek-v4-1-flash-economy-261214` |`high` |If `none` is passed: Reasoning will be turned off.<br><br>If `minimal` is passed: It will be mapped to `low`.<br><br>If `medium` / `xhigh` is passed: It will be mapped to `high`. |
+|`deepseek-v4-pro-ga-260813`<br><br>`deepseek-v4-flash-ga-260731` |`high` |If `none` / `minimal` is passed: Reasoning will be turned off.<br><br>If `medium` is passed: It will be mapped to `low`<br><br>If `xhigh` is passed: It will be mapped to `high` |
+|`deepseek-v4-pro-260425` |`high` |If `minimal` is passed: Reasoning will be turned off. |
 
 The instructions for **thinking.type** and **reasoning.effort** are as follows:
 
@@ -877,7 +877,7 @@ print(response)
 
    |Flowchart |Description |
    |---|---|
-   |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |* During each turn of the conversation, the deep reasoning model outputs chain\-of\-thought (CoT) content and the final answer.<br><br>* In the next conversation turn, the previously output chain\-of\-thought content will not be spliced into the context.<br><br>> The chain\-of\-thought content shows the model's problem\-solving process, including splitting the problem into multiple sub\-problems to process, generating multiple responses and synthesizing a better answer, etc. |
+   |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |During each turn of the conversation, the deep reasoning model outputs chain\-of\-thought (CoT) content and the final answer.<br><br>In the next conversation turn, the previously output chain\-of\-thought content will not be spliced into the context.<br><br>> The chain\-of\-thought content shows the model's problem\-solving process, including splitting the problem into multiple sub\-problems to process, generating multiple responses and synthesizing a better answer, etc. |
 
 * Tool calling
 
@@ -885,7 +885,7 @@ print(response)
 
    |Flowchart |Description |
    |---|---|
-   |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |* When answering question 1 (requests 1.1 \- 1.2), the model gives the answer after multiple thinking processes and tool calls. ModelArk will input the complete context including the chain\-of\-thought content to the model for processing.<br><br>* When starting to answer question 2 (request 2.1), ModelArk will independently judge and delete the chain\-of\-thought in the previous context before inputting it to the model. |
+   |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |When answering question 1 (requests 1.1 \- 1.2), the model gives the answer after multiple thinking processes and tool calls. ModelArk will input the complete context including the chain\-of\-thought content to the model for processing.<br><br>When starting to answer question 2 (request 2.1), ModelArk will independently judge and delete the chain\-of\-thought in the previous context before inputting it to the model. |
 
 ## QPS rate limits
 

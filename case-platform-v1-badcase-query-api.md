@@ -108,7 +108,7 @@ Example: cgt\-20260501132104\-tfm9v. A single task_id, or a list of task_ids. 1â
 
 A screenshot download failure does not prevent case creation and is not retried automatically. The same task cannot be reported again. To provide additional screenshots, contact technical support with `SubmissionId` and the task ID. Use the following table to diagnose the failure and check screenshot sources for future reports.
 
-|`ErrorCode` |`ErrorReason` |Meaning and resolution |
+|**ErrorCode** |**ErrorReason** |Meaning and resolution |
 |---|---|---|
 |`40020` |`blocked_address` |The URL or redirect target is not a public address. Check the screenshot source. |
 |`40020` |`timeout` |The download exceeded 60 seconds. Check the image size and source server response time. |
@@ -135,7 +135,7 @@ The table below lists the business\-logic error codes for this interface.
 
 Read `Result.Accepted[].Incentive.Status` for the eligibility decision and `TokenAmount` for the quantity in tokens. `Accepted[].Status` tracks the investigation separately.
 
-|Case outcome |`Incentive.Status` |`Incentive.TokenAmount` |
+|Case outcome |**Incentive.Status** |**Incentive.TokenAmount** |
 |---|---|---|
 |Did not join the program |`Incentive` is `null` |â€” |
 |Joined, result pending |`unknown` |`null` |

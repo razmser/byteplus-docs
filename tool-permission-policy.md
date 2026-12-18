@@ -159,21 +159,3 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/agents \
 * For MCP tools, we recommend first narrowing `configs` based on the principle of least privilege, and then deciding whether to allow automatic execution.
 
 For toolset configuration and the runtime event stream corresponding to `user.tool_confirmation`, see [Tools](tools.md). If you want to manage an MCP server and its tools, see [MCP](mcp.md) for details.
-
-## Related documents
-
-**Agent**
-
-An agent is a configuration template that contains basic information, system prompt, and extended capabilities.
-
-**Skills**
-
-Skills are used to add domain knowledge, operation processes, and best practices to an agent.
-
-**MCP**
-
-MCP (Model Context Protocol) is used to connect tools and data sources from third\-party systems to an agent.
-
-**Tools**
-
-Tools determine which execution capabilities an agent can call in a session.

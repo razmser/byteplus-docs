@@ -6,7 +6,7 @@ This document describes how to implement point\-based and bounding\-box\-based i
 
 |Input image and bounding\-box selection |Preview |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br><br><br> <br><br>> Convert the target area selected by the user into spatial coordinates, and assemble them into a prompt that the model can understand.<br><br>> <br><br>> Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg)<br><br> <br><br>> Generate the edited image based on the assembled prompt and the reference image. |
+|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br><br><br>> Convert the target area selected by the user into spatial coordinates, and assemble them into a prompt that the model can understand. Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg)<br><br>> Generate the edited image based on the assembled prompt and the reference image. |
 
 ## Key step: Convert the target area into normalized coordinates
 
@@ -363,9 +363,3 @@ In multi\-subject scenarios, you can use the following approaches to specify the
    If you want some objects to remain unchanged, you can also include them in bounding boxes and explicitly state "keep unchanged" or "do not modify" in the prompt.
 
    Example: `Replace the area Image 1 <bbox>120 180 640 760</bbox> with a garden, and keep the area Image 1 <bbox>700 120 920 360</bbox> unchanged.`
-
-## Related documents
-
-* [Dola-Seedream-5.0-pro / flash tutorial](seedream-5-0-pro.md)
-
-* [Image generation](image-generation-api.md)

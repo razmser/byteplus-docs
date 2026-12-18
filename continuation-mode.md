@@ -1176,15 +1176,3 @@ See the [supported models](https://docs.byteplus.com/en/docs/178/121405#supporte
 ### How can I avoid unexpected costs when using continuation to generate very long content?
 
 Set a maximum loop count and business completion conditions for the loop, check `usage` in each round, and stop when any condition is met. For configuration, see [typical scenarios](https://docs.byteplus.com/en/docs/178/121405#long-output-continuation).
-
-## Related documents
-
-* **Quick start**: Follow the instructions of [quick start](quick-start.md) to obtain an API key and complete a standard model call first.
-
-* **Model catalog**: See [model catalog](model-list.md#text-and-code) to check the current models and their capability tags.
-
-* **Chat API**: Use [Chat API](chat-api.md) to check the complete definitions of the `messages`, `role`, `content`, and `prefix` parameters.
-
-* **Responses API**: Use [Responses API](create-model-responses-api.md) to check the current request and response definitions.
-
-* **Structured output**: When you need a strict JSON structure, use [structured output](structured-output-beta.md) instead.

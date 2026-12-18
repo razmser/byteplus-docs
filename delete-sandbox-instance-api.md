@@ -318,7 +318,15 @@ Pause reason. Returned only when the instance is pausing or paused. Valid values
 
 **runtime** `string`  |  Runtime type
 
-The sandbox runtime type.`loop` is the default runtime; this parameter may not be returned for legacy instances that do not record the runtime type.
+The sandbox runtime type. Valid values:
+
+* `loop` (default): A sandbox instance of the platform's built\-in engine, corresponding to the general agent.
+
+* `codex`: A sandbox instance for Codex Agent.
+
+* `dsh`: A sandbox instance for DeepSeek Harness Agent.
+
+This parameter may not be returned for legacy instances whose runtime type was not recorded.
 
 **template_id** `string`  |  Template ID
 

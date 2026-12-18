@@ -220,7 +220,7 @@ If startup fails, the run returns `error`:
 
 During troubleshooting, determine the status based on the following parameter combinations:
 
-|`session_id` |`error` |Meaning |
+|**session_id** |**error** |Meaning |
 |---|---|---|
 |Has a value |Not returned |A session has been created, and the initial event has been accepted; continue querying the session to check task progress. |
 |Not returned |Has a value |Startup failed. Troubleshoot based on `error.type` and `error.message`; if the failure occurs during the initial event phase, a session might have already been created. |
@@ -323,21 +323,3 @@ Archiving stops subsequent triggers. After archiving, the deployment cannot be u
 Model resources, file availability, and temporary credentials are all validated when a run starts, so creating a deployment does not guarantee that subsequent runs can start successfully. If the agent configuration becomes invalid, files are inaccessible, or temporary credentials cannot be obtained, the run fails. If the error is unrecoverable, the deployment is also automatically paused.
 
 If `type=file` resources are mounted, the platform validates only the format of `file_id` and `mount_path` when creating, updating, or resuming a deployment. Whether the file exists and whether the current account still has permissions are checked every time a run starts. If validation fails, the current run fails and the deployment is also automatically paused.
-
-## Related documents
-
-* [Create a deployment](create-deployment-api.md)
-
-* [Run a deployment immediately](run-deployment-api.md)
-
-* [List deployment runs](list-deployment-runs-api.md)
-
-* [Start a session](start-session.md)
-
-* [Manage sessions](manage-session.md)
-
-* [Session event stream](session-event-stream.md)
-
-* [Session event structure reference](sessions-events-reference-v2.md)
-
-* [Authenticate with vaults](use-vaults-authentication.md)

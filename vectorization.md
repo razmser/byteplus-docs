@@ -213,7 +213,7 @@ Target_modality: {}.\nInstruction:{}\nQuery:
 
    * Common examples:
 
-      |Corpus Library Modality |Target_modality Value |
+      |Corpus Library Modality |**Target_modality** Value |
       |---|---|
       |All samples are text only |text |
       |All samples are a combination of images and text |text and image |
@@ -296,7 +296,7 @@ To meet requirements not covered by the above instructions, refer to the [exampl
 
 * **Configuration example**:
 
-   |Role |Instruction field configuration |
+   |Role |**Instruction** field configuration |
    |---|---|
    |Query |`Target_modality: text.\nInstruction:Generate an embedding for this sentence to retrieve related articles\nQuery:` |
    |Corpus |`Instruction:Compress the text into one word.\nQuery:` |
@@ -309,7 +309,7 @@ To meet requirements not covered by the above instructions, refer to the [exampl
 
 * **Configuration example**:
 
-   |Retrieval Type |Query\-side Instruction Configuration |Corpus\-side Instruction Configuration |
+   |Retrieval Type |Query\-side **Instruction** Configuration |Corpus\-side **Instruction** Configuration |
    |---|---|---|
    |Image search by text |`Target_modality: image.\nInstruction:Compress the text into one word.\nQuery:` |`Instruction:Compress the image into one word.\nQuery:` |
    |Text\-to\-video retrieval |`Target_modality: video.\nInstruction:Compress the text into one word.\nQuery:` |`Instruction:Compress the video into one word.\nQuery:` |
@@ -327,7 +327,7 @@ To meet requirements not covered by the above instructions, refer to the [exampl
 
 * **Typical scenario example**
 
-   |Business Scenario |Query\-side Instruction Configuration |Corpus\-side instruction configuration |
+   |Business Scenario |Query\-side **Instruction** Configuration |Corpus\-side **Instruction** configuration |
    |---|---|---|
    |Cross\-modal question answering (Query: text question; Corpus: text / image) |`Target_modality: text/image.`<br><br>`Instruction: Find the corresponding text or image that can answer this question`<br><br>`Query:` |Text corpus: `Instruction:Compress the text into one word.`<br><br>`Query:`<br><br>Image corpus: `Instruction:Compress the image into one word.`<br><br>`Query:` |
    |Original image retrieval (ignore PS processing) |`Target_modality: image.`<br><br>`Instruction: Find the image that is exactly the same as this one. It may have undergone PS processing, including scaling, cropping, and watermarking. Please ignore traces of PS processing`<br><br>`Query:` |`Instruction:Compress the image into one word.\nQuery:` |

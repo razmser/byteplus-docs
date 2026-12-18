@@ -164,7 +164,7 @@ For the specific features supported by the Seed\-Audio\-1.5 model, see the table
 |---|---|---|
 |Model ID | |dola\-seed\-audio\-1\-5\-261128 |
 |**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |◉ |
-||[Multimodal reference-to-audio](seed-audio-1-5.md#omni-reference-to-audio) |\* Audio reference (**TA2A**): text + audio<br><br>\* Image reference (**TI2A**): text + image<br><br>\* Video reference (**TV2A**): text + video<br><br>\* Audio\-video reference (**TAV2A**): text + audio + video |
+||[Multimodal reference-to-audio](seed-audio-1-5.md#omni-reference-to-audio) |Audio reference (**TA2A**): text + audio<br><br>Image reference (**TI2A**): text + image<br><br>Video reference (**TV2A**): text + video<br><br>Audio\-video reference (**TAV2A**): text + audio + video |
 ||[Audio track separation](seed-audio-1-5.md#separate-audio) |◉ |
 ||[Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |◉ |
 |**Languages and voices** |Languages supported for generation |29 languages (including Chinese, English, Japanese, Korean, Thai, and Arabic) |
@@ -188,10 +188,10 @@ The following table summarizes the determination rules and input/output for the 
 
 > Seed\-Audio\-1.5 distinguishes task types by **the****`role`****field of assets in the****`content`****array**. Explicitly specify `role` for each asset because it has no default value. Each request can perform only one task. Mixing `role` values from different tasks returns a parameter error.
 
-|Task type |Determination rule (`content[].role`) |Input |Output |
+|Task type |Determination rule (**content[].role**) |Input |Output |
 |---|---|---|---|
 |[Text-to-audio](https://docs.byteplus.com/en/docs/178/123628#text-to-audio) |Only pass a prompt (`type=text`), do not pass reference assets, and `role` is not involved |Prompt |1 audio clip<br><br>Optional: subtitles (srt sentence\-level / jsonl character\-level) |
-|[Multimodal reference-to-audio](https://docs.byteplus.com/en/docs/178/123628#omni-reference-to-audio) |Set the reference asset `role` to `reference_audio` / `reference_image` / `reference_video` by type |Prompt + one of the following 4 reference asset combinations:<br><br>\* 1 image<br><br>\* 1 video<br><br>\* Up to 6 audio clips<br><br>\* 1 video + up to 6 audio clips |1 audio clip<br><br>Optional: subtitles (srt sentence\-level / jsonl character\-level)<br><br>Optional: dubbed video (TV2A / TAV2A only) |
+|[Multimodal reference-to-audio](https://docs.byteplus.com/en/docs/178/123628#omni-reference-to-audio) |Set the reference asset `role` to `reference_audio` / `reference_image` / `reference_video` by type |Prompt + one of the following 4 reference asset combinations:<br><br>1 image<br><br>1 video<br><br>Up to 6 audio clips<br><br>1 video + up to 6 audio clips |1 audio clip<br><br>Optional: subtitles (srt sentence\-level / jsonl character\-level)<br><br>Optional: dubbed video (TV2A / TAV2A only) |
 |[Audio track separation](https://docs.byteplus.com/en/docs/178/123628#separate-audio) |Set the audio `role` to `separate_audio` |Prompt + 1 audio clip |Multiple audio tracks (up to 6) |
 |[Video translation and dubbing](https://docs.byteplus.com/en/docs/178/123628#dubbing-video) |Set the video `role` to `dubbing_video` |1 video (+ `dubbing_config` specifies the target language) |1 audio clip<br><br>Optional: source\-language and target\-language subtitles (both srt and jsonl are sentence\-level)<br><br>Optional: translated and dubbed video |
 

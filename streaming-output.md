@@ -749,7 +749,7 @@ The Chat and Responses examples preferentially reuse the ModelArk SDK or a compa
 
 ## Supported models
 
-Streaming output applies to LLM that can be called through the Chat API, Responses API, or Messages API. The model ID in the code is only an example value and does not constitute a streaming output allowlist. If a model has API\-specific or streaming\-specific limits, see the [Model list](model-list.md) and the corresponding API reference.
+Streaming output applies to LLM that can be called through the [Chat API](chat-api.md), [Responses API](create-model-responses-api.md), or [Messages API](messages-api.md). The model ID in the code is only an example value and does not constitute a streaming output allowlist. If a model has API\-specific or streaming\-specific limits, see the [Model list](model-list.md) and the corresponding API reference.
 
 ## Configure streaming requests
 
@@ -1021,15 +1021,3 @@ Messages ends with `message_stop` and does not use `[DONE]` as a substitute for 
 |Parameter type |`stream` is not a `boolean` |The request parameter type does not conform to the definitions of Chat API, Responses API, or Messages API. |Pass only `true` or `false`. |
 |Capability combination |Responses API with `stream=true` when creating a prefix cache |You cannot use streaming output in the same request that creates a prefix cache. |First create a prefix cache with a non\-streaming request, then continue subsequent requests through `previous_response_id`. |
 |Connection release |Client stops consuming but does not close the streaming object. |Connection and socket resources may remain occupied. |Close the streaming object on both normal and exception paths; set bounded connection and read timeouts. |
-
-## Related documents
-
-* [Chat API](chat-api.md): Check the chunk structure, `delta`, `finish_reason`, and `stream_options`.
-
-* [Responses API](create-model-responses-api.md): Check typed events, response status, and `response.usage`.
-
-* [Messages API](messages-api.md): Check message and content block events, `stop_reason`, and public usage parameters.
-
-* [Function Calling](function-calling.md): Learn about tool definitions, parameter return, and multi\-turn tool execution flows.
-
-* [Context cache](context-cache.md): Learn about the combination limitations of streaming output with implicit cache, explicit cache, and prefix cache.

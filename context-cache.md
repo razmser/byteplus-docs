@@ -1370,19 +1370,3 @@ Confirm that the first turn and every subsequent request set `caching.type=enabl
 ### Why do costs increase after an intermediate turn cache is deleted?
 
 Subsequent turns are recalculated and stored on the next request. The recalculated content is first billed as normal input and also incurs new cache storage fees.
-
-## Related documents
-
-* [Quick start](quick-start.md): Complete API key configuration and your first model call.
-
-* [Model list](model-list.md#text-code-context-caching): Check whether the current model ID supports implicit or explicit cache.
-
-* [Chat API](chat-api.md): View the `prompt_cache_key` and `cached_tokens` parameters.
-
-* [Responses API](create-model-responses-api.md): View explicit cache parameters, response IDs, and lifecycle parameters.
-
-* [Messages API](messages-api.md): View the `cache_read_input_tokens` parameter.
-
-* [Batch API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/batch-chat-api): View the current fixed zero\-value boundary for `cached_tokens` in Batch.
-
-* [Context editing](responses-api-context-editing.md): Control the chain\-of\-thought and tool content carried by subsequent requests.

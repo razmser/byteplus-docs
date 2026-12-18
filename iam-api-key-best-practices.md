@@ -251,11 +251,3 @@ Check the following items:
 * Whether the user is associated with an applicable ModelArk policy.
 
 * Whether the policy allows access to the current inference endpoint and its resources.
-
-## Related documents
-
-* [Manage API keys](manage-api-keys.md)
-
-* [Access control using IAM](use-iam-to-manage-permissions.md)
-
-* [GetInferenceUsage](get-inference-usage-api.md)

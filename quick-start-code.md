@@ -735,21 +735,3 @@ When configuring an agent and a session, distinguish long\-term capabilities fro
 * **Pass one\-off tasks through session events**: Send a `user.message` event through [Send session event](send-event-api.md). Do not write the current task into the agent's `system` parameter.
 
 Writing one\-off tasks into `system` reduces the reusability of the agent definition; putting long\-term rules into session events requires repeated transmission and can also cause configuration inconsistencies across sessions.
-
-## Next steps
-
-**Define an agent**
-
-Define the agent's model, system prompt, tool set, and runtime behavior.
-
-**Configure the environment**
-
-Configure the cloud sandbox environment where the agent runs, including the network, preinstalled dependencies, and environment variables.
-
-**Agent tools**
-
-Configure the set of tools that the agent can call in a session.
-
-**Session event stream**
-
-Receive agent messages, tool calls, and status updates in real time through the SSE event stream.

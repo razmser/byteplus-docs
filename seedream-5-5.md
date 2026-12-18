@@ -10,30 +10,32 @@ Seedream\-5.5 provides the following featured capabilities.
 
 |Featured capability |Description |Preview |
 |---|---|---|
-|[Multi-turn editing consistency](https://docs.byteplus.com/en/docs/178/125946#consistent-editing) |* Supports continuous editing of the same subject while preserving subject features, composition, and visual style across multiple turns. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4)<br> |
-|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |* Generates native RGBA images with alpha channels from text or images, for stickers, icons, product materials, and other alpha channel scenarios. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-rgba-demo-en.mp4)<br> |
-|[Fine-grained layer decomposition](https://docs.byteplus.com/en/docs/178/125946#fine-layer-decomposition) and [rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) |* Decomposes one image into one base image and up to 99 independently editable layers, and lets you configure the maximum output image count.<br><br>   * The model returns rich\-text OCR information for regular text layers, including text content, position, and approximate styling, enabling design tools or applications to further edit and composite the text layers. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-ocr-demo-en.mp4)<br> |
+|[Multi-turn editing consistency](https://docs.byteplus.com/en/docs/178/125946#consistent-editing) |Supports continuous editing of the same subject while preserving subject features, composition, and visual style across multiple turns. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4)<br> |
+|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |Generates native RGBA images with alpha channels from text or images, for stickers, icons, product materials, and other alpha channel scenarios. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-rgba-demo-en.mp4)<br> |
+|[Fine-grained layer decomposition](https://docs.byteplus.com/en/docs/178/125946#fine-layer-decomposition) and [rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) |Decomposes one image into one base image and up to 99 independently editable layers, and lets you configure the maximum output image count.<br><br><br>* The model returns rich\-text OCR information for regular text layers, including text content, position, and approximate styling, enabling design tools or applications to further edit and composite the text layers. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-ocr-demo-en.mp4)<br> |
 
 ## Capability overview
 
 Seedream\-5.5 builds on the image\-generation and layer\-decomposition capabilities of Seedream\-5.0\-pro / flash. It improves multi\-turn editing consistency, expands RGBA image\-generation scenarios and input support, and provides finer layer decomposition and rich\-text OCR.
 
-|Model ||[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
+|**Model** ||[Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 |---|---|---|---|---|
-|Model ID ||dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
+|**Model ID** ||dola\-seedream\-5\-5\-261028 |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
 |[Text-to-image](image-generation-tutorial.md#9695d195) ||◉ |◉ |◉ |
 |[Single-image-to-image](image-generation-tutorial.md#8bc49063) ||◉ |◉ |◉ |
-|[Multi-reference-to-image](image-generation-tutorial.md#4a35e28f) ||◉, up to 10 images |◉, up to 10 images |◉, up to 10 images |
-|Layer decomposition ||1 base image + up to 99 layers |1 base image + up to 16 layers |1 base image + up to 16 layers |
-|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) |Text\-to\-image |◉ |◯ |◯ |
-||Image\-to\-image |◉, up to 10 reference images; no alpha channel required for inputs |◉, one PNG reference image with an alpha channel |◉, one PNG reference image with an alpha channel |
-|Maximum output count for layer decomposition ||◉, 2\-100 images including the base image and layers |◯ |◯ |
+|[Multi-reference-to-image](image-generation-tutorial.md#4a35e28f) ||◉ |◉ |◉ |
+|**Layer decomposition** ||◉ |◉ |◉ |
+|[Native RGBA images](https://docs.byteplus.com/en/docs/178/125946#native-rgba) | **↳ Text\-to\-image** |◉ |◯ |◯ |
+|| **↳ Image\-to\-image** |◉ |◉ |◉ |
+|**Maximum output count for layer decomposition** ||◉ |◯ |◯ |
 |[Rich-text OCR](https://docs.byteplus.com/en/docs/178/125946#rich-text-ocr) ||◉ |◯ |◯ |
-|Model parameters |Resolution<br><br>> Image generation<br><br><br> |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |* Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>* Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
-||Resolution<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |
-||Output format |png (default), jpeg |png, jpeg (default) |png, jpeg (default) |
-||Background type<br><br>> Image generation<br><br><br> |auto (default), transparent, opaque |transparent, opaque (default) |transparent, opaque (default) |
-||Prompt optimization |standard mode (default) |standard mode (default), fast mode |standard mode (default) |
+|**Model parameters** |**Resolution**<br><br>> Image generation<br><br><br> |Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] |Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |Method 1: Resolution preset: `1K`, `1.5K`, `2K`<br><br>Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
+||**Resolution**<br><br>> Layer decomposition<br><br><br> |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |1K, 1.5K, 2K, auto (default) |
+||**Output format** |png (default), jpeg |png, jpeg (default) |png, jpeg (default) |
+||**Background type**<br><br>> Image generation<br><br><br> |auto (default), transparent, opaque |transparent, opaque (default) |transparent, opaque (default) |
+||**Prompt optimization** |standard mode (default) |standard mode (default), fast mode |standard mode (default) |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 ## Basic usage
 
@@ -193,7 +195,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -365,7 +367,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -538,7 +540,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -576,7 +578,7 @@ The **layer\-decomposition workflow, prompting, and layer reconstruction** are t
 |Enhancement |Description |
 |---|---|
 |More layers |A request can return up to 100 images: one base image and up to 99 layers. |
-|Maximum output image count |Set `layer_decomposition_options.max_images` to control the total number of base image and layers.<br><br><br>* Range: [2, 100]<br><br>* Default: 30, which returns at most one base image and 29 layers.<br><br>   **Decomposition rules**<br><br>> When a prompt does not specify how to decompose the image, the model plans a result based on `max_images` and input\-image complexity. Larger `max_images` values generally produce finer decomposition results. |
+|Maximum output image count |Set `layer_decomposition_options.max_images` to control the total number of base image and layers.<br><br>Range: [2, 100]<br><br>Default: 30, which returns at most one base image and 29 layers.<br><br>**Decomposition rules**<br><br>> When a prompt does not specify how to decompose the image, the model plans a result based on `max_images` and input\-image complexity. Larger `max_images` values generally produce finer decomposition results.<br><br><br> |
 
 ### Example output
 
@@ -756,7 +758,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -1053,7 +1055,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import json

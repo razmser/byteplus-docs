@@ -4,7 +4,7 @@ This topic lists the error codes that you may encounter when using the ModelArk 
 
 ## Inference error codes
 
-|HTTP<br><br>status code |Error type<br><br>Type |Error code<br><br>Code |Error message<br><br>Message |Meaning |
+|HTTP<br><br>status code |Error type<br><br>**Type** |Error code<br><br>**Code** |Error message<br><br>**Message** |Meaning |
 |---|---|---|---|---|
 |400 |BadRequest |MissingParameter |The request failed because it is missing one or multiple required parameters. Request ID: {id}. |Some required request parameters are missing. For more information, see the API document. |
 |400 |BadRequest |InvalidParameter |One or more parameters specified in the request are not valid. Request ID: {id}. |The request contains invalid parameters. For more information, see the API document. |
@@ -98,7 +98,7 @@ This section lists the error codes for Managed Agents related APIs. Managed Agen
 
 ### HTTP stage error codes
 
-|HTTP<br><br>status code |Error type<br><br>Type |Error code<br><br>Code |Error message<br><br>Message |Meaning |
+|HTTP<br><br>status code |Error type<br><br>**Type** |Error code<br><br>**Code** |Error message<br><br>**Message** |Meaning |
 |---|---|---|---|---|
 |400 |BadRequest |InvalidParameter |One or more parameters specified in the request are not valid. |The request contains one or more invalid parameters. Check the parameter names, types, value ranges, and dependencies between parameters against the API documentation, and then try again. |
 |400 |BadRequest |MissingParameter |The request failed because it is missing `%s` parameter. |The request is missing the required parameter `%s`. Add it and try again. |
@@ -174,13 +174,13 @@ The JSON payload after `data:` is expanded as follows:
 
 **Client classification rule**: Use `error.type` as the only parameter for programmatic classification. All branches carry this parameter.`error.message` is only for display and is not used for programmatic classification.
 
-|error.type |Meaning |
+|**error.type** |Meaning |
 |---|---|
 |model_overloaded_error |Typed branch. It does not carry `error.code`. The upstream model is overloaded. |
 |model_rate_limited_error |Typed branch. It does not carry `error.code`. The model triggered rate limiting. |
 |model_request_failed_error |Typed branch. It does not carry `error.code`. The model request failed, such as when the upstream returns 5xx or connection establishment fails. |
 |billing_error |A variant specific to `SessionError`. It does not carry `error.code`. Billing\-related error. |
-|unknown_error |Multiple fatal scenarios that have not yet converged to a typed branch currently fall under this type. Use the context and logs for further troubleshooting. Possible scenarios include:<br><br><br>* The provider snapshot or provider HTTP call fails, and runtime enters `RunFailed` after exhausting retries;<br><br>* A turn\-level fatal error occurs during tool service execution, such as no response from exec, failure to decode a 2xx response, or abnormal termination of the foreground bash stream. HTTP non\-2xx during exec is usually handled by the model as a model\-visible tool error and **does not enter the ** **`session.error`** ** channel**;<br><br>* A fatal error occurs during MCP tool execution;<br><br>* The request is invalid after the command enters runtime. The validation rules in the POST stage do not apply to this stage. Do not reuse the decision rules for codes with the same name;<br><br>* Runtime protocol mismatch;<br><br>* Kernel turn occupied;<br><br>* Runtime internal error;<br><br>* Credential host unreachable. The typed schema has been declared, but the `vault_id` / `credential_id` parameters have not yet been completed, so it currently still falls under `unknown_error`;<br><br>* The SSE resume position is outside the retention window. This is a stream error and is unrelated to runtime, tool, or provider;<br><br>* The subscriber is disconnected by the server because consumption lags behind. This is a stream error. |
+|unknown_error |Multiple fatal scenarios that have not yet converged to a typed branch currently fall under this type. Use the context and logs for further troubleshooting. Possible scenarios include:<br><br>The provider snapshot or provider HTTP call fails, and runtime enters `RunFailed` after exhausting retries;<br><br>A turn\-level fatal error occurs during tool service execution, such as no response from exec, failure to decode a 2xx response, or abnormal termination of the foreground bash stream. HTTP non\-2xx during exec is usually handled by the model as a model\-visible tool error and **does not enter the ** **`session.error`** ** channel**;<br><br>A fatal error occurs during MCP tool execution;<br><br>The request is invalid after the command enters runtime. The validation rules in the POST stage do not apply to this stage. Do not reuse the decision rules for codes with the same name;<br><br>Runtime protocol mismatch;<br><br>Kernel turn occupied;<br><br>Runtime internal error;<br><br>Credential host unreachable. The typed schema has been declared, but the `vault_id` / `credential_id` parameters have not yet been completed, so it currently still falls under `unknown_error`;<br><br>The SSE resume position is outside the retention window. This is a stream error and is unrelated to runtime, tool, or provider;<br><br>The subscriber is disconnected by the server because consumption lags behind. This is a stream error. |
 
 ## Common error codes
 

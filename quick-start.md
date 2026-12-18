@@ -1,6 +1,14 @@
 # Quick start
 
-You can complete your first API call within minutes.
+You can complete your first API call within minutes. You can also use the quick links below to access Documentation Retrieval Skill and Agent Plan.
+
+**Documentation Retrieval Skill**
+
+Use \`ark-docs-reader\` to read the Markdown mirror or HTML content of known pages
+
+**Agent Plan**
+
+An all\-in\-one agent development solution for quickly building your own AI Agent
 
 ## 1. Obtain and configure an API key
 
@@ -37,6 +45,32 @@ $env:ARK_API_KEY = "your_api_key_here"
 ## 2. Activate models
 
 Go to the [Model activation page](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement) to activate the models you need to use.
+
+**Recommended models**
+
+**Dola\-Seed\-2.1\-turbo**
+
+![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
+
+* **Key capabilities:**  Deep reasoning, multimodal understanding, tool use, and structured output
+
+* **Key limits:**  256K context, 256K max output (incl. CoT), and 0.5K max RPM
+
+**Dreamina\-Seedance\-2.5**
+
+![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
+
+* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video
+
+* **Key limits:**  Up to 4K, 4\-30 seconds, and 0.6K default max RPM for enterprise users
+
+**Dola\-Seedream\-5.5**
+
+![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
+
+* **Key capabilities:**  Native RGBA image generation, rich text OCR, and up to 99 output layers
+
+* **Key limit:**  50 max IPM
 
 ## 3. Install the SDK
 
@@ -102,7 +136,7 @@ Pass text to the model to perform tasks such as question answering, analysis, re
 
 |Input |Output preview |
 |---|---|
-|Hello |* Reasoning: Got it, let's see. The user said "hello". I need to respond in a friendly and welcoming way. Since the system prompt mentions a professional but friendly tone, I should keep it natural. Maybe something like "Hello! How can I assist you today?" That's simple, polite, and open\-ended to encourage the user to share what they need help with.<br><br>* Answer: Hello! How can I assist you today? Whether you have a question, need help with something specific, or just want to chat, feel free to let me know. 😊 |
+|Hello |Reasoning: Got it, let's see. The user said "hello". I need to respond in a friendly and welcoming way. Since the system prompt mentions a professional but friendly tone, I should keep it natural. Maybe something like "Hello! How can I assist you today?" That's simple, polite, and open\-ended to encourage the user to share what they need help with.<br><br>Answer: Hello! How can I assist you today? Whether you have a question, need help with something specific, or just want to chat, feel free to let me know. 😊 |
 
 **Python**
 
@@ -238,7 +272,7 @@ Pass images, videos, and PDF files to the model for multimodal understanding tas
 
 |Input |Output preview |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row contains Earth? |* Reasoning: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of eight planets. Earth is in the third data row.<br><br>* Answer: The table lists eight planets. Earth is in the third data row, or the fourth row when the header row is included. |
+|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row contains Earth? |Reasoning: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of eight planets. Earth is in the third data row.<br><br>Answer: The table lists eight planets. Earth is in the third data row, or the fourth row when the header row is included. |
 
 **Python**
 
@@ -794,7 +828,7 @@ func main() {
 }
 ```
 
-**OpenAI**
+**OpenAI SDK**
 
 ```Python
 import os
@@ -878,9 +912,3 @@ Use tools or plugins to enable the model to read external data and call function
 * [Function call](function-calling.md): Learn how to let the model call custom tools.
 
 * [Cloud-deployed MCP / remote MCP](mcp-remote-mcp.md): Learn how to let the model use MCP services.
-
-## 5. Next steps
-
-Now that you have completed your first API call to the ModelArk models, you can explore more model capabilities, including:
-
-* [Model catalog](model-list.md): Quickly browse the full list of models provided by ModelArk and the capabilities of each model, and quickly find a suitable model for your actual business requirements.

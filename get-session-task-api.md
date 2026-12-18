@@ -282,7 +282,15 @@ The file path of Bash standard output in the session workspace.
 
 `result.meta_info.task_id`
 
-The task ID of the video generation task in the content generation service.
+Video generation task ID. Values in different scenarios:
+
+* When an asynchronous video task succeeds, this is the platform task ID, the same as the top\-level `task_id` in the response; the content generation service task ID is in `provider_task_id`.
+
+* When an asynchronous video task fails, is canceled, or has an unknown status, this is the content generation service task ID, the same as `provider_task_id`.
+
+* When synchronous `video_generate` succeeds, this is the content generation service task ID; `provider_task_id` is not returned in this scenario.
+
+This parameter is not returned for other tasks.
 
 **usage** `object`  |  Generation usage
 
