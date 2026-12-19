@@ -27,7 +27,7 @@ To centrally manage enterprise member permissions, we recommend creating the fol
 
 Using the primary account or an account with the `IAMFullAccess` permission, go to [Access control IAM - User groups](https://console.byteplus.com/iam/identitymanage/usergroup) and click **Create New User Group**.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/en-user-group-1.png)
+![图片](https://asset.ark-doc-resources.com/images/CodingPlan/en-user-group-1.png)
 
 Use `AgentPlanTeam_Admin` for the administrator user group and `AgentPlanTeam_User` for the user group.
 

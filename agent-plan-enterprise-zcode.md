@@ -61,7 +61,7 @@ After configuration, ZCode automatically recognizes the configured models. Start
 
 1. Open ZCode, click the **Settings** icon in the lower\-left corner, go to **Model settings**, and click **Add provider**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/zcode-config.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/zcode-config.png)
 
 2. Complete the following fields in the form and save the provider.
 
@@ -73,7 +73,7 @@ After configuration, ZCode automatically recognizes the configured models. Start
 
       Do not use a regular ModelArk platform API Key interchangeably with this key.
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+      ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
    * **API format**: Select the format that corresponds to the chosen Base URL.
 

@@ -1,6 +1,6 @@
 # Generate IP videos using copyrighted video generation templates
 
-In the ModelArk Model Playground, you can use authorized copyrighted IP video generation templates together with your own assets or platform\-provided virtual assets to generate video. Powered by the video generation capabilities of Dreamina\-Seedance\-2.0 and Dreamina\-Seedance\-2.5, these templates help you dynamically generate videos that include the images you upload.
+In the ModelArk Model Playground, you can use authorized copyrighted IP video generation templates together with your own assets or platform\-provided virtual assets to generate video. Powered by the video generation capabilities of Dreamina\-Seedance\-2.6, Dreamina\-Seedance\-2.5, and Dreamina\-Seedance\-2.0, these templates help you dynamically generate videos that include the images you upload.
 
 You only need to select a template and scenario from the copyrighted IP library and replace the image assets. The person or subject in your image can then be incorporated into the copyrighted template scene, helping you quickly generate videos with a copyrighted content style.
 

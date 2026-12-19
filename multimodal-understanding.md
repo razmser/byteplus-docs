@@ -34,7 +34,7 @@ The image file and prompt used in the example are as follows:
 
 |Image file |Prompt |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png) |Based on the image, how many planets are listed in the table, and which row is Earth in? |
+|![图片](https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png) |Based on the image, how many planets are listed in the table, and which row is Earth in? |
 
 Code samples:
 

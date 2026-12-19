@@ -97,7 +97,7 @@ To use Agent Plan Team, call the video and image generation APIs with a dedicate
 
 * **Dedicated API Key**: [Get a dedicated API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine). Other ModelArk API Keys, such as Coding Plan API Keys, cannot be used with Agent Plan Team.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 * **Supported models**: See [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
@@ -115,7 +115,7 @@ To use Agent Plan Team, call the video and image generation APIs with a dedicate
 
 ### Call the video generation API
 
-See [Video generation tutorial](video-generation-tutorial.md), [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md), and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md) to complete video generation tasks. You must use the dedicated API Key, dedicated Base URL, and supported models for Agent Plan Team. Otherwise, calls might fail or incur additional charges. For details, see [Core configuration](agent-plan-enterprise-visual-models.md#8d00fec2).
+See [Video generation tutorial](video-generation-tutorial.md), [Dreamina-Seedance-2.6 and 2.5 series tutorial](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6), and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md) to complete video generation tasks. You must use the dedicated API Key, dedicated Base URL, and supported models for Agent Plan Team. Otherwise, calls might fail or incur additional charges. For details, see [Core configuration](agent-plan-enterprise-visual-models.md#8d00fec2).
 
 The following examples create video generation tasks with Agent Plan Team:
 
@@ -135,7 +135,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/plan/v3/contents/generations/ta
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+                "url": "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
             }
         }
     ],
@@ -171,7 +171,7 @@ if __name__ == "__main__":
             {
                 "image_url": {
                     "url": (
-                        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+                        "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
                     )
                 },
                 "type": "image_url"
@@ -230,7 +230,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png")
                         .build())
                 .build());
 
@@ -294,7 +294,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png",
+                    URL: "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png",
                 }),
             },
         },

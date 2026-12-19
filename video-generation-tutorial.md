@@ -1,6 +1,6 @@
 # Video generation tutorial
 
-The Seedance models have excellent semantic understanding capabilities and can quickly generate high\-quality video clips from multimodal input such as text, images, videos, and audio. This tutorial introduces the general capabilities of video generation models and helps you quickly call the [Create a video generation task API](create-video-generation-task-api.md). For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
+The Seedance models have excellent semantic understanding capabilities and can quickly generate high\-quality video clips from multimodal input such as text, images, videos, and audio. This tutorial introduces the general capabilities of video generation models and helps you quickly call the [Create a video generation task API](create-video-generation-task-api.md). For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.6 and 2.5 series tutorial](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
 
 ## Demo
 
@@ -16,7 +16,7 @@ Visit the [model card](https://ai.byteplus.com/ark/region:ap-southeast-1/model/d
 
 * > If you want to quickly experience API calls, we recommend using the [API Explorer](https://api.byteplus.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=Chat%20API&serviceCode=ark&version=2024-01-01). It has built\-in preset parameters that allow you to initiate API calls with one click. It also supports flexible parameter adjustment (such as setting video watermarks) to meet diverse testing and usage needs.
 
-* > If you want to start developing but have difficulties setting up the development environment or installing dependencies, see [Get started with Dreamina\-Seedance\-2.5 series](seedance-2-5.md#2.5_quick_start) or [Get started with Dreamina\-Seedance\-2.0 series](seedance-2-0.md).
+* > To set up a development environment and install dependencies, see [Getting started in the Dreamina\-Seedance\-2.6 and 2.5 series tutorial](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_quick_start) or [Get started with Dreamina\-Seedance\-2.0 series](seedance-2-0.md).
 
 Video generation is an asynchronous process:
 
@@ -46,7 +46,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+                "url": "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
             }
         }
     ],
@@ -83,7 +83,7 @@ if __name__ == "__main__":
             {
                 "image_url": {
                     "url": (
-                        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+                        "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
                     )
                 },
                 "type": "image_url"
@@ -146,7 +146,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png")
 
                         .build())
                 .build());
@@ -215,7 +215,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png",
+                    URL: "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png",
 
                 }),
             },
@@ -376,29 +376,61 @@ After the task status changes to succeeded, you can download the final generated
 
 ## Model capabilities
 
-This table lists the capabilities supported by all Seedance models to help you compare and select a model. For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
+This table lists the capabilities supported by all Seedance models to help you compare and select a model. For details about the capabilities specific to each model version, see [Dreamina-Seedance-2.6 and 2.5 series tutorial](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) and [Dreamina-Seedance-2.0 series tutorial](seedance-2-0.md).
 
-|**Model name** | |[Dreamina-Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5&projectName=default) |[Dreamina-Seedance-2.5-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash&projectName=default) |[Dreamina-Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0&projectName=default) |[Dreamina-Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast&projectName=default) |[Dreamina-Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini&projectName=default) |[Seedance-1.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro&projectName=default) |[Seedance-1.0-pro-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedance-1-0-pro-fast&projectName=default) |
-|---|---|---|---|---|---|---|---|---|
-|**Model ID** | |`dreamina-seedance-2-5-260628` |`dreamina-seedance-2-5-flash-261115` |`dreamina-seedance-2-0-260128` |`dreamina-seedance-2-0-fast-260128` |`dreamina-seedance-2-0-mini-260615` |`seedance-1-0-pro-250528` |`seedance-1-0-pro-fast-251015` |
-|[Text to video](video-generation-tutorial.md#4e74bcee) | |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
-|[Image to video - first frame](video-generation-tutorial.md#979b2d28) | |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
-|[Image to video - first and last frames](video-generation-tutorial.md#0d55ca07) | |◉ |◉ |◉ |◉ |◉ |◉ |◯ |
-|[Omni reference](seedance-2-0.md#50e1b4ea) | **↳ Image reference** |◉ |◉ |◉ |◉ |◉ |◯ |◯ |
-|| **↳ Video reference** |◉ |◉ |◉ |◉ |◉ |◯ |◯ |
-|| **↳ Audio reference** |◉ |◉ |◐ |◐ |◐ |◯ |◯ |
-|| **↳ Combined reference** |◉ |◉ |◉ |◉ |◉ |◯ |◯ |
-|[Edit video](seedance-2-0.md#75a28782) | |◉ |◉ |◉ |◉ |◉ |◯ |◯ |
-|[Extend video](seedance-2-0.md#46d77653) | |◉ |◉ |◉ |◉ |◉ |◯ |◯ |
-|[Generate videos with audio](video-generation-tutorial.md#979b2d28) | |◉ |◉ |◉ |◉ |◉ |◯ |◯ |
-|[Draft mode](https://docs.byteplus.com/en/docs/178/121391#5acd28c8) | |◉ |◯ |◯ |◯ |◯ |◯ |◯ |
-|[Return the last frame of the generated video](video-generation-tutorial.md#141cf7fa) | |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
-|[Output video specifications](video-generation-tutorial.md#9fe4cce0) | **↳ Resolution** |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (10\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (8\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p<br><br>720p<br><br>1080p |480p<br><br>720p<br><br>1080p |
-|| **↳ Aspect ratio** |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |
-|| **↳ Frame rate** |24 fps |24 fps |24 fps |24 fps |24 fps |24 fps |24 fps |
-|| **↳ Duration** |4\-30 seconds;<br><br>\-1 |4\-30 seconds;<br><br>\-1 |4\-15 seconds;<br><br>\-1 |4\-15 seconds;<br><br>\-1 |4\-15 seconds;<br><br>\-1 |2\-12 seconds |2\-12 seconds |
-|| **↳ Output format** |MP4, MOV |MP4, MOV |MP4 |MP4 |MP4 |MP4 |MP4 |
-|[Offline inference](video-generation-tutorial.md#a0badaae) | |◯ |◯ |◯ |◯ |◯ |◉ |◉ |
+|Model / capability |[Seedance-2.6](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) |[Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |[Seedance-2.5-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |
+|---|---|---|---|
+|**Model ID** |`dreamina-seedance-2-6-261215` |`dreamina-seedance-2-5-260628` |`dreamina-seedance-2-5-flash-261115` |
+|[Text-to-video](video-generation-tutorial.md#4e74bcee) |◉ |◉ |◉ |
+|[First-frame-to-video](video-generation-tutorial.md#979b2d28) |◉ |◉ |◉ |
+|[First-last-frame-to-video](video-generation-tutorial.md#0d55ca07) |◉ |◉ |◉ |
+|[Omni reference](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_50_reference)<br><br> **↳ Image reference** |◉ |◉ |◉ |
+|[Omni reference](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_50_reference)<br><br> **↳ Video reference** |◉ |◉ |◉ |
+|[Omni reference](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_50_reference)<br><br> **↳ Audio reference** |◉ |◉ |◉ |
+|[Omni reference](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_50_reference)<br><br> **↳ Combined reference** |◉ |◉ |◉ |
+|[Edit video](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_edit) |◉ |◉ |◉ |
+|[Extend video](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_extend) |◉ |◉ |◉ |
+|[Native multilingual video](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_multi_language) |◉ |◉ |◉ |
+|**Maximum number of reference assets** |50<br><br>30 images<br><br>10 videos<br><br>10 audios |50<br><br>30 images<br><br>10 videos<br><br>10 audios |20<br><br>10 images<br><br>5 videos<br><br>5 audios |
+|[Draft mode](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_draft_mode) |◯ |◉ |◯ |
+|[Return last frame](video-generation-tutorial.md#141cf7fa) |◉ |◉ |◉ |
+|[Output video specifications](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_video_output_specs)<br><br> **↳ ** [Resolution](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_resolution) |720p (8\-bit color depth)<br><br>1080p (10\-bit color depth)<br><br>4K (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (10\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |
+|[Output video specifications](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_video_output_specs)<br><br> **↳ ** [Aspect ratio](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_ratio) |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16<br><br>adaptive |
+|[Output video specifications](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_video_output_specs)<br><br> **↳ ** [Duration](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_duration) |4–30 seconds;<br><br>\-1 |4–30 seconds;<br><br>\-1 |4–30 seconds;<br><br>\-1 |
+|[Output video specifications](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_video_output_specs)<br><br> **↳ ** [Video format](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_output_format) |mp4<br><br>mov |mp4<br><br>mov |mp4<br><br>mov |
+
+|Other capabilities |[Seedance-2.6](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) |[Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |[Seedance-2.5-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |
+|---|---|---|---|
+|[Generate videos with audio](video-generation-tutorial.md#979b2d28) |◉ |◉ |◉ |
+|**Frame rate** |24 fps |24 fps |24 fps |
+
+**Seedance\-2.0 series capabilities**
+
+|Model / capability |[Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |[Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |[Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
+|---|---|---|---|
+|**Model ID** |dreamina\-seedance\-2\-0\-260128 |dreamina\-seedance\-2\-0\-fast\-260128 |dreamina\-seedance\-2\-0\-mini\-260615 |
+|[Text to video](video-generation-tutorial.md#4e74bcee) |◉ |◉ |◉ |
+|[Image to video (first frame)](video-generation-tutorial.md#979b2d28) |◉ |◉ |◉ |
+|[Image to video (first and last frames)](video-generation-tutorial.md#0d55ca07) |◉ |◉ |◉ |
+|[Omni reference](seedance-2-0.md#50e1b4ea) [New]<br><br> **↳ Image reference** |◉ |◉ |◉ |
+|[Omni reference](seedance-2-0.md#50e1b4ea)<br><br> **↳ Video reference** |◉ |◉ |◉ |
+|[Omni reference](seedance-2-0.md#50e1b4ea)<br><br> **↳ Audio reference** |◐ |◐ |◐ |
+|[Omni reference](seedance-2-0.md#50e1b4ea)<br><br> **↳ Combined reference** |◉ |◉ |◉ |
+|**Maximum number of reference assets** |15<br><br>9 images<br><br>3 videos<br><br>3 audios |15<br><br>9 images<br><br>3 videos<br><br>3 audios |15<br><br>9 images<br><br>3 videos<br><br>3 audios |
+|[Edit video](seedance-2-0.md#75a28782) [New] |◉ |◉ |◉ |
+|[Extend video](seedance-2-0.md#46d77653) [New] |◉ |◉ |◉ |
+|[Generate videos with audio](video-generation-tutorial.md#979b2d28)<br><br>> "generate_audio": "true" |◉ |◉ |◉ |
+|[Draft mode](video-generation-tutorial.md#5acd28c8) |◯ |◯ |◯ |
+|[Return the last frame of the generated video](video-generation-tutorial.md#141cf7fa)<br><br>> "return_last_frame": "true" |◉ |◉ |◉ |
+|[Output video specifications](video-generation-tutorial.md#9fe4cce0)<br><br> **↳ Resolution**<br><br>> "resolution": "720p"<br><br><br> |480p (8\-bit color depth)<br><br>720p (8\-bit color depth)<br><br>1080p (8\-bit color depth)<br><br>4k (10\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |480p (8\-bit color depth)<br><br>720p (8\-bit color depth) |
+|[Output video specifications](video-generation-tutorial.md#9fe4cce0)<br><br> **↳ Aspect ratio**<br><br>> "ratio":"16:9"<br><br><br> |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |21:9<br><br>16:9<br><br>4:3<br><br>1:1<br><br>3:4<br><br>9:16 |
+|[Output video specifications](video-generation-tutorial.md#9fe4cce0)<br><br> **↳ Frame rate** |24 fps |24 fps |24 fps |
+|[Output video specifications](video-generation-tutorial.md#9fe4cce0)<br><br> **↳ Duration**<br><br>> "duration": 5<br><br><br> |4–15 seconds |4–15 seconds |4–15 seconds |
+|[Output video specifications](video-generation-tutorial.md#9fe4cce0)<br><br> **↳ Video format** |mp4 |mp4 |mp4 |
+|[Offline inference](video-generation-tutorial.md#a0badaae)<br><br>> "service_tier": "flex" |◯ |◯ |◯ |
+|**Online inference rate limits**<br><br> **↳ Max. RPM** |**Non\-4K**:<br><br>Enterprise users: 600<br><br>Individual users: 180<br><br>**4K**:<br><br>Enterprise users: 15<br><br>Individual users: 15 |Enterprise users: 600<br><br>Individual users: 180 |Enterprise users: 600<br><br>Individual users: 180 |
+|**Online inference rate limits**<br><br> **↳ Max. concurrency** |**Non\-4K**:<br><br>Enterprise users: 10<br><br>Individual users: 3<br><br>**4K**:<br><br>Enterprise users: 1<br><br>Individual users: 1 |Enterprise users: 10<br><br>Individual users: 3 |Enterprise users: 10<br><br>Individual users: 3 |
+|**Offline inference rate limits**<br><br> **↳ Max. TPD** |◯ |◯ |◯ |
 
 ◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
@@ -678,7 +710,7 @@ if __name__ == "__main__":
                 # The URL of the first frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
                 }
             }
         ],
@@ -755,7 +787,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png")
 
                         .build())
                 .build());
@@ -852,7 +884,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png",
+                    URL: "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png",
 
                 }),
             },
@@ -939,7 +971,7 @@ if __name__ == "__main__":
                 # The URL of the first frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_first_frame.jpeg"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/seepro_first_frame.jpeg"
                 },
                 "role": "first_frame"
             },
@@ -947,7 +979,7 @@ if __name__ == "__main__":
                 # The URL of the last frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_last_frame.jpeg"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/seepro_last_frame.jpeg"
                 },
                 "role": "last_frame"
             }
@@ -1026,7 +1058,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_first_frame.jpeg")
+                        .url("https://asset.ark-doc-resources.com/images/video-generation/seepro_first_frame.jpeg")
 
                         .build())
                 .role("first_frame")
@@ -1036,7 +1068,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_last_frame.jpeg")
+                        .url("https://asset.ark-doc-resources.com/images/video-generation/seepro_last_frame.jpeg")
 
                         .build())
                 .role("last_frame")
@@ -1135,7 +1167,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_first_frame.jpeg",
+                    URL: "https://asset.ark-doc-resources.com/images/video-generation/seepro_first_frame.jpeg",
 
                 }),
                 Role: model.NewOptString("first_frame"),
@@ -1144,7 +1176,7 @@ func main() {
                 // The URL of the last frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_last_frame.jpeg",
+                    URL: "https://asset.ark-doc-resources.com/images/video-generation/seepro_last_frame.jpeg",
 
                 }),
                 Role: model.NewOptString("last_frame"),
@@ -1449,13 +1481,13 @@ Use API parameters to control output video specifications, including resolution,
 
 Use the following parameters to control the output video resolution and aspect ratio. Together, they determine the final video dimensions.
 
-* **resolution**: Specifies the output video resolution. Supported values: 480p, 720p, 1080p, and 4k.
+* **resolution**: Specifies the output video resolution. Supported values vary by model. For details, see [Model capabilities](https://docs.byteplus.com/en/docs/178/121391#e7b4c498).
 
 * **ratio**: Specifies the output video aspect ratio. Supported values: 16:9, 4:3, 1:1, 3:4, 9:16, 21:9, and adaptive.
 
 > **tip**
 
-> For Dreamina\-Seedance\-2.5 series video editing, video extension, first\-frame image\-to\-video, and first\-and\-last\-frame image\-to\-video tasks, `ratio` only supports `adaptive`, which automatically preserves the aspect ratio of the input video. You cannot specify another aspect ratio. For details, see [Configuration methods](seedance-2-5.md#2.5_param_constraints).
+> For Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series video editing, video extension, first\-frame image\-to\-video, and first\-and\-last\-frame image\-to\-video tasks, `ratio` only supports `adaptive`, which automatically preserves the aspect ratio of the input video. You cannot specify another aspect ratio. For details, see [Configuration methods](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_param_constraints).
 
 ```Json
 {
@@ -1466,9 +1498,9 @@ Use the following parameters to control the output video resolution and aspect r
 
 The pixel dimensions of output videos for each model are listed below:
 
-|Resolution |Aspect ratio |Dreamina\-Seedance\-2.5 series |Dreamina\-Seedance\-2.0 series |Seedance\-1.0 series |
+|Resolution |Aspect ratio |Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series |Dreamina\-Seedance\-2.0 series |Seedance\-1.0 series |
 |---|---|---|---|---|
-|480p |16:9 |854×480 |864×496 |864×480 |
+|480p<br><br>(not supported by Dreamina\-Seedance\-2.6) |16:9 |854×480 |864×496 |864×480 |
 ||4:3 |752×560 |752×560 |736×544 |
 ||1:1 |640×640 |640×640 |640×640 |
 ||3:4 |560×752 |560×752 |544×736 |
@@ -1501,13 +1533,13 @@ Use the `duration` parameter to control the generated video length, in whole sec
 
 * **Seedance\-2.0 series:**  `[4, 15]` or `-1`
 
-* **Dreamina\-Seedance\-2.5 series:**  `[4, 30]` or `-1`
+* **Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series:**  `[4, 30]` or `-1`
 
 > A value of `-1` enables intelligent duration selection, allowing the model to choose an appropriate video length within the supported range.
 
 > **tip**
 
-> For Dreamina\-Seedance\-2.5 series [video editing tasks](seedance-2-5.md#2.5_task_type_intro), `duration` only supports `-1`, which automatically keeps the output duration approximately the same as the input video. You cannot specify a duration in seconds. For details, see [Configuration methods](seedance-2-5.md#2.5_param_constraints).
+> For Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series [video editing tasks](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_task_type_intro), `duration` only supports `-1`, which automatically keeps the output duration approximately the same as the input video. You cannot specify a duration in seconds. For details, see [Configuration methods](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_param_constraints).
 
 ```json
 {
@@ -1600,7 +1632,7 @@ if __name__ == "__main__":
                 # The URL of the first frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
                 }
             }
         ],
@@ -1679,7 +1711,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png")
                         .build())
                 .build());
 
@@ -1777,7 +1809,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png",
+                    URL: "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png",
                 }),
             },
         },
@@ -1833,7 +1865,7 @@ Video task IDs have a validity period, measured from the `created_at` timestamp.
 
 * **Other video task IDs:**  Valid for seven days.
 
-Currently, only Dreamina\-Seedance\-2.5 supports Draft mode. Dreamina\-Seedance\-2.5\-flash does not support it. For parameter restrictions, billing, and instructions, see [Dreamina-Seedance-2.5 Draft mode](seedance-2-5.md#2.5_draft_mode).
+Currently, only Dreamina\-Seedance\-2.5 supports Draft mode. For parameter restrictions, billing, and instructions, see [Dreamina-Seedance-2.5 Draft mode](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_draft_mode).
 
 ### Generate multiple consecutive videos
 
@@ -1936,7 +1968,7 @@ if __name__ == "__main__":
     video_urls = []
 
     # Initial image URL
-    initial_image_url = "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_foxrgirl.png"
+    initial_image_url = "https://asset.ark-doc-resources.com/images/video-generation/i2v_foxrgirl.png"
 
     # Generate 3 short videos
     for i, prompt in enumerate(prompts):
@@ -2102,7 +2134,7 @@ if __name__ == '__main__':
 
 > **tip**
 
-> Dreamina\-Seedance\-2.5 series and Dreamina\-Seedance\-2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides several solutions to help you use portrait assets. For details, see [Create portrait videos with Dreamina\-Seedance models](seedance-portrait-asset-guide.md).
+> Dreamina\-Seedance\-2.6, Dreamina\-Seedance\-2.5 series, and Dreamina\-Seedance\-2.0 series models do not support direct uploads of reference images or videos containing real human faces. ModelArk provides several solutions to help you use portrait assets. For details, see [Create portrait videos with Dreamina\-Seedance models](seedance-portrait-asset-guide.md).
 
 **Image requirements**
 
@@ -2124,7 +2156,7 @@ if __name__ == '__main__':
 
    * Image\-to\-video (first and last frames): 2 images
 
-   * Dreamina\-Seedance\-2.5 omni reference\-to\-video: 30 images
+   * Dreamina\-Seedance\-2.6, Dreamina\-Seedance\-2.5 omni reference\-to\-video: 30 images
 
    * Dreamina\-Seedance\-2.5\-flash omni reference\-to\-video: 10 images
 
@@ -2140,11 +2172,11 @@ if __name__ == '__main__':
 
 * Duration:
 
-   * Dreamina\-Seedance\-2.5 series:
+   * Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series:
 
       * Each video must be 2–30 seconds long. The total duration of all videos must not exceed 30 seconds.
 
-      * In [video editing tasks](seedance-2-5.md#2.5_task_type_intro), the video identified by the model as the video to edit must be 4–30 seconds long.
+      * In [video editing tasks](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_task_type_intro), the video identified by the model as the video to edit must be 4–30 seconds long.
 
    * Dreamina\-Seedance\-2.0 series: Each video must be 2–15 seconds long. The total duration of all videos must not exceed 15 seconds.
 
@@ -2156,7 +2188,7 @@ if __name__ == '__main__':
 
    * Total pixel count:
 
-      * **Dreamina\-Seedance\-2.5 series:**  [614 × 664 = 407696, 4096 × 2160 = 8847360]
+      * **Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series:**  [614 × 664 = 407696, 4096 × 2160 = 8847360]
 
       * **Dreamina\-Seedance\-2.0 series:**  [614 × 664 = 407696, 3326 × 2494 = 8295044]
 
@@ -2166,7 +2198,7 @@ if __name__ == '__main__':
 
 * Quantity limit:
 
-   * Dreamina\-Seedance\-2.5: 10 videos
+   * Dreamina\-Seedance\-2.6, Dreamina\-Seedance\-2.5: 10 videos
 
    * Dreamina\-Seedance\-2.5\-flash: 5 videos
 
@@ -2185,13 +2217,13 @@ if __name__ == '__main__':
 
 * Duration:
 
-   * Dreamina\-Seedance\-2.5 series: Each audio clip must be 2–30 seconds long. The total duration of all audio clips must not exceed 30 seconds.
+   * Dreamina\-Seedance\-2.6 and Dreamina\-Seedance\-2.5 series: Each audio clip must be 2–30 seconds long. The total duration of all audio clips must not exceed 30 seconds.
 
    * Dreamina\-Seedance\-2.0 series: Each audio clip must be 2–15 seconds long. The total duration of all audio clips must not exceed 15 seconds.
 
 * Quantity limit:
 
-   * Dreamina\-Seedance\-2.5: 10 audio clips
+   * Dreamina\-Seedance\-2.6, Dreamina\-Seedance\-2.5: 10 audio clips
 
    * Dreamina\-Seedance\-2.5\-flash: 5 audio clips
 

@@ -319,7 +319,7 @@ Fill in the TOS object address in the URL in the form of "`tos://${bucket}/${obj
 
 ##### **Format example**
 
-After Base64\-encoding the picture, fill it into the jsonl file; for details, refer to [download the sample file.](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/training/vlm_data.jsonl)
+After Base64\-encoding the picture, fill it into the jsonl file; for details, refer to [download the sample file.](https://asset.ark-doc-resources.com/files/training/vlm_data.jsonl)
 
 Ensure that each sample is on a single line in the file; the following is an example of the expanded effect.
 
@@ -679,7 +679,7 @@ Advanced format supports providing a list of multiple model responses, and speci
 
 #### Format example
 
-Ensure one sample per line. You can also [download sample file](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/training/dpo.yaml) to read.
+Ensure one sample per line. You can also [download sample file](https://asset.ark-doc-resources.com/files/training/dpo.yaml) to read.
 
 The following is the expanded effect.
 
@@ -875,7 +875,7 @@ You can use a script to convert datasets without `thinking` into datasets with `
 
 * For samples containing `reasoning_content`, assign it to `enabled`.
 
-You can download [this script](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/training/dataset_converter.zip) to convert the dataset, ensuring your dataset complies with the fine\-tuning model data format specifications.
+You can download [this script](https://asset.ark-doc-resources.com/files/training/dataset_converter.zip) to convert the dataset, ensuring your dataset complies with the fine\-tuning model data format specifications.
 
 # Appendix 2: Sample file splitting for multi\-turn reasoning_content
 

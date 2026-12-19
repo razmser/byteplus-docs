@@ -37,7 +37,7 @@ In [Create video generation task API](create-video-generation-task-api.md), the 
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seepro_i2v.png"
+                "url": "https://asset.ark-doc-resources.com/images/video-generation/seepro_i2v.png"
             }
         }
     ]

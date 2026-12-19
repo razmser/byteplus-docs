@@ -39,13 +39,13 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/embeddings/multimodal \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4"
+                "url": "https://asset.ark-doc-resources.com/videos/advanced-usage/ark_vlm_video_input.mp4"
             }
         },
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/tower.png"
+                "url": "https://asset.ark-doc-resources.com/images/domain-models/tower.png"
             }
         },
         {
@@ -649,11 +649,11 @@ Test the search function. Call the `generate_image_embeddings` function to build
 ```Python
 if __name__ == "__main__":
     image_urls = [
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit1.jpg",
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit2.jpg",
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit3.jpg",
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit4.jpg",
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit5.jpg"
+        "https://asset.ark-doc-resources.com/images/domain-models/Fruit1.jpg",
+        "https://asset.ark-doc-resources.com/images/domain-models/Fruit2.jpg",
+        "https://asset.ark-doc-resources.com/images/domain-models/Fruit3.jpg",
+        "https://asset.ark-doc-resources.com/images/domain-models/Fruit4.jpg",
+        "https://asset.ark-doc-resources.com/images/domain-models/Fruit5.jpg"
     ]
     query_text = "banana"
 
@@ -682,17 +682,17 @@ if __name__ == "__main__":
 
 ```Plain Text
 [1/3] Start generating embeddings for 5 images...
- (1/5) Success: https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit1.jpg
- (2/5) Success: https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit2.jpg
- (3/5) Success: https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit3.jpg
- (4/5) Success: https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit4.jpg
- (5/5) Success: https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit5.jpg
+ (1/5) Success: https://asset.ark-doc-resources.com/images/domain-models/Fruit1.jpg
+ (2/5) Success: https://asset.ark-doc-resources.com/images/domain-models/Fruit2.jpg
+ (3/5) Success: https://asset.ark-doc-resources.com/images/domain-models/Fruit3.jpg
+ (4/5) Success: https://asset.ark-doc-resources.com/images/domain-models/Fruit4.jpg
+ (5/5) Success: https://asset.ark-doc-resources.com/images/domain-models/Fruit5.jpg
 [2/3] Completed: 5 valid embeddings
 Text embedding dimension: 3072
 
 [3/3] Start searching for images most similar to the text...
  - Similarity calculation completed, total 5 results
-Most similar image: https://arkdocs-en.tos-ap-southeast-1.volces.com/images/domain-models/Fruit2.jpg
+Most similar image: https://asset.ark-doc-resources.com/images/domain-models/Fruit2.jpg
 Similarity score: 0.6462
 ```
 

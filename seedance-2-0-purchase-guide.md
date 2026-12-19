@@ -1,6 +1,6 @@
 # Dreamina Seedance Advanced Creation Rights purchase guide
 
-The Dreamina Seedance Advanced Creation Rights package is a value\-added subscription service for enterprise users of Dreamina\-Seedance\-2.0 series and Dreamina\-Seedance\-2.5 series models. It supports yearly and monthly subscriptions, providing larger capacity for private asset libraries, higher API call QPM, and enterprise\-level content creation support.
+The Dreamina Seedance Advanced Creation Rights package is a value\-added subscription service for enterprise users of Dreamina\-Seedance\-2.6, Dreamina\-Seedance\-2.5 series, and Dreamina\-Seedance\-2.0 series models. It supports yearly and monthly subscriptions, providing larger capacity for private asset libraries, higher API call QPM, and enterprise\-level content creation support.
 
 ## Prerequisites
 

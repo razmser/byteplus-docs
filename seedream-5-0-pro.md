@@ -8,9 +8,9 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash support the following featured capab
 
 |Featured capability |Description |Preview |
 |---|---|---|
-|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) |Specify edit positions by using coordinates, bounding boxes, arrows, and other markers for precise operations such as replacing local elements, positioning objects, and generating content in selected regions. |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br> |
-|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) |Automatically decompose subjects, backgrounds, text, decorative elements, and other content in one image into one base image and up to 16 independent layers with alpha channels for further editing, such as moving, scaling, replacing, or recoloring elements. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
-|Native multilingual generation |Natively generate text in 14 additional languages: Russian, Arabic, Filipino, Thai, Turkish, Korean, Malay, Spanish, Portuguese, Indonesian, French, German, Vietnamese, and Japanese. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) |Specify edit positions by using coordinates, bounding boxes, arrows, and other markers for precise operations such as replacing local elements, positioning objects, and generating content in selected regions. |[video](https://asset.ark-doc-resources.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br> |
+|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) |Automatically decompose subjects, backgrounds, text, decorative elements, and other content in one image into one base image and up to 16 independent layers with alpha channels for further editing, such as moving, scaling, replacing, or recoloring elements. |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
+|Native multilingual generation |Natively generate text in 14 additional languages: Russian, Arabic, Filipino, Thai, Turkish, Korean, Malay, Spanish, Portuguese, Indonesian, French, German, Vietnamese, and Japanese. |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
 
 ## Capability overview
 
@@ -20,19 +20,19 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash both support precise image editing b
 
 * **Seedream\-5.0\-flash**: Generates images faster and costs less, making it suitable for latency\- and cost\-sensitive scenarios.
 
-|**Model name** ||[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
-|---|---|---|---|
-|**Model ID** ||dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
-|[Text-to-image](image-generation-tutorial.md#9695d195) ||◉ |◉ |
-|[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) ||◉ |◉ |
-|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) ||◉ |◉ |
-|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) ||◉ |◉ |
-|**Native multilingual generation** ||◉ |◉ |
-|**Model parameters** |**Resolution** |1K, 1.5K, 2K |1K, 1.5K, 2K |
-||**Output format** |png, jpeg |png, jpeg |
-||**Prompt optimization mode** |Standard mode, fast mode |Standard mode |
-||**Generation count** |Supports generating one image or multiple layers (one base image and up to 16 layers) |Supports generating one image or multiple layers (one base image and up to 16 layers) |
-|**IPM rate limit (images/minute)**  ||500 |500 |
+|Model / capability |[Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) |[Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
+|---|---|---|
+|**Model ID** |dola\-seedream\-5\-0\-pro\-260628 |dola\-seedream\-5\-0\-flash\-260915 |
+|[Text-to-image](image-generation-tutorial.md#9695d195) |◉ |◉ |
+|[Single-image or multi-image image-to-image](image-generation-tutorial.md#8bc49063) |◉ |◉ |
+|[Interactive editing](https://docs.byteplus.com/en/docs/178/121396#interactive-edit) |◉ |◉ |
+|[Layer decomposition](https://docs.byteplus.com/en/docs/178/121396#layer-decomposition) |◉ |◉ |
+|**Native multilingual generation** |◉ |◉ |
+|**Model parameters**<br><br> **↳ Resolution** |1K, 1.5K, 2K |1K, 1.5K, 2K |
+|**Model parameters**<br><br> **↳ Output format** |png, jpeg |png, jpeg |
+|**Model parameters**<br><br> **↳ Prompt optimization mode** |Standard mode, fast mode |Standard mode |
+|**Model parameters**<br><br> **↳ Generation count** |Supports generating one image or multiple layers (one base image and up to 16 layers) |Supports generating one image or multiple layers (one base image and up to 16 layers) |
+|**IPM rate limit (images/minute)**  |500 |500 |
 
 ◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
@@ -66,7 +66,7 @@ Use freehand sketches, doodles, circles, or other markings on the reference imag
 
 |Prompt |Input image |Output |
 |---|---|---|
-|Edit the image based on the hand\-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Let the newly added objects blend naturally into the original scene. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_output2.png) |
+|Edit the image based on the hand\-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Let the newly added objects blend naturally into the original scene. |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_output2.png) |
 
 **Curl**
 
@@ -77,7 +77,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-0-pro-260628",
     "prompt": "Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Let the newly added objects blend naturally into the original scene.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png",
     "size": "2K",
     "output_format": "png",
     "watermark": true
@@ -103,7 +103,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="dola-seedream-5-0-pro-260628",
     prompt="Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Let the newly added objects blend naturally into the original scene.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png",
     size="2K",
     output_format="png",
     response_format="url",
@@ -142,7 +142,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-0-pro-260628") // Replace with Model ID
                 .prompt("Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Let the newly added objects blend naturally into the original scene.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png"))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .responseFormat(ResponseFormat.URL)
@@ -183,7 +183,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
         Model:          "dola-seedream-5-0-pro-260628",
         Prompt:         model.NewOptString("Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Let the newly added objects blend naturally into the original scene."),
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png"})),
         Size:           model.NewOptString("2K"),
         OutputFormat: model.NewOptOutputFormat(outputFormat),
         ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -220,7 +220,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png",
         "watermark": True,
     },
 )
@@ -234,7 +234,7 @@ Add `<point>` or `<bbox>` coordinate tags to the prompt to precisely specify a c
 
 |Prompt |Input image |Output |
 |---|---|---|
-|`Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_input_combined.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg) |
+|`Place the subject from Image 1 <bbox>179 283 796 986</bbox> at the position in Image 2 <bbox>118 331 933 871</bbox>.` |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_5.0_input_combined.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_5.0_output.jpeg) |
 
 ### Usage instructions
 
@@ -254,7 +254,7 @@ Seedream\-5.0\-pro and Seedream\-5.0\-flash can automatically decompose subjects
 
 The following diagram shows the layer decomposition workflow:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/new-202608111128.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/image-generation/new-202608111128.svg)
 
 ### Decompose an image
 
@@ -276,10 +276,10 @@ To let the model identify and decompose the main elements automatically, provide
 
 |One input image (without **prompt**) |Base image |Layers |||
 |---|---|---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_0_base.jpeg) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_1.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_2.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_3.png) |
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_4.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_5.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_6.png) |
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_7.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_8.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_9.png) |
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_10.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_11.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_auto_12.png) |
+|![图片](https://asset.ark-doc-resources.com/images/image-generation/layer_auto.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_0_base.jpeg) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_1.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_2.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_3.png) |
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_4.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_5.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_6.png) |
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_7.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_8.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_9.png) |
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_10.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_11.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_auto_12.png) |
 
 **Curl**
 
@@ -289,7 +289,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
     "model": "dola-seedream-5-0-pro-260628",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/layer_auto.png",
     "size": "2K",
     "layer_decomposition": true,
     "watermark": true
@@ -315,7 +315,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="dola-seedream-5-0-pro-260628",
     prompt="Decompose the main visual elements into separate layers.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/layer_auto.png",
     size="2K",
     layer_decomposition=True,
     response_format="url",
@@ -354,7 +354,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-0-pro-260628") // Replace with Model ID
                 .image(CreateImageGenerationRequestImage.ofString(
-                        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png"))
+                        "https://asset.ark-doc-resources.com/images/image-generation/layer_auto.png"))
                 .size("2K")
                 .layerDecomposition(true)
                 .responseFormat(ResponseFormat.URL)
@@ -393,7 +393,7 @@ func main() {
 
     generateReq := &model.CreateImageGenerationRequest{
         Model:              "dola-seedream-5-0-pro-260628",
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/layer_auto.png"})),
         Size:               model.NewOptString("2K"),
         LayerDecomposition: model.NewOptBool(true),
         ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -431,7 +431,7 @@ imagesResponse = client.images.generate(
     size="2K",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/layer_auto.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/layer_auto.png",
         "layer_decomposition": True,
         "watermark": True,
     },
@@ -447,12 +447,12 @@ To precisely specify regions for decomposition, use normalized `<bbox>` coordina
 
 |One input image and a prompt with normalized coordinates |Base image |Layers ||
 |---|---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br>> Decompose the image into seven layers, including six text groups at: `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`; and one parrot at `<bbox>347 305 642 997</bbox>`. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_0.jpeg) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_1.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png) |
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_2.png) ||
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_3.png) ||
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_6.png) ||
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_5.png) ||
-|||![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_7.png) ||
+|![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png)<br><br>> Decompose the image into seven layers, including six text groups at: `<bbox>180 64 812 198</bbox>`, `<bbox>757 210 939 280</bbox>`, `<bbox>63 212 320 282</bbox>`, `<bbox>178 714 826 810</bbox>`, `<bbox>814 819 949 894</bbox>`, and `<bbox>326 824 669 930</bbox>`; and one parrot at `<bbox>347 305 642 997</bbox>`. |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_0.jpeg) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_1.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4.png) |
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_2.png) ||
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_3.png) ||
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_6.png) ||
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_5.png) ||
+|||![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_7.png) ||
 
 **Curl**
 
@@ -463,7 +463,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-0-pro-260628",
     "prompt": "Perform precise layer separation on the image. The text regions to separate are at <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>; the parrot is at <bbox>347 305 642 997</bbox>.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png",
     "layer_decomposition": true,
     "size": "2K",
     "output_format": "jpeg",
@@ -491,7 +491,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="dola-seedream-5-0-pro-260628",
     prompt="Perform precise layer separation on the image. The text regions to separate are at <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>; the parrot is at <bbox>347 305 642 997</bbox>.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png",
     layer_decomposition=True,
     size="2K",
     output_format="jpeg",
@@ -532,7 +532,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-0-pro-260628") // Replace with Model ID
                 .prompt("Perform precise layer separation on the image. The text regions to separate are at <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>; the parrot is at <bbox>347 305 642 997</bbox>.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png"))
                 .layerDecomposition(true)
                 .size("2K")
                 .outputFormat(OutputFormat.JPEG)
@@ -574,7 +574,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
         Model:              "dola-seedream-5-0-pro-260628",
         Prompt:             model.NewOptString("Perform precise layer separation on the image. The text regions to separate are at <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>; the parrot is at <bbox>347 305 642 997</bbox>."),
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png"})),
         LayerDecomposition: model.NewOptBool(true),
         Size:               model.NewOptString("2K"),
         OutputFormat: model.NewOptOutputFormat(outputFormat),
@@ -614,7 +614,7 @@ imagesResponse = client.images.generate(
     output_format="jpeg",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png",
         "layer_decomposition": True,
         "watermark": True,
     },
@@ -749,7 +749,7 @@ Layers returned by layer decomposition are PNG images with alpha channels. You c
 
 |Prompt |Input layer |Output |
 |---|---|---|
-|Change the parrot in the image into a peacock. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4_re.png) |
+|Change the parrot in the image into a peacock. |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4.png) |![图片](https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4_re.png) |
 
 **Curl**
 
@@ -760,7 +760,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-0-pro-260628",
     "prompt": "Change the parrot in the image into a peacock.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4.png",
     "size": "2K",
     "background": "transparent",
     "watermark": true
@@ -786,7 +786,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="dola-seedream-5-0-pro-260628",
     prompt="Change the parrot in the image into a peacock.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4.png",
     size="2K",
     background="transparent",
     response_format="url",
@@ -821,7 +821,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
         Model:          "dola-seedream-5-0-pro-260628",
         Prompt:         model.NewOptString("Change the parrot in the image into a peacock."),
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4.png"})),
         Size:           model.NewOptString("2K"),
 
         ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -868,7 +868,7 @@ public class ImageGenerationsExample {
                 .model("dola-seedream-5-0-pro-260628") // Replace with Model ID
                 .prompt("Change the parrot in the image into a peacock.")
                 .image(CreateImageGenerationRequestImage.ofString(
-                        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream50_layer_4.png"))
+                        "https://asset.ark-doc-resources.com/images/image-generation/Seedream50_layer_4.png"))
                 .size("2K")
                 .background(Background.TRANSPARENT)
                 .responseFormat(ResponseFormat.URL)
@@ -1086,7 +1086,7 @@ The following image input methods apply to both image generation and layer decom
 
 * Image URL: Make sure that the image URL is accessible.
 
-   Example: `https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png`
+   Example: `https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imageToimage.png`
 
 * Base64 encoding: Use `data:image/<image_format>;base64,<base64_image>`. `<image_format>` must be lowercase, for example, `data:image/png;base64,<base64_image>`.
 

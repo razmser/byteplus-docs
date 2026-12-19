@@ -60,7 +60,7 @@ Values of `base_agent` and their use cases:
 
 Here, `ark_agent_preview` is run by the platform's built\-in engine; `codex` and `deepseek-harness` are run by Codex and DeepSeek Harness, respectively. The mapping is shown in the following diagram:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/runtime-architecture-v3.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/managed-agent/runtime-architecture-v3.svg)
 
 `base_agent` is frozen when the agent is created and cannot be modified after creation. When you need to switch the agent type, you must create a new agent.
 

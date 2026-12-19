@@ -13,7 +13,7 @@ Synchronously generates audio. Supports text\-to\-audio, multimodal reference\-t
 1. Run the following command to install the Skill.
 
    ```bash
-   npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+   npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
      --skill seed-audio-1-5-pe \
      --yes
    ```

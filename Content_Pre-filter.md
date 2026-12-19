@@ -10,11 +10,11 @@ Currently, BytePlus has integrated the Content filter System into the ModelArk p
 
 * **Create inference endpoint**: When users create a new endpoint, they can control the content filtering function via the Content filter button. To ensure the stability of content security, this feature is enabled by default.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/resources/content-filter-1.png)
+   ![图片](https://asset.ark-doc-resources.com/images/resources/content-filter-1.png)
 
 * **Start batch inference**: When the user is creating batch inference, if "create batch inference endpoint" is selected, the Content filter function is also supported to be enabled.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/resources/content-filter-2.png)
+   ![图片](https://asset.ark-doc-resources.com/images/resources/content-filter-2.png)
 
 * **Edit endpoint**: If users wish to enable or disable the content filter feature after creating an endpoint (including Preset inference endpoints and Custom inference endpoints in the Online inference scenario, as well as batch inference endpoints in the Batch inference scenario), they can click the edit button on the endpoint list page to modify the status of the content filtering feature. The modifications will take effect immediately. **Please note**:
 
@@ -22,7 +22,7 @@ Currently, BytePlus has integrated the Content filter System into the ModelArk p
 
    * Regardless of whether the user enables or disables the Content filter, they must comply with the customer agreement and [BytePlus GenAI Acceptable Use Policy](https://docs.byteplus.com/en/docs/legal/acceptable_use_policy_byteplus_genai).
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/resources/content-filter-3.png)
+      ![图片](https://asset.ark-doc-resources.com/images/resources/content-filter-3.png)
 
 Besides filtering risky content, BytePlus also identifies content and/or behavior that may violate applicable product terms when using the service. Please note that even if you disable this feature, our services still maintain baseline content safety policies to strive to provide a positive usage environment for every user.
 
@@ -34,7 +34,7 @@ When a user enables the Content filter System feature, the system will detect an
 
    * "Let's talk about something else."
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/resources/content-filter-4.jpg)
+      ![图片](https://asset.ark-doc-resources.com/images/resources/content-filter-4.jpg)
 
 * For users calling the API, when the system identifies risky content, the "finish_reason" field in the Response will be assigned the value "content_filter". For example:
 

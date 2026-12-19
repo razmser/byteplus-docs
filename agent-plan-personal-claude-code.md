@@ -208,7 +208,7 @@ The Claude Code VSCode plugin can be used in VSCode and VSCode\-based IDEs, such
 
 Open VSCode and search for `claude code` in the extension marketplace to install the plugin.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/VS-plugin-claude.png)
+![图片](https://asset.ark-doc-resources.com/images/CodingPlan/VS-plugin-claude.png)
 
 **Configure environment variables**
 
@@ -248,7 +248,7 @@ The Claude Code JetBrains plugin supports JetBrains IDEs such as IntelliJ IDEA, 
 
 Open the JetBrains IDE and search for `claude code` in the plugin marketplace to install the plugin.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/jetbrain-plugin-market.png)
+![图片](https://asset.ark-doc-resources.com/images/CodingPlan/jetbrain-plugin-market.png)
 
 **Start using the plugin**
 

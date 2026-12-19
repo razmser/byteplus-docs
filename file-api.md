@@ -272,7 +272,7 @@ curl "https://ark.ap-southeast.bytepluses.com/api/v3/files" \
   -F "model=dola-seed-audio-1-5-261128" \
   -F "description=Young female voice, sweet" \
   -F "expire_at=-1" \
-  -F "url=https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"
+  -F "url=https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"
 ```
 
 **Python SDK**
@@ -288,7 +288,7 @@ client = Ark(
 )
 
 file = client.files.create(
-    url="https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav",
+    url="https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav",
     purpose="voice",
     model="dola-seed-audio-1-5-261128",
     description="Young female voice, sweet",
@@ -321,7 +321,7 @@ func main() {
     ctx := context.Background()
 
     fileInfo, err := client.UploadFile(ctx, &file.FileCreateRequest{
-        URL:         file.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"),
+        URL:         file.NewOptString("https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"),
         Purpose:     file.PurposeVoice,
         Model:       file.NewOptString("dola-seed-audio-1-5-261128"),
         Description: file.NewOptDescription(file.Description("Young female voice, sweet")),

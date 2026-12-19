@@ -1607,7 +1607,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
 
 The context management process is as follows:
 
-![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/eb56a7e5a22646278e195c8ced97ec06~tplv-goo7wpa0wc-image.image)![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/responses-api/text-generation-02.svg)
+![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/eb56a7e5a22646278e195c8ced97ec06~tplv-goo7wpa0wc-image.image)![图片](https://asset.ark-doc-resources.com/flowcharts/responses-api/text-generation-02.svg)
 
 * item: A message from any role, including system messages, user messages, model messages, chain\-of\-thought messages, tool messages, and more.
 

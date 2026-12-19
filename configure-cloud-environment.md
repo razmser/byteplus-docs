@@ -12,7 +12,7 @@ Managed Agents supports two deployment modes: cloud\-hosted and self\-hosted. Th
 
 **A session** is the runtime container for agent tasks. It maintains conversation history and preserves sandbox state across multiple interactions, allowing the agent to remember what it did in previous turns.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/environment-concepts-v4.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/managed-agent/environment-concepts-v4.svg)
 
 ### Relationship between environments and sessions
 

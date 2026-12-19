@@ -34,7 +34,7 @@ Visit the [TRAE website](https://www.trae.ai/) to download and install the versi
 
    5. API Key: [Get a dedicated API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine)
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+      ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 # Use TRAE
 

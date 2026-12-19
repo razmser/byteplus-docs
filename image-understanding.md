@@ -8,7 +8,7 @@ Experiment with the following Responses API code samples, and have a glance at h
 
 |Input |Output preview |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row is Earth in? |Thought: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of 8 planets. Earth is in the 3rd data row.<br><br>Answer: The table lists 8 planets. Earth is in the 3rd data row; if the header is counted as row 1, Earth is in row 4. |
+|![图片](https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row is Earth in? |Thought: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of 8 planets. Earth is in the 3rd data row.<br><br>Answer: The table lists 8 planets. Earth is in the 3rd data row; if the header is counted as row 1, Earth is in row 4. |
 
 **Curl**
 
@@ -24,7 +24,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -55,7 +55,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -104,7 +104,7 @@ func main() {
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Based on the image, how many planets are listed in the table, and which row contains Earth?"})},
                     },
                 ),
@@ -142,7 +142,7 @@ public class demo {
         .model("dola-seed-2-1-turbo-260628")
         .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                 MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder()
-                        .imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth?").build())))
+                        .imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth?").build())))
                 .build())))
         .build();
     Response resp = arkService.createResponse(request);
@@ -172,7 +172,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -1013,7 +1013,7 @@ If the image already has a publicly accessible URL, you can pass the URL directl
 
 |[Chat API](chat-api.md) |[Responses API](create-model-responses-api.md) |
 |---|---|
-|```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```messages=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "image_url",```<br>```                "image_url": {```<br>```                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"```<br>```                }```<br>```            },```<br>```            {```<br>```                "type": "text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```input=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "input_image",```<br>```                "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"```<br>```            },```<br>```            {```<br>```                "type": "input_text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |
+|```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```messages=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "image_url",```<br>```                "image_url": {```<br>```                    "url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"```<br>```                }```<br>```            },```<br>```            {```<br>```                "type": "text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |```Python```<br>```...```<br>```model="dola-seed-2-1-turbo-260628",```<br>```input=[```<br>```    {```<br>```        "role": "user",```<br>```        "content": [```<br>```            {```<br>```                "type": "input_image",```<br>```                "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"```<br>```            },```<br>```            {```<br>```                "type": "input_text",```<br>```                "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"```<br>```            }```<br>```        ]```<br>```    }```<br>```]```<br>```...```<br> |
 
 #### Responses API code samples
 
@@ -1033,7 +1033,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"}},
                 {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"}
             ]
         }
@@ -1063,7 +1063,7 @@ completion = client.chat.completions.create(
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"}},
                 {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"},
             ],
         }
@@ -1097,7 +1097,7 @@ func main() {
     ctx := context.Background()
     // Construct the content of the message
     contentParts := []chat.ChatCompletionContentPart{
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png")})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png")})})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Based on the image, how many planets are listed in the table, and which row contains Earth?"})},
     }
     // Construct chat, specify model and message
@@ -1156,7 +1156,7 @@ public class MultiImageSample {
     // Use builder mode for the image
     contentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-         .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png").build()))
+         .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png").build()))
 
 
          .build());
@@ -1209,11 +1209,11 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                 "content": [
                     {
                         "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                     },
                     {
                         "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/country_list.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/country_list.png"
                     },
                     {
                         "type": "input_text",
@@ -1244,11 +1244,11 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/country_list.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/country_list.png"
                 },
                 {
                     "type": "input_text",
@@ -1289,8 +1289,8 @@ func main() {
             Role: responses.NewOptMessageRole(responses.MessageRoleUser),
             Content: responses.NewContentItemArrayMessageContent(
                 []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png")})},
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/country_list.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/country_list.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Based on the image, how many planets are listed in the table, and which row contains Earth? In the other image, how many countries are listed in the table?"})},
                 },
             ),
@@ -1333,7 +1333,7 @@ public class demo {
         ResponsesRequest request = ResponsesRequest.builder()
                 .model("dola-seed-2-1-turbo-260628")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
-                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png").build(), ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/country_list.png").build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth? In the other image, how many countries are listed in the table?").build()))
+                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png").build(), ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/country_list.png").build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth? In the other image, how many countries are listed in the table?").build()))
                         ).build())))
                 .build();
         Response resp = arkService.createResponse(request);
@@ -1358,8 +1358,8 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_2.jpg"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_2.jpg"}},
                 {"type": "text", "text": "Which model series supports image input? Also, what are the advantages of Skylark-Pro?"}
             ]
         }
@@ -1389,8 +1389,8 @@ completion = client.chat.completions.create(
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"}},
-                {"type": "image_url","image_url": {"url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/country_list.png"}},
+                {"type": "image_url","image_url": {"url":  "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"}},
+                {"type": "image_url","image_url": {"url":  "https://asset.ark-doc-resources.com/images/advanced-usage/country_list.png"}},
                 {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth? In the other image, how many countries are listed in the table?"},
             ],
         }
@@ -1424,8 +1424,8 @@ func main() {
     ctx := context.Background()
     // Construct message, including 2 images and a text
     contentParts := []chat.ChatCompletionContentPart{
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg")})})},
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_2.jpg")})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg")})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_2.jpg")})})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Which model series supports image input? Also, what are the advantages of Skylark-Pro?"})},
     }
     // Construct chat request
@@ -1485,7 +1485,7 @@ public class MultiImageSample {
     // Use builder mode for the first image
     contentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-         .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg").build()))
+         .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg").build()))
 
 
          .build());
@@ -1493,7 +1493,7 @@ public class MultiImageSample {
     //
     contentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-         .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_2.jpg").build()))
+         .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_2.jpg").build()))
 
 
          .build());
@@ -1597,7 +1597,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png",
                     "detail": "high"
                 },
                 {
@@ -1629,7 +1629,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png",
                     "detail": "high"
                 },
                 {
@@ -1671,7 +1671,7 @@ func main() {
             Role: responses.NewOptMessageRole(responses.MessageRoleUser),
             Content: responses.NewContentItemArrayMessageContent(
                 []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"), Detail: responses.NewOptImageDetail(responses.ImageDetailHigh)})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"), Detail: responses.NewOptImageDetail(responses.ImageDetailHigh)})},
         responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Based on the image, how many planets are listed in the table, and which row contains Earth?"})},
                 },
             ),
@@ -1714,7 +1714,7 @@ public class demo {
         ResponsesRequest request = ResponsesRequest.builder()
                 .model("dola-seed-2-1-turbo-260628")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
-                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png").detail(ImageDetail.HIGH).build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth?").build()))
+                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png").detail(ImageDetail.HIGH).build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth?").build()))
                         ).build())))
                 .build();
         Response resp = arkService.createResponse(request);
@@ -1739,7 +1739,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png","detail": "high"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png","detail": "high"}},
                 {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row is Earth in?"}
             ]
         }
@@ -1768,7 +1768,7 @@ completion = client.chat.completions.create(
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png","detail": "high"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png","detail": "high"}},
                 {"type": "text", "text": "Based on the image, how many planets are listed in the table, and which row contains Earth?"},
             ],
         }
@@ -1802,7 +1802,7 @@ func main() {
     ctx := context.Background()
     // Message content
     contentParts := []chat.ChatCompletionContentPart{
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"), Detail: chat.NewOptImageDetail(chat.ImageDetailHigh)})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"), Detail: chat.NewOptImageDetail(chat.ImageDetailHigh)})})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Based on the image, how many planets are listed in the table, and which row contains Earth?"})},
     }
     req := &chat.ChatCompletionRequest{
@@ -1857,7 +1857,7 @@ public class MultiImageSample {
 
     contentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png").detail(ImageDetail.fromValue("high")).build()))
+             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png").detail(ImageDetail.fromValue("high")).build()))
 
          .build());
 
@@ -1925,7 +1925,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png",
                     "image_pixel_limit":  {
                         "max_pixels": 3014080,
                         "min_pixels": 3136
@@ -1960,7 +1960,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png",
                     "image_pixel_limit": {
                         "max_pixels": 3014080,
                         "min_pixels": 3136,
@@ -1992,7 +1992,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg","image_pixel_limit": {"max_pixels": 3014080,"min_pixels": 3136}}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg","image_pixel_limit": {"max_pixels": 3014080,"min_pixels": 3136}}},
                 {"type": "text", "text": "Which model series supports image input?"}
             ]
         }
@@ -2025,7 +2025,7 @@ completion = client.chat.completions.create(
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png",
+                        "url":  "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png",
                         "image_pixel_limit": {
                             "max_pixels": 3014080,
                             "min_pixels": 3136,
@@ -2069,7 +2069,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/target.png"
                 },
                 {
                     "type": "input_text",
@@ -2086,7 +2086,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png"
                 },
                 {
                     "type": "input_text",
@@ -2094,7 +2094,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png"
                 }
             ]
         }
@@ -2125,7 +2125,7 @@ response = client.responses.create(
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/target.png"
                 },
                 {
                     "type": "input_text",
@@ -2142,7 +2142,7 @@ response = client.responses.create(
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png"
                 },
                 {
                     "type": "input_text",
@@ -2150,7 +2150,7 @@ response = client.responses.create(
                 },
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png"
                 }
             ]
         }
@@ -2188,7 +2188,7 @@ func main() {
             Content: responses.NewContentItemArrayMessageContent(
                 []responses.ContentItem{
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "The following person is the target person."})},
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/target.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Please confirm whether the following images contain the target person."})},
                 },
             ),
@@ -2203,9 +2203,9 @@ func main() {
             Content: responses.NewContentItemArrayMessageContent(
                 []responses.ContentItem{
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Does image 1 contain the target person?"})},
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Does image 2 contain the target person?"})},
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png")})},
                 },
             ),
         },
@@ -2247,9 +2247,9 @@ public class demo {
         ResponsesRequest request = ResponsesRequest.builder()
                 .model("dola-seed-2-1-turbo-260628")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
-                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("The following person is the target person.").build(), ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png").build(), ContentItemText.builder().text("Please confirm whether the following images contain the target person.").build()))
+                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("The following person is the target person.").build(), ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/target.png").build(), ContentItemText.builder().text("Please confirm whether the following images contain the target person.").build()))
                         ).build(), ItemEasyMessage.builder().role(MessageRole.USER).content(
-                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("Does image 1 contain the target person?").build(), ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png").build(), ContentItemText.builder().text("Does image 2 contain the target person?").build(), ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png").build()))
+                                    MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("Does image 1 contain the target person?").build(), ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png").build(), ContentItemText.builder().text("Does image 2 contain the target person?").build(), ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png").build()))
                         ).build()))
                 ).build();
 
@@ -2279,7 +2279,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png"
+                        "url": "https://asset.ark-doc-resources.com/images/advanced-usage/target.png"
                     }
                 },
                 {"type": "text", "text": "Please confirm whether the following images contain the target person."}
@@ -2292,14 +2292,14 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
+                        "url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png"
                     }
                 },
                 {"type": "text", "text": "Does image 2 contain the target person?"},
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
+                        "url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png"
                     }
                 }
             ]
@@ -2334,7 +2334,7 @@ completion = client.chat.completions.create(
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png"
+                        "url": "https://asset.ark-doc-resources.com/images/advanced-usage/target.png"
                     },
                 },
                 {"type": "text", "text": "Please confirm whether the following images contain the target person."}
@@ -2347,14 +2347,14 @@ completion = client.chat.completions.create(
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png"
+                        "url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png"
                     },
                 },
                 {"type": "text", "text": "Does image 2 contain the target person?"},
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png"
+                        "url": "https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png"
                     },
                 },
             ],
@@ -2391,16 +2391,16 @@ package main
       // Build the system message content
       systemContentParts := []chat.ChatCompletionContentPart{
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "The following person is the target person."})},
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png")})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/target.png")})})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Please confirm whether the following images contain the target person."})},
     }
 
       // Build the user message content
       userContentParts := []chat.ChatCompletionContentPart{
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Does image 1 contain the target person?"})},
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png")})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png")})})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Does image 2 contain the target person?"})},
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png")})})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.NewChatCompletionContentPartImageImageUrlChatCompletionContentPartImageImageURL(chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png")})})},
     }
 
       // Build a chat completion request and set the model and message content
@@ -2462,7 +2462,7 @@ public class MultiImageSample {
          .build());
     systemContentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/target.png").build()))
+             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/target.png").build()))
 
          .build());
     systemContentParts.add(ChatCompletionContentPartText.builder()
@@ -2486,7 +2486,7 @@ public class MultiImageSample {
          .build());
     userContentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_01.png").build()))
+             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/scene_01.png").build()))
 
          .build());
     userContentParts.add(ChatCompletionContentPartText.builder()
@@ -2496,7 +2496,7 @@ public class MultiImageSample {
          .build());
     userContentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/scene_02.png").build()))
+             .imageUrl(ChatCompletionContentPartImageImageUrl2.ofChatCompletionContentPartImageImageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/scene_02.png").build()))
 
          .build());
 

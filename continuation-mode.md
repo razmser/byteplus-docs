@@ -237,7 +237,7 @@ Continuation is performed jointly by the client and the model service. The follo
 
 The following diagram shows the order of requests, responses, and concatenation between the client and the ModelArk model service.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/continuation-mode-sequence-v1.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/continuation-mode-sequence-v1.svg)
 
 1. **The client prepares the request**
 

@@ -164,7 +164,7 @@ Only custom inference endpoints support this method. Use it when an entire appli
 
 1. [Create an inference endpoint](https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint/create). Under **Default parameter**, set `service_tier` to `flex`.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/resources/image-service-tier-flex.png)
+   ![图片](https://asset.ark-doc-resources.com/images/resources/image-service-tier-flex.png)
 
 2. Save the configuration and invoke the model with the endpoint ID. Requests that do not explicitly specify `service_tier` use Online inference (Flex) by default.
 

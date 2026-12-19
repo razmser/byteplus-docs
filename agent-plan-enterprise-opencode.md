@@ -83,7 +83,7 @@ Create `~/.config/opencode/opencode.json` (on Windows, `%USERPROFILE%\.config\op
 
 * `<ARK_API_KEY>`: Replace it with your [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine).
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 * `model`: Configure a text generation model. See [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 

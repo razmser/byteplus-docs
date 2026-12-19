@@ -101,7 +101,7 @@ Agent Plan Team is compatible with the OpenAI API protocol and supports the Resp
 
 Run the following commands to configure Hermes Agent. Replace `<ARK_API_KEY>` with your own [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine). For available models, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 ```Bash
 hermes config set model.provider custom
@@ -128,7 +128,7 @@ model:
 
 Run the following commands to configure Hermes Agent. Replace `<ARK_API_KEY>` with your own [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine). For available models, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 ```Bash
 hermes config set model.provider custom

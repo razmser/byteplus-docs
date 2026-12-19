@@ -12,7 +12,7 @@ To use embedding models with Agent Plan Team, configure the following:
 
 * **Dedicated API Key**: [Get a dedicated API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine). Other ModelArk API keys, such as a Coding Plan API Key, cannot be used with Agent Plan Team.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 * **Supported model**: `skylark-embedding-vision` (corresponding model: [skylark-embedding-vision-251215](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=skylark-embedding-vision))
 

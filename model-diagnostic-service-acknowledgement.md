@@ -1,6 +1,6 @@
 # Model Generations Quality Diagnostics Service Acknowledgement
 
-[!\[\](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/console/20260722.png)](model-diagnostic-service-acknowledgement.md)
+[!\[\](https://asset.ark-doc-resources.com/images/console/20260722.png)](model-diagnostic-service-acknowledgement.md)
 
 **Customer Acknowledgement**
 

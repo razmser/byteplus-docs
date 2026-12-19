@@ -23,7 +23,7 @@ Function calling is helpful under the following cases that require collaboration
 
 ## Working principle diagram
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/tool-calling/function-calling-01.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/tool-calling/function-calling-01.svg)
 
 ## Typical example
 

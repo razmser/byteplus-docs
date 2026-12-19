@@ -35,7 +35,7 @@ The following tasks are not suitable for Dream:
 
 Dream processes memories in the following order:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/dream-memory-consolidation-flow.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/managed-agent/dream-memory-consolidation-flow.svg)
 
 ## Organize and mount long\-term memory
 

@@ -289,7 +289,7 @@ The following uses querying order status and organizing the results as an exampl
 
 In a cloud environment, ModelArk executes basic tools and MCP tools. The following diagram shows how the agent initiates a call, waits for business application confirmation as needed, and returns the result. `always_allow` executes the tool directly; `always_ask` first pauses the session for the business application to approve or reject the call.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/managed-tool-event-sequence.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/managed-agent/managed-tool-event-sequence.svg)
 
 #### Automatic execution
 
@@ -343,7 +343,7 @@ The preceding six enterprise\-side tools support only the main agent. Sub\-agent
 
 The following process applies only to the six enterprise\-side tools of the main agent:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/self-hosted-tool-event-sequence.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/managed-agent/self-hosted-tool-event-sequence.svg)
 
 1. The session returns `agent.tool_use` and initiates a Bash or file tool call.
 
@@ -361,7 +361,7 @@ During execution, the worker continuously calls heartbeat to maintain the work l
 
 Custom tools are executed by the business application, with the following event loop:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/managed-agent/custom-tool-event-sequence.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/managed-agent/custom-tool-event-sequence.svg)
 
 1. The session returns `agent.custom_tool_use`, which contains the tool name, input parameters, and call event ID.
 

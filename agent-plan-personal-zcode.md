@@ -57,7 +57,7 @@ After configuration, ZCode automatically recognizes the configured models. Start
 
 1. Open ZCode, click the **Settings** icon in the lower\-left corner, go to **Model settings**, and click **Add provider**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/zcode-config.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/zcode-config.png)
 
 2. Complete the following fields in the form and save the provider.
 

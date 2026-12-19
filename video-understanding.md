@@ -1223,7 +1223,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_video",
-                    "video_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4",
+                    "video_url": "https://asset.ark-doc-resources.com/videos/advanced-usage/ark_vlm_video_input.mp4",
                     "fps":1
                 }
             ]
@@ -1254,7 +1254,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_video",
-                    "video_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4",
+                    "video_url": "https://asset.ark-doc-resources.com/videos/advanced-usage/ark_vlm_video_input.mp4",
                     "fps":1
                 }
             ],
@@ -1294,7 +1294,7 @@ func main() {
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemVideoContentItemSum(responses.ContentItemVideo{Type: responses.ContentItemVideoTypeInputVideo, VideoURL: "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4", Fps: responses.NewOptFloat64(1)})},
+            responses.ContentItem{OneOf: responses.NewContentItemVideoContentItemSum(responses.ContentItemVideo{Type: responses.ContentItemVideoTypeInputVideo, VideoURL: "https://asset.ark-doc-resources.com/videos/advanced-usage/ark_vlm_video_input.mp4", Fps: responses.NewOptFloat64(1)})},
                     },
                 ),
             },
@@ -1330,7 +1330,7 @@ public class demo {
         ResponsesRequest request = ResponsesRequest.builder()
                 .model("dola-seed-2-1-turbo-260628")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
-                                MessageContent.ofList(java.util.Arrays.asList(ContentItemVideo.builder().videoUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4").fps(1D).build()))
+                                MessageContent.ofList(java.util.Arrays.asList(ContentItemVideo.builder().videoUrl("https://asset.ark-doc-resources.com/videos/advanced-usage/ark_vlm_video_input.mp4").fps(1D).build()))
                         ).build())))
                 .build();
         Response resp = arkService.createResponse(request);
@@ -1363,7 +1363,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_video",
-                    "video_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4",
+                    "video_url": "https://asset.ark-doc-resources.com/videos/advanced-usage/ark_vlm_video_input.mp4",
                     "fps":1
                 }
             ],
@@ -1403,7 +1403,7 @@ completion = client.chat.completions.create(
                     "type": "video_url",
                     "video_url": {
 # Replace the link with your actual video link
-                        "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4",
+                        "url": "https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4",
                         "fps": 1
                     }
                 },
@@ -1439,7 +1439,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "video_url","video_url": {"url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4", "fps": 2}},
+                {"type": "video_url","video_url": {"url":  "https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4", "fps": 2}},
                 {"type": "text", "text": "What is in the video?"}
             ]
         }
@@ -1476,7 +1476,7 @@ completion = client.chat.completions.create(
                     "type": "video_url",
                     "video_url": {
 # Replace the link with your actual video link
-                        "url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4",
+                        "url":  "https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4",
                         "fps": 2, # Capture 2 frames per second for video understanding
                     }
                 },
@@ -1514,7 +1514,7 @@ func main() {
     ctx := context.Background()
     // Construct message content
     contentParts := []chat.ChatCompletionContentPart{
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartVideoChatCompletionContentPartSum(chat.ChatCompletionContentPartVideo{Type: chat.ChatCompletionContentPartVideoTypeVideoURL, VideoURL: chat.ChatCompletionContentPartVideoVideoUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4"), Fps: chat.NewOptFloat64(2)}})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartVideoChatCompletionContentPartSum(chat.ChatCompletionContentPartVideo{Type: chat.ChatCompletionContentPartVideoTypeVideoURL, VideoURL: chat.ChatCompletionContentPartVideoVideoUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4"), Fps: chat.NewOptFloat64(2)}})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "What's in the video?"})},
     }
     // Construct a chat completion request, and set the model and message content for the request
@@ -1574,7 +1574,7 @@ public class VideoSample {
 
     contentParts.add(ChatCompletionContentPartVideo.builder()
         .type(ChatCompletionContentPartType.VIDEO_URL)
-        .videoUrl(ChatCompletionContentPartVideoVideoUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4").fps(2.0).build())
+        .videoUrl(ChatCompletionContentPartVideoVideoUrl.builder().url("https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4").fps(2.0).build())
 
         .build());
 
@@ -1622,7 +1622,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "video_url","video_url": {"url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4", "fps": 5}},
+                {"type": "video_url","video_url": {"url":  "https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4", "fps": 5}},
                 {"type": "text", "text": "At what timestamp does the referee appear?"}
             ]
         }
@@ -1659,7 +1659,7 @@ completion = client.chat.completions.create(
                     "type": "video_url",
                     "video_url": {
 # Replace the link with your actual video link
-                        "url":  "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4",
+                        "url":  "https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4",
                         "fps": 5, # Capture 5 frames per second for video understanding
                     }
                 },
@@ -1697,7 +1697,7 @@ func main() {
     ctx := context.Background()
 // Construct message content
     contentParts := []chat.ChatCompletionContentPart{
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartVideoChatCompletionContentPartSum(chat.ChatCompletionContentPartVideo{Type: chat.ChatCompletionContentPartVideoTypeVideoURL, VideoURL: chat.ChatCompletionContentPartVideoVideoUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4"), Fps: chat.NewOptFloat64(5)}})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartVideoChatCompletionContentPartSum(chat.ChatCompletionContentPartVideo{Type: chat.ChatCompletionContentPartVideoTypeVideoURL, VideoURL: chat.ChatCompletionContentPartVideoVideoUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4"), Fps: chat.NewOptFloat64(5)}})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "At what timestamp does the referee appear?"})},
     }
 // Construct a chat completion request, and set the model and message content for the request
@@ -1757,7 +1757,7 @@ public class VideoSample {
 
     contentParts.add(ChatCompletionContentPartVideo.builder()
         .type(ChatCompletionContentPartType.VIDEO_URL)
-        .videoUrl(ChatCompletionContentPartVideoVideoUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/advanced-usage/video_understanding.mp4").fps(5.0).build())
+        .videoUrl(ChatCompletionContentPartVideoVideoUrl.builder().url("https://asset.ark-doc-resources.com/videos/advanced-usage/video_understanding.mp4").fps(5.0).build())
         .build());
 
     contentParts.add(ChatCompletionContentPartText.builder()

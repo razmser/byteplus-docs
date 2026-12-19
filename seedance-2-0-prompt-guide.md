@@ -76,13 +76,13 @@ Therefore, a good prompt is not simply "copywriting\-style description", but an 
 Advanced prompt formula: precise subject + action details + scene/environment + lighting & color tone + camera movement + visual style + image quality + constraints
 ```
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-01.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-01.svg)
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-02.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-02.svg)
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-03.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-03.svg)
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-04.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/video-generation/doubao-seedance-2-0-prompt-guide-04.svg)
 
 In simple terms, first lock in "who" is "doing what", then explain "where" and "what atmosphere", then tell the model "how to shoot", and finally tighten the result with style, image quality, and constraints. The following sections break down each element in detail.
 

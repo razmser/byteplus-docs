@@ -44,7 +44,7 @@ Run `arkcli helper` in a terminal, then follow the TUI prompts to configure the 
 
 To configure Claude Code for Coding Plan, complete the following steps in the TUI:
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/Arkcli/cp-personal.mp4)
+[video](https://asset.ark-doc-resources.com/videos/Arkcli/cp-personal.mp4)
 
 Select the Coding Plan profile, select a model, and then select Claude Code.
 

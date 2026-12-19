@@ -20,7 +20,7 @@ Install `ark-docs-reader` so that the Skill selects the retrieval path for the t
 Before installation, prepare Node.js 22.20.0 or later and npm. The Node.js installer includes `npx`. Run the following command to install `ark-docs-reader`:
 
 ```Bash
-npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
   --skill ark-docs-reader \
   --yes
 ```

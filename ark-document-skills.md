@@ -21,7 +21,7 @@ Before installation, prepare Node.js 22.20.0 or later and npm. After installatio
 Run the following command to install the Skill:
 
 ```Bash
-npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
   --skill ark-docs-reader \
   --yes
 ```
@@ -41,7 +41,7 @@ For details about documentation retrieval, see [Choose a retrieval method](read-
 Run the following command to install the Skill:
 
 ```bash
-npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
   --skill sd25-pe \
   --yes
 ```
@@ -61,7 +61,7 @@ This Skill only generates or optimizes prompts. It does not submit video generat
 Run the following command to install the Skill:
 
 ```bash
-npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
   --skill sd2-pe \
   --yes
 ```

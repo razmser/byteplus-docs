@@ -60,7 +60,7 @@ Your local environment must meet the following requirements:
 
       * `vlm.api_key`: Replace with your own [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan).
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/image-20260908-203322-616.png)
+      ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-personal-api-key.png)
 
    ```JSON
    {

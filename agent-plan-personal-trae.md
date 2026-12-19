@@ -14,7 +14,7 @@ Visit the [TRAE website](https://www.trae.ai/) to download and install the versi
 
 1. After signing in through the personal user entry, select **Settings** \> **Models**, then click **Add Model**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/image-20261116-142946-710.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/image-20261116-142946-710.png)
 
 2. Configure the model in the **Add Model** window.
 
@@ -28,7 +28,7 @@ Visit the [TRAE website](https://www.trae.ai/) to download and install the versi
 
 The following configuration uses OpenAI Chat Completions as the API Format example.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/image-20261116-143154-095.png)
+![图片](https://asset.ark-doc-resources.com/images/agent-plan/image-20261116-143154-095.png)
 
 1. Select the provider: **Custom Model**.
 

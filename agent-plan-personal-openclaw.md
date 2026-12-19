@@ -258,7 +258,7 @@ The following is a configuration example for the Responses API.
 
 2. Edit the configuration to integrate Agent Plan. Replace `<ARK_API_KEY>` with your [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan).
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-personal-api-key.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-personal-api-key.png)
 
 > **tip**
 

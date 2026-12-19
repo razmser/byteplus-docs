@@ -6,23 +6,23 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 
 **Dola\-Seed\-2.1\-turbo**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
+![](https://asset.ark-doc-resources.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
 
 * **Key capabilities:**  Deep reasoning, multimodal understanding, tool use, and structured output
 
 * **Key limits:**  256K context, 256K max output (incl. CoT), and 0.5K max RPM
 
-**Dreamina\-Seedance\-2.5**
+**Dreamina\-Seedance\-2.6**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
+![](https://asset.ark-doc-resources.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
 
-* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video
+* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video; Up to 4K (10\-bit) output
 
-* **Key limits:**  Up to 4K, 4\-30 seconds, and 0.6K default max RPM for enterprise users
+* **Key limits:**  4\-30 seconds, and 0.6K default max RPM for enterprise users
 
 **Dola\-Seedream\-5.5**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
+![](https://asset.ark-doc-resources.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
 
 * **Key capabilities:**  Native RGBA image generation, rich text OCR, and up to 99 output layers
 
@@ -167,7 +167,7 @@ API documentation: [Chat API](chat-api.md) | [Responses API](create-model-respon
 
 ## Video generation
 
-Tutorials: [Video generation tutorial](video-generation-tutorial.md) | [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) | [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md)
+Tutorials: [Video generation tutorial](video-generation-tutorial.md) | [Dreamina-Seedance-2.6 and 2.5 series tutorial](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) | [Dreamina-Seedance-2.5 series prompt guide](seedance-2-5-prompt-guide.md)
 
 API documentation: [Create task](create-video-generation-task-api.md) | [List tasks](list-video-generation-tasks-api.md) | [Get task](get-video-generation-task-api.md) | [Cancel or delete task](cancel-or-delete-video-generation-tasks-api.md)
 
@@ -175,6 +175,7 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 
 |Model ID |Text\-to\-video |First\-frame\-to\-video |First\-last\-frame\-to\-video |Reference\-to\-video |Video editing |Video extension |
 |---|---|---|---|---|---|---|
+|[dreamina-seedance-2-6-261215](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) |◉ |◉ |◉ |◉ |◉ |◉ |
 |[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |◉ |◉ |◉ |◉ |◉ |◉ |
 |[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |◉ |◉ |◉ |◉ |◉ |◉ |
 |[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |◉ |◉ |◉ |◉ |◉ |◉ |
@@ -187,6 +188,7 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 
 |Model ID |Format |Resolution |Frame rate |Duration |
 |---|---|---|---|---|
+|[dreamina-seedance-2-6-261215](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) |`.mp4`<br><br>`.mov` |720p (8\-bit)<br><br>1080p (10\-bit)<br><br>4K (10\-bit) |24 fps |4\-30 seconds |
 |[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |`.mp4`<br><br>`.mov` |480p (8\-bit)<br><br>720p (8\-bit) |24 fps |4\-30 seconds |
 |[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |`.mp4`<br><br>`.mov` |480p (8\-bit)<br><br>720p (8\-bit)<br><br>1080p (10\-bit)<br><br>4K (10\-bit) |24 fps |4\-30 seconds |
 |[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |`.mp4` |480p (8\-bit)<br><br>720p (8\-bit) |24 fps |4\-15 seconds |
@@ -200,8 +202,9 @@ API documentation: [Create task](create-video-generation-task-api.md) | [List ta
 |Model ID |Default ||Flex |
 |---|---|---|---|
 | |Max RPM |Max concurrency | |
+|[dreamina-seedance-2-6-261215](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) |Non\-4K enterprise: 600<br><br>Non\-4K individual: 180<br><br>4K, all users: 15 |Non\-4K enterprise: 10<br><br>Non\-4K individual: 3<br><br>4K, all users: 1 |◯ |
 |[dreamina-seedance-2-5-flash-261115](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
-|[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
+|[dreamina-seedance-2-5-260628](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) |Non\-4K enterprise: 600<br><br>Non\-4K individual: 180<br><br>4K, all users: 15 |Non\-4K enterprise: 10<br><br>Non\-4K individual: 3<br><br>4K, all users: 1 |◯ |
 |[dreamina-seedance-2-0-mini-260615](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
 |[dreamina-seedance-2-0-fast-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) |Enterprise: 600<br><br>Individual: 180 |Enterprise: 10<br><br>Individual: 3 |◯ |
 |[dreamina-seedance-2-0-260128](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) |Non\-4K enterprise: 600<br><br>Non\-4K individual: 180<br><br>4K, all users: 15 |Non\-4K enterprise: 10<br><br>Non\-4K individual: 3<br><br>4K, all users: 1 |◯ |

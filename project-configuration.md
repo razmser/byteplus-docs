@@ -36,7 +36,7 @@ You can view the quotas of different feature modules on the **Quota management**
 
 Log in to the ModelArk console.In the lower\-left corner of the console, select **System settings** \> **Project configuration** \> **Project authorization**, and then click the **TOS** tab.The authorized TOS buckets are displayed. Each TOS bucket is unauthorized by default, and the **Add authorization** button is displayed on the right.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/resources/tos-authorization-1.png)
+![图片](https://asset.ark-doc-resources.com/flowcharts/resources/tos-authorization-1.png)
 
 #### Step 2: Start authorization
 
@@ -44,17 +44,17 @@ Click **Add authorization** to view the TOS buckets. Search for the target TOS b
 
 > * The project that the API key belongs to must be the same as the project of the TOS bucket.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/resources/tos-authorization-2.png)
+![图片](https://asset.ark-doc-resources.com/flowcharts/resources/tos-authorization-2.png)
 
 In the authorization confirmation pop\-up window, click **Authorize**.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/resources/tos-authorization-3.png)
+![图片](https://asset.ark-doc-resources.com/flowcharts/resources/tos-authorization-3.png)
 
 #### Step 3: Complete authorization
 
 After authorization is complete, the authorized TOS bucket is added to the page. You can revoke it by clicking **Cancel**. The API key of this project can use the `tos` parameter in Files API requests to access authorized objects.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/resources/tos-authorization-4.png)
+![图片](https://asset.ark-doc-resources.com/flowcharts/resources/tos-authorization-4.png)
 
 ### Knowledge base authorization
 

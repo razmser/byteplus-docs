@@ -85,7 +85,7 @@ The following steps are for enterprise administrators. Team members who need acc
 
    Enterprise administrators can view the subscription status and details of packages or seats in **Subscriptions**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/screenshot-20261119-211447.png)
+   ![图片](https://asset.ark-doc-resources.com/images/CodingPlan/screenshot-20261119-211447.png)
 
 3. Manage and configure shared packages
 

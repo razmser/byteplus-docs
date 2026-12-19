@@ -77,7 +77,7 @@ After configuration, DeepSeek Harness automatically recognizes the configured mo
 
 1. In the DeepSeek Harness desktop app or Web UI, click **Settings** in the lower\-left corner.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/deepseek-settings.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/deepseek-settings.png)
 
 2. Click **Models** in the left navigation and configure it according to the interface.
 

@@ -6,7 +6,7 @@ This document describes how to implement point\-based and bounding\-box\-based i
 
 |Input image and bounding\-box selection |Preview |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br><br><br>> Convert the target area selected by the user into spatial coordinates, and assemble them into a prompt that the model can understand. Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg)<br><br>> Generate the edited image based on the assembled prompt and the reference image. |
+|[video](https://asset.ark-doc-resources.com/images/image-generation/Seedream_5.0_editing_demo.mp4)<br><br><br>> Convert the target area selected by the user into spatial coordinates, and assemble them into a prompt that the model can understand. Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_5.0_output.jpeg)<br><br>> Generate the edited image based on the assembled prompt and the reference image. |
 
 ## Key step: Convert the target area into normalized coordinates
 
@@ -62,7 +62,7 @@ The model requires two key inputs: **the image to edit** and a **prompt** that c
 
 ### Demo project
 
-You can download the [TouchEdit demo](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/image-generation/touch_edit_demo_arkruntime-20260909.zip) to try interactive editing.
+You can download the [TouchEdit demo](https://asset.ark-doc-resources.com/files/image-generation/touch_edit_demo_arkruntime-20260909.zip) to try interactive editing.
 
 After extracting the package, install its dependencies with `python3 -m pip install -r requirements.txt`, set `ARK_API_KEY`, and run `bash run.sh`.
 
@@ -70,7 +70,7 @@ After extracting the package, install its dependencies with `python3 -m pip inst
 
 The following flowchart shows the complete process for implementing interactive editing based on the code example.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/new-202607111020.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/image-generation/new-202607111020.svg)
 
 ## Implementation
 
@@ -346,7 +346,7 @@ This step calls the Image Generation API based on the assembled prompt and input
 
 |Input image |Preview |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_input_combined.png)<br><br>> Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_5.0_output.jpeg) |
+|![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_5.0_input_combined.png)<br><br>> Prompt: `Use the subject in Image 2 <bbox>118 331 933 871</bbox> to replace the subject in Image 1 <bbox>179 283 796 986</bbox>.` |![图片](https://asset.ark-doc-resources.com/images/image-generation/seedream_5.0_output.jpeg) |
 
 ## Tips for specifying the subject
 

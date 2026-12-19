@@ -158,6 +158,8 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 |Model |<br>Online inference<br> ||||<br>Offline inference<br> |
 |---|---|---|---|---|---|
 | |<br>480p<br> |<br>720p<br> |<br>1080p<br> |<br>4K<br> | |
+|dreamina\-seedance\-2\-6\-261215 |<br>Not supported<br> |<br>$11.70<br> |<br>$12.80<br> |<br>$5.20<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-6\-flash\-261215 |<br>Not supported<br> |<br>$4.70<br> |<br>$4.20<br> |<br>Not supported<br> |<br>Not supported<br> |
 |dreamina\-seedance\-2\-5\-flash\-261115 |<br>$7.00<br> |<br>$7.00<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
 |dreamina\-seedance\-2\-5\-260628 |<br>$10.70<br> |<br>$10.70<br> |<br>$11.70<br> |<br>$4.70<br> |<br>Not supported<br> |
 |dreamina\-seedance\-2\-0\-260128 |<br>$7.00<br> |<br>$7.00<br> |<br>$7.70<br> |<br>$4.00<br> |<br>Not supported<br> |
@@ -171,6 +173,8 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 |Model |<br>Online inference<br> ||||<br>Offline inference<br> |
 |---|---|---|---|---|---|
 | |<br>480p<br> |<br>720p<br> |<br>1080p<br> |<br>4K<br> | |
+|dreamina\-seedance\-2\-6\-261215 |<br>Not supported<br> |<br>$7.00<br> |<br>$7.70<br> |<br>$3.20<br> |<br>Not supported<br> |
+|dreamina\-seedance\-2\-6\-flash\-261215 |<br>Not supported<br> |<br>$2.80<br> |<br>$2.50<br> |<br>Not supported<br> |<br>Not supported<br> |
 |dreamina\-seedance\-2\-5\-flash\-261115 |<br>$4.30<br> |<br>$4.30<br> |<br>Not supported<br> |<br>Not supported<br> |<br>Not supported<br> |
 |dreamina\-seedance\-2\-5\-260628 |<br>$6.40<br> |<br>$6.40<br> |<br>$7.00<br> |<br>$2.90<br> |<br>Not supported<br> |
 |dreamina\-seedance\-2\-0\-260128 |<br>$4.30<br> |<br>$4.30<br> |<br>$4.70<br> |<br>$2.40<br> |<br>Not supported<br> |
@@ -195,7 +199,7 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 > **Minimum token consumption**
 
-> For the Dreamina\-Seedance\-2.0 series and Dreamina\-Seedance\-2.5 series, minimum token consumption applies when the input includes video:
+> For the Dreamina\-Seedance\-2.6 series, Dreamina\-Seedance\-2.5 series, and Dreamina\-Seedance\-2.0 series, minimum token consumption applies when the input includes video:
 
 * > If estimated token consumption is below the minimum, the video is billed at the minimum token consumption.
 
@@ -204,6 +208,27 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 ### Billing examples
 
 The following estimated prices illustrate typical input and output specifications.
+
+#### Dreamina\-Seedance\-2.6 series
+
+**Input without video**
+
+|Resolution |480p |720p |1080p |4K |
+|---|---|---|---|---|
+|Aspect ratio |16:9 |16:9 |16:9 |16:9 |
+|Output video duration (seconds) |5 |5 |5 |5 |
+|Dreamina\-Seedance\-2.6 |Not supported |$1.264 per video<br><br>$0.253 per second |$3.110 per video<br><br>$0.622 per second |$5.054 per video<br><br>$1.011 per second |
+|Dreamina\-Seedance\-2.6\-flash |Not supported |$0.508 per video<br><br>$0.102 per second |$1.021 per video<br><br>$0.204 per second |Not supported |
+
+**Input with video**
+
+|Resolution |480p |720p |1080p |4K |
+|---|---|---|---|---|
+|Aspect ratio |16:9 |16:9 |16:9 |16:9 |
+|Input duration (seconds) |2\-30 |2\-30 |2\-30 |2\-30 |
+|Output duration (seconds) |5 |5 |5 |5 |
+|Dreamina\-Seedance\-2.6 |Not supported |$1.361\-$5.292<br><br>Lowest price: 2\-4 seconds input<br><br>Highest price: 30 seconds input |$3.368\-$13.098<br><br>Lowest price: 2\-4 seconds input<br><br>Highest price: 30 seconds input |$5.599\-$21.773<br><br>Lowest price: 2\-4 seconds input<br><br>Highest price: 30 seconds input |
+|Dreamina\-Seedance\-2.6\-flash |Not supported |$0.544\-$2.117<br><br>Lowest price: 2\-4 seconds input<br><br>Highest price: 30 seconds input |$1.094\-$4.253<br><br>Lowest price: 2\-4 seconds input<br><br>Highest price: 30 seconds input |Not supported |
 
 #### Dreamina\-Seedance\-2.5 series
 

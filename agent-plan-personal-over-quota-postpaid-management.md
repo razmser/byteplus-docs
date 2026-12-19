@@ -12,7 +12,7 @@ Prerequisite: Model service has been enabled on the [Model activation page](http
 
 1. In the plan information area of [Agent Plan](https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement?LLM=%7B%7D&advancedActiveKey=agentPlan), click **Overpaid**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/bp-sub-page.png)
+   ![图片](https://asset.ark-doc-resources.com/images/CodingPlan/bp-sub-page.png)
 
 2. On the **Model** tab of **Post\-payment management**, enable or disable the model's overage postpaid switch as needed.
 

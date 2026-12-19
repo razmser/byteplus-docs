@@ -130,23 +130,23 @@ Complete model list: [Model catalog](model-list.md)
 
 **Dola\-Seed\-2.1\-turbo**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
+![](https://asset.ark-doc-resources.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
 
 * **Key capabilities:**  Deep reasoning, multimodal understanding, tool use, and structured output
 
 * **Key limits:**  256K context, 256K max output (incl. CoT), and 0.5K max RPM
 
-**Dreamina\-Seedance\-2.5**
+**Dreamina\-Seedance\-2.6**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
+![](https://asset.ark-doc-resources.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
 
-* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video
+* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video; Up to 4K (10\-bit) output
 
-* **Key limits:**  Up to 4K, 4\-30 seconds, and 0.6K default max RPM for enterprise users
+* **Key limits:**  4\-30 seconds, and 0.6K default max RPM for enterprise users
 
 **Dola\-Seedream\-5.5**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
+![](https://asset.ark-doc-resources.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
 
 * **Key capabilities:**  Native RGBA image generation, rich text OCR, and up to 99 output layers
 
@@ -158,7 +158,7 @@ Quickly learn model usage rules, call limits, and examples of common use cases.
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/deep-thinking.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/deep-thinking.svg)
 
 Deep reasoning
 
@@ -166,7 +166,7 @@ Think before answering for significantly improved response quality
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/video-generation.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/video-generation.svg)
 
 Video generation
 
@@ -174,7 +174,7 @@ Generates high\-definition professional videos
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/image-understanding.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/image-understanding.svg)
 
 Image understanding
 
@@ -182,7 +182,7 @@ Accepts images and replies based on image information
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/image-generation.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/image-generation.svg)
 
 Image generation
 
@@ -190,7 +190,7 @@ Generates high\-quality images based on text and images
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/video-understanding.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/video-understanding.svg)
 
 Video understanding
 
@@ -198,7 +198,7 @@ Accepts videos and replies based on video information
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/audio-generation.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/audio-generation.svg)
 
 Audio generation
 
@@ -206,7 +206,7 @@ Generates complete audio from multimodal references
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/document-understanding.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/document-understanding.svg)
 
 Document understanding
 
@@ -214,7 +214,7 @@ Accepts PDFs and replies based on document information
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/web-search.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/web-search.svg)
 
 Web search
 
@@ -222,7 +222,7 @@ Obtains real\-time knowledge via internet
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/function-calling.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/function-calling.svg)
 
 Function calling
 
@@ -234,7 +234,7 @@ Learn how to expand model capabilities, improve performance, and reduce costs.
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/prefill.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/prefill.svg)
 
 Prefill\-based response
 
@@ -242,7 +242,7 @@ Prefill part of the \`assistant\` message content to guide and control the model
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/batch.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/batch.svg)
 
 Batch inference
 
@@ -250,7 +250,7 @@ Significantly improve throughput, reduce costs, and is suitable for tasks that d
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/grounding.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/grounding.svg)
 
 Visual grounding
 
@@ -258,7 +258,7 @@ Find targets in the image and return the coordinates
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/context-caching.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/context-caching.svg)
 
 Context caching
 
@@ -266,7 +266,7 @@ Cache fixed context to reduce repeated computing costs
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/file-api.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/file-api.svg)
 
 File input
 
@@ -274,7 +274,7 @@ Use File API to upload and preprocess videos, images, and PDFs
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/MCP.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/MCP.svg)
 
 Cloud\-deployed MCP
 
@@ -282,7 +282,7 @@ Call various MCP tools in vertical domains to enhance model capabilities
 
 **Card**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/3D-generation.svg)
+![](https://asset.ark-doc-resources.com/images/get-started/3D-generation.svg)
 
 3D generation
 

@@ -14,7 +14,7 @@ An administrator must complete the following actions before subaccounts can conf
 
 > The Agent Plan Team exclusive API Key is different from the API key for the ModelArk platform. Do not use them interchangeably. Use [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine) when configuring a tool.
 
-> ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+> ![](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 # Applicable tools
 

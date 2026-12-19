@@ -125,11 +125,11 @@ After signing in to the ChatGPT desktop app, switch between ChatGPT Work and Cod
 
 1. Click **Settings** in the lower\-left corner.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/codex-desktop-settings-menu.png)
+   ![图片](https://asset.ark-doc-resources.com/images/codex-desktop-settings-menu.png)
 
 2. On the **Configuration** page, click **Open config.toml**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/codex-desktop-settings-config.png)
+   ![图片](https://asset.ark-doc-resources.com/images/codex-desktop-settings-config.png)
 
 3. Edit `config.toml` and configure the following information.
 

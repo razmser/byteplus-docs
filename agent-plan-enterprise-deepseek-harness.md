@@ -81,7 +81,7 @@ After configuration, DeepSeek Harness automatically recognizes the configured mo
 
 1. In the DeepSeek Harness desktop app or Web UI, click **Settings** in the lower\-left corner.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/deepseek-settings.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/deepseek-settings.png)
 
 2. Click **Models** in the left navigation and configure it according to the interface.
 
@@ -91,7 +91,7 @@ After configuration, DeepSeek Harness automatically recognizes the configured mo
 
       * **API key**: Enter [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine).
 
-         ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+         ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
       * **Base URL**: `https://ark.ap-southeast.bytepluses.com/api/plan`
 

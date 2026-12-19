@@ -567,7 +567,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ark_demo_img_1.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/ark_demo_img_1.png"
                 },
                 {
                     "type": "input_text",
@@ -604,7 +604,7 @@ response = client.responses.create(
 
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ark_demo_img_1.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/ark_demo_img_1.png"
                 },
                 {
                     "type": "input_text",
@@ -649,7 +649,7 @@ func main() {
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ark_demo_img_1.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/ark_demo_img_1.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "What do you see?"})},
                     },
                 ),
@@ -688,7 +688,7 @@ public class demo {
         ResponsesRequest request = ResponsesRequest.builder()
                 .model("dola-seed-2-1-turbo-260628")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
-                                MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ark_demo_img_1.png").build(), ContentItemText.builder().text("What do you see?").build()))
+                                MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/ark_demo_img_1.png").build(), ContentItemText.builder().text("What do you see?").build()))
                         ).build())))
                 .thinking(Thinking.builder().type(ThinkingMode.ENABLED).build())
                 .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
@@ -724,7 +724,7 @@ response = client.responses.create(
 
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ark_demo_img_1.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/ark_demo_img_1.png"
                 },
                 {
                     "type": "input_text",
@@ -877,7 +877,7 @@ print(response)
 
    |Flowchart |Description |
    |---|---|
-   |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |During each turn of the conversation, the deep reasoning model outputs chain\-of\-thought (CoT) content and the final answer.<br><br>In the next conversation turn, the previously output chain\-of\-thought content will not be spliced into the context.<br><br>> The chain\-of\-thought content shows the model's problem\-solving process, including splitting the problem into multiple sub\-problems to process, generating multiple responses and synthesizing a better answer, etc. |
+   |![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/deep-thinking-01.svg) |During each turn of the conversation, the deep reasoning model outputs chain\-of\-thought (CoT) content and the final answer.<br><br>In the next conversation turn, the previously output chain\-of\-thought content will not be spliced into the context.<br><br>> The chain\-of\-thought content shows the model's problem\-solving process, including splitting the problem into multiple sub\-problems to process, generating multiple responses and synthesizing a better answer, etc. |
 
 * Tool calling
 
@@ -885,7 +885,7 @@ print(response)
 
    |Flowchart |Description |
    |---|---|
-   |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |When answering question 1 (requests 1.1 \- 1.2), the model gives the answer after multiple thinking processes and tool calls. ModelArk will input the complete context including the chain\-of\-thought content to the model for processing.<br><br>When starting to answer question 2 (request 2.1), ModelArk will independently judge and delete the chain\-of\-thought in the previous context before inputting it to the model. |
+   |![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/deep-thinking-02.svg) |When answering question 1 (requests 1.1 \- 1.2), the model gives the answer after multiple thinking processes and tool calls. ModelArk will input the complete context including the chain\-of\-thought content to the model for processing.<br><br>When starting to answer question 2 (request 2.1), ModelArk will independently judge and delete the chain\-of\-thought in the previous context before inputting it to the model. |
 
 ## QPS rate limits
 

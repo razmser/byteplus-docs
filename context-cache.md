@@ -178,7 +178,7 @@ The key difference between implicit cache and explicit cache is whether active c
 
 First determine whether you need to actively control the cache, then choose a path based on model support and whether a stable repeated prefix exists. Implicit cache is automatically enabled even without a stable prefix, but the hit probability is unstable and the hit rate cannot be guaranteed.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/context-cache-mode-selection-v1.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/context-cache-mode-selection-v1.svg)
 
 ### Mode comparison
 
@@ -295,7 +295,7 @@ Session cache continues turn by turn and is suitable for multi\-turn conversatio
 
 #### How session cache works
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/context-cache-session-principle-v1.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/context-cache-session-principle-v1.svg)
 
 1. **Cache not enabled**: When session cache is not enabled, the initial information, the first N turns of conversation, and the question in turn N+1 all need to be recalculated and generate tokens.
 
@@ -636,7 +636,7 @@ Prefix cache writes a fixed\-length prefix to the cache for reuse by multiple re
 
 #### How prefix cache works
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/context-cache-prefix-principle-v1.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/context-cache-prefix-principle-v1.svg)
 
 1. **Cache not enabled**: When prefix cache is not enabled, the initial information, the first N turns of history, and the input for turn N+1 are all included in computation.
 
@@ -1242,7 +1242,7 @@ print(response)
 
 The following diagram shows how information in turns 4, 5, and 6 is recomputed and cached again after the cache for turn 3 is deleted.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/context-cache-delete-principle-v1.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/context-cache-delete-principle-v1.svg)
 
 After deletion, check the returned `id`, `object=response`, and `deleted`, and check `cached_tokens` and the recomputed input in subsequent requests. State changes after deletion:
 
@@ -1266,7 +1266,7 @@ Explicit cache fees consist of two parts:
 
 #### Storage fees and turns
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/context-cache-storage-rounds-v1.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/context-cache-storage-rounds-v1.svg)
 
 In the diagram, orange indicates the cache that was hit. Turn 2 reuses the system prompt and question from turn 1; turn 3 continues to reuse the cached content from the first two turns and adds only the content from the current turn. Only the newly cached content added in each turn is included in the storage fees for that hour.
 

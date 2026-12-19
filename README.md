@@ -441,7 +441,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Dreamina Seedance Advanced Creation Rights purchase guide](seedance-2-0-purchase-guide.md)
 - [Dreamina Seedance 2.0 series tutorial](seedance-2-0.md)
 - [Dreamina Seedance 2.5 prompt guide](seedance-2-5-prompt-guide.md)
-- [Dreamina Seedance 2.5 tutorial](seedance-2-5.md)
+- [Dreamina-Seedance-2.6 and 2.5 series tutorial](seedance-2-6.md)
 - [Activate, use, and cancel Dreamina Seedance 2.5 and 2.0 series models](seedance-model-activation-usage-and-refund.md)
 - [Create portrait videos with Dreamina Seedance models](seedance-portrait-asset-guide.md)
 - [Seedream 4.0-4.5 prompt guide](seedream-4-0-5-0-prompt-guide.md)

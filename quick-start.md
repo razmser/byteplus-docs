@@ -50,23 +50,23 @@ Go to the [Model activation page](https://ai.byteplus.com/ark/region:ap-southeas
 
 **Dola\-Seed\-2.1\-turbo**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
+![](https://asset.ark-doc-resources.com/images/get-started/banner_thinking.png)* **Best for:**  General\-purpose agentic workloads
 
 * **Key capabilities:**  Deep reasoning, multimodal understanding, tool use, and structured output
 
 * **Key limits:**  256K context, 256K max output (incl. CoT), and 0.5K max RPM
 
-**Dreamina\-Seedance\-2.5**
+**Dreamina\-Seedance\-2.6**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
+![](https://asset.ark-doc-resources.com/images/get-started/banner_video_generation.png)* **Best for:**  Video generation and editing
 
-* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video
+* **Key capabilities:**  Reference\-to\-video, video editing, video extension, image\-to\-video, and text\-to\-video; Up to 4K (10\-bit) output
 
-* **Key limits:**  Up to 4K, 4\-30 seconds, and 0.6K default max RPM for enterprise users
+* **Key limits:**  4\-30 seconds, and 0.6K default max RPM for enterprise users
 
 **Dola\-Seedream\-5.5**
 
-![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
+![](https://asset.ark-doc-resources.com/images/get-started/banner_image_generation.png)* **Best for:**  Precise multi\-round image editing and layer decomposition
 
 * **Key capabilities:**  Native RGBA image generation, rich text OCR, and up to 99 output layers
 
@@ -272,7 +272,7 @@ Pass images, videos, and PDF files to the model for multimodal understanding tas
 
 |Input |Output preview |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row contains Earth? |Reasoning: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of eight planets. Earth is in the third data row.<br><br>Answer: The table lists eight planets. Earth is in the third data row, or the fourth row when the header row is included. |
+|![图片](https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png)<br><br>> Based on the image, how many planets are listed in the table, and which row contains Earth? |Reasoning: The table lists Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, for a total of eight planets. Earth is in the third data row.<br><br>Answer: The table lists eight planets. Earth is in the third data row, or the fourth row when the header row is included. |
 
 **Python**
 
@@ -293,7 +293,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -329,7 +329,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -368,7 +368,7 @@ func main() {
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "Based on the image, how many planets are listed in the table, and which row contains Earth?"})},
                     },
                 ),
@@ -406,7 +406,7 @@ public class demo {
         .model("dola-seed-2-1-turbo-260628")
         .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                 MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder()
-                        .imageUrl("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth?").build())))
+                        .imageUrl("https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("Based on the image, how many planets are listed in the table, and which row contains Earth?").build())))
                 .build())))
         .build();
     Response resp = arkService.createResponse(request);
@@ -436,7 +436,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.com/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -866,7 +866,7 @@ Audio generation models support text\-to\-audio and multimodal reference\-to\-au
 
 |Input: text |Output: audio |
 |---|---|
-|A male stand\-up comedian speaks in American English... (See the code below for the full prompt.) |[English text-to-audio example](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio/seed-audio-1-5-t2a-bp.wav)<br> |
+|A male stand\-up comedian speaks in American English... (See the code below for the full prompt.) |[English text-to-audio example](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-t2a-bp.wav)<br> |
 
 **Curl**
 

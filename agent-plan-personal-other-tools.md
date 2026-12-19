@@ -10,7 +10,7 @@ You have subscribed to Agent Plan as needed. If you have not subscribed, visit t
 
 > The Agent Plan exclusive API Key is different from the API key for the ModelArk platform. Do not use them interchangeably. Use [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan) when configuring a tool.
 
-> ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-personal-api-key.png)
+> ![](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-personal-api-key.png)
 
 # Applicable tools
 

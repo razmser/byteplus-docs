@@ -20,7 +20,7 @@ This API supports API key authentication. For more information, refer to [Authen
 
 ## Request parameters
 
-> Jump to [Response parameters](multimodal-vectorization-api.md#RjMp8eRI).
+> Jump to [Response parameters](https://docs.byteplus.com/en/docs/178/121454#RjMp8eRI).
 
 ### Request body
 
@@ -186,7 +186,7 @@ Possible values:
 
 ## Response parameters
 
-> Jump to [Request parameters](multimodal-vectorization-api.md#YngOhBAp)
+> Jump to [Request parameters](https://docs.byteplus.com/en/docs/178/121454#YngOhBAp)
 
 ---
 

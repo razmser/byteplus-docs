@@ -14,7 +14,7 @@ We strongly recommend using the Seedance\-2.5 Skill to optimize your prompts.
 
    ```Bash
    npx --yes skills@latest add \
-     "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+     "https://asset.ark-doc-resources.com/skills/" \
      --skill sd25-pe \
      --yes
    ```
@@ -65,7 +65,7 @@ Seedance\-2.5 divides tasks into two categories based on whether the input refer
 
 > **tip**
 
-> For omni reference\-to\-video tasks, use `omni_reference_task_type` to guide the model's task\-type classification in advance. For supported values and configuration, see [Task types and constraints](seedance-2-5.md#2.5_task_type_intro) and [Create a video generation task](create-video-generation-task-api.md).
+> For omni reference\-to\-video tasks, use `omni_reference_task_type` to guide the model's task\-type classification in advance. For supported values and configuration, see [Task types and constraints](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6#2.5_task_type_intro) and [Create a video generation task](create-video-generation-task-api.md).
 
 ### Locked: Editing, first and last frames, and extension
 
@@ -83,8 +83,8 @@ In general, reference\-based tasks do not lock the output video’s aspect ratio
 
 |**R2V capability** |Inference strategy |Illustration | | |
 |---|---|---|---|---|
-|**Multi\-panel storyboard** |**Generated visuals do not strictly align with the storyboard:**  When you input a multi\-panel storyboard, meaning multiple storyboard frames combined into one image, the generated video does not strictly align with the storyboard, such as with specific visual details. The storyboard mainly provides a high\-level plot reference.<br><br>**We recommend using relatively simple line\-art storyboards** and using the prompt to fill in information not shown in the storyboard, such as actions, camera movement, style, and other basic information. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png) | | |
-|**Keyframes** |**Generated visuals align with keyframes:**  Input multiple independent storyboard images, which may include first\-frame or last\-frame storyboard images, as keyframes. The generated video visuals will align relatively strictly with the input images.<br><br>**Duration:**  user\-defined. |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_002_DwRTdAYJhoPCYAxlq1Acypfcn9e.png)<br><br>![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_005_Y3BsdKO7Vov0Foxl9PPceRkLned.png)<br><br>![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_008_DIYudkBHno6uuOxX8lgckyoQnuh.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_003_Ey86dklhnoS8Q6xr1BBcCqUgnwb.png)<br><br>![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_006_FbLvdj4Rao2njbxc0EicyNYFnxc.png) |![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_004_WVY6dMcTIoDWm1xfXZzcYXQdncd.png)<br><br>![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_007_P5SAdYqZjom7FSxE5eicG54hnOd.png) |
+|**Multi\-panel storyboard** |**Generated visuals do not strictly align with the storyboard:**  When you input a multi\-panel storyboard, meaning multiple storyboard frames combined into one image, the generated video does not strictly align with the storyboard, such as with specific visual details. The storyboard mainly provides a high\-level plot reference.<br><br>**We recommend using relatively simple line\-art storyboards** and using the prompt to fill in information not shown in the storyboard, such as actions, camera movement, style, and other basic information. |![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png) | | |
+|**Keyframes** |**Generated visuals align with keyframes:**  Input multiple independent storyboard images, which may include first\-frame or last\-frame storyboard images, as keyframes. The generated video visuals will align relatively strictly with the input images.<br><br>**Duration:**  user\-defined. |![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_002_DwRTdAYJhoPCYAxlq1Acypfcn9e.png)<br><br>![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_005_Y3BsdKO7Vov0Foxl9PPceRkLned.png)<br><br>![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_008_DIYudkBHno6uuOxX8lgckyoQnuh.png) |![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_003_Ey86dklhnoS8Q6xr1BBcCqUgnwb.png)<br><br>![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_006_FbLvdj4Rao2njbxc0EicyNYFnxc.png) |![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_004_WVY6dMcTIoDWm1xfXZzcYXQdncd.png)<br><br>![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_007_P5SAdYqZjom7FSxE5eicG54hnOd.png) |
 
 # Reference asset input recommendations
 
@@ -136,7 +136,7 @@ The panda has fluffy, realistic black-and-white fur, a small round body, and clu
 Low camera position, slight handheld feel, subtly following the panda as it moves toward the lower right. Natural depth of field: the foreground grass is slightly blurred, the panda remains clear, and the background forest is softly out of focus. Natural environmental audio only, including wind, rustling grass, and the soft plop of the panda rolling. The overall mood is warm, realistic, and natural.
 ```
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_000_panda-cub-basic.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_000_panda-cub-basic.mp4)
 
 ### Reference tasks (multi\-asset mapping)
 
@@ -278,13 +278,13 @@ Example prompt:
 
    Examples of unsuitable multi\-panel storyboards:
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_009_XAnedIcrLoYcTOxTbvccxrKznfh.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_009_XAnedIcrLoYcTOxTbvccxrKznfh.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_010_P4uodRd1VoGtlKxa3rccsEHonTd.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_010_P4uodRd1VoGtlKxa3rccsEHonTd.png)
 
    Not recommended
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_011_FLdHd8tNgoJaW2x2woccLQ67nnc.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_011_FLdHd8tNgoJaW2x2woccLQ67nnc.png)
 
    Not recommended
 
@@ -313,15 +313,15 @@ Example prompt:
    Shot 6: [Wide shot, locked-off camera] The girl turns and walks slowly out of frame. Only the man remains standing alone by the window, hands in pockets, staring out into the blowing snow. The room feels empty and still.
    ```
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_013_A8ZfdshHnorwKHxxn9vcJZ36n5P.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_013_A8ZfdshHnorwKHxxn9vcJZ36n5P.png)
 
 * **Concept storyboard usage:**  If the storyboard is a concept storyboard or keyframe design, the prompt can be simplified.
 
    * Example:  *"Construct a complete story plot according to the storyboard sequence, and use the shots in a reasonable and coherent way."*
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_014_To54dlVwsoe0grxwLOxcoOKWnbG.png)
+      ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_014_To54dlVwsoe0grxwLOxcoOKWnbG.png)
 
 ### Keyframe reference
 
@@ -329,19 +329,19 @@ When the video must strictly follow the storyboard, use **keyframe references**.
 
 * Example:  **"Use Images 1 to 7 in order as keyframes.**  In a sea of clouds and mountains, blue\-and\-pink long\-tailed spirit fish soar through the air. The camera slowly moves toward an ancient town built into the mountainside, focusing on the ancient pagoda at the top of the mountain. The scene then enters an elegant Chinese\-style hall, where the spirit fish flies in through the window, lands in the round pool at the center of the hall, and swims leisurely. Finally, the perspective cuts to a dark ancient temple, where an old monk with a white beard stands with his back to the camera, quietly gazing at a huge framed painting. Inside the painting are the hall and the spirit fish swimming in the pond. The overall style is a new Chinese Ukiyo\-e illustration."
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_015_LmUsdFzCfoUVGsx1uoXcS51TnUg.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_015_LmUsdFzCfoUVGsx1uoXcS51TnUg.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_016_O6GfdOchEokX1WxachycYQO6n2c.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_016_O6GfdOchEokX1WxachycYQO6n2c.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_017_VaV5dOFvGouMVhxrL75cZ8DLncb.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_017_VaV5dOFvGouMVhxrL75cZ8DLncb.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_018_RX5ydLzxmonwNrx0u8CcZ1GLnDg.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_018_RX5ydLzxmonwNrx0u8CcZ1GLnDg.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_019_KO88dDOFsoPElXxQd6tcoUdXnKf.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_019_KO88dDOFsoPElXxQd6tcoUdXnKf.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_020_V606dSWxgoGbp0x0brxcIgBsnic.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_020_V606dSWxgoGbp0x0brxcIgBsnic.png)
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png)
+   ![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png)
 
 ## Differences from Seedance\-2.0
 
@@ -369,19 +369,19 @@ To retain the Seedance\-2.0 style in a Seedance\-2.5 task, use a video generated
 
 Input reference image used in this example:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v01-ref-01.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v01-ref-01.png)
 
 |Seedance\-2.0 output |Seedance\-2.5 output |After extension |
 |---|---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v01-style-diff-01.mp4)<br><br><br>> Seedance\-2.0 output with the same reference image and prompt |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v01-style-diff-02.mp4)<br><br><br>> Seedance\-2.5 output with the same input, showing visible style drift |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v01-style-diff-03.mov)<br><br><br>> Seedance\-2.5 extension output using the Seedance\-2.0 video as input and MOV as the output format |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v01-style-diff-01.mp4)<br><br><br>> Seedance\-2.0 output with the same reference image and prompt |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v01-style-diff-02.mp4)<br><br><br>> Seedance\-2.5 output with the same input, showing visible style drift |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v01-style-diff-03.mov)<br><br><br>> Seedance\-2.5 extension output using the Seedance\-2.0 video as input and MOV as the output format |
 
 Output frame comparison (Seedance\-2.0 on the left and Seedance\-2.5 on the right):
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v01-out-20.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v01-out-25.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v01-out-20.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v01-out-25.png)
 
 Three\-frame comparison:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v01-compare.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v01-compare.png)
 
 ## Overreaction to emotional cues: Glowing eyes
 
@@ -397,7 +397,7 @@ The model may overreact to strong emotional cues, causing the pupils to emit blu
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v02-emotion-glow-01.mp4)<br><br><br>> Intense emotional language causes the pupils to glow |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v02-emotion-glow-02.mp4)<br><br><br>> Constraining the character to normal, non\-glowing eyes and using neutral emotional language reduces the likelihood of the issue |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v02-emotion-glow-01.mp4)<br><br><br>> Intense emotional language causes the pupils to glow |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v02-emotion-glow-02.mp4)<br><br><br>> Constraining the character to normal, non\-glowing eyes and using neutral emotional language reduces the likelihood of the issue |
 
 Example prompts
 
@@ -405,7 +405,7 @@ The only difference between the two prompts is the emotional description in Shot
 
 Reference assets used in this example, from left to right: Image 1 (hospital inpatient corridor), Image 2 (Gao Yan), Image 3 (Zhou Wanxing), and Image 4 (Patient A):
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v02-ref-01.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v02-ref-02.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v02-ref-03.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v02-ref-04.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v02-ref-01.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v02-ref-02.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v02-ref-03.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v02-ref-04.png)
 
 **Before optimization**
 
@@ -435,7 +435,7 @@ Shot 3: MCU medium close-up, locked-off camera, maintaining the low angle. Gao Y
 
 Close\-up of the glowing pupils in the original output:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v02-effect.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v02-effect.png)
 
 ## Incorrect character\-to\-reference mapping
 
@@ -449,7 +449,7 @@ Upload reference assets in the order in which the subjects first appear, and upd
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v03-role-mismatch-01.mp4)<br><br><br>> The first character to appear is replaced with another referenced character |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v03-role-mismatch-02.mp4)<br><br><br>> Reordering reference assets and updating their numbers based on first appearance fixes the mapping |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v03-role-mismatch-01.mp4)<br><br><br>> The first character to appear is replaced with another referenced character |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v03-role-mismatch-02.mp4)<br><br><br>> Reordering reference assets and updating their numbers based on first appearance fixes the mapping |
 
 Example prompts
 
@@ -457,11 +457,11 @@ The only difference is the image numbering in the reference\-assets section. Swa
 
 Reference assets used in this example, numbered according to the optimized prompt (Images 1\-8 from left to right):
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-people-03.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-people-02.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-people-01.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-people-03.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-people-02.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-people-01.png)
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-child-01.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-child-02.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-child-03.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-child-01.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-child-02.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-child-03.png)
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-scene-station.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v03-scene-bedroom.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-scene-station.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v03-scene-bedroom.png)
 
 **Before optimization**
 
@@ -525,7 +525,7 @@ Text in the video may be misspelled. Letters in English words may be substituted
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v04-text-spelling-01.mp4)<br><br><br>> DIHETAO is misspelled as DIHERTAO |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v04-text-spelling-02.mp4)<br><br><br>> Splitting the word into individual letters and requiring them to appear in sequence fixes the spelling |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v04-text-spelling-01.mp4)<br><br><br>> DIHETAO is misspelled as DIHERTAO |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v04-text-spelling-02.mp4)<br><br><br>> Splitting the word into individual letters and requiring them to appear in sequence fixes the spelling |
 
 Example prompts
 
@@ -549,7 +549,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-before.mp4)<br><br><br>> "稳健抓地" is incorrectly rendered as "稳键抓地" |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-after.mp4)<br><br><br>> Providing the correct text as reference images fixes the error |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-before.mp4)<br><br><br>> "稳健抓地" is incorrectly rendered as "稳键抓地" |[video](https://asset.ark-doc-resources.com/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-after.mp4)<br><br><br>> Providing the correct text as reference images fixes the error |
 
 Example prompts
 
@@ -559,9 +559,9 @@ Append the corresponding reference image number to each on\-screen text instruct
 
 Reference assets used in this example, from left to right: Image 1 (product image) and Images 2\-4 (the correct text for the three on\-screen captions):
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/seedance-2-5-prompt-guide/seedance25-tire.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/seedance-2-5-prompt-guide/seedance25-tire.png)
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v04-ref-text-01.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v04-ref-text-02.jpg) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v04-ref-text-03.jpg)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v04-ref-text-01.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v04-ref-text-02.jpg) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v04-ref-text-03.jpg)
 
 **Before optimization**
 
@@ -605,7 +605,7 @@ Subtitles may still be generated even when the prompt explicitly instructs the m
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v05-subtitle-01.mp4)<br><br><br>> Repeating words after dialogue and adding tone descriptions causes subtitles |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v05-subtitle-02.mp4)<br><br><br>> Separating the lines in the "Character's line (emotion): content" format produces a subtitle\-free output in this example |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v05-subtitle-01.mp4)<br><br><br>> Repeating words after dialogue and adding tone descriptions causes subtitles |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v05-subtitle-02.mp4)<br><br><br>> Separating the lines in the "Character's line (emotion): content" format produces a subtitle\-free output in this example |
 
 Example prompts
 
@@ -613,7 +613,7 @@ Example prompts
 
 Reference assets used in this example, from left to right: Image 1 (Mountain God Temple), Image 2 (Lin Xiulan), Image 3 (Granny Zhou), and Image 4 (character reference):
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v05-ref-01.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v05-ref-02.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v05-ref-03.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v05-ref-04.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v05-ref-01.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v05-ref-02.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v05-ref-03.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v05-ref-04.png)
 
 **Before optimization** (repeats parts of the dialogue and adds emotion or action descriptions, which can trigger subtitles):
 
@@ -661,13 +661,13 @@ As she finishes the last word, tears well up in Granny Zhou's eyes. Hold on her 
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v05-subtitle-04.mp4)<br><br><br>> The reference video contains subtitles, and the output also includes them |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v05-subtitle-06.mp4)<br><br><br>> Replacing it with a subtitle\-free reference video produces a subtitle\-free output in this example |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v05-subtitle-04.mp4)<br><br><br>> The reference video contains subtitles, and the output also includes them |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v05-subtitle-06.mp4)<br><br><br>> Replacing it with a subtitle\-free reference video produces a subtitle\-free output in this example |
 
 **Reference video comparison**
 
 |Reference video with subtitles |Reference video without subtitles |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v05-subtitle-03.mp4)<br><br><br>> Original reference video used in Case 2, with subtitles |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v05-subtitle-05.mp4)<br><br><br>> Reference video after subtitle removal |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v05-subtitle-03.mp4)<br><br><br>> Original reference video used in Case 2, with subtitles |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v05-subtitle-05.mp4)<br><br><br>> Reference video after subtitle removal |
 
 Example prompt
 
@@ -723,21 +723,21 @@ The edited output is approximately 0.33 seconds shorter than the input video.
 
 |Input video |Before optimization (Edit mode) |After optimization (Reference mode) |
 |---|---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v07-edit-duration-01.mp4)<br><br><br>> Task input |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v07-edit-duration-02.mp4)<br><br><br>> The edited output is approximately 0.33 seconds shorter than the input |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v07-edit-duration-03.mp4)<br><br><br>> Reference mode produces the expected duration of 7 seconds and 1 frame |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v07-edit-duration-01.mp4)<br><br><br>> Task input |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v07-edit-duration-02.mp4)<br><br><br>> The edited output is approximately 0.33 seconds shorter than the input |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v07-edit-duration-03.mp4)<br><br><br>> Reference mode produces the expected duration of 7 seconds and 1 frame |
 
 **Method 2: Adjust the input frame count to 8n+1**
 
 |Adjusted input video |Edited output |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v07-edit-duration-04.mp4)<br><br><br>> The input is adjusted to 161 frames, equivalent to 6 seconds and 17 frames |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v07-edit-duration-05.mp4)<br><br><br>> The edited output is also 6 seconds and 17 frames, exactly matching the input |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v07-edit-duration-04.mp4)<br><br><br>> The input is adjusted to 161 frames, equivalent to 6 seconds and 17 frames |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v07-edit-duration-05.mp4)<br><br><br>> The edited output is also 6 seconds and 17 frames, exactly matching the input |
 
 Example timecodes in video editing software:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v07-time-01.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v07-time-02.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v07-time-01.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v07-time-02.png)
 
 Enlarged timecode details:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v07-time-03.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v07-time-04.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v07-time-03.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v07-time-04.png)
 
 Example prompt
 
@@ -759,7 +759,7 @@ Break the complex task into several simpler tasks and complete it through multip
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v08-complex-task-02.mp4)<br><br><br>> One task combines all requirements and produces a visible red trajectory line |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v08-complex-task-06.mp4)<br><br><br>> Splitting the workflow into a Reference task and an Edit task produces the intended result |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v08-complex-task-02.mp4)<br><br><br>> One task combines all requirements and produces a visible red trajectory line |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v08-complex-task-06.mp4)<br><br><br>> Splitting the workflow into a Reference task and an Edit task produces the intended result |
 
 **Task breakdown**
 
@@ -771,7 +771,7 @@ Split the original complex task into two simpler tasks:
 
 |Step 1 input |Step 1 output |Step 2 input |Step 2 output |
 |---|---|---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v08-trajectory-01.png)<br><br>> Image with the marked trajectory |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v08-complex-task-03.mp4)<br><br><br>> Hat animation generated by the Reference task |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v08-complex-task-01.mp4)<br><br><br>> Original video to edit, with the Step 1 output provided as a reference asset |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v08-complex-task-06.mp4)<br><br><br>> Edited output with the hat placed on the man's head |
+|![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v08-trajectory-01.png)<br><br>> Image with the marked trajectory |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v08-complex-task-03.mp4)<br><br><br>> Hat animation generated by the Reference task |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v08-complex-task-01.mp4)<br><br><br>> Original video to edit, with the Step 1 output provided as a reference asset |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v08-complex-task-06.mp4)<br><br><br>> Edited output with the hat placed on the man's head |
 
 Example prompts
 
@@ -805,7 +805,7 @@ Use Reference mode and add a detailed plot description. Emphasize frame\-by\-fra
 
 |Input video |Before optimization (Edit mode) |After optimization (Reference mode) |
 |---|---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v09-edit-aspect-01.mp4)<br><br><br>> Original 16:9 input video |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v09-edit-aspect-02.mp4)<br><br><br>> Editing to 9:16 fills the expanded canvas with inconsistent imagery and timing |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v09-edit-aspect-03.mp4)<br><br><br>> Reference mode with a detailed visual timeline preserves the content and sequence |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v09-edit-aspect-01.mp4)<br><br><br>> Original 16:9 input video |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v09-edit-aspect-02.mp4)<br><br><br>> Editing to 9:16 fills the expanded canvas with inconsistent imagery and timing |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v09-edit-aspect-03.mp4)<br><br><br>> Reference mode with a detailed visual timeline preserves the content and sequence |
 
 Example prompts
 
@@ -869,11 +869,11 @@ Resize the input image so that it does not exceed the output video resolution. T
 
 Input images used in this example, from left to right: the original high\-resolution reference image, a close\-up of the fingerprint\-like texture, and the resized reference image:
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v10-fingerprint-01.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v10-fingerprint-02.png) ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/sd25-v10-fingerprint-03.png)
+![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v10-fingerprint-01.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v10-fingerprint-02.png) ![图片](https://asset.ark-doc-resources.com/images/video-generation/sd25-v10-fingerprint-03.png)
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v10-fingerprint-01.mp4)<br><br><br>> A high\-resolution reference image causes fingerprint\-like textures |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-v10-fingerprint-02.mp4)<br><br><br>> Resizing the input image so it does not exceed the output resolution reduces the likelihood of the issue |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v10-fingerprint-01.mp4)<br><br><br>> A high\-resolution reference image causes fingerprint\-like textures |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-v10-fingerprint-02.mp4)<br><br><br>> Resizing the input image so it does not exceed the output resolution reduces the likelihood of the issue |
 
 ## Background music generated despite "no BGM"
 
@@ -895,7 +895,7 @@ Even when the prompt explicitly prohibits background music, the model may still 
 
 |Before optimization |After optimization (Option 1: Prompt constraints) |After optimization (Option 2: Post\-production) |
 |---|---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a01-bgm-02.mp4)<br><br><br>> Sound effects are rendered as background music despite the no\-BGM instruction |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a01-bgm-01.mp4)<br><br><br>> Music\-related terms are enumerated and the constraint is repeated, retaining only the specified dialogue and faint natural ambience |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a01-bgm-03.mp4)<br><br><br>> Vocals are isolated and non\-vocal audio, including sound effects, is removed in post\-production |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a01-bgm-02.mp4)<br><br><br>> Sound effects are rendered as background music despite the no\-BGM instruction |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a01-bgm-01.mp4)<br><br><br>> Music\-related terms are enumerated and the constraint is repeated, retaining only the specified dialogue and faint natural ambience |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a01-bgm-03.mp4)<br><br><br>> Vocals are isolated and non\-vocal audio, including sound effects, is removed in post\-production |
 
 Example prompts
 
@@ -946,7 +946,7 @@ After translating a multi\-character video into Chinese, some source\-language s
 
 |Input video |Before optimization |After optimization |
 |---|---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a02-audio-translate-01.mp4)<br><br><br>> Multi\-character video in the source language |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a02-audio-translate-02.mp4)<br><br><br>> Source\-language speech remains and voices are mapped to the wrong characters |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a02-audio-translate-03.mp4)<br><br><br>> Complete dialogue and timelines for each character produce the intended translation |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a02-audio-translate-01.mp4)<br><br><br>> Multi\-character video in the source language |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a02-audio-translate-02.mp4)<br><br><br>> Source\-language speech remains and voices are mapped to the wrong characters |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a02-audio-translate-03.mp4)<br><br><br>> Complete dialogue and timelines for each character produce the intended translation |
 
 Example prompts
 
@@ -995,7 +995,7 @@ Remove instructions related to water, waves, or echoes from the prompt to reduce
 
 |Before optimization |After optimization |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a03-ripple-noise-01.mp4)<br><br><br>> The generated audio contains ripple\-like artifacts |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-a03-ripple-noise-02.mp4)<br><br><br>> Removing references to water, waves, and echoes reduces the artifacts |
+|[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a03-ripple-noise-01.mp4)<br><br><br>> The generated audio contains ripple\-like artifacts |[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-a03-ripple-noise-02.mp4)<br><br><br>> Removing references to water, waves, and echoes reduces the artifacts |
 
 # Prompt examples
 
@@ -1041,55 +1041,55 @@ Overall requirements: All visuals should reference the corresponding keyframes. 
 
 **Input: video and images**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_001_video-1.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_001_video-1.mp4)
 
 Video 1
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_022_AjpddkViSolsPfxJTv7c9uDEnCe.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_022_AjpddkViSolsPfxJTv7c9uDEnCe.png)
 
 Image 2
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_023_KTDddO41Vod4W1xxY2icesjzn0f.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_023_KTDddO41Vod4W1xxY2icesjzn0f.png)
 
 Image 3
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_024_A8AcdIHcQolmt7xFxTTcAhHonsb.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_024_A8AcdIHcQolmt7xFxTTcAhHonsb.png)
 
 Image 4
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_025_FLzjd3zABo9HmqxDVEIcRwKZnLf.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_025_FLzjd3zABo9HmqxDVEIcRwKZnLf.jpg)
 
 Image 5
 
 **Input: video and images (continued)**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_026_HFQid7k5AovyMhxXJcHcZc96nOc.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_026_HFQid7k5AovyMhxXJcHcZc96nOc.png)
 
 Image 6
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_027_J6vWd5GW0oH8LYxYXhYceCvxnVj.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_027_J6vWd5GW0oH8LYxYXhYceCvxnVj.png)
 
 Image 7
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_028_F0pkdLxQVok07Ax1Ge9cbDP5nxc.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_028_F0pkdLxQVok07Ax1Ge9cbDP5nxc.jpg)
 
 Image 8
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_029_Ol7PdZ0choM5KRxCNaZcJBrDn2g.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_029_Ol7PdZ0choM5KRxCNaZcJBrDn2g.png)
 
 Image 9
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_030_S0XidqVTDoTVw0xFaiIcsvY4nAe.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_030_S0XidqVTDoTVw0xFaiIcsvY4nAe.png)
 
 Image 10
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_002_10.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_002_10.mp4)
 
 Synchronized comparison video:
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_003_8%E6%9C%883%E6%97%A5%281%29.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_003_8%E6%9C%883%E6%97%A5%281%29.mp4)
 
 #### Fine\-grained 3D clay\-model video
 
@@ -1105,15 +1105,15 @@ Rendering requirements: The background is a nighttime cyberpunk city in deep blu
 
 **Input: video**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_004_%E5%81%B7%E6%84%9F%E5%BE%88%E9%87%8D.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_004_%E5%81%B7%E6%84%9F%E5%BE%88%E9%87%8D.mp4)
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_005_seedance25-cyberpunk-rooftop-raccoon-render-6s-720p-20260804-baseline-run01_cgt-20260804112511-lpq4w.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_005_seedance25-cyberpunk-rooftop-raccoon-render-6s-720p-20260804-baseline-run01_cgt-20260804112511-lpq4w.mp4)
 
 **High\-difficulty 3D clay\-model video previsualization**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_006_%E9%A3%9E%E8%88%B9-594%E9%9F%B3%E4%B9%90.mov)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_006_%E9%A3%9E%E8%88%B9-594%E9%9F%B3%E4%B9%90.mov)
 
 ### Multi\-panel storyboard reference
 
@@ -1165,25 +1165,25 @@ Shot 9 (28\-30s): Extreme wide rear shot. The two figures embrace tightly in sil
 
 **Input: images**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_031_GDwhdxBqTooHB9xSGIpcQNz2nDb.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_031_GDwhdxBqTooHB9xSGIpcQNz2nDb.png)
 
 Image 1
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_032_RkIdd31hTo7VtBxs5ZacIQY4nhH.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_032_RkIdd31hTo7VtBxs5ZacIQY4nhH.png)
 
 Image 2
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_033_SAkwdVijHoYqmzxxvtncFt9pnsg.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_033_SAkwdVijHoYqmzxxvtncFt9pnsg.png)
 
 Image 3
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_034_ZdDydqSsIoiTbbx0na3cTYLanPg.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_034_ZdDydqSsIoiTbbx0na3cTYLanPg.png)
 
 Image 4
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_007_%E5%AE%88%E6%8A%A4%E6%9C%BA%E5%99%A8%E4%BA%BA_%E7%81%AB%E7%AE%AD%E5%8F%91%E5%B0%84_30s.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_007_%E5%AE%88%E6%8A%A4%E6%9C%BA%E5%99%A8%E4%BA%BA_%E7%81%AB%E7%AE%AD%E5%8F%91%E5%B0%84_30s.mp4)
 
 ### Keyframe reference
 
@@ -1213,35 +1213,35 @@ Pixel\-art wuxia visual style throughout, with a unified light\-blue background 
 
 **Input: images**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_035_F1jNda7EvoU6s8xZOu6c3OW6ngg.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_035_F1jNda7EvoU6s8xZOu6c3OW6ngg.png)
 
 Image 1
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_036_N5M0du2QZoBTRTxltFYcmgnCnsb.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_036_N5M0du2QZoBTRTxltFYcmgnCnsb.png)
 
 Image 2
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_037_F38XdqrFkokBhRxHyA0caAnCnmc.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_037_F38XdqrFkokBhRxHyA0caAnCnmc.png)
 
 Image 3
 
 **Input: images (continued)**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_038_Oj26dVH9Po2wSzxHmp2cGRjcnTf.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_038_Oj26dVH9Po2wSzxHmp2cGRjcnTf.png)
 
 Image 4
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_039_NJ6rdj0RcoiL8ExidO7cWlLznvj.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_039_NJ6rdj0RcoiL8ExidO7cWlLznvj.png)
 
 Image 5
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_040_FKETdT9WroMFs6xgJa1cl4lWnEf.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_040_FKETdT9WroMFs6xgJa1cl4lWnEf.png)
 
 Image 6
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_008_pixel_cgt-20260805221932-s8jkr.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_008_pixel_cgt-20260805221932-s8jkr.mp4)
 
 ## Edit videos
 
@@ -1255,11 +1255,11 @@ Preserve the composition, camera position, lighting, and performance rhythm of @
 
 **Input: video**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_009_%E5%AF%B9%E9%95%9C%E5%90%AB%E6%B3%AA%E5%87%9D%E8%A7%86.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_009_%E5%AF%B9%E9%95%9C%E5%90%AB%E6%B3%AA%E5%87%9D%E8%A7%86.mp4)
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_010_20260803T215035_2614ad0b51c3_%E8%A1%A8%E6%83%85%E5%8F%98%E5%8C%96.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_010_20260803T215035_2614ad0b51c3_%E8%A1%A8%E6%83%85%E5%8F%98%E5%8C%96.mp4)
 
 ### Video editing with reference images
 
@@ -1277,27 +1277,27 @@ AI effects should only enhance the environment and texture: wind\-blown clothing
 
 **Input: video and images**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_041_TEd5dsNe8oQ8zAxxygRcgnqAnug.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_041_TEd5dsNe8oQ8zAxxygRcgnqAnug.png)
 
 Image 1
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_042_AEsxdxoL2oCC5CxHuvMcSnoLnab.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_042_AEsxdxoL2oCC5CxHuvMcSnoLnab.png)
 
 Image 2
 
 **Input: video and images (continued)**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_043_Z0shdkGCbo0aTFxxJrfcN1h7n4d.png)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_043_Z0shdkGCbo0aTFxxJrfcN1h7n4d.png)
 
 Image 3
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_011_reference1.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_011_reference1.mp4)
 
 Video 1
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_012_output.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_012_output.mp4)
 
 ### Video audio editing
 
@@ -1307,11 +1307,11 @@ Translate the spoken dialogue in the video into Chinese, with no subtitles. Prec
 
 **Input: video**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_013_30%E7%A7%92%E5%8A%A8%E6%BC%AB%E7%8B%AC%E7%99%BD.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_013_30%E7%A7%92%E5%8A%A8%E6%BC%AB%E7%8B%AC%E7%99%BD.mp4)
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_014_%E5%8A%A8%E6%BC%AB%E4%B8%AD%E6%96%87%E8%BE%93%E5%87%BA.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_014_%E5%8A%A8%E6%BC%AB%E4%B8%AD%E6%96%87%E8%BE%93%E5%87%BA.mp4)
 
 ## Other examples
 
@@ -1329,15 +1329,15 @@ Extend @Video 1 by 5 seconds. A bee flies in and lands on the flower. Then, in a
 
 **Input: video**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_015_0615_%E5%8F%91%E8%8A%BD.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_015_0615_%E5%8F%91%E8%8A%BD.mp4)
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_016_seedance25-extend-bee-pollination-5s-720p-mov-20260803-baseline-run01_cgt-20260803215229-28wbd.mov)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_016_seedance25-extend-bee-pollination-5s-720p-mov-20260803-baseline-run01_cgt-20260803215229-28wbd.mov)
 
 Stitched video:
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_017_8%E6%9C%883%E6%97%A5.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_017_8%E6%9C%883%E6%97%A5.mp4)
 
 > Pay close attention around the 15\-second mark: there should be no visible stitching or transition artifacts.
 
@@ -1351,45 +1351,45 @@ The images may move slightly, creating a live\-photo effect, but do not alter th
 
 **Input: images**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_044_YmwkduFMtopY2zxd5WxcgISrnCd.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_044_YmwkduFMtopY2zxd5WxcgISrnCd.jpg)
 
 Image 1
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_045_JRY2dVlgMohjLWxPTsUcosBbneb.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_045_JRY2dVlgMohjLWxPTsUcosBbneb.jpg)
 
 Image 2
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_046_HJDQdOr6IoxSIdxqHItc1NvKn8t.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_046_HJDQdOr6IoxSIdxqHItc1NvKn8t.jpg)
 
 Image 3
 
 **Input: images (continued)**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_047_MEbKdxSqxoCRuSxcC5QcBOyrnWf.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_047_MEbKdxSqxoCRuSxcC5QcBOyrnWf.jpg)
 
 Image 4
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_048_VhAtdRoM5osPffxjKuZcrpHInde.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_048_VhAtdRoM5osPffxjKuZcrpHInde.jpg)
 
 Image 5
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_049_Rp2Sdg6OUosVCKxsnjMcGC3Anhh.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_049_Rp2Sdg6OUosVCKxsnjMcGC3Anhh.jpg)
 
 Image 6
 
 **Input: images (continued)**
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_050_ScYudGz7So5oHoxJp8Icsk94nRc.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_050_ScYudGz7So5oHoxJp8Icsk94nRc.jpg)
 
 Image 7
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/img_051_MLVNdsa65oMMAYxdVouc7pysndb.jpg)
+![图片](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/img_051_MLVNdsa65oMMAYxdVouc7pysndb.jpg)
 
 Image 8
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_018_8282ec97-0d00-4a2f-9896-9c1d88c600bc.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_018_8282ec97-0d00-4a2f-9896-9c1d88c600bc.mp4)
 
 ### Seamless video transition
 
@@ -1399,17 +1399,17 @@ Seamlessly connect [Video 1] and [Video 2]. At the end of [Video 1], the camera 
 
 **Input: videos**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_019_1.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_019_1.mp4)
 
 Video 1
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_020_2.mp4)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_020_2.mp4)
 
 Video 2
 
 **Output**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/sd25-pe/vid_021_%E7%A7%AF%E6%9C%A8%E8%BD%AC%E5%9C%BA%E8%A7%86%E9%A2%91.mov)
+[video](https://asset.ark-doc-resources.com/videos/video-generation/sd25-pe/vid_021_%E7%A7%AF%E6%9C%A8%E8%BD%AC%E5%9C%BA%E8%A7%86%E9%A2%91.mov)
 
 # Summary
 

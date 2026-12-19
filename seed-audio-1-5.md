@@ -19,7 +19,7 @@ Seed\-Audio\-1.5 is a professional\-grade multimodal audio generation model for 
 1. Run the following command to install the Skill.
 
    ```bash
-   npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+   npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
      --skill seed-audio-1-5-pe \
      --yes
    ```
@@ -41,7 +41,7 @@ Follow the instructions below to complete your first audio generation task.
 
 **Console**
 
-[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-tutorial-video.mp4)
+[video](https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-tutorial-video.mp4)
 
 **1. Preparation**
 
@@ -160,25 +160,27 @@ For the specific features supported by the Seed\-Audio\-1.5 model, see the table
 
 > For real\-time conversations, use the TTS 2.0 model in BytePlus Seed Speech. See [Bidirectional Streaming Speech Synthesis WebSocket](https://docs.byteplus.com/en/docs/byteplusvoice/streaming_tts) for details.
 
-|Model name | |Seed\-Audio\-1.5 |
-|---|---|---|
-|Model ID | |dola\-seed\-audio\-1\-5\-261128 |
-|**Task type** |[Text-to-audio](seed-audio-1-5.md#text-to-audio) |◉ |
-||[Multimodal reference-to-audio](seed-audio-1-5.md#omni-reference-to-audio) |Audio reference (**TA2A**): text + audio<br><br>Image reference (**TI2A**): text + image<br><br>Video reference (**TV2A**): text + video<br><br>Audio\-video reference (**TAV2A**): text + audio + video |
-||[Audio track separation](seed-audio-1-5.md#separate-audio) |◉ |
-||[Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |◉ |
-|**Languages and voices** |Languages supported for generation |29 languages (including Chinese, English, Japanese, Korean, Thai, and Arabic) |
-||Languages for video translation and dubbing |30 languages (source languages: Chinese and English) |
-||Dialects and accents |Supports mainstream accents such as British English / American English / Indian English; pure dialects are not supported |
-||Multi\-role dialogue |Supports defining multiple roles with a single prompt; the model automatically completes timeline arrangement |
-||Paralinguistic cue insertion |Supports inserting paralinguistic cues such as laughter, sighs, and pauses into speech |
-||[Long-duration voice consistency](seed-audio-1-5.md#speaker-preset) |Supports voice enrollment and maintains a consistent voice across requests and long audio |
-|**Timestamp control** |Full\-element time control |Supports controllable timelines for vocals, sound effects, and BGM. You can precisely set the total audio duration, speech start and end times, as well as the timing, duration, and transition rhythm of sound effects / BGM through prompts. |
-|**Output specifications** |Output audio duration |Single request ≤ 6 min<br><br>(audio track separation: a single audio track ≤ 6 min, multiple audio tracks totaling ≤ 36 min) |
-||[Output audio format](seed-audio-1-5.md#output-config) |wav / mp3 / pcm / ogg_opus |
-||[Subtitle output](seed-audio-1-5.md#subtitles) |srt / jsonl |
-||[Watermark](seed-audio-1-5.md#watermark) |◉ |
-|**Maximum number of reference assets** | |Up to 1 image, 1 video clip, and 6 audio clips |
+|Model / capability |Seed\-Audio\-1.5 |
+|---|---|
+|**Model ID** |dola\-seed\-audio\-1\-5\-261128 |
+|**Task type**<br><br> **↳ ** [Text-to-audio](seed-audio-1-5.md#text-to-audio) |◉ |
+|**Task type**<br><br> **↳ ** [Multimodal reference-to-audio](seed-audio-1-5.md#omni-reference-to-audio) |Audio reference (**TA2A**): text + audio<br><br>Image reference (**TI2A**): text + image<br><br>Video reference (**TV2A**): text + video<br><br>Audio\-video reference (**TAV2A**): text + audio + video |
+|**Task type**<br><br> **↳ ** [Audio track separation](seed-audio-1-5.md#separate-audio) |◉ |
+|**Task type**<br><br> **↳ ** [Video translation and dubbing](seed-audio-1-5.md#dubbing-video) |◉ |
+|**Languages and voices**<br><br> **↳ Languages supported for generation** |29 languages |
+|**Languages and voices**<br><br> **↳ Languages for video translation and dubbing** |30 languages |
+|**Languages and voices**<br><br> **↳ Dialects and accents** |Supports mainstream accents such as British English / American English / Indian English; pure dialects are not supported |
+|**Languages and voices**<br><br> **↳ Multi\-role dialogue** |Supports defining multiple roles with a single prompt; the model automatically completes timeline arrangement |
+|**Languages and voices**<br><br> **↳ Paralinguistic cue insertion** |Supports inserting paralinguistic cues such as laughter, sighs, and pauses into speech |
+|**Languages and voices**<br><br> **↳ ** [Long-duration voice consistency](seed-audio-1-5.md#speaker-preset) |Supports voice enrollment and maintains a consistent voice across requests and long audio |
+|**Timestamp control**<br><br> **↳ Full\-element time control** |Supports controllable timelines for vocals, sound effects, and BGM. You can precisely set the total audio duration, speech start and end times, as well as the timing, duration, and transition rhythm of sound effects / BGM through prompts. |
+|**Output specifications**<br><br> **↳ Output audio duration** |Single request ≤ 6 min |
+|**Output specifications**<br><br> **↳ ** [Output audio format](seed-audio-1-5.md#output-config) |wav / mp3 / pcm / ogg_opus |
+|**Output specifications**<br><br> **↳ ** [Subtitle output](seed-audio-1-5.md#subtitles) |srt / jsonl |
+|**Output specifications**<br><br> **↳ ** [Watermark](seed-audio-1-5.md#watermark) |◉ |
+|**Maximum number of reference assets** |Up to 1 image, 1 video clip, and 6 audio clips |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 ## Task type quick reference
 
@@ -211,7 +213,7 @@ Describe what you want in a prompt to generate an audio clip with speech, backgr
 
 |Input: text |Output: audio |
 |---|---|
-|A male stand\-up comedian in his late twenties or early thirties, a native speaker of American English, has a solid mid\-range voice with a faintly husky texture. (See the code below for the full prompt.) |[audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-t2a-bp.wav)<br> |
+|A male stand\-up comedian in his late twenties or early thirties, a native speaker of American English, has a solid mid\-range voice with a faintly husky texture. (See the code below for the full prompt.) |[audio](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-t2a-bp.wav)<br> |
 
 **cURL**
 
@@ -277,7 +279,7 @@ The following TAV2A example uses a prompt, reference video, and reference audio 
 
 |Input: text |Input: video, audio |Output: video, audio |
 |---|---|---|
-|Maintain the ambience of a vessel at sea throughout, with a male narrator and a little girl discussing Columbus's voyage... (See the code below for the full prompt.) |**Reference video**<br><br>[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4)<br><br><br> <br><br>**Reference audio 1: Girl**<br><br>[Reference audio 1: Girl](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-1.wav)<br><br><br> <br><br>**Reference audio 2: Male narrator**<br><br>[Reference audio 2: Male narrator](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-2-30s.wav)<br> |**Generated video**<br><br>[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-tav2a-output-video.mp4)<br><br><br> <br><br>**Generated audio**<br><br>[Generated Columbus voyage audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-output-audio.wav)<br> |
+|Maintain the ambience of a vessel at sea throughout, with a male narrator and a little girl discussing Columbus's voyage... (See the code below for the full prompt.) |**Reference video**<br><br>[video](https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4)<br><br><br> <br><br>**Reference audio 1: Girl**<br><br>[Reference audio 1: Girl](https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-1.wav)<br><br><br> <br><br>**Reference audio 2: Male narrator**<br><br>[Reference audio 2: Male narrator](https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-2-30s.wav)<br> |**Generated video**<br><br>[video](https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-tav2a-output-video.mp4)<br><br><br> <br><br>**Generated audio**<br><br>[Generated Columbus voyage audio](https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-output-audio.wav)<br> |
 
 **cURL**
 
@@ -295,21 +297,21 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
       {
         "type": "video_url",
         "video_url": {
-          "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4"
+          "url": "https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4"
         },
         "role": "reference_video"
       },
       {
         "type": "audio_url",
         "audio_url": {
-          "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-1.wav"
+          "url": "https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-1.wav"
         },
         "role": "reference_audio"
       },
       {
         "type": "audio_url",
         "audio_url": {
-          "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-2-30s.wav"
+          "url": "https://asset.ark-doc-resources.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio-2-30s.wav"
         },
         "role": "reference_audio"
       }
@@ -352,7 +354,7 @@ Input an audio clip and use a prompt to specify the splitting strategy. The mode
 
 |Input: text |Input: audio |Output: multiple audio tracks |
 |---|---|---|
-|Split this audio into three tracks: all speech in one track, background music in one track, and all sound effects in one track. |[audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-separate-input.mp3)<br> |**Speech**<br><br>[audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-separate-speaker.wav)<br><br><br> <br><br>**Background music**<br><br>[audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-separate-bgm.wav)<br><br><br> <br><br>**Sound effects**<br><br>[audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-separate-sfx.wav)<br> |
+|Split this audio into three tracks: all speech in one track, background music in one track, and all sound effects in one track. |[audio](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-separate-input.mp3)<br> |**Speech**<br><br>[audio](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-separate-speaker.wav)<br><br><br> <br><br>**Background music**<br><br>[audio](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-separate-bgm.wav)<br><br><br> <br><br>**Sound effects**<br><br>[audio](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-separate-sfx.wav)<br> |
 
 **cURL**
 
@@ -370,7 +372,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
       {
         "type": "audio_url",
         "audio_url": {
-          "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-separate-input.mp3"
+          "url": "https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-separate-input.mp3"
         },
         "role": "separate_audio"
       }
@@ -391,7 +393,7 @@ This feature is suitable for localizing videos for international audiences and o
 
 * **Supported languages**: Supports dubbing Chinese or English source videos into 30 target languages. During dubbing, specify the target language through `dubbing_config.target_language`. For the full list, see [Multilingual support](seed-audio-1-5.md#language-support).
 
-* **One\-click translation and dubbing for Seedance videos**: Supports directly translating and dubbing videos generated by [Dreamina-Seedance-2.5 series tutorial](seedance-2-5.md) series models. Reuse the same ModelArk API key to quickly generate multilingual versions.
+* **One\-click translation and dubbing for Seedance videos**: Supports directly translating and dubbing videos generated by [Dreamina-Seedance-2.6 and 2.5 series tutorial](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) series models. Reuse the same ModelArk API key to quickly generate multilingual versions.
 
 > **tip**
 
@@ -419,7 +421,7 @@ The model automatically recognizes Chinese or English speech in the source video
 
 |Input: source video |Output: translated and dubbed video, audio |
 |---|---|
-|[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4)<br> |[video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-dubbing-output-fr.mp4)<br><br><br> <br><br>[audio](https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/audio-generation/seed-audio-1-5-dubbing-output-fr.wav)<br> |
+|[video](https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4)<br> |[video](https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-dubbing-output-fr.mp4)<br><br><br> <br><br>[audio](https://asset.ark-doc-resources.com/audio/audio-generation/seed-audio-1-5-dubbing-output-fr.wav)<br> |
 
 The following cURL example automatically translates and dubs an English video into French.
 
@@ -435,7 +437,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations \
       {
         "type": "video_url",
         "video_url": {
-          "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4"
+          "url": "https://asset.ark-doc-resources.com/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4"
         },
         "role": "dubbing_video"
       }

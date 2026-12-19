@@ -59,11 +59,11 @@ After configuration, WorkBuddy automatically recognizes the configured model. St
 
 1. Start WorkBuddy, click the account avatar in the lower\-left corner, and select **Settings**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/workbuddy-settings-v2.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/workbuddy-settings-v2.png)
 
 2. Select **Models** in the left navigation, then click **Add Model** in the Custom Models section.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/workbuddy-add-model-menu.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/workbuddy-add-model-menu.png)
 
 3. Select **Custom** as the provider, complete the following fields, and save:
 
@@ -71,7 +71,7 @@ After configuration, WorkBuddy automatically recognizes the configured model. St
 
    * **API Key**: exclusive API Key ([get it here](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine)).
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+      ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
    * **Model name**: Enter a Model Name supported by the selected plan. For model information, see [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness). Configure a text generation model.
 
@@ -79,7 +79,7 @@ After configuration, WorkBuddy automatically recognizes the configured model. St
 
    * **Custom protocol**: When a model service uses a nonstandard URL path, such as one wrapped by a gateway or proxy, you can enable the Custom Protocol switch in advanced settings. When enabled, Tencent WorkBuddy sends requests directly to the URL you enter and skips path validation and automatic completion. Disabled (default): Uses the standard `/chat/completions` path, and automatically validates and completes the API endpoint. Enabled: Sends requests directly to the API endpoint entered by the user, and skips path validation and automatic completion.
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/workbuddy-custom-protocol-v2.png)
+      ![图片](https://asset.ark-doc-resources.com/images/agent-plan/workbuddy-custom-protocol-v2.png)
 
    In addition to adding a custom model in the client UI, you can directly edit the local configuration file `~/.workbuddy/models.json` to connect Agent Plan Team. After saving, WorkBuddy automatically watches for and hot\-loads the new configuration (**no restart required**). The value displayed in the model dropdown on the main page is the `name` field.
 

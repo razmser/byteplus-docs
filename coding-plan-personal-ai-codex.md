@@ -262,7 +262,7 @@ Download and install the [ChatGPT desktop app](https://openai.com/chatgpt/downlo
 
 2. Click your account in the bottom\-left corner, then click **Settings**.
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/Codex_example-1.png)
+   ![图片](https://asset.ark-doc-resources.com/images/CodingPlan/Codex_example-1.png)
 
 3. On the **Configuration** page, in the **Custom config.toml settings** section, click **Open config.toml**.
 

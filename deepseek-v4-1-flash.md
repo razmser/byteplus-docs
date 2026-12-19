@@ -154,7 +154,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
                 {"type": "text", "text": "Which model series supports image input?"}
             ]
         }
@@ -183,7 +183,7 @@ completion = client.chat.completions.create(
         {
             "role": "user",
             "content": [
-                {"type": "image_url","image_url": {"url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
+                {"type": "image_url","image_url": {"url": "https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg"}},
                 {"type": "text", "text": "Which model series supports image input?"},
             ],
         }
@@ -217,7 +217,7 @@ func main() {
     ctx := context.Background()
     // Construct the content of the message
     contentParts := []chat.ChatCompletionContentPart{
-        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg")}})},
+        chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartImageChatCompletionContentPartSum(chat.ChatCompletionContentPartImage{Type: chat.ChatCompletionContentPartImageTypeImageURL, ImageURL: chat.ChatCompletionContentPartImageImageUrl{URL: chat.NewOptString("https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg")}})},
         chat.ChatCompletionContentPart{OneOf: chat.NewChatCompletionContentPartTextChatCompletionContentPartSum(chat.ChatCompletionContentPartText{Type: chat.ChatCompletionContentPartTextTypeText, Text: "Which model series supports image input?"})},
     }
     // Construct chat, specify model and message
@@ -276,7 +276,7 @@ public class MultiImageSample {
     // Use builder mode for the image
     contentParts.add(ChatCompletionContentPartImage.builder()
          .type(ChatCompletionContentPartType.IMAGE_URL)
-         .imageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/ModelArk_demo_img_1.jpg").build())
+         .imageUrl(ChatCompletionContentPartImageImageUrl.builder().url("https://asset.ark-doc-resources.com/images/advanced-usage/ModelArk_demo_img_1.jpg").build())
 
 
          .build());

@@ -95,7 +95,7 @@ Create and edit `~/.pi/agent/models.json`. Configure the following:
 
 * `<ARK_API_KEY>`: Replace with your own [exclusive API Key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan-enterprise/mine).
 
-   ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/agent-plan/agent-plan-enterprise-api-key.png)
+   ![图片](https://asset.ark-doc-resources.com/images/agent-plan/agent-plan-enterprise-api-key.png)
 
 * `model`: Configure a text generation model. See [Supported models and harness](agent-plan-enterprise-plan-overview.md#supported-models-harness).
 

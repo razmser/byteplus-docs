@@ -10,7 +10,7 @@ In real\-time conversations, long\-form content generation, or displaying the th
 
 |Demo |Benefits |
 |---|---|
-|![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/advanced-usage/streaming-output-effect-preview-body-only-20261021.gif) |Show content earlier: rendering can start after the first chunk is received, without waiting for the full response. |
+|![图片](https://asset.ark-doc-resources.com/images/advanced-usage/streaming-output-effect-preview-body-only-20261021.gif) |Show content earlier: rendering can start after the first chunk is received, without waiting for the full response. |
 ||Provide real\-time feedback: chat interfaces, long\-form content generation, and thinking processes can be updated continuously. |
 ||Support incremental processing: the client can separately aggregate the main content, thinking content, and tool parameters. |
 ||Preserve partial results: if the connection is interrupted before the terminal state, received content can be preserved but must be marked as incomplete. |
@@ -996,7 +996,7 @@ Messages ends with `message_stop` and does not use `[DONE]` as a substitute for 
 
 ## How it works
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/advanced-usage/streaming-output-sequence-20261020.svg)
+![图片](https://asset.ark-doc-resources.com/flowcharts/advanced-usage/streaming-output-sequence-20261020.svg)
 
 * **Establish a connection**: The client sends a request containing `stream=true` and maintains an independent SSE connection for each concurrent request.
 

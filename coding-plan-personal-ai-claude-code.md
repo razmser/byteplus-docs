@@ -383,13 +383,13 @@ CC Switch is a cross\-platform desktop application designed for developers using
 
 Open VSCode and search for `claude code` in the extension marketplace to install.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/VS-plugin-claude.png)
+![图片](https://asset.ark-doc-resources.com/images/CodingPlan/VS-plugin-claude.png)
 
 ### Configure environment variables
 
    1. Open Settings from the bottom\-left in VS Code, then go to **Extensions** \- **Claude Code**.
 
-      ![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/claude-code-VS.png)
+      ![图片](https://asset.ark-doc-resources.com/images/CodingPlan/claude-code-VS.png)
 
    2. In the **Claude Code: Environment Variables** section, click **Edit in settings.json** to modify `claudeCode.environmentVariables` and `claudeCode.selectedModel`.
 
@@ -435,13 +435,13 @@ After saving the configuration, open a new window to get started with Claude Cod
 
 Open a JetBrains IDE and search for `claude code` in the plugin marketplace to install.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/jetbrain-plugin-market.png)
+![图片](https://asset.ark-doc-resources.com/images/CodingPlan/jetbrain-plugin-market.png)
 
 ### Get started
 
 After installation, restart the IDE, then click the Claude Code icon to enter the Claude Code page and get started.
 
-![图片](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/CodingPlan/jetbrain-claude.png)
+![图片](https://asset.ark-doc-resources.com/images/CodingPlan/jetbrain-claude.png)
 
 # FAQs
 
